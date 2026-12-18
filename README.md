@@ -23,7 +23,7 @@ Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe 
 1. Na primeira visita, um teste de nível rápido (que dá pra pular) pergunta o nível do aluno e faz 6 perguntas, 2 por trilha. Cada acerto libera desafios daquela trilha, sem dar XP, para quem já sabe não começar do zero.
 2. O aluno escolhe uma trilha (HTML, CSS ou JavaScript) e um desafio liberado.
 3. Escreve, completa ou conserta o código no editor e clica em **Executar** (ou `Ctrl + Enter`).
-4. Se travar, a **lâmpada** abre até 3 dicas, da mais leve à quase resposta. Cada dica tira 5 XP do prêmio daquele desafio, nunca do XP já ganho. Depois de 3 falhas, a lâmpada pisca.
+4. Se travar, a **lâmpada** abre até 3 dicas, da mais leve à quase resposta. As dicas são de graça; o progresso só registra que o aluno usou dica (o custo fica em `CUSTO_DICA`, em `js/progresso.js`). Depois de 3 falhas, a lâmpada pisca.
 5. Cada caso de teste mostra ✓ ou ✗. Nos que falham aparecem o esperado, o obtido e a `explicacao_erro` daquele teste.
 6. Passou em todos: ganha XP, a sequência de dias sobe e o próximo desafio é liberado.
 

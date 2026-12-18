@@ -151,10 +151,11 @@ if (!achado) {
         restam === 0 ? "Sem mais dicas" : abertas === 0 ? "Dica" : `Mais uma dica (${restam})`;
       lampada.disabled = restam === 0;
       lampada.setAttribute("aria-expanded", String(abertas > 0));
-      $("[data-custo-dica]").textContent = concluido
-        ? "Você já concluiu este desafio: as dicas não custam nada aqui."
-        : `Cada dica tira ${CUSTO_DICA} XP do prêmio deste desafio. Prêmio agora: ${premioAtual(progresso, desafio)} XP.`;
-      lampada.title = concluido ? "Abrir dica" : `Abrir dica (−${CUSTO_DICA} XP no prêmio)`;
+      const temCusto = CUSTO_DICA > 0 && !concluido;
+      $("[data-custo-dica]").textContent = temCusto
+        ? `Cada dica tira ${CUSTO_DICA} XP do prêmio deste desafio. Prêmio agora: ${premioAtual(progresso, desafio)} XP.`
+        : "As dicas são de graça. Pedir ajuda faz parte de aprender.";
+      lampada.title = temCusto ? `Abrir dica (−${CUSTO_DICA} XP no prêmio)` : "Abrir dica";
     }
 
     lampada.addEventListener("click", () => {

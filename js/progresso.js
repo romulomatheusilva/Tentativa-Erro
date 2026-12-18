@@ -3,8 +3,8 @@
 
 const CHAVE = "tentativa-e-erro:progresso";
 
-/** Cada dica aberta tira este tanto do prêmio do desafio (nunca do XP já ganho). */
-export const CUSTO_DICA = 5;
+/** Quanto cada dica aberta tira do prêmio do desafio. Hoje as dicas são de graça. */
+export const CUSTO_DICA = 0;
 
 function vazio() {
   return {
