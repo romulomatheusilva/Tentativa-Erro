@@ -1009,3 +1009,7 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .play-trilha.play-feito span { transform: none; }
 .play-trancado { background: transparent; border-style: dashed; box-shadow: none; font-size: 18px; opacity: .6; }
 @media (prefers-reduced-motion: reduce) { .play-trilha { transition: none; } }
+
+/* Lista de reserva das trilhas (antes do JavaScript montar os cards) */
+.trilhas-reserva { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 18px; line-height: 1.5; }
+.aviso-sem-js { margin-top: 16px; font-weight: 600; }
