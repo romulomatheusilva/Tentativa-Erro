@@ -1,0 +1,28 @@
+{
+  "name": "tentativa&erro",
+  "short_name": "tentativa&erro",
+  "description": "Desafios curtos de lógica de programação, com o erro explicado em português.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7B8D2",
+  "theme_color": "#F7B8D2",
+  "icons": [
+    {
+      "src": "img/icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/icone-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

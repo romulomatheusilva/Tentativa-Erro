@@ -77,6 +77,10 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   letter-spacing: -0.5px;
 }
 .logo span { color: var(--vermelho); }
+.logo { display: inline-flex; align-items: center; }
+.logo img { width: 34px; height: 34px; flex: none; margin-right: 8px; transition: transform .2s ease; }
+.logo:hover img { transform: rotate(-8deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .logo img { transition: none; } }
 
 .topo nav {
   display: flex;
