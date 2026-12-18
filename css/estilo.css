@@ -688,3 +688,72 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .resultado-nivel .linha { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; }
 .resultado-nivel .linha b { font-family: var(--fonte-titulo); font-size: 20px; }
 .resultado-nivel .linha small { grid-column: 2; font-size: 14px; }
+
+/* ---------- Dicas dentro do editor ---------- */
+.linha-dica { background: #FFF1F6; }
+.dica-balao, .dica-fantasma {
+  position: relative;
+  margin: 10px 16px 14px 4px;
+  font-family: var(--fonte-texto);
+  white-space: normal;
+}
+.dica-balao {
+  background: var(--branco);
+  color: var(--ameixa);
+  border: 2px solid var(--ameixa);
+  border-radius: 14px;
+  padding: 10px 44px 10px 14px;
+  box-shadow: 0 4px 0 var(--vermelho);
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.dica-balao::before {
+  content: "";
+  position: absolute;
+  left: 22px;
+  top: -9px;
+  width: 14px;
+  height: 14px;
+  background: var(--branco);
+  border-left: 2px solid var(--ameixa);
+  border-top: 2px solid var(--ameixa);
+  transform: rotate(45deg);
+}
+.dica-balao p { margin: 0; }
+.dica-fantasma {
+  border: 2px dashed #C9A9B7;
+  border-radius: 12px;
+  background: #FFFAFC;
+  padding: 8px 12px 10px;
+}
+.dica-topo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  padding-right: 36px;
+  font-size: 14px;
+}
+.dica-fantasma pre {
+  margin: 6px 0 0;
+  font: italic 500 15px/1.6 var(--fonte-codigo);
+  color: #8A6B79;
+  white-space: pre-wrap;
+  font-variant-ligatures: none;
+}
+.dica-fechar {
+  position: absolute;
+  right: 6px;
+  top: 4px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: none;
+  color: var(--ameixa);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+}
+.dica-fechar:hover { background: var(--rosa-claro); }

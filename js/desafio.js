@@ -138,24 +138,72 @@ if (!achado) {
     const dicas = desafio.dicas || [];
     if (dicas.length === 0) lampada.hidden = true;
 
-    function mostrarDicas() {
+    // No editor: dicas 1 e 2 viram um balão colado na linha do problema;
+    // a última mostra o código certo em cinza ("fantasma") para o aluno digitar ele mesmo.
+    let widgetDica = null;
+    let linhaMarcada = null;
+
+    function limparNoEditor() {
+      if (widgetDica) widgetDica.clear();
+      if (linhaMarcada !== null) editor.removeLineClass(linhaMarcada, "background", "linha-dica");
+      widgetDica = null;
+      linhaMarcada = null;
+    }
+
+    function mostrarNoEditor(abertas) {
+      if (!editor) return;
+      limparNoEditor();
+      if (abertas === 0) return;
+
+      const linha = Math.min(Math.max((desafio.linha_dica || 1) - 1, 0), editor.lineCount() - 1);
+      const ultima = abertas >= dicas.length && desafio.codigo_fantasma;
+      const vazia = editor.getLine(linha).trim() === "";
+      const el = document.createElement("div");
+
+      if (ultima) {
+        el.className = "dica-fantasma";
+        el.innerHTML = `
+          <div class="dica-topo"><strong>Dica ${abertas} de ${dicas.length}</strong>
+            <span>${vazia ? `Digite isto na linha ${linha + 1}` : `Troque a linha ${linha + 1} por isto`}, letra por letra:</span>
+            <button type="button" class="dica-fechar" aria-label="Esconder dica">×</button></div>
+          <pre>${escaparHtml(desafio.codigo_fantasma)}</pre>`;
+      } else {
+        el.className = "dica-balao";
+        el.innerHTML = `
+          <p><strong>Dica ${abertas} de ${dicas.length}.</strong> ${escaparHtml(dicas[abertas - 1])}</p>
+          <button type="button" class="dica-fechar" aria-label="Esconder dica">×</button>`;
+      }
+      el.querySelector(".dica-fechar").addEventListener("click", () => {
+        limparNoEditor();
+        editor.focus();
+      });
+
+      widgetDica = editor.addLineWidget(linha, el, { noHScroll: true });
+      editor.addLineClass(linha, "background", "linha-dica");
+      linhaMarcada = linha;
+      editor.scrollIntoView({ line: linha, ch: 0 }, 120);
+    }
+
+    function mostrarDicas(mostrarNoCodigo = true) {
       const abertas = dicasAbertas(progresso, desafio.id);
       const concluido = estaConcluido(progresso, desafio.id);
+      // Sem CodeMirror (ou para leitores de tela) as dicas também ficam em lista
       painelDicas.hidden = abertas === 0;
+      painelDicas.classList.toggle("sr-only", Boolean(editor));
       $("[data-lista-dicas]").innerHTML = dicas
         .slice(0, abertas)
         .map((d, i) => `<li><strong>Dica ${i + 1}.</strong> ${escaparHtml(d)}</li>`)
         .join("");
       const restam = dicas.length - abertas;
       $("[data-lampada-texto]").textContent =
-        restam === 0 ? "Sem mais dicas" : abertas === 0 ? "Dica" : `Mais uma dica (${restam})`;
-      lampada.disabled = restam === 0;
+        abertas === 0 ? "Dica" : restam === 0 ? "Ver a dica de novo" : `Mais uma dica (${restam})`;
       lampada.setAttribute("aria-expanded", String(abertas > 0));
       const temCusto = CUSTO_DICA > 0 && !concluido;
       $("[data-custo-dica]").textContent = temCusto
         ? `Cada dica tira ${CUSTO_DICA} XP do prêmio deste desafio. Prêmio agora: ${premioAtual(progresso, desafio)} XP.`
         : "As dicas são de graça. Pedir ajuda faz parte de aprender.";
       lampada.title = temCusto ? `Abrir dica (−${CUSTO_DICA} XP no prêmio)` : "Abrir dica";
+      if (mostrarNoCodigo) mostrarNoEditor(abertas);
     }
 
     lampada.addEventListener("click", () => {
@@ -295,7 +343,8 @@ if (!achado) {
       vitoria.innerHTML = partes.join("");
       vitoria.hidden = false;
       atualizarSeloXp();
-      mostrarDicas();
+      mostrarDicas(false);
+      if (editor) limparNoEditor();
       seloTentativas.hidden = true;
     }
   }

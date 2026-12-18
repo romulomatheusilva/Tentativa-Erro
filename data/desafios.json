@@ -19,6 +19,8 @@
             "Uma tag tem abertura e fechamento: <h1> abre e </h1> fecha. O texto fica entre as duas.",
             "Por exemplo: <h1>Olá, mundo</h1> (o texto pode ser outro)."
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": "<h1>Olá, mundo</h1>",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -53,6 +55,8 @@
             "Coloque <strong> logo antes da palavra e </strong> logo depois, sem mexer no resto da frase.",
             "Fica assim: <p>Beber água é <strong>importante</strong> para o cérebro.</p>"
           ],
+          "linha_dica": 1,
+          "codigo_fantasma": "<p>Beber água é <strong>importante</strong> para o cérebro.</p>",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -87,6 +91,8 @@
             "O atributo do destino se chama href e o valor vai entre aspas: href=\"...\".",
             "Por exemplo: <a href=\"https://github.com\">Meu GitHub</a> (o endereço pode ser outro)."
           ],
+          "linha_dica": 1,
+          "codigo_fantasma": "<a href=\"https://github.com\">Meu GitHub</a>",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -122,6 +128,8 @@
             "A lista é <ul>...</ul> e cada item é <li>...</li>, todos dentro do <ul>.",
             "Por exemplo: <ul><li>pão</li><li>leite</li><li>café</li></ul>"
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": "<ul>\n  <li>pão</li>\n  <li>leite</li>\n  <li>café</li>\n</ul>",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -165,6 +173,8 @@
             "O atributo que descreve a imagem se chama alt. Coloque ele depois do src.",
             "Fica assim: <img src=\"gato.jpg\" alt=\"Gato dormindo no sofá\">"
           ],
+          "linha_dica": 1,
+          "codigo_fantasma": "<img src=\"gato.jpg\" alt=\"Gato dormindo no sofá\">",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -219,6 +229,8 @@
             "A propriedade que muda a cor do texto se chama color.",
             "Fica assim: h1 { color: #D7263D; }"
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  color: #D7263D;",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -256,6 +268,8 @@
             "Tamanhos em CSS levam unidade colada no número, como px.",
             "Fica assim: font-size: 20px;"
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  font-size: 20px;",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -283,6 +297,8 @@
             "O CSS usa inglês americano: color, e não colour.",
             "Troque background-colour por background-color."
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  background-color: #D7263D;",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -320,6 +336,8 @@
             "A propriedade display controla se e como o elemento aparece. Um dos valores some com ele.",
             "Fica assim: .aviso { display: none; }"
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": ".aviso {\n  display: none;\n}",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -357,6 +375,8 @@
             "display: flex coloca os filhos lado a lado. justify-content distribui o espaço entre eles.",
             "Fica assim: .menu { display: flex; justify-content: space-between; }"
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  display: flex;\n  justify-content: space-between;",
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
@@ -401,6 +421,8 @@
             "O sinal entre a e b está subtraindo.",
             "Troque return a - b; por return a + b;"
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return a + b;",
           "casos_teste": [
             {
               "entrada_ou_verificacao": "somar(2, 3)",
@@ -435,6 +457,8 @@
             "Compare o resto com zero usando ===. E não esqueça do return.",
             "Fica assim: return n % 2 === 0;"
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return n % 2 === 0;",
           "casos_teste": [
             {
               "entrada_ou_verificacao": "ehPar(4)",
@@ -469,6 +493,8 @@
             "Use um operador de comparação entre a e b: >, <, >= ou <=.",
             "Fica assim: if (a > b) {"
           ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  if (a > b) {",
           "casos_teste": [
             {
               "entrada_ou_verificacao": "maior(8, 3)",
@@ -503,6 +529,8 @@
             "Transforme a letra em minúscula com toLowerCase() e confira se ela está em \"aeiou\" com includes().",
             "Dentro do for: if (\"aeiou\".includes(texto[i].toLowerCase())) { total++; }"
           ],
+          "linha_dica": 3,
+          "codigo_fantasma": "  for (let i = 0; i < texto.length; i++) {\n    if (\"aeiou\".includes(texto[i].toLowerCase())) total++;\n  }",
           "casos_teste": [
             {
               "entrada_ou_verificacao": "contarVogais(\"banana\")",
@@ -537,6 +565,8 @@
             "O i começa em 1 e nunca cresce, então i <= n é verdade para sempre.",
             "Acrescente i++; dentro do while, depois da multiplicação."
           ],
+          "linha_dica": 5,
+          "codigo_fantasma": "    resultado = resultado * i;\n    i++;",
           "casos_teste": [
             {
               "entrada_ou_verificacao": "fatorial(3)",
