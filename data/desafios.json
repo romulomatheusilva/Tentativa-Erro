@@ -1403,7 +1403,7 @@
             "Na linha 2, coloque: if n <= 1: return 1"
           ],
           "linha_dica": 2,
-          "codigo_fantasma": "    if n <= 1:\n        return 1",
+          "codigo_fantasma": "    if n <= 1:\n        return 1\n    return n * fatorial(n - 1)",
           "casos_teste": [
             {
               "entrada_ou_verificacao": "fatorial(5)",
