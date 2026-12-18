@@ -309,6 +309,8 @@ function descreverVerificacao(v) {
       return `quantos ${v.seletor}?`;
     case "texto":
       return `texto de ${v.seletor}`;
+    case "texto_preenchido":
+      return `${v.seletor} tem texto?`;
     case "atributo":
     case "atributo_preenchido":
       return `${v.atributo} de ${v.seletor}`;

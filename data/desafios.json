@@ -9,7 +9,7 @@
         {
           "id": "html-1",
           "titulo": "Seu primeiro título",
-          "enunciado": "Toda página precisa de um título principal. Escreva um título `<h1>` com o texto **Olá, mundo**.",
+          "enunciado": "Toda página precisa de um título principal. Escreva um título `<h1>` com o texto que você quiser, por exemplo **Olá, mundo**.",
           "tipo": "escrever",
           "codigo_inicial": "<!-- Escreva seu título aqui -->\n",
           "xp": 20,
@@ -17,7 +17,7 @@
           "dicas": [
             "Títulos em HTML usam tags que vão de <h1> (o mais importante) até <h6>.",
             "Uma tag tem abertura e fechamento: <h1> abre e </h1> fecha. O texto fica entre as duas.",
-            "Escreva exatamente: <h1>Olá, mundo</h1>"
+            "Por exemplo: <h1>Olá, mundo</h1> (o texto pode ser outro)."
           ],
           "casos_teste": [
             {
@@ -31,11 +31,11 @@
             },
             {
               "entrada_ou_verificacao": {
-                "verificar": "texto",
+                "verificar": "texto_preenchido",
                 "seletor": "h1"
               },
-              "esperado": "Olá, mundo",
-              "explicacao_erro": "O <h1> existe, mas o texto dentro dele está diferente. Confira acentos, a vírgula e as letras maiúsculas.",
+              "esperado": "um texto qualquer dentro do <h1>",
+              "explicacao_erro": "O <h1> está vazio. Escreva qualquer texto entre <h1> e </h1>.",
               "oculto": false
             }
           ]
@@ -43,7 +43,7 @@
         {
           "id": "html-2",
           "titulo": "Destaque o que importa",
-          "enunciado": "Complete o parágrafo para que a palavra **importante** fique em negrito usando a tag `<strong>`.",
+          "enunciado": "Complete o parágrafo para que uma palavra fique em negrito usando a tag `<strong>`. Sugestão: destaque **importante**.",
           "tipo": "completar",
           "codigo_inicial": "<p>Beber água é importante para o cérebro.</p>\n",
           "xp": 20,
@@ -60,33 +60,24 @@
                 "seletor": "p strong"
               },
               "esperado": "um <strong> dentro do <p>",
-              "explicacao_erro": "Não achei um <strong> dentro do parágrafo. Envolva a palavra assim: <strong>importante</strong>, sem tirar ela de dentro do <p>.",
+              "explicacao_erro": "Não achei um <strong> dentro do parágrafo. Envolva uma palavra assim: <strong>importante</strong>, sem tirar ela de dentro do <p>.",
               "oculto": false
             },
             {
               "entrada_ou_verificacao": {
-                "verificar": "texto",
+                "verificar": "texto_preenchido",
                 "seletor": "p strong"
               },
-              "esperado": "importante",
-              "explicacao_erro": "O <strong> está lá, mas envolve o texto errado. Só a palavra \"importante\" deve ficar dentro dele.",
+              "esperado": "um texto qualquer dentro do <strong>",
+              "explicacao_erro": "O <strong> está vazio. Coloque a palavra que você quer destacar entre <strong> e </strong>.",
               "oculto": false
-            },
-            {
-              "entrada_ou_verificacao": {
-                "verificar": "texto",
-                "seletor": "p"
-              },
-              "esperado": "Beber água é importante para o cérebro.",
-              "explicacao_erro": "O texto do parágrafo mudou. Só acrescente as tags em volta da palavra, sem apagar ou trocar o resto da frase.",
-              "oculto": true
             }
           ]
         },
         {
           "id": "html-3",
           "titulo": "O link que não leva a lugar nenhum",
-          "enunciado": "Este link não funciona: falta dizer para onde ele aponta. Conserte para que ele leve a `https://github.com`.",
+          "enunciado": "Este link não funciona: falta dizer para onde ele aponta. Conserte para que ele leve a algum endereço, por exemplo `https://github.com`.",
           "tipo": "consertar",
           "codigo_inicial": "<a>Meu GitHub</a>\n",
           "xp": 25,
@@ -94,43 +85,34 @@
           "dicas": [
             "Um link precisa saber para onde vai. Isso é um atributo dentro da tag de abertura.",
             "O atributo do destino se chama href e o valor vai entre aspas: href=\"...\".",
-            "Fica assim: <a href=\"https://github.com\">Meu GitHub</a>"
+            "Por exemplo: <a href=\"https://github.com\">Meu GitHub</a> (o endereço pode ser outro)."
           ],
           "casos_teste": [
             {
               "entrada_ou_verificacao": {
-                "verificar": "existe",
-                "seletor": "a[href]"
-              },
-              "esperado": "um <a> com o atributo href",
-              "explicacao_erro": "O link ainda não tem o atributo href, que é o endereço do destino. Ele vai dentro da tag de abertura: <a href=\"...\">.",
-              "oculto": false
-            },
-            {
-              "entrada_ou_verificacao": {
-                "verificar": "atributo",
+                "verificar": "atributo_preenchido",
                 "seletor": "a",
                 "atributo": "href"
               },
-              "esperado": "https://github.com",
-              "explicacao_erro": "O href existe, mas o endereço está diferente. Escreva exatamente https://github.com, entre aspas.",
+              "esperado": "um <a> com href preenchido",
+              "explicacao_erro": "O link ainda não tem destino. Acrescente o atributo href na tag de abertura: <a href=\"https://github.com\">.",
               "oculto": false
             },
             {
               "entrada_ou_verificacao": {
-                "verificar": "texto",
+                "verificar": "texto_preenchido",
                 "seletor": "a"
               },
-              "esperado": "Meu GitHub",
-              "explicacao_erro": "O texto que aparece no link mudou. Mantenha \"Meu GitHub\" entre <a ...> e </a>.",
-              "oculto": true
+              "esperado": "um texto qualquer no link",
+              "explicacao_erro": "O link ficou sem texto, então ninguém consegue clicar nele. Escreva algo entre <a ...> e </a>.",
+              "oculto": false
             }
           ]
         },
         {
           "id": "html-4",
           "titulo": "Lista de compras",
-          "enunciado": "Crie uma lista com marcadores (`<ul>`) com **3 itens** (`<li>`): pão, leite e café.",
+          "enunciado": "Crie uma lista com marcadores (`<ul>`) com **3 itens** (`<li>`). Pode ser a sua lista de compras: pão, leite e café, ou o que você quiser.",
           "tipo": "escrever",
           "codigo_inicial": "<!-- Sua lista aqui -->\n",
           "xp": 25,
@@ -138,7 +120,7 @@
           "dicas": [
             "Listas com marcadores usam duas tags: uma para a lista inteira e outra para cada item.",
             "A lista é <ul>...</ul> e cada item é <li>...</li>, todos dentro do <ul>.",
-            "Fica assim: <ul><li>pão</li><li>leite</li><li>café</li></ul>"
+            "Por exemplo: <ul><li>pão</li><li>leite</li><li>café</li></ul>"
           ],
           "casos_teste": [
             {
@@ -161,11 +143,11 @@
             },
             {
               "entrada_ou_verificacao": {
-                "verificar": "texto",
-                "seletor": "ul > li:nth-child(3)"
+                "verificar": "texto_preenchido",
+                "seletor": "ul > li"
               },
-              "esperado": "café",
-              "explicacao_erro": "O terceiro item deveria ser \"café\". Confira a ordem: pão, leite e café.",
+              "esperado": "todos os itens com texto",
+              "explicacao_erro": "Tem item vazio na lista. Escreva algo dentro de cada <li>...</li>.",
               "oculto": false
             }
           ]
@@ -205,12 +187,12 @@
             },
             {
               "entrada_ou_verificacao": {
-                "verificar": "atributo",
+                "verificar": "atributo_preenchido",
                 "seletor": "img",
                 "atributo": "src"
               },
-              "esperado": "gato.jpg",
-              "explicacao_erro": "O src da imagem mudou. Ele deve continuar \"gato.jpg\".",
+              "esperado": "um src preenchido",
+              "explicacao_erro": "A imagem perdeu o src, que diz qual arquivo mostrar. Mantenha src=\"gato.jpg\".",
               "oculto": true
             }
           ]

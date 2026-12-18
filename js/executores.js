@@ -102,6 +102,16 @@ export function verificar(doc, caso) {
       return { passou: texto === normalizarTexto(caso.esperado), obtido: JSON.stringify(texto) };
     }
 
+    case "texto_preenchido": {
+      // O objetivo é a tag, não o texto: qualquer texto serve, só não pode ficar vazio
+      if (!el) return naoAchou;
+      const vazios = [...elementos].filter((e) => normalizarTexto(e.textContent) === "").length;
+      return {
+        passou: vazios === 0,
+        obtido: vazios === 0 ? JSON.stringify(normalizarTexto(el.textContent)) : elementos.length > 1 ? `${vazios} vazio(s)` : "vazio",
+      };
+    }
+
     case "atributo": {
       if (!el) return naoAchou;
       const valor = el.getAttribute(v.atributo);
