@@ -16,8 +16,7 @@
         },
         {
           "id": "java",
-          "nome": "Java",
-          "em_breve": true
+          "nome": "Java"
         }
       ]
     },
@@ -2865,6 +2864,890 @@
               "entrada_ou_verificacao": "ranking([])",
               "esperado": [],
               "explicacao_erro": "Turma vazia, ranking vazio.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-variaveis-java",
+      "nome": "Variáveis",
+      "descricao": "Guardar textos e números com um nome e fazer contas com eles.",
+      "ordem": 0,
+      "area": "zero",
+      "linguagem": "java",
+      "modulo": "variaveis",
+      "aula": {
+        "titulo": "Variáveis: caixinhas com nome e tipo",
+        "partes": [
+          {
+            "texto": "Todo programa em Java mora dentro de uma classe, e começa a rodar pelo método `main`. Por enquanto, pense nessas linhas como a moldura: o seu código vai no meio. Para mostrar algo na tela, use `System.out.println`.",
+            "codigo": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Olá, mundo!\");\n    }\n}",
+            "saida": "Olá, mundo!"
+          },
+          {
+            "titulo": "Variável tem tipo",
+            "texto": "Uma variável é uma caixinha com nome. No Java você diz o tipo dela antes do nome: `String` para texto, `int` para número inteiro, `double` para número com vírgula e `boolean` para verdadeiro ou falso. Toda instrução termina com `;`.",
+            "codigo": "String nome = \"Ana\";\nint idade = 15;\ndouble altura = 1.62;\nboolean estuda = true;\nSystem.out.println(nome);\nSystem.out.println(idade);",
+            "saida": "Ana\n15"
+          },
+          {
+            "titulo": "Contas",
+            "texto": "`+` soma, `-` subtrai, `*` multiplica e `/` divide. Cuidado: inteiro dividido por inteiro dá inteiro. Para ter a parte quebrada, use um `double` na conta, como `2.0`.",
+            "codigo": "int preco = 10;\nint quantidade = 3;\nSystem.out.println(preco * quantidade);\nSystem.out.println(7 / 2);\nSystem.out.println(7 / 2.0);",
+            "saida": "30\n3\n3.5"
+          },
+          {
+            "titulo": "Mudando o valor e juntando textos",
+            "texto": "Para mudar o que está na caixinha, use o `=` de novo, sem repetir o tipo. O `+` também junta textos com outros valores.",
+            "codigo": "int pontos = 10;\npontos = pontos + 5;\nSystem.out.println(\"Pontos: \" + pontos);",
+            "saida": "Pontos: 15"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Guardar um texto ou um número com um nome, para usar depois. No Java, toda variável tem um tipo.",
+        "topicos": "String, int, double, contas e juntar textos",
+        "codigo": "String nome = \"Ana\";\nint idade = 15;\nSystem.out.println(nome + \" tem \" + idade);"
+      },
+      "desafios": [
+        {
+          "id": "zvjv-1",
+          "titulo": "Sua primeira variável",
+          "enunciado": "Crie uma variável do tipo `String` chamada `nome`, guardando um texto (pode ser o seu nome), e mostre ela na tela com `System.out.println`.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        // crie a variável nome aqui\n    }\n}\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "No Java, toda variável tem um tipo. Texto é String, com S maiúsculo.",
+            "Texto vai entre aspas, e toda instrução termina com ponto e vírgula.",
+            "Troque o comentário por: String nome = \"Ana\"; e, na linha de baixo, System.out.println(nome);"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        String nome = \"Ana\";\n        System.out.println(nome);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "String\\s+nome\\s*=\\s*\"",
+              "explicacao_erro": "Crie a variável com o tipo na frente: String nome = \"Ana\";",
+              "oculto": false,
+              "descricao_fonte": "String nome = \"...\";"
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": null,
+              "explicacao_erro": "O programa precisa mostrar alguma coisa. Use System.out.println(nome);",
+              "oculto": false,
+              "comparar": "preenchida"
+            }
+          ]
+        },
+        {
+          "id": "zvjv-2",
+          "titulo": "Conta de padaria",
+          "enunciado": "Complete a linha do `total` para que ele guarde o preço de 3 pães: o `preco` vezes a `quantidade`.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int preco = 4;\n        int quantidade = 3;\n        int total = ___;\n        System.out.println(total);\n    }\n}\n",
+          "xp": 10,
+          "ordem": 2,
+          "dicas": [
+            "Você já tem duas variáveis prontas. Dá pra fazer conta com elas.",
+            "Multiplicação no Java é o asterisco *.",
+            "Fica assim: int total = preco * quantidade;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        int total = preco * quantidade;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": 12,
+              "explicacao_erro": "3 pães de 4 reais dão 12. Multiplique preco por quantidade com *.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "preco\\s*\\*\\s*quantidade|quantidade\\s*\\*\\s*preco",
+              "explicacao_erro": "Faça a conta com as variáveis, não escreva o 12 direto.",
+              "oculto": false,
+              "descricao_fonte": "preco * quantidade"
+            }
+          ]
+        },
+        {
+          "id": "zvjv-3",
+          "titulo": "Texto sem aspas",
+          "enunciado": "Este programa deveria mostrar \"Moro em Recife\", mas nem compila. Encontre o erro e conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String cidade = Recife;\n        System.out.println(\"Moro em \" + cidade);\n    }\n}\n",
+          "xp": 15,
+          "ordem": 3,
+          "dicas": [
+            "Leia a mensagem de erro: o Java está procurando uma variável chamada Recife.",
+            "Recife é um texto, não o nome de uma variável. Texto vai entre aspas.",
+            "Fica assim: String cidade = \"Recife\";"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        String cidade = \"Recife\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Moro em Recife",
+              "explicacao_erro": "A frase deve ser Moro em Recife. Coloque Recife entre aspas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zvjv-4",
+          "titulo": "Daqui a 5 anos",
+          "enunciado": "A variável `idade` guarda 15. Complete a segunda linha para ela passar a guardar a idade daqui a 5 anos, usando a própria `idade` na conta.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int idade = 15;\n        idade = ___;\n        System.out.println(idade);\n    }\n}\n",
+          "xp": 15,
+          "ordem": 4,
+          "dicas": [
+            "O lado direito do = é calculado primeiro, e o resultado vai para a variável da esquerda.",
+            "Use a própria variável idade na conta.",
+            "Fica assim: idade = idade + 5;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        idade = idade + 5;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": 20,
+              "explicacao_erro": "15 + 5 dá 20.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "idade\\s*=\\s*idade\\s*\\+\\s*5|idade\\s*=\\s*5\\s*\\+\\s*idade|idade\\s*\\+=\\s*5",
+              "explicacao_erro": "Faça a conta com a própria variável: idade = idade + 5;",
+              "oculto": false,
+              "descricao_fonte": "idade = idade + 5"
+            }
+          ]
+        },
+        {
+          "id": "zvjv-5",
+          "titulo": "A média que perdeu o meio ponto",
+          "enunciado": "A média de 7 e 8 é 7.5, mas este programa mostra 7.0. Descubra por que e conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int nota1 = 7;\n        int nota2 = 8;\n        double media = (nota1 + nota2) / 2;\n        System.out.println(media);\n    }\n}\n",
+          "xp": 20,
+          "ordem": 5,
+          "dicas": [
+            "No Java, um int dividido por outro int dá int: a parte depois da vírgula some.",
+            "Se um dos lados da divisão for double, o resultado também é double.",
+            "Troque o 2 por 2.0: double media = (nota1 + nota2) / 2.0;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        double media = (nota1 + nota2) / 2.0;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": 7.5,
+              "explicacao_erro": "A média de 7 e 8 é 7.5. Divida por 2.0 para não perder o meio ponto.",
+              "oculto": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-lacos-java",
+      "nome": "Laços de repetição",
+      "descricao": "Repetir uma tarefa sem copiar o código: for e while.",
+      "ordem": 0.1,
+      "area": "zero",
+      "linguagem": "java",
+      "modulo": "lacos",
+      "requer": "zero-variaveis-java",
+      "aula": {
+        "titulo": "Laços: repetir sem copiar",
+        "partes": [
+          {
+            "texto": "Um laço repete um pedaço de código várias vezes. O `for` tem três partes, separadas por ponto e vírgula: onde começa, até quando repete e quanto muda a cada volta. `i++` quer dizer \"aumente o i em 1\".",
+            "codigo": "for (int i = 1; i <= 3; i++) {\n    System.out.println(i);\n}",
+            "saida": "1\n2\n3"
+          },
+          {
+            "titulo": "Acumulando um resultado",
+            "texto": "Para somar dentro de um laço, crie a variável antes dele e vá aumentando ela a cada volta.",
+            "codigo": "int total = 0;\nfor (int i = 1; i <= 3; i++) {\n    total = total + i;\n}\nSystem.out.println(total);",
+            "saida": "6"
+          },
+          {
+            "titulo": "While: repete enquanto for verdade",
+            "texto": "O `while` repete enquanto a condição for verdadeira. Cuidado: se nada mudar lá dentro, ele nunca para.",
+            "codigo": "int contador = 3;\nwhile (contador > 0) {\n    System.out.println(contador);\n    contador--;\n}",
+            "saida": "3\n2\n1"
+          },
+          {
+            "titulo": "Decidindo com if",
+            "texto": "O `if` roda um bloco só quando a condição é verdadeira. Para comparar, use `==` (igual), `!=` (diferente), `<`, `>`, `<=` e `>=`. O `%` dá o resto da divisão: `n % 2 == 0` quer dizer que n é par.",
+            "codigo": "for (int i = 1; i <= 4; i++) {\n    if (i % 2 == 0) {\n        System.out.println(i + \" é par\");\n    }\n}",
+            "saida": "2 é par\n4 é par"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Escreva uma vez, repita quantas vezes quiser. Olha a cara do que você vai aprender:",
+        "topicos": "for, while, somar dentro do laço e if",
+        "codigo": "for (int i = 1; i <= 3; i++) {\n    System.out.println(\"volta \" + i);\n}"
+      },
+      "desafios": [
+        {
+          "id": "zljv-1",
+          "titulo": "Contando até 5",
+          "enunciado": "Complete o `for` para que ele mostre os números de 1 a 5, um por linha.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= ___; i++) {\n            System.out.println(i);\n        }\n    }\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [
+            "O for tem três partes: onde começa, até quando repete e quanto muda a cada volta.",
+            "A lacuna é até onde o i vai.",
+            "Fica assim: for (int i = 1; i <= 5; i++) {"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        for (int i = 1; i <= 5; i++) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "1\n2\n3\n4\n5",
+              "explicacao_erro": "Deve aparecer 1, 2, 3, 4 e 5. Confira até onde o i vai.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zljv-2",
+          "titulo": "Soma de 1 a 100",
+          "enunciado": "Use um laço para que `total` guarde a soma de todos os números de 1 a 100.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int total = 0;\n        // use um for para somar de 1 a 100\n        System.out.println(total);\n    }\n}\n",
+          "xp": 20,
+          "ordem": 2,
+          "dicas": [
+            "Passe por todos os números com for (int i = 1; i <= 100; i++)",
+            "A cada volta, some i ao total.",
+            "Dentro do for: total = total + i;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        for (int i = 1; i <= 100; i++) {\n            total = total + i;\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": 5050,
+              "explicacao_erro": "1 + 2 + ... + 100 dá 5050. Confira se o laço vai até 100.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\b(for|while)\\s*\\(",
+              "explicacao_erro": "Use um laço para somar, sem escrever o resultado direto.",
+              "oculto": false,
+              "descricao_fonte": "um for ou while"
+            }
+          ]
+        },
+        {
+          "id": "zljv-3",
+          "titulo": "A contagem que nunca acaba",
+          "enunciado": "Este programa deveria fazer uma contagem regressiva de 10 até 1, mas trava. Encontre o erro e conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int i = 10;\n        while (i >= 1) {\n            System.out.println(i);\n            i++;\n        }\n    }\n}\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Olhe o que muda no i a cada volta. Ele chega perto do 1 ou se afasta?",
+            "i++ aumenta o i. Para a contagem descer, ele precisa diminuir.",
+            "Troque i++; por i--;"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "            i--;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "10\n9\n8\n7\n6\n5\n4\n3\n2\n1",
+              "explicacao_erro": "A contagem deve ir de 10 até 1. O i precisa diminuir a cada volta.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zljv-4",
+          "titulo": "Tabuada do 7",
+          "enunciado": "Complete a conta para que o programa mostre a tabuada do 7, de `7 x 1 = 7` até `7 x 10 = 70`.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        for (int i = 1; i <= 10; i++) {\n            System.out.println(\"7 x \" + i + \" = \" + (7 * ___));\n        }\n    }\n}\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "A cada volta do for, o i vale 1, depois 2, depois 3...",
+            "A conta de cada linha é 7 vezes o número da volta.",
+            "Fica assim: System.out.println(\"7 x \" + i + \" = \" + (7 * i));"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "            System.out.println(\"7 x \" + i + \" = \" + (7 * i));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70",
+              "explicacao_erro": "Cada linha é 7 x i = resultado, com i de 1 a 10.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zljv-5",
+          "titulo": "Só os ímpares",
+          "enunciado": "Mostre na tela os números ímpares de 1 a 20 (1, 3, 5... 19), um por linha.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        // mostre os números ímpares de 1 a 20\n    }\n}\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Dá pra começar no 1 e pular de 2 em 2.",
+            "Em vez de i++, use i = i + 2 na terceira parte do for.",
+            "for (int i = 1; i <= 20; i = i + 2) e, dentro, System.out.println(i);"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        for (int i = 1; i <= 20; i = i + 2) {\n            System.out.println(i);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "1\n3\n5\n7\n9\n11\n13\n15\n17\n19",
+              "explicacao_erro": "Devem aparecer só os ímpares: 1, 3, 5 até 19.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\b(for|while)\\s*\\(",
+              "explicacao_erro": "Use um laço em vez de escrever um println para cada número.",
+              "oculto": false,
+              "descricao_fonte": "um for ou while"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-funcoes-java",
+      "nome": "Métodos",
+      "descricao": "Dar nome a um pedaço de código e usar de novo, com return.",
+      "ordem": 0.2,
+      "area": "zero",
+      "linguagem": "java",
+      "modulo": "funcoes",
+      "requer": "zero-lacos-java",
+      "aula": {
+        "titulo": "Métodos: um nome para um pedaço de código",
+        "partes": [
+          {
+            "texto": "No Java, função se chama método, e mora dentro da classe. Na frente do nome vem o tipo do resultado (`int`, `double`, `String`...) e, entre parênteses, os parâmetros com seus tipos. Por enquanto, todo método leva `static` na frente.",
+            "codigo": "public class Main {\n    static int dobro(int n) {\n        return n * 2;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(dobro(21));\n    }\n}",
+            "saida": "42"
+          },
+          {
+            "titulo": "return: devolvendo o resultado",
+            "texto": "O `System.out.println` só mostra na tela. O `return` entrega o valor para quem chamou o método, que pode guardar e usar depois. Um método que não devolve nada tem o tipo `void`.",
+            "codigo": "static void ola(String nome) {\n    System.out.println(\"Olá, \" + nome + \"!\");\n}\n\nstatic double media(double a, double b) {\n    return (a + b) / 2;\n}"
+          },
+          {
+            "titulo": "Métodos com decisões",
+            "texto": "Dentro do método vale tudo o que você já aprendeu: variáveis, `if` e laços. Assim que um `return` roda, o método termina.",
+            "codigo": "static String sinal(int n) {\n    if (n >= 0) {\n        return \"positivo\";\n    }\n    return \"negativo\";\n}"
+          },
+          {
+            "titulo": "Como os testes conferem",
+            "texto": "Nos desafios deste módulo, o teste chama o seu método com vários valores, como `Main.somar(2, 3)`, e confere o que ele devolve. Você não precisa escrever o `main`."
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Dar um nome a um pedaço de código e usar de novo, quantas vezes precisar, recebendo valores e devolvendo um resultado.",
+        "topicos": "parâmetros, tipos, return e métodos com if",
+        "codigo": "static int dobro(int n) {\n    return n * 2;\n}"
+      },
+      "desafios": [
+        {
+          "id": "zfjv-1",
+          "titulo": "O método que subtrai",
+          "enunciado": "O método `somar(a, b)` deveria devolver a soma dos dois números, mas tem um erro. Encontre e conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    static int somar(int a, int b) {\n        return a - b;\n    }\n}\n",
+          "xp": 20,
+          "ordem": 1,
+          "dicas": [
+            "A estrutura está certa. Olhe com atenção a conta do return.",
+            "O sinal entre a e b está subtraindo.",
+            "Troque return a - b; por return a + b;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return a + b;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.somar(2, 3)",
+              "esperado": 5,
+              "explicacao_erro": "2 + 3 deveria dar 5. Olhe o operador entre a e b.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somar(-1, 1)",
+              "esperado": 0,
+              "explicacao_erro": "-1 + 1 deveria dar 0. O método precisa funcionar com negativos também.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somar(10, 5)",
+              "esperado": 15,
+              "explicacao_erro": "Um teste escondido falhou: 10 + 5 deveria dar 15. Use a e b, não um número fixo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zfjv-2",
+          "titulo": "Metros para centímetros",
+          "enunciado": "Complete o `return` para que `paraCentimetros(metros)` devolva a medida em centímetros. Um metro tem 100 centímetros.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    static double paraCentimetros(double metros) {\n        return ___;\n    }\n}\n",
+          "xp": 20,
+          "ordem": 2,
+          "dicas": [
+            "Um metro são 100 centímetros. Que conta transforma 2 metros em 200?",
+            "Use o parâmetro metros na conta.",
+            "Fica assim: return metros * 100;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return metros * 100;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.paraCentimetros(2)",
+              "esperado": 200,
+              "explicacao_erro": "2 metros são 200 centímetros.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.paraCentimetros(1.5)",
+              "esperado": 150,
+              "explicacao_erro": "1,5 metro são 150 centímetros.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.paraCentimetros(0.3)",
+              "esperado": 30,
+              "explicacao_erro": "Um teste escondido falhou: 0,3 metro são 30 centímetros.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zfjv-3",
+          "titulo": "Fahrenheit para Celsius",
+          "enunciado": "Escreva `celsius(fahrenheit)`: ele recebe uma temperatura em graus Fahrenheit e devolve em Celsius. A fórmula é: C = (F − 32) × 5 ÷ 9.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static double celsius(double fahrenheit) {\n        // faça a conta e devolva com return\n        return 0;\n    }\n}\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Siga a fórmula: primeiro tire 32, depois multiplique por 5 e divida por 9.",
+            "Os parênteses garantem que a subtração acontece antes.",
+            "return (fahrenheit - 32) * 5 / 9;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        return (fahrenheit - 32) * 5 / 9;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.celsius(212)",
+              "esperado": 100,
+              "explicacao_erro": "212 °F é a água fervendo: 100 °C.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.celsius(32)",
+              "esperado": 0,
+              "explicacao_erro": "32 °F é a água congelando: 0 °C.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.celsius(50)",
+              "esperado": 10,
+              "explicacao_erro": "50 °F são 10 °C.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.celsius(-40)",
+              "esperado": -40,
+              "explicacao_erro": "Um teste escondido falhou: -40 °F são -40 °C.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zfjv-4",
+          "titulo": "O maior de dois",
+          "enunciado": "Escreva `maior(a, b)`: devolva o maior dos dois números. Se forem iguais, devolva qualquer um.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int maior(int a, int b) {\n        // use um if para decidir\n        return 0;\n    }\n}\n",
+          "xp": 25,
+          "ordem": 4,
+          "dicas": [
+            "Compare os dois com um if.",
+            "Se a for maior que b, devolva a. Se não, devolva b.",
+            "if (a > b) { return a; } e, depois do if, return b;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        if (a > b) {\n            return a;\n        }\n        return b;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.maior(3, 9)",
+              "esperado": 9,
+              "explicacao_erro": "Entre 3 e 9, o maior é 9.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maior(10, 2)",
+              "esperado": 10,
+              "explicacao_erro": "Entre 10 e 2, o maior é 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maior(-5, -1)",
+              "esperado": -1,
+              "explicacao_erro": "Entre -5 e -1, o maior é -1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maior(4, 4)",
+              "esperado": 4,
+              "explicacao_erro": "Um teste escondido falhou: com dois números iguais, devolva esse número.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zfjv-5",
+          "titulo": "Aprovado ou reprovado",
+          "enunciado": "Escreva `situacao(nota1, nota2)`: com a média das duas notas, devolva \"Aprovado com distinção\" se a média for 10, \"Aprovado\" se for 7 ou mais, e \"Reprovado\" se for menor que 7.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static String situacao(double nota1, double nota2) {\n        double media = (nota1 + nota2) / 2;\n        // decida a situação aqui\n        return \"\";\n    }\n}\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Teste primeiro o caso mais específico: a média 10.",
+            "Depois, um if para a média maior ou igual a 7. O que sobrar é reprovado.",
+            "if (media == 10) return \"Aprovado com distinção\"; depois if (media >= 7) return \"Aprovado\"; e por fim return \"Reprovado\";"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        if (media == 10) {\n            return \"Aprovado com distinção\";\n        }\n        if (media >= 7) {\n            return \"Aprovado\";\n        }\n        return \"Reprovado\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.situacao(8, 9)",
+              "esperado": "Aprovado",
+              "explicacao_erro": "Média 8.5: aprovado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.situacao(5, 6)",
+              "esperado": "Reprovado",
+              "explicacao_erro": "Média 5.5: reprovado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.situacao(10, 10)",
+              "esperado": "Aprovado com distinção",
+              "explicacao_erro": "Média 10: aprovado com distinção. Teste esse caso antes do >= 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.situacao(7, 7)",
+              "esperado": "Aprovado",
+              "explicacao_erro": "Um teste escondido falhou: média 7 exata já é aprovado (use >=).",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-hackathon-java",
+      "nome": "Desafios estilo hackathon",
+      "descricao": "Problemas maiores, com uma história, juntando tudo o que você aprendeu.",
+      "ordem": 0.3,
+      "area": "zero",
+      "linguagem": "java",
+      "modulo": "hackathon",
+      "requer": "zero-funcoes-java",
+      "aula": {
+        "titulo": "Hackathon: resolvendo problemas de verdade",
+        "partes": [
+          {
+            "texto": "Num hackathon os problemas são maiores e vêm como uma história. O segredo é não sair digitando: leia, descubra o que entra e o que sai, e quebre em passos pequenos. Comentários com `//` ajudam a anotar os passos.",
+            "codigo": "// Problema: quantos números de 1 a n são múltiplos de 3?\n// Entra: n.  Sai: um número.\n// Passos: passar por 1..n, testar o resto, contar.\nstatic int multiplosDe3(int n) {\n    int total = 0;\n    for (int i = 1; i <= n; i++) {\n        if (i % 3 == 0) {\n            total++;\n        }\n    }\n    return total;\n}"
+          },
+          {
+            "titulo": "Duas ferramentas novas",
+            "texto": "`Math.ceil(x)` arredonda para cima e `Math.round(x)` para o mais perto. Para transformar um `double` em `int`, escreva `(int)` na frente: a parte quebrada é cortada.",
+            "codigo": "System.out.println(Math.ceil(2.1));\nSystem.out.println((int) 7.9);",
+            "saida": "3.0\n7"
+          },
+          {
+            "titulo": "Teste com casos pequenos",
+            "texto": "Antes de executar, pense num exemplo e no resultado que você espera. Se o teste falhar, o terminal mostra a entrada e o esperado: compare com o que o seu código fez."
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Problemas maiores, contados como uma história. Você junta variáveis, laços e métodos para resolver cada um.",
+        "topicos": "quebrar o problema em passos e testar com casos pequenos",
+        "codigo": "static double multa(double peso) {\n    // passo 1: passou do limite?\n    // passo 2: calcule o excesso\n    ...\n}"
+      },
+      "desafios": [
+        {
+          "id": "zhjv-1",
+          "titulo": "A multa do pescador",
+          "enunciado": "Seu João é pescador. A lei permite trazer até 50 kg de peixe por dia; acima disso, ele paga R$ 4 por quilo a mais. Escreva `multa(peso)`, que devolve quanto ele paga de multa (0 se não passou do limite).",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static double multa(double peso) {\n        // passo 1: passou de 50 kg?\n        // passo 2: calcule a multa do excesso\n        return 0;\n    }\n}\n",
+          "xp": 35,
+          "ordem": 1,
+          "dicas": [
+            "Quebre em dois passos: descobrir se passou de 50 e, se passou, calcular o excesso.",
+            "O excesso é peso - 50. A multa é o excesso vezes 4.",
+            "if (peso > 50) { return (peso - 50) * 4; } e, depois, return 0;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        if (peso > 50) {\n            return (peso - 50) * 4;\n        }\n        return 0;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.multa(60)",
+              "esperado": 40,
+              "explicacao_erro": "60 kg: 10 kg a mais, vezes R$ 4, dá R$ 40.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.multa(50)",
+              "esperado": 0,
+              "explicacao_erro": "Exatamente 50 kg ainda está dentro do limite: multa 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.multa(30.5)",
+              "esperado": 0,
+              "explicacao_erro": "Abaixo do limite não tem multa.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.multa(72.5)",
+              "esperado": 90,
+              "explicacao_erro": "Um teste escondido falhou: 72,5 kg são 22,5 kg a mais, R$ 90 de multa.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zhjv-2",
+          "titulo": "Loja de tintas",
+          "enunciado": "Na loja de tintas, 1 litro pinta 6 m² e a tinta só é vendida em latas de 18 litros. Escreva `latas(area)`, que devolve quantas latas comprar para pintar a área. Lata não vende pela metade: arredonde para cima.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int latas(double area) {\n        // 1 litro pinta 6 m², e cada lata tem 18 litros\n        return 0;\n    }\n}\n",
+          "xp": 35,
+          "ordem": 2,
+          "dicas": [
+            "Primeiro descubra os litros: area / 6. Depois as latas: litros / 18.",
+            "Math.ceil(x) arredonda para cima, e devolve double. Para virar int, use (int) na frente.",
+            "double litros = area / 6; e return (int) Math.ceil(litros / 18);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        double litros = area / 6;\n        return (int) Math.ceil(litros / 18);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.latas(100)",
+              "esperado": 1,
+              "explicacao_erro": "100 m² precisam de uns 16,7 litros: cabe numa lata.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.latas(108)",
+              "esperado": 1,
+              "explicacao_erro": "108 m² são 18 litros exatos: uma lata.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.latas(109)",
+              "esperado": 2,
+              "explicacao_erro": "109 m² passam um pouco de 18 litros: precisa de 2 latas.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.latas(500)",
+              "esperado": 5,
+              "explicacao_erro": "Um teste escondido falhou: 500 m² são uns 83 litros, 5 latas.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zhjv-3",
+          "titulo": "Reajuste de salário",
+          "enunciado": "A empresa vai dar aumento: até R$ 280 (incluindo) ganha 20%; até R$ 700, 15%; até R$ 1500, 10%; acima disso, 5%. Escreva `novoSalario(salario)`, que devolve o salário já com o aumento.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static double novoSalario(double salario) {\n        // escolha o percentual e aplique\n        return salario;\n    }\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [
+            "Teste as faixas da menor para a maior, com if e <=.",
+            "Aumentar 20% é o mesmo que multiplicar por 1.20.",
+            "if (salario <= 280) return salario * 1.20; e assim por diante, terminando com return salario * 1.05;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        if (salario <= 280) return salario * 1.20;\n        if (salario <= 700) return salario * 1.15;\n        if (salario <= 1500) return salario * 1.10;\n        return salario * 1.05;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.novoSalario(200)",
+              "esperado": 240,
+              "explicacao_erro": "R$ 200 está na primeira faixa: +20% dá R$ 240.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.novoSalario(280)",
+              "esperado": 336,
+              "explicacao_erro": "R$ 280 ainda está na primeira faixa (incluindo): R$ 336.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.novoSalario(500)",
+              "esperado": 575,
+              "explicacao_erro": "R$ 500: +15% dá R$ 575.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.novoSalario(1000)",
+              "esperado": 1100,
+              "explicacao_erro": "R$ 1000: +10% dá R$ 1100.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.novoSalario(2000)",
+              "esperado": 2100,
+              "explicacao_erro": "Um teste escondido falhou: acima de R$ 1500 o aumento é 5%.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zhjv-4",
+          "titulo": "Número primo",
+          "enunciado": "Um número primo só é divisível por 1 e por ele mesmo (o 1 não é primo). Escreva `ehPrimo(n)`, que devolve `true` se o número for primo.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static boolean ehPrimo(int n) {\n        // procure um divisor entre 2 e n - 1\n        return false;\n    }\n}\n",
+          "xp": 45,
+          "ordem": 4,
+          "dicas": [
+            "Números menores que 2 não são primos.",
+            "Teste todos os divisores de 2 até n - 1. Se n % i == 0, achou um divisor.",
+            "if (n < 2) return false; um for de 2 até n - 1 que devolve false se n % i == 0; e return true no fim."
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        if (n < 2) return false;\n        for (int i = 2; i < n; i++) {\n            if (n % i == 0) return false;\n        }\n        return true;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(7)",
+              "esperado": true,
+              "explicacao_erro": "7 só divide por 1 e por 7: é primo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(9)",
+              "esperado": false,
+              "explicacao_erro": "9 divide por 3: não é primo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(1)",
+              "esperado": false,
+              "explicacao_erro": "O 1 não é primo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(2)",
+              "esperado": true,
+              "explicacao_erro": "O 2 é primo (o único par).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(97)",
+              "esperado": true,
+              "explicacao_erro": "Um teste escondido falhou: 97 é primo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zhjv-5",
+          "titulo": "O interrogatório",
+          "enunciado": "A polícia faz 5 perguntas a uma pessoa sobre um crime (\"Esteve no local?\", \"Devia para a vítima?\"...). Escreva `classificar(respostasSim)`, que recebe quantas respostas foram \"sim\": 2 é \"Suspeita\", 3 ou 4 é \"Cúmplice\", 5 é \"Assassino\" e qualquer outro número é \"Inocente\".",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static String classificar(int respostasSim) {\n        // 2: Suspeita, 3 ou 4: Cúmplice, 5: Assassino, outros: Inocente\n        return \"\";\n    }\n}\n",
+          "xp": 50,
+          "ordem": 5,
+          "dicas": [
+            "Comece pelo caso de 5 respostas, depois 3 ou 4, depois 2.",
+            "O que não cair em nenhum if é Inocente.",
+            "if (respostasSim == 5) return \"Assassino\"; if (respostasSim >= 3) return \"Cúmplice\"; if (respostasSim == 2) return \"Suspeita\"; return \"Inocente\";"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        if (respostasSim == 5) return \"Assassino\";\n        if (respostasSim >= 3) return \"Cúmplice\";\n        if (respostasSim == 2) return \"Suspeita\";\n        return \"Inocente\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.classificar(0)",
+              "esperado": "Inocente",
+              "explicacao_erro": "Nenhum sim: inocente.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.classificar(1)",
+              "esperado": "Inocente",
+              "explicacao_erro": "Um sim só ainda é inocente.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.classificar(2)",
+              "esperado": "Suspeita",
+              "explicacao_erro": "Dois sim: suspeita.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.classificar(4)",
+              "esperado": "Cúmplice",
+              "explicacao_erro": "Quatro sim: cúmplice.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.classificar(5)",
+              "esperado": "Assassino",
+              "explicacao_erro": "Um teste escondido falhou: cinco sim é assassino.",
               "oculto": true
             }
           ]
