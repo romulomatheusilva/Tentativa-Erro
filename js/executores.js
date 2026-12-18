@@ -34,10 +34,16 @@ export function executarJS(codigo, casos, limiteMs = LIMITE_JS_MS) {
   });
 }
 
-/** Monta o documento que vai para o iframe isolado. */
+/**
+ * Monta o documento que vai para o iframe isolado.
+ * O iframe já tem sandbox sem allow-scripts (nenhum <script> do aluno roda). A política de conteúdo
+ * abaixo também impede que o HTML ou o CSS do aluno busquem qualquer coisa na internet
+ * (imagens, fontes, folhas de estilo externas): só estilo embutido e imagens em data:.
+ */
 export function montarDocumento({ html = "", css = "" }) {
   return `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:">
 <style>body{font-family:system-ui,sans-serif;margin:16px}</style>
 <style>${css}</style>
 </head><body>${html}</body></html>`;
