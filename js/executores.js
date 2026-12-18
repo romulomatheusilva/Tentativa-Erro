@@ -1,0 +1,137 @@
+// Os dois executores da Fase 1. Tudo roda no navegador do aluno.
+
+export const LIMITE_JS_MS = 2000;
+export const MENSAGEM_TEMPO = "Seu código demorou demais. Tem um loop que nunca termina?";
+
+/**
+ * JavaScript: roda num Web Worker com tempo limite.
+ * Passou do limite, o worker é encerrado e a aba continua respondendo.
+ */
+export function executarJS(codigo, casos, limiteMs = LIMITE_JS_MS) {
+  return new Promise((resolver) => {
+    const worker = new Worker("js/worker-js.js");
+    const relogio = setTimeout(() => {
+      worker.terminate();
+      resolver({ tempoEsgotado: true, erroGeral: MENSAGEM_TEMPO, logs: [] });
+    }, limiteMs);
+
+    worker.onmessage = (evento) => {
+      clearTimeout(relogio);
+      worker.terminate();
+      resolver(evento.data);
+    };
+    worker.onerror = (evento) => {
+      evento.preventDefault();
+      clearTimeout(relogio);
+      worker.terminate();
+      resolver({ erroGeral: `Não consegui rodar o código: ${evento.message}`, logs: [] });
+    };
+
+    worker.postMessage({
+      codigo,
+      casos: casos.map((c) => ({ entrada_ou_verificacao: c.entrada_ou_verificacao, esperado: c.esperado })),
+    });
+  });
+}
+
+/** Monta o documento que vai para o iframe isolado. */
+export function montarDocumento({ html = "", css = "" }) {
+  return `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>body{font-family:system-ui,sans-serif;margin:16px}</style>
+<style>${css}</style>
+</head><body>${html}</body></html>`;
+}
+
+/**
+ * HTML/CSS: renderiza num iframe com sandbox (sem scripts) e confere o resultado
+ * com querySelector e getComputedStyle.
+ */
+export function executarWeb(iframe, conteudo, casos) {
+  return new Promise((resolver) => {
+    iframe.addEventListener(
+      "load",
+      () => {
+        const doc = iframe.contentDocument;
+        resolver({ resultados: casos.map((caso) => verificar(doc, caso)) });
+      },
+      { once: true }
+    );
+    iframe.srcdoc = montarDocumento(conteudo);
+  });
+}
+
+function normalizarTexto(texto) {
+  return String(texto ?? "").replace(/\s+/g, " ").trim();
+}
+
+function rgbParaHex(valor) {
+  const m = String(valor).match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);
+  if (!m) return null;
+  if (m[4] !== undefined && Number(m[4]) === 0) return "transparente";
+  return "#" + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+function mostrarCor(valor) {
+  const hex = rgbParaHex(valor);
+  return hex ? `${valor} (${hex})` : valor;
+}
+
+export function verificar(doc, caso) {
+  const v = caso.entrada_ou_verificacao;
+  let elementos;
+  try {
+    elementos = doc.querySelectorAll(v.seletor);
+  } catch {
+    return { passou: false, obtido: "seletor inválido no desafio" };
+  }
+  const el = elementos[0];
+  const naoAchou = { passou: false, obtido: `nenhum elemento "${v.seletor}"`, semElemento: true };
+
+  switch (v.verificar) {
+    case "existe":
+      return { passou: Boolean(el), obtido: el ? "encontrado" : naoAchou.obtido };
+
+
+    case "contagem":
+      return { passou: elementos.length === caso.esperado, obtido: String(elementos.length) };
+
+    case "texto": {
+      if (!el) return naoAchou;
+      const texto = normalizarTexto(el.textContent);
+      return { passou: texto === normalizarTexto(caso.esperado), obtido: JSON.stringify(texto) };
+    }
+
+    case "atributo": {
+      if (!el) return naoAchou;
+      const valor = el.getAttribute(v.atributo);
+      return {
+        passou: valor !== null && valor.trim() === String(caso.esperado),
+        obtido: valor === null ? `sem o atributo ${v.atributo}` : JSON.stringify(valor),
+      };
+    }
+
+    case "atributo_preenchido": {
+      if (!el) return naoAchou;
+      const valor = el.getAttribute(v.atributo);
+      return {
+        passou: valor !== null && valor.trim().length > 0,
+        obtido: valor === null ? `sem o atributo ${v.atributo}` : JSON.stringify(valor),
+      };
+    }
+
+    case "estilo": {
+      if (!el) return naoAchou;
+      const valor = doc.defaultView.getComputedStyle(el).getPropertyValue(v.propriedade).trim();
+      const ehCor = /color/.test(v.propriedade);
+      return {
+        passou: valor === String(caso.esperado),
+        obtido: ehCor ? mostrarCor(valor) : valor,
+        esperadoLegivel: ehCor ? mostrarCor(caso.esperado) : undefined,
+      };
+    }
+
+    default:
+      return { passou: false, obtido: `verificação desconhecida: ${v.verificar}` };
+  }
+}

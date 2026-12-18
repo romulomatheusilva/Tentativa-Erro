@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tentativa&amp;erro · lógica de programação na prática</title>
+<meta name="description" content="Desafios curtos de HTML, CSS e JavaScript. Escreva, execute, veja o erro explicado em português e tente de novo até passar.">
+<meta name="theme-color" content="#F7B8D2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="logo" href="./">tentativa<span>&amp;</span>erro</a>
+  <nav aria-label="Principal">
+    <a href="#trilhas">Trilhas</a>
+    <a href="#como">Como funciona</a>
+    <div class="placar" id="placar" aria-label="Seu progresso"></div>
+  </nav>
+</header>
+
+<main id="conteudo">
+  <section class="hero" aria-labelledby="titulo-hero">
+    <div class="adesivo adesivo-xp" aria-hidden="true">+30 XP</div>
+    <div class="adesivo adesivo-teste" aria-hidden="true">
+      <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+      Teste passou
+    </div>
+
+    <div class="hero-conteudo">
+      <span class="etiqueta">Lógica de programação na prática</span>
+      <h1 id="titulo-hero">Você não está <em>sozinho</em> nessa caminhada.<br> <em>Nunca</em> é tarde pra começar</h1>
+      <p class="hero-sub">Desafios curtos de sintaxe e lógica de programação. Escreva, execute, veja o que deu errado explicado em português e tente de novo até passar.</p>
+      <div class="hero-acoes">
+        <a class="botao botao-principal" id="comecar" href="desafio.html?id=html-1">Começar sem cadastro</a>
+        <a class="botao botao-secundario" href="#trilhas">Ver as trilhas</a>
+      </div>
+    </div>
+
+    <div class="hero-janelas" aria-hidden="true">
+      <div class="janela hero-janela-editor">
+        <div class="janela-barra">
+          <span class="bolinha vermelha"></span><span class="bolinha"></span><span class="bolinha"></span>
+          <span class="janela-nome">soma.js</span>
+        </div>
+        <pre>function somar(a, b) {
+  return a <span class="marca-erro">-</span> b;
+}</pre>
+      </div>
+      <div class="terminal hero-janela-terminal">
+        <div class="bolinhas"><span class="bolinha vermelha"></span><span class="bolinha rosa"></span><span class="bolinha"></span></div>
+        <div><span class="ok">$</span> executar soma.js</div>
+        <div class="ok">✓ teste 1 passou</div>
+        <div class="falhou">✗ teste 2: obteve -1</div>
+        <div class="ok">→ troque o - por +</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="faixa-clara">
+    <section class="secao" id="trilhas" aria-labelledby="titulo-trilhas">
+      <h2 id="titulo-trilhas">Escolha uma trilha</h2>
+      <p class="secao-intro">Cada trilha tem 5 desafios. O próximo abre quando você passa no anterior. Seu progresso fica salvo neste navegador.</p>
+      <div class="trilhas" id="lista-trilhas">
+        <p>Carregando as trilhas…</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="secao" id="como" aria-labelledby="titulo-como">
+    <h2 id="titulo-como">Como funciona</h2>
+    <p class="secao-intro">Errar aqui não é castigo. É a parte em que você aprende.</p>
+    <ol class="passos">
+      <li class="adesivo"><h3>Leia o desafio</h3><p>Um enunciado curto e um trecho de código pra escrever, completar ou consertar.</p></li>
+      <li class="adesivo"><h3>Execute</h3><p>Seu código roda na hora, aqui no navegador, contra os testes do desafio.</p></li>
+      <li class="adesivo"><h3>Entenda o erro</h3><p>Se falhar, você vê o que era esperado, o que saiu e uma explicação em português.</p></li>
+      <li class="adesivo"><h3>Ganhe XP</h3><p>Passou em tudo? Ganha XP, sobe de nível e mantém a sequência de dias.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>tentativa<b style="color:#D7263D">&amp;</b>erro · projeto de estudo</span>
+  <a href="https://github.com/romulomatheusilva">github.com/romulomatheusilva</a>
+</footer>
+
+<script type="module" src="js/inicio.js"></script>
+</body>
+</html>

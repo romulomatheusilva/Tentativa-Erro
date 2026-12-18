@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafio · tentativa&amp;erro</title>
+<meta name="theme-color" content="#F7B8D2">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o desafio</a>
+
+<header class="topo">
+  <a class="logo" href="./">tentativa<span>&amp;</span>erro</a>
+  <nav aria-label="Principal">
+    <a href="./#trilhas">Trilhas</a>
+    <div class="placar" id="placar" aria-label="Seu progresso"></div>
+  </nav>
+</header>
+
+<div class="desafio-pagina">
+  <aside class="adesivo lateral" aria-labelledby="nome-trilha">
+    <h2 id="nome-trilha">Trilha</h2>
+    <ul class="lista-desafios" id="lista-trilha"></ul>
+    <a class="voltar" href="./#trilhas">← Todas as trilhas</a>
+  </aside>
+
+  <main class="area" id="conteudo">
+    <p>Carregando o desafio…</p>
+  </main>
+</div>
+
+<template id="modelo-desafio">
+  <div class="cabecalho-desafio">
+    <div class="selos"><span class="selo" data-tipo></span><span class="selo" data-xp></span><span class="selo" data-tentativas hidden></span></div>
+    <h1 data-titulo></h1>
+    <p class="enunciado" data-enunciado></p>
+  </div>
+
+  <section class="janela editor-janela" aria-label="Editor de código">
+    <div class="janela-barra">
+      <span class="bolinha vermelha"></span><span class="bolinha"></span><span class="bolinha"></span>
+      <span class="janela-nome" data-arquivo></span>
+      <span class="acoes-barra"><button type="button" class="link-barra" data-recomecar>Recomeçar</button></span>
+    </div>
+    <textarea class="reserva" data-editor aria-label="Seu código" spellcheck="false"></textarea>
+  </section>
+
+  <div class="acoes-desafio">
+    <button type="button" class="botao botao-principal" data-executar>Executar</button>
+    <span class="atalho">ou <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+  </div>
+
+  <section class="janela previa" data-previa hidden aria-label="Como fica na tela">
+    <div class="janela-barra">
+      <span class="bolinha vermelha"></span><span class="bolinha"></span><span class="bolinha"></span>
+      <span class="janela-nome">como fica na tela</span>
+    </div>
+    <iframe sandbox="allow-same-origin" title="Resultado do seu código" data-iframe></iframe>
+  </section>
+
+  <section class="terminal resultado" data-resultado tabindex="-1" aria-live="polite" aria-label="Resultado dos testes">
+    <div class="bolinhas" aria-hidden="true"><span class="bolinha vermelha"></span><span class="bolinha rosa"></span><span class="bolinha"></span></div>
+    <div class="vazio">Execute o código para ver o resultado dos testes aqui.</div>
+  </section>
+
+  <section class="adesivo vitoria" data-vitoria hidden aria-live="polite"></section>
+</template>
+
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/mode/xml/xml.js"></script>
+<script src="vendor/codemirror/mode/javascript/javascript.js"></script>
+<script src="vendor/codemirror/mode/css/css.js"></script>
+<script src="vendor/codemirror/mode/htmlmixed/htmlmixed.js"></script>
+<script type="module" src="js/desafio.js"></script>
+</body>
+</html>

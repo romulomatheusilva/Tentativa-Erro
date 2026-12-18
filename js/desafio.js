@@ -1,0 +1,281 @@
+import { carregar, mostrarPlacar, registrarConclusao, registrarFalha, estaConcluido } from "./progresso.js";
+import {
+  carregarTrilhas,
+  acharDesafio,
+  estaLiberado,
+  proximoDesafio,
+  linkDesafio,
+  listaDaTrilha,
+  formatarEnunciado,
+  escaparHtml,
+} from "./desafios.js";
+import { executarJS, executarWeb } from "./executores.js";
+
+const NOMES_TIPO = { escrever: "Escrever", consertar: "Consertar", completar: "Completar" };
+const ARQUIVOS = { html: "index.html", css: "estilo.css", js: "script.js" };
+const MODOS = { html: "htmlmixed", css: "css", js: "javascript" };
+const CHAVE_RASCUNHO = (id) => `tentativa-e-erro:rascunho:${id}`;
+
+const area = document.getElementById("conteudo");
+const placar = document.getElementById("placar");
+const progresso = carregar();
+mostrarPlacar(placar, progresso);
+
+function avisar(titulo, html) {
+  area.innerHTML = `<div class="adesivo aviso-tela"><h1>${titulo}</h1>${html}</div>`;
+}
+
+let trilhas;
+try {
+  trilhas = await carregarTrilhas();
+} catch (erro) {
+  avisar("Ops", `<p>${escaparHtml(erro.message)}</p>`);
+  throw erro;
+}
+
+const id = new URLSearchParams(location.search).get("id") || "html-1";
+const achado = acharDesafio(trilhas, id);
+
+if (!achado) {
+  avisar("Desafio não encontrado", `<p>Não existe um desafio com esse endereço.</p><p><a class="botao botao-principal" href="./#trilhas">Ver as trilhas</a></p>`);
+} else {
+  const { trilha, desafio, indice } = achado;
+  document.getElementById("nome-trilha").textContent = `Trilha ${trilha.nome}`;
+  atualizarLista();
+
+  if (!estaLiberado(progresso, trilha, indice)) {
+    const anterior = trilha.desafios[indice - 1];
+    avisar(
+      "Esse ainda está trancado",
+      `<p>Conclua <strong>${escaparHtml(anterior.titulo)}</strong> para liberar este desafio.</p>
+       <p><a class="botao botao-principal" href="${linkDesafio(anterior.id)}">Ir para o anterior</a></p>`
+    );
+  } else {
+    montarDesafio(trilha, desafio);
+  }
+
+  function atualizarLista() {
+    document.getElementById("lista-trilha").innerHTML = listaDaTrilha(progresso, trilha, desafio.id);
+  }
+
+  function montarDesafio(trilha, desafio) {
+    document.title = `${desafio.titulo} · tentativa&erro`;
+    area.replaceChildren(document.getElementById("modelo-desafio").content.cloneNode(true));
+    const $ = (sel) => area.querySelector(sel);
+
+    $("[data-tipo]").textContent = NOMES_TIPO[desafio.tipo] || desafio.tipo;
+    $("[data-xp]").textContent = estaConcluido(progresso, desafio.id) ? `${desafio.xp} XP · concluído` : `+${desafio.xp} XP`;
+    $("[data-titulo]").textContent = desafio.titulo;
+    $("[data-enunciado]").innerHTML = formatarEnunciado(desafio.enunciado);
+    $("[data-arquivo]").textContent = ARQUIVOS[trilha.id] || "codigo.txt";
+
+    const ehWeb = trilha.id === "html" || trilha.id === "css";
+    const previa = $("[data-previa]");
+    const iframe = $("[data-iframe]");
+    const resultado = $("[data-resultado]");
+    const vitoria = $("[data-vitoria]");
+    const botao = $("[data-executar]");
+    const seloTentativas = $("[data-tentativas]");
+
+    // ---------- Editor ----------
+    const textarea = $("[data-editor]");
+    textarea.value = lerRascunho(desafio.id) ?? desafio.codigo_inicial;
+    let editor = null;
+    if (window.CodeMirror) {
+      editor = window.CodeMirror.fromTextArea(textarea, {
+        mode: MODOS[trilha.id],
+        lineNumbers: true,
+        tabSize: 2,
+        indentUnit: 2,
+        indentWithTabs: false,
+        lineWrapping: true,
+        viewportMargin: Infinity,
+        screenReaderLabel: "Seu código",
+        extraKeys: {
+          "Ctrl-Enter": () => executar(),
+          "Cmd-Enter": () => executar(),
+          Tab: (cm) => cm.replaceSelection("  "),
+          // Esc libera o foco do editor para quem navega pelo teclado
+          Esc: (cm) => cm.getInputField().blur(),
+        },
+      });
+      editor.on("change", () => salvarRascunho(desafio.id, editor.getValue()));
+    } else {
+      textarea.addEventListener("input", () => salvarRascunho(desafio.id, textarea.value));
+      textarea.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) executar();
+      });
+    }
+    const lerCodigo = () => (editor ? editor.getValue() : textarea.value);
+
+    $("[data-recomecar]").addEventListener("click", () => {
+      if (editor) editor.setValue(desafio.codigo_inicial);
+      else textarea.value = desafio.codigo_inicial;
+      salvarRascunho(desafio.id, desafio.codigo_inicial);
+      (editor || textarea).focus();
+    });
+    botao.addEventListener("click", () => executar());
+
+    if (ehWeb) {
+      previa.hidden = false;
+      iframe.srcdoc = "";
+    }
+    mostrarTentativas();
+
+    // ---------- Executar ----------
+    let rodando = false;
+    async function executar() {
+      if (rodando) return;
+      rodando = true;
+      botao.disabled = true;
+      botao.textContent = "Executando…";
+      vitoria.hidden = true;
+
+      const codigo = lerCodigo();
+      let saida;
+      try {
+        if (ehWeb) {
+          const conteudo = trilha.id === "css" ? { html: desafio.html_base || "", css: codigo } : { html: codigo };
+          saida = await executarWeb(iframe, conteudo, desafio.casos_teste);
+        } else {
+          saida = await executarJS(codigo, desafio.casos_teste);
+        }
+      } finally {
+        rodando = false;
+        botao.disabled = false;
+        botao.textContent = "Executar";
+      }
+
+      const passouTudo = !saida.erroGeral && saida.resultados.every((r) => r.passou);
+      mostrarResultado(saida, passouTudo);
+
+      if (passouTudo) {
+        const ganho = registrarConclusao(progresso, desafio);
+        comemorar(ganho);
+      } else {
+        registrarFalha(progresso, desafio.id);
+        mostrarTentativas();
+      }
+      mostrarPlacar(placar, progresso);
+      atualizarLista();
+      resultado.focus({ preventScroll: true });
+      resultado.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+
+    function mostrarTentativas() {
+      const n = progresso.falhas[desafio.id] || 0;
+      seloTentativas.hidden = n === 0 || estaConcluido(progresso, desafio.id);
+      seloTentativas.textContent = `${n} ${n === 1 ? "tentativa" : "tentativas"} até agora`;
+    }
+
+    function mostrarResultado(saida, passouTudo) {
+      const linhas = [
+        `<div class="bolinhas" aria-hidden="true"><span class="bolinha vermelha"></span><span class="bolinha rosa"></span><span class="bolinha"></span></div>`,
+        `<div class="linha-comando">$ executar ${escaparHtml(ARQUIVOS[trilha.id])}</div>`,
+      ];
+
+      if (saida.erroGeral) {
+        linhas.push(`<p class="falhou">✗ ${escaparHtml(saida.erroGeral)}</p>`);
+        linhas.push(`<p class="explicacao">Nenhum teste chegou a rodar. Corrija isso e execute de novo.</p>`);
+      } else {
+        const itens = saida.resultados.map((r, i) => itemDeTeste(desafio.casos_teste[i], r, i + 1));
+        linhas.push(`<ul>${itens.join("")}</ul>`);
+        const passaram = saida.resultados.filter((r) => r.passou).length;
+        const total = saida.resultados.length;
+        linhas.push(
+          passouTudo
+            ? `<p class="resumo bom">✓ ${total} de ${total} testes passaram.</p>`
+            : `<p class="resumo ruim">${passaram} de ${total} testes passaram. Errar faz parte: ajuste o código e execute de novo.</p>`
+        );
+      }
+
+      if (saida.logs && saida.logs.length) {
+        linhas.push(`<pre class="logs">console.log:\n${escaparHtml(saida.logs.join("\n"))}</pre>`);
+      }
+      resultado.innerHTML = linhas.join("");
+    }
+
+    function itemDeTeste(caso, r, n) {
+      const nome = caso.oculto ? `teste ${n} (escondido)` : `teste ${n}`;
+      if (r.passou) return `<li class="ok">✓ ${nome} passou</li>`;
+
+      let detalhe = "";
+      if (!caso.oculto) {
+        const entrada = typeof caso.entrada_ou_verificacao === "string" ? caso.entrada_ou_verificacao : descreverVerificacao(caso.entrada_ou_verificacao);
+        const esperado = r.esperadoLegivel ?? (typeof caso.esperado === "string" && trilha.id === "js" ? JSON.stringify(caso.esperado) : String(caso.esperado));
+        detalhe = `<dl class="detalhe">
+            <dt>${trilha.id === "js" ? "entrada" : "conferi"}</dt><dd>${escaparHtml(entrada)}</dd>
+            <dt>esperado</dt><dd>${escaparHtml(esperado)}</dd>
+            <dt>obtido</dt><dd>${escaparHtml(r.obtido)}</dd>
+          </dl>`;
+      }
+      const extras = [];
+      if (r.erro) extras.push(r.erro);
+      if (r.devolveuUndefined) extras.push("A função devolveu undefined. Faltou um return?");
+      if (r.semElemento && caso.entrada_ou_verificacao.verificar !== "existe") {
+        extras.push(`Ainda não existe nenhum ${caso.entrada_ou_verificacao.seletor}, então não deu pra conferir este teste. Resolva o de cima primeiro.`);
+      } else {
+        extras.push(caso.explicacao_erro);
+      }
+      return `<li><span class="falhou">✗ ${nome} falhou</span>${detalhe}${extras.map((t) => `<p class="explicacao">${escaparHtml(t)}</p>`).join("")}</li>`;
+    }
+
+    function comemorar(ganho) {
+      const proximo = proximoDesafio(progresso, trilhas, trilha.id);
+      const partes = [];
+      if (ganho.primeiraVez) {
+        partes.push(`<span class="xp-ganho">+${ganho.xpGanho} XP</span>`);
+        let texto = `Passou em todos os testes! Sequência de ${ganho.sequencia} ${ganho.sequencia === 1 ? "dia" : "dias"}.`;
+        if (ganho.subiuNivel) texto += ` Você chegou ao nível ${ganho.nivel}!`;
+        partes.push(`<p>${texto}</p>`);
+      } else {
+        partes.push(`<p>Passou de novo! O XP deste desafio já tinha sido contado.</p>`);
+      }
+      if (proximo) {
+        const mesmaTrilha = trilha.desafios.some((d) => d.id === proximo.id);
+        const rotulo = mesmaTrilha ? "Próximo desafio" : "Começar a próxima trilha";
+        partes.push(`<a class="botao botao-principal" href="${linkDesafio(proximo.id)}">${rotulo}</a>`);
+      } else {
+        partes.push(`<p><strong>Você concluiu todos os desafios.</strong> Novos desafios chegam nas próximas fases.</p>`);
+      }
+      vitoria.innerHTML = partes.join("");
+      vitoria.hidden = false;
+      $("[data-xp]").textContent = `${desafio.xp} XP · concluído`;
+      seloTentativas.hidden = true;
+    }
+  }
+}
+
+function descreverVerificacao(v) {
+  switch (v.verificar) {
+    case "existe":
+      return `existe ${v.seletor}?`;
+    case "contagem":
+      return `quantos ${v.seletor}?`;
+    case "texto":
+      return `texto de ${v.seletor}`;
+    case "atributo":
+    case "atributo_preenchido":
+      return `${v.atributo} de ${v.seletor}`;
+    case "estilo":
+      return `${v.propriedade} de ${v.seletor}`;
+    default:
+      return v.seletor;
+  }
+}
+
+function lerRascunho(id) {
+  try {
+    return localStorage.getItem(CHAVE_RASCUNHO(id));
+  } catch {
+    return null;
+  }
+}
+
+function salvarRascunho(id, codigo) {
+  try {
+    localStorage.setItem(CHAVE_RASCUNHO(id), codigo);
+  } catch {
+    // sem storage: o rascunho só não sobrevive ao recarregar
+  }
+}

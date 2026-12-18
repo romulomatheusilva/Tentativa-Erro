@@ -1,0 +1,426 @@
+{
+  "trilhas": [
+    {
+      "id": "html",
+      "nome": "HTML",
+      "descricao": "A estrutura da página: títulos, textos, listas, links e imagens.",
+      "ordem": 1,
+      "desafios": [
+        {
+          "id": "html-1",
+          "titulo": "Seu primeiro título",
+          "enunciado": "Toda página precisa de um título principal. Escreva um título `<h1>` com o texto **Olá, mundo**.",
+          "tipo": "escrever",
+          "codigo_inicial": "<!-- Escreva seu título aqui -->\n",
+          "xp": 20,
+          "ordem": 1,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "h1" },
+              "esperado": "um elemento <h1>",
+              "explicacao_erro": "Não encontrei nenhum <h1>. Um título abre com <h1> e fecha com </h1>, assim: <h1>Texto</h1>.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "h1" },
+              "esperado": "Olá, mundo",
+              "explicacao_erro": "O <h1> existe, mas o texto dentro dele está diferente. Confira acentos, a vírgula e as letras maiúsculas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "html-2",
+          "titulo": "Destaque o que importa",
+          "enunciado": "Complete o parágrafo para que a palavra **importante** fique em negrito usando a tag `<strong>`.",
+          "tipo": "completar",
+          "codigo_inicial": "<p>Beber água é importante para o cérebro.</p>\n",
+          "xp": 20,
+          "ordem": 2,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "p strong" },
+              "esperado": "um <strong> dentro do <p>",
+              "explicacao_erro": "Não achei um <strong> dentro do parágrafo. Envolva a palavra assim: <strong>importante</strong>, sem tirar ela de dentro do <p>.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "p strong" },
+              "esperado": "importante",
+              "explicacao_erro": "O <strong> está lá, mas envolve o texto errado. Só a palavra \"importante\" deve ficar dentro dele.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "p" },
+              "esperado": "Beber água é importante para o cérebro.",
+              "explicacao_erro": "O texto do parágrafo mudou. Só acrescente as tags em volta da palavra, sem apagar ou trocar o resto da frase.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "html-3",
+          "titulo": "O link que não leva a lugar nenhum",
+          "enunciado": "Este link não funciona: falta dizer para onde ele aponta. Conserte para que ele leve a `https://github.com`.",
+          "tipo": "consertar",
+          "codigo_inicial": "<a>Meu GitHub</a>\n",
+          "xp": 25,
+          "ordem": 3,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "a[href]" },
+              "esperado": "um <a> com o atributo href",
+              "explicacao_erro": "O link ainda não tem o atributo href, que é o endereço do destino. Ele vai dentro da tag de abertura: <a href=\"...\">.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "atributo", "seletor": "a", "atributo": "href" },
+              "esperado": "https://github.com",
+              "explicacao_erro": "O href existe, mas o endereço está diferente. Escreva exatamente https://github.com, entre aspas.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "a" },
+              "esperado": "Meu GitHub",
+              "explicacao_erro": "O texto que aparece no link mudou. Mantenha \"Meu GitHub\" entre <a ...> e </a>.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "html-4",
+          "titulo": "Lista de compras",
+          "enunciado": "Crie uma lista com marcadores (`<ul>`) com **3 itens** (`<li>`): pão, leite e café.",
+          "tipo": "escrever",
+          "codigo_inicial": "<!-- Sua lista aqui -->\n",
+          "xp": 25,
+          "ordem": 4,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "ul" },
+              "esperado": "um elemento <ul>",
+              "explicacao_erro": "Não encontrei a lista. Uma lista com marcadores começa com <ul> e termina com </ul>.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "contagem", "seletor": "ul > li" },
+              "esperado": 3,
+              "explicacao_erro": "A lista precisa ter exatamente 3 itens. Cada item fica dentro de um <li>...</li>, e todos dentro do <ul>.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "ul > li:nth-child(3)" },
+              "esperado": "café",
+              "explicacao_erro": "O terceiro item deveria ser \"café\". Confira a ordem: pão, leite e café.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "html-5",
+          "titulo": "Imagem que todo mundo entende",
+          "enunciado": "Quem usa leitor de tela não vê a imagem. Complete a tag `<img>` com um atributo `alt` que descreva a foto (qualquer descrição serve, só não pode ficar vazia).",
+          "tipo": "completar",
+          "codigo_inicial": "<img src=\"gato.jpg\">\n",
+          "xp": 30,
+          "ordem": 5,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "img" },
+              "esperado": "um elemento <img>",
+              "explicacao_erro": "A imagem sumiu. Mantenha a tag <img src=\"gato.jpg\"> e só acrescente o alt.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "atributo_preenchido", "seletor": "img", "atributo": "alt" },
+              "esperado": "um alt com texto",
+              "explicacao_erro": "A imagem precisa de um alt com texto, por exemplo: <img src=\"gato.jpg\" alt=\"Gato dormindo no sofá\">.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "atributo", "seletor": "img", "atributo": "src" },
+              "esperado": "gato.jpg",
+              "explicacao_erro": "O src da imagem mudou. Ele deve continuar \"gato.jpg\".",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "nome": "CSS",
+      "descricao": "A aparência: cores, tamanhos, o que aparece e como se organiza.",
+      "ordem": 2,
+      "desafios": [
+        {
+          "id": "css-1",
+          "titulo": "Pinte o título",
+          "enunciado": "Deixe o `h1` na cor vermelha `#D7263D` usando a propriedade `color`.",
+          "tipo": "escrever",
+          "html_base": "<h1>Tentativa e erro</h1>\n<p>Errar faz parte.</p>",
+          "codigo_inicial": "h1 {\n  \n}\n",
+          "xp": 20,
+          "ordem": 1,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": "h1", "propriedade": "color" },
+              "esperado": "rgb(215, 38, 61)",
+              "explicacao_erro": "O título não ficou vermelho. Dentro das chaves do h1, escreva color: #D7263D; (com dois-pontos e ponto e vírgula).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": "p", "propriedade": "color" },
+              "esperado": "rgb(0, 0, 0)",
+              "explicacao_erro": "O parágrafo também mudou de cor. A regra deve valer só para o h1, não para a página toda.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "css-2",
+          "titulo": "Letra maior",
+          "enunciado": "O parágrafo está pequeno. Complete a regra para que o `p` tenha `font-size` de **20px**.",
+          "tipo": "completar",
+          "html_base": "<p>Ler com conforto também é acessibilidade.</p>",
+          "codigo_inicial": "p {\n  font-size: ;\n}\n",
+          "xp": 20,
+          "ordem": 2,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": "p", "propriedade": "font-size" },
+              "esperado": "20px",
+              "explicacao_erro": "O tamanho não ficou 20px. Escreva o número junto da unidade, sem espaço: 20px.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "css-3",
+          "titulo": "O botão sem cor",
+          "enunciado": "Alguém escreveu a propriedade errado e o botão ficou sem fundo. Conserte para que o fundo do `.botao` fique `#D7263D`.",
+          "tipo": "consertar",
+          "html_base": "<button class=\"botao\">Executar</button>",
+          "codigo_inicial": ".botao {\n  background-colour: #D7263D;\n  color: white;\n}\n",
+          "xp": 25,
+          "ordem": 3,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".botao", "propriedade": "background-color" },
+              "esperado": "rgb(215, 38, 61)",
+              "explicacao_erro": "O fundo ainda não ficou vermelho. O CSS usa a grafia americana: é background-color, não background-colour. Propriedade escrita errado é ignorada em silêncio.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".botao", "propriedade": "color" },
+              "esperado": "rgb(255, 255, 255)",
+              "explicacao_erro": "O texto do botão deixou de ser branco. Mantenha a linha color: white;.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "css-4",
+          "titulo": "Esconda o aviso",
+          "enunciado": "O aviso `.aviso` não deve aparecer na página. Escreva uma regra que esconda ele por completo com a propriedade `display`.",
+          "tipo": "escrever",
+          "html_base": "<p class=\"aviso\">Promoção acabou ontem.</p>\n<p class=\"texto\">Bem-vindo de volta!</p>",
+          "codigo_inicial": "/* Esconda o .aviso */\n",
+          "xp": 25,
+          "ordem": 4,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".aviso", "propriedade": "display" },
+              "esperado": "none",
+              "explicacao_erro": "O aviso continua visível. Use o seletor .aviso (com ponto, porque é uma classe) e display: none;.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".texto", "propriedade": "display" },
+              "esperado": "block",
+              "explicacao_erro": "Outro parágrafo também sumiu. A regra deve pegar só o .aviso.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "css-5",
+          "titulo": "Menu lado a lado",
+          "enunciado": "Os links do `.menu` estão um embaixo do outro. Use flexbox para colocar eles lado a lado (`display: flex`) e afaste os itens até as pontas com `justify-content: space-between`.",
+          "tipo": "escrever",
+          "html_base": "<nav class=\"menu\">\n  <a href=\"#\">Início</a>\n  <a href=\"#\">Trilhas</a>\n  <a href=\"#\">Perfil</a>\n</nav>",
+          "codigo_inicial": ".menu {\n  \n}\n",
+          "xp": 30,
+          "ordem": 5,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".menu", "propriedade": "display" },
+              "esperado": "flex",
+              "explicacao_erro": "O menu ainda não virou flexbox. Coloque display: flex; dentro da regra do .menu (não dos links).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".menu", "propriedade": "justify-content" },
+              "esperado": "space-between",
+              "explicacao_erro": "Os itens estão lado a lado, mas não foram para as pontas. Acrescente justify-content: space-between; no .menu.",
+              "oculto": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "js",
+      "nome": "JavaScript",
+      "descricao": "A lógica: funções, condições, laços e textos.",
+      "ordem": 3,
+      "desafios": [
+        {
+          "id": "js-1",
+          "titulo": "A soma que subtrai",
+          "enunciado": "A função `somar(a, b)` deveria devolver a soma dos dois números, mas tem um erro. Encontre e conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "function somar(a, b) {\n  return a - b;\n}\n",
+          "xp": 20,
+          "ordem": 1,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "somar(2, 3)",
+              "esperado": 5,
+              "explicacao_erro": "2 + 3 deveria dar 5. Olhe o operador entre a e b: o sinal de menos subtrai.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar(-1, 1)",
+              "esperado": 0,
+              "explicacao_erro": "-1 + 1 deveria dar 0. A função precisa funcionar com números negativos também.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar(10, 5)",
+              "esperado": 15,
+              "explicacao_erro": "Um teste escondido falhou: 10 + 5 deveria dar 15. Não deixe o resultado fixo, use a e b.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "js-2",
+          "titulo": "Par ou ímpar?",
+          "enunciado": "Escreva a função `ehPar(n)` que devolve `true` quando `n` é par e `false` quando é ímpar. Dica de sintaxe: `n % 2` dá o resto da divisão por 2.",
+          "tipo": "escrever",
+          "codigo_inicial": "function ehPar(n) {\n  // seu código aqui\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "ehPar(4)",
+              "esperado": true,
+              "explicacao_erro": "4 é par, então a função deveria devolver true. Lembre de usar return: sem ele a função devolve undefined.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPar(7)",
+              "esperado": false,
+              "explicacao_erro": "7 é ímpar, então o resultado deveria ser false. Um número é par quando n % 2 === 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPar(0)",
+              "esperado": true,
+              "explicacao_erro": "Zero também é par (0 % 2 é 0). Confira se a sua condição não trata o 0 como falso.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "js-3",
+          "titulo": "O maior dos dois",
+          "enunciado": "Complete a condição do `if` para que `maior(a, b)` devolva o maior dos dois números.",
+          "tipo": "completar",
+          "codigo_inicial": "function maior(a, b) {\n  if (/* complete aqui */) {\n    return a;\n  }\n  return b;\n}\n",
+          "xp": 25,
+          "ordem": 3,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "maior(8, 3)",
+              "esperado": 8,
+              "explicacao_erro": "Entre 8 e 3 o maior é 8. Quando a é maior que b, o if deve ser verdadeiro: a > b.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior(2, 9)",
+              "esperado": 9,
+              "explicacao_erro": "Entre 2 e 9 o maior é 9. Confira se o sinal de comparação não está invertido.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior(5, 5)",
+              "esperado": 5,
+              "explicacao_erro": "Com números iguais, a resposta é esse mesmo número.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "js-4",
+          "titulo": "Contador de vogais",
+          "enunciado": "Escreva `contarVogais(texto)`, que devolve quantas vogais (a, e, i, o, u) o texto tem. Considere maiúsculas e minúsculas, sem acento.",
+          "tipo": "escrever",
+          "codigo_inicial": "function contarVogais(texto) {\n  let total = 0;\n  // percorra cada letra do texto\n  return total;\n}\n",
+          "xp": 35,
+          "ordem": 4,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "contarVogais(\"banana\")",
+              "esperado": 3,
+              "explicacao_erro": "\"banana\" tem 3 vogais (a, a, a). Use um for para passar por cada letra e some 1 quando ela for vogal.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contarVogais(\"PROGRAMAR\")",
+              "esperado": 3,
+              "explicacao_erro": "Letras maiúsculas também contam. Experimente comparar com texto.toLowerCase().",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contarVogais(\"\")",
+              "esperado": 0,
+              "explicacao_erro": "Um texto vazio tem 0 vogais. A função deve devolver 0, e não undefined ou erro.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "js-5",
+          "titulo": "O laço que não acaba",
+          "enunciado": "`fatorial(n)` multiplica 1 × 2 × … × n. Do jeito que está, o laço nunca termina. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "function fatorial(n) {\n  let resultado = 1;\n  let i = 1;\n  while (i <= n) {\n    resultado = resultado * i;\n  }\n  return resultado;\n}\n",
+          "xp": 40,
+          "ordem": 5,
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "fatorial(3)",
+              "esperado": 6,
+              "explicacao_erro": "3! é 1 × 2 × 3 = 6. Para o while acabar, o i precisa crescer a cada volta (i++).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fatorial(5)",
+              "esperado": 120,
+              "explicacao_erro": "5! é 120. Confira se o laço vai de 1 até n, incluindo o próprio n.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fatorial(0)",
+              "esperado": 1,
+              "explicacao_erro": "Por definição, 0! é 1. Se o laço não roda nenhuma vez, o resultado deve continuar 1.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

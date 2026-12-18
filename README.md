@@ -1,0 +1,74 @@
+# tentativa&erro
+
+Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe com desafios curtos resolvidos por tentativa e erro. Quando o código falha, o aluno vê o que entrou, o que era esperado, o que saiu e uma explicação em português, e tenta de novo.
+
+> **Fase 1:** o jogo inteiro roda no navegador, sem cadastro e sem servidor.
+
+## Tecnologias desta fase
+
+| Parte | Tecnologia |
+|---|---|
+| Estrutura e estilo | HTML5 e CSS3 puros (Grid, Flexbox, variáveis CSS, `clamp()`, media queries) |
+| Lógica | JavaScript puro em ES Modules, sem framework e sem etapa de build |
+| Editor de código | [CodeMirror 5](https://codemirror.net/5/) (incluído em `vendor/`) |
+| Execução do JavaScript do aluno | **Web Worker** com tempo limite de 2 s |
+| Execução de HTML/CSS do aluno | **iframe com `sandbox`**, conferido com `querySelector` e `getComputedStyle` |
+| Progresso | `localStorage` (XP, nível, sequência de dias e desafios concluídos) |
+| Hospedagem | Vercel (site estático) |
+
+## Como funciona
+
+1. O aluno escolhe uma trilha (HTML, CSS ou JavaScript) e um desafio liberado.
+2. Escreve, completa ou conserta o código no editor e clica em **Executar** (ou `Ctrl + Enter`).
+3. Cada caso de teste mostra ✓ ou ✗. Nos que falham aparecem o esperado, o obtido e a `explicacao_erro` daquele teste.
+4. Passou em todos: ganha XP, a sequência de dias sobe e o próximo desafio é liberado.
+
+### Execução segura no navegador
+
+- **JavaScript:** o código vai para um Web Worker. Cada teste roda num escopo novo. Se o código não terminar em 2 s, o worker é encerrado e o aluno vê *"Seu código demorou demais. Tem um loop que nunca termina?"*. A aba nunca trava.
+- **HTML/CSS:** o código é renderizado num iframe com `sandbox="allow-same-origin"` (sem scripts). Os testes conferem se o elemento existe, o texto, atributos, quantidade e estilos computados.
+- Os erros mais comuns do JavaScript (sintaxe, variável inexistente, falta de `return`) são traduzidos para português.
+
+Os testes rodam no navegador, então dá para burlar. Para um projeto de estudo isso é aceitável, e a validação no servidor fica para depois.
+
+### Nível
+
+Para passar do nível N para o N+1 são necessários **100 × N XP**. O XP de um desafio só conta na primeira vez que ele é concluído. A sequência conta dias seguidos com pelo menos um desafio concluído.
+
+## Estrutura
+
+```
+index.html            página inicial (hero e trilhas)
+desafio.html          tela de desafio (?id=js-1)
+css/estilo.css        identidade visual
+js/progresso.js       XP, nível e sequência no localStorage
+js/desafios.js        carrega desafios.json, ordem e desbloqueio
+js/executores.js      executor de JS (Web Worker) e de HTML/CSS (iframe)
+js/worker-js.js       código que roda dentro do Web Worker
+js/desafio.js         tela de desafio: editor, execução e resultado
+js/inicio.js          página inicial
+data/desafios.json    trilhas → desafios → casos de teste
+vendor/codemirror/    editor de código
+```
+
+`desafios.json` segue a mesma forma das tabelas planejadas para a Fase 2 (`trilhas`, `desafios`, `casos_teste`), para migrar para o banco sem reescrever o front.
+
+## Rodar localmente
+
+O site usa ES Modules e `fetch`, então precisa de um servidor local (abrir o arquivo direto não funciona):
+
+```bash
+npx serve .
+# ou
+python3 -m http.server 8000
+```
+
+## Próximas fases
+
+- **Fase 2:** API em Laravel (PHP 8) com MySQL, login por e-mail e senha, e sincronização do progresso local com a conta. A API vai rodar no Render, Railway ou Fly.io, porque a Vercel não roda Laravel. No plano grátis do Render o servidor "dorme" depois de 15 minutos parado e o primeiro acesso demora alguns segundos.
+- **Fase 3:** dica na 3ª falha (−10 XP), conquistas, painel admin para cadastrar desafios e a tela "onde os alunos mais erram".
+- **Fase 4:** PHP, Python e Java, com execução no servidor.
+
+## Licença
+
+O código deste projeto é de Romulo Matheus. O CodeMirror é distribuído sob a licença MIT (`vendor/codemirror/LICENSE`).
