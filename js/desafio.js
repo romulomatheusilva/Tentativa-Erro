@@ -19,12 +19,12 @@ import {
   formatarEnunciado,
   escaparHtml,
 } from "./desafios.js";
-import { executarJS, executarWeb } from "./executores.js";
+import { executarJS, executarWeb, executarPython, prepararPython } from "./executores.js";
 
 const FALHAS_PARA_PISCAR = 3;
 const NOMES_TIPO = { escrever: "Escrever", consertar: "Consertar", completar: "Completar" };
-const ARQUIVOS = { html: "index.html", css: "estilo.css", js: "script.js" };
-const MODOS = { html: "htmlmixed", css: "css", js: "javascript" };
+const ARQUIVOS = { html: "index.html", css: "estilo.css", js: "script.js", py: "main.py" };
+const MODOS = { html: "htmlmixed", css: "css", js: "javascript", py: "python" };
 const CHAVE_RASCUNHO = (id) => `tentativa-e-erro:rascunho:${id}`;
 
 const area = document.getElementById("conteudo");
@@ -101,8 +101,8 @@ if (!achado) {
       editor = window.CodeMirror.fromTextArea(textarea, {
         mode: MODOS[trilha.id],
         lineNumbers: true,
-        tabSize: 2,
-        indentUnit: 2,
+        tabSize: trilha.id === "py" ? 4 : 2,
+        indentUnit: trilha.id === "py" ? 4 : 2,
         indentWithTabs: false,
         lineWrapping: true,
         viewportMargin: Infinity,
@@ -110,7 +110,7 @@ if (!achado) {
         extraKeys: {
           "Ctrl-Enter": () => executar(),
           "Cmd-Enter": () => executar(),
-          Tab: (cm) => cm.replaceSelection("  "),
+          Tab: (cm) => cm.replaceSelection(trilha.id === "py" ? "    " : "  "),
           // Esc libera o foco do editor para quem navega pelo teclado
           Esc: (cm) => cm.getInputField().blur(),
         },
@@ -222,6 +222,13 @@ if (!achado) {
 
     // ---------- Executar ----------
     let rodando = false;
+    // Python: começa a carregar assim que a tela abre, para o primeiro Executar ser rápido
+    let pythonPronto = false;
+    if (trilha.id === "py") {
+      prepararPython()
+        .then(() => (pythonPronto = true))
+        .catch(() => {});
+    }
     async function executar() {
       if (rodando) return;
       rodando = true;
@@ -235,6 +242,10 @@ if (!achado) {
         if (ehWeb) {
           const conteudo = trilha.id === "css" ? { html: desafio.html_base || "", css: codigo } : { html: codigo };
           saida = await executarWeb(iframe, conteudo, desafio.casos_teste);
+        } else if (trilha.id === "py") {
+          if (!pythonPronto) botao.textContent = "Carregando o Python…";
+          saida = await executarPython(codigo, desafio.casos_teste);
+          pythonPronto = !saida.tempoEsgotado;
         } else {
           saida = await executarJS(codigo, desafio.casos_teste);
         }
@@ -291,7 +302,8 @@ if (!achado) {
       }
 
       if (saida.logs && saida.logs.length) {
-        linhas.push(`<pre class="logs">console.log:\n${escaparHtml(saida.logs.join("\n"))}</pre>`);
+        const rotulo = trilha.id === "py" ? "print" : "console.log";
+        linhas.push(`<pre class="logs">${rotulo}:\n${escaparHtml(saida.logs.join("\n"))}</pre>`);
       }
       resultado.innerHTML = linhas.join("");
     }
@@ -303,16 +315,24 @@ if (!achado) {
       let detalhe = "";
       if (!caso.oculto) {
         const entrada = typeof caso.entrada_ou_verificacao === "string" ? caso.entrada_ou_verificacao : descreverVerificacao(caso.entrada_ou_verificacao);
-        const esperado = r.esperadoLegivel ?? (typeof caso.esperado === "string" && trilha.id === "js" ? JSON.stringify(caso.esperado) : String(caso.esperado));
+        const esperado =
+          r.esperadoLegivel ??
+          (trilha.id === "py"
+            ? comoPython(caso.esperado)
+            : typeof caso.esperado === "string" && trilha.id === "js"
+              ? JSON.stringify(caso.esperado)
+              : String(caso.esperado));
         detalhe = `<dl class="detalhe">
-            <dt>${trilha.id === "js" ? "entrada" : "conferi"}</dt><dd>${escaparHtml(entrada)}</dd>
+            <dt>${trilha.id === "js" || trilha.id === "py" ? "entrada" : "conferi"}</dt><dd>${escaparHtml(entrada)}</dd>
             <dt>esperado</dt><dd>${escaparHtml(esperado)}</dd>
             <dt>obtido</dt><dd>${escaparHtml(r.obtido)}</dd>
           </dl>`;
       }
       const extras = [];
       if (r.erro) extras.push(r.erro);
-      if (r.devolveuUndefined) extras.push("A função devolveu undefined. Faltou um return?");
+      if (r.devolveuUndefined) {
+        extras.push(trilha.id === "py" ? "A função devolveu None. Faltou um return?" : "A função devolveu undefined. Faltou um return?");
+      }
       if (r.semElemento && caso.entrada_ou_verificacao.verificar !== "existe") {
         extras.push(`Ainda não existe nenhum ${caso.entrada_ou_verificacao.seletor}, então não deu pra conferir este teste. Resolva o de cima primeiro.`);
       } else {
@@ -384,4 +404,14 @@ function salvarRascunho(id, codigo) {
   } catch {
     // sem storage: o rascunho só não sobrevive ao recarregar
   }
+}
+
+/** Mostra um valor do desafios.json do jeito que o Python escreveria. */
+function comoPython(valor) {
+  if (valor === true) return "True";
+  if (valor === false) return "False";
+  if (valor === null) return "None";
+  if (typeof valor === "string") return `'${valor}'`;
+  if (Array.isArray(valor)) return `[${valor.map(comoPython).join(", ")}]`;
+  return String(valor);
 }

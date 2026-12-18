@@ -14,14 +14,15 @@ Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe 
 | Lógica | JavaScript puro em ES Modules, sem framework e sem etapa de build |
 | Editor de código | [CodeMirror 5](https://codemirror.net/5/) (incluído em `vendor/`) |
 | Execução do JavaScript do aluno | **Web Worker** com tempo limite de 2 s |
+| Execução do Python do aluno | **[Pyodide](https://pyodide.org)** (CPython compilado para WebAssembly) num Web Worker com tempo limite de 3 s, incluído em `vendor/pyodide/` |
 | Execução de HTML/CSS do aluno | **iframe com `sandbox`**, conferido com `querySelector` e `getComputedStyle` |
 | Progresso | `localStorage` (XP, nível, sequência de dias e desafios concluídos) |
 | Hospedagem | Vercel (site estático) |
 
 ## Como funciona
 
-1. Na primeira visita, um teste de nível rápido (que dá pra pular) pergunta o nível do aluno e faz 6 perguntas, 2 por trilha. Cada acerto libera desafios daquela trilha, sem dar XP, para quem já sabe não começar do zero.
-2. O aluno escolhe uma trilha (HTML, CSS ou JavaScript) e um desafio liberado.
+1. Na primeira visita, um teste de nível rápido (que dá pra pular) pergunta o nível do aluno e faz 8 perguntas, 2 por trilha. Cada acerto libera desafios daquela trilha, sem dar XP, para quem já sabe não começar do zero.
+2. O aluno escolhe uma trilha (HTML, CSS, JavaScript ou Python) e um desafio liberado.
 3. Escreve, completa ou conserta o código no editor e clica em **Executar** (ou `Ctrl + Enter`).
 4. Se travar, a **lâmpada** abre até 3 dicas dentro do próprio editor. As duas primeiras aparecem num balão colado na linha do problema. A última mostra o código certo em cinza (código fantasma), para o aluno digitar ele mesmo. As dicas são de graça; o progresso só registra que o aluno usou dica (o custo fica em `CUSTO_DICA`, em `js/progresso.js`). Depois de 3 falhas, a lâmpada pisca.
 5. Cada caso de teste mostra ✓ ou ✗. Nos que falham aparecem o esperado, o obtido e a `explicacao_erro` daquele teste.
@@ -30,6 +31,7 @@ Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe 
 ### Execução segura no navegador
 
 - **JavaScript:** o código vai para um Web Worker. Cada teste roda num escopo novo. Se o código não terminar em 2 s, o worker é encerrado e o aluno vê *"Seu código demorou demais. Tem um loop que nunca termina?"*. A aba nunca trava.
+- **Python:** roda no navegador com o Pyodide, sem servidor. Na primeira vez o navegador baixa uns 10 MB (o Python inteiro) e depois guarda em cache; a tela de desafio já começa a carregar assim que abre. Cada teste roda num espaço novo, e erros como `IndentationError` e `NameError` são explicados em português. Se o código passar de 3 s, o worker é encerrado.
 - **HTML/CSS:** o código é renderizado num iframe com `sandbox="allow-same-origin"` (sem scripts). Os testes conferem se o elemento existe, o texto, atributos, quantidade e estilos computados.
 - Os erros mais comuns do JavaScript (sintaxe, variável inexistente, falta de `return`) são traduzidos para português.
 
@@ -49,12 +51,14 @@ css/estilo.css        identidade visual
 js/progresso.js       XP, nível e sequência no localStorage
 js/desafios.js        carrega desafios.json, ordem e desbloqueio
 js/executores.js      executor de JS (Web Worker) e de HTML/CSS (iframe)
-js/worker-js.js       código que roda dentro do Web Worker
+js/worker-js.js       código que roda dentro do Web Worker de JavaScript
+js/worker-py.js       Web Worker que carrega o Pyodide e roda o Python
 js/desafio.js         tela de desafio: editor, execução e resultado
 js/inicio.js          página inicial
 js/nivelamento.js     perguntas do teste de nível e o que cada acerto libera
 data/desafios.json    trilhas → desafios → casos de teste
 vendor/codemirror/    editor de código
+vendor/pyodide/       Python para o navegador (licença MPL-2.0)
 ```
 
 `desafios.json` segue a mesma forma das tabelas planejadas para a Fase 2 (`trilhas`, `desafios`, `casos_teste`), para migrar para o banco sem reescrever o front.
@@ -73,8 +77,8 @@ python3 -m http.server 8000
 
 - **Fase 2:** API em Laravel (PHP 8) com MySQL, login por e-mail e senha, e sincronização do progresso local com a conta. A API vai rodar no Render, Railway ou Fly.io, porque a Vercel não roda Laravel. No plano grátis do Render o servidor "dorme" depois de 15 minutos parado e o primeiro acesso demora alguns segundos.
 - **Fase 3:** conquistas, painel admin para cadastrar desafios e a tela "onde os alunos mais erram".
-- **Fase 4:** PHP, Python e Java, com execução no servidor.
+- **Fase 4:** PHP e Java, com execução no servidor. (O Python já roda no navegador.)
 
 ## Licença
 
-O código deste projeto é de Romulo Matheus. O CodeMirror é distribuído sob a licença MIT (`vendor/codemirror/LICENSE`).
+O código deste projeto é de Romulo Matheus. O CodeMirror é distribuído sob a licença MIT (`vendor/codemirror/LICENSE`) e o Pyodide sob a licença MPL-2.0 ([código-fonte](https://github.com/pyodide/pyodide)).

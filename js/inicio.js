@@ -57,5 +57,5 @@ function marcarCarrossel(lista, rotulo) {
   atualizar();
 }
 
-marcarCarrossel(document.getElementById("lista-trilhas"), "as 3 trilhas");
+marcarCarrossel(document.getElementById("lista-trilhas"), "todas as trilhas");
 marcarCarrossel(document.querySelector(".passos"), "os passos");

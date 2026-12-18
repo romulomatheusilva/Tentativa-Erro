@@ -63,6 +63,20 @@ const PERGUNTAS = [
     certa: 1,
     explicacao: "O % dá o resto da divisão: 7 dividido por 2 dá 3 e sobra 1.",
   },
+  {
+    trilha: "py",
+    texto: "Em Python, o que mostra que uma linha está dentro de uma função?",
+    opcoes: ["As chaves { }", "O recuo (espaços no começo da linha)", "O ponto e vírgula no fim", "A palavra end"],
+    certa: 1,
+    explicacao: "O Python usa o recuo, normalmente 4 espaços, para saber o que está dentro da função, do if ou do for.",
+  },
+  {
+    trilha: "py",
+    texto: "Qual comando mostra um texto na tela em Python?",
+    opcoes: ["console.log()", "echo", "print()", "System.out.println()"],
+    certa: 2,
+    explicacao: "É o print(). console.log() é do JavaScript, echo é do PHP e System.out.println() é do Java.",
+  },
 ];
 
 /** Quantos desafios de uma trilha liberar para cada número de acertos (de 2 perguntas). */
@@ -84,7 +98,7 @@ function telaNivel() {
   cartao.innerHTML = `
     <p class="passo">Antes de começar</p>
     <h1>Qual é o seu nível em programação?</h1>
-    <p>São 6 perguntas rápidas. Pelo resultado, liberamos os desafios que você já sabe e indicamos por onde começar. Leva menos de 2 minutos.</p>
+    <p>São 8 perguntas rápidas, 2 de cada trilha. Pelo resultado, liberamos os desafios que você já sabe e indicamos por onde começar. Leva uns 2 minutos.</p>
     <form id="form-nivel">
       <fieldset>
         <legend class="sr-only">Seu nível</legend>
@@ -229,7 +243,7 @@ function concluir() {
 
 /** Mostra trechos com < > como código. */
 function formatarPergunta(texto) {
-  return escaparHtml(texto).replace(/(&lt;[a-z0-9]+&gt;|return|7 % 2|class=&quot;aviso&quot;)/g, "<code>$1</code>");
+  return escaparHtml(texto).replace(/(&lt;[a-z0-9]+&gt;|return|7 % 2|class=&quot;aviso&quot;|print\(\))/g, "<code>$1</code>");
 }
 
 function formatarOpcao(texto) {

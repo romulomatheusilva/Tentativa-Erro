@@ -145,3 +145,62 @@ export function verificar(doc, caso) {
       return { passou: false, obtido: `verificação desconhecida: ${v.verificar}` };
   }
 }
+
+/* ---------- Python (Pyodide num Web Worker) ---------- */
+
+export const LIMITE_PY_MS = 3000;
+let workerPy = null;
+let carregandoPy = null;
+
+/** Liga o Python em segundo plano. Na primeira vez o navegador baixa uns 10 MB; depois fica em cache. */
+export function prepararPython() {
+  if (carregandoPy) return carregandoPy;
+  workerPy = new Worker("js/worker-py.js", { type: "module" });
+  carregandoPy = new Promise((resolver, rejeitar) => {
+    workerPy.addEventListener("message", function aoCarregar(e) {
+      if (e.data.pronto) {
+        workerPy.removeEventListener("message", aoCarregar);
+        resolver();
+      } else if (e.data.falhaAoCarregar) {
+        rejeitar(new Error(e.data.falhaAoCarregar));
+      }
+    });
+    workerPy.addEventListener("error", (e) => rejeitar(new Error(e.message || "falha ao carregar o Python")));
+  });
+  carregandoPy.catch(() => {
+    workerPy?.terminate();
+    workerPy = null;
+    carregandoPy = null;
+  });
+  return carregandoPy;
+}
+
+export async function executarPython(codigo, casos, limiteMs = LIMITE_PY_MS) {
+  try {
+    await prepararPython();
+  } catch {
+    return { erroGeral: "Não consegui carregar o Python. Confira sua internet e recarregue a página.", logs: [] };
+  }
+  const worker = workerPy;
+  return new Promise((resolver) => {
+    const relogio = setTimeout(() => {
+      // Loop infinito: encerra o worker. O próximo Executar liga o Python de novo (já em cache).
+      worker.terminate();
+      workerPy = null;
+      carregandoPy = null;
+      resolver({ tempoEsgotado: true, erroGeral: MENSAGEM_TEMPO, logs: [] });
+    }, limiteMs);
+    worker.addEventListener(
+      "message",
+      (e) => {
+        clearTimeout(relogio);
+        resolver(e.data);
+      },
+      { once: true }
+    );
+    worker.postMessage({
+      codigo,
+      casos: casos.map((c) => ({ entrada_ou_verificacao: c.entrada_ou_verificacao, esperado: c.esperado })),
+    });
+  });
+}

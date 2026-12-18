@@ -589,6 +589,188 @@
           ]
         }
       ]
+    },
+    {
+      "id": "py",
+      "nome": "Python",
+      "descricao": "A linguagem mais usada pra começar: funções, indentação, listas e laços.",
+      "ordem": 4,
+      "desafios": [
+        {
+          "id": "py-1",
+          "titulo": "A soma que subtrai (de novo)",
+          "enunciado": "Agora em Python: a função `somar(a, b)` deveria devolver a soma dos dois números, mas tem um erro. Encontre e conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "def somar(a, b):\n    return a - b\n",
+          "xp": 20,
+          "ordem": 1,
+          "dicas": [
+            "A estrutura está certa. Olhe com atenção a conta que a função devolve.",
+            "O sinal entre a e b está subtraindo.",
+            "Troque return a - b por return a + b"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return a + b",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "somar(2, 3)",
+              "esperado": 5,
+              "explicacao_erro": "2 + 3 deveria dar 5. Olhe o operador entre a e b: o sinal de menos subtrai.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar(-1, 1)",
+              "esperado": 0,
+              "explicacao_erro": "-1 + 1 deveria dar 0. A função precisa funcionar com números negativos também.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar(10, 5)",
+              "esperado": 15,
+              "explicacao_erro": "Um teste escondido falhou: 10 + 5 deveria dar 15. Não deixe o resultado fixo, use a e b.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "py-2",
+          "titulo": "O recuo que faltou",
+          "enunciado": "No Python, o que fica **dentro** da função é marcado pelo recuo (4 espaços), não por chaves. Conserte a função `saudacao(nome)` para que ela devolva `\"Olá, \"` + o nome.",
+          "tipo": "consertar",
+          "codigo_inicial": "def saudacao(nome):\nreturn \"Olá, \" + nome\n",
+          "xp": 20,
+          "ordem": 2,
+          "dicas": [
+            "O Python reclama de indentação: a linha do return precisa ficar dentro da função.",
+            "Coloque 4 espaços no começo da linha do return.",
+            "Fica assim:     return \"Olá, \" + nome"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return \"Olá, \" + nome",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "saudacao(\"Ana\")",
+              "esperado": "Olá, Ana",
+              "explicacao_erro": "saudacao(\"Ana\") deveria devolver 'Olá, Ana'. Confira a vírgula e o espaço depois dela.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "saudacao(\"Rômulo\")",
+              "esperado": "Olá, Rômulo",
+              "explicacao_erro": "Use o parâmetro nome, sem deixar um nome fixo.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "py-3",
+          "titulo": "Par ou ímpar, versão Python",
+          "enunciado": "Escreva a função `eh_par(n)` que devolve `True` quando `n` é par e `False` quando é ímpar. Em Python, `n % 2` também dá o resto da divisão.",
+          "tipo": "escrever",
+          "codigo_inicial": "def eh_par(n):\n    # seu código aqui\n    pass\n",
+          "xp": 25,
+          "ordem": 3,
+          "dicas": [
+            "Todo número par tem resto 0 quando dividido por 2.",
+            "Compare o resto com zero usando == e devolva o resultado com return. Pode apagar o pass.",
+            "Fica assim:     return n % 2 == 0"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    return n % 2 == 0",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "eh_par(4)",
+              "esperado": true,
+              "explicacao_erro": "4 é par, então a função deveria devolver True. Lembre de usar return: sem ele a função devolve None.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_par(7)",
+              "esperado": false,
+              "explicacao_erro": "7 é ímpar, então o resultado deveria ser False. Um número é par quando n % 2 == 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_par(0)",
+              "esperado": true,
+              "explicacao_erro": "Zero também é par (0 % 2 é 0).",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "py-4",
+          "titulo": "O maior da lista",
+          "enunciado": "Complete a condição do `if` para que `maior(numeros)` devolva o maior número da lista.",
+          "tipo": "completar",
+          "codigo_inicial": "def maior(numeros):\n    resultado = numeros[0]\n    for n in numeros:\n        if ___:\n            resultado = n\n    return resultado\n",
+          "xp": 30,
+          "ordem": 4,
+          "dicas": [
+            "O for passa por cada número da lista. Quando achar um número maior que o guardado, troca.",
+            "Compare o número da vez (n) com o maior até agora (resultado).",
+            "Fica assim:         if n > resultado:"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        if n > resultado:",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "maior([3, 9, 2])",
+              "esperado": 9,
+              "explicacao_erro": "Na lista [3, 9, 2] o maior é 9. O if deve ser verdadeiro quando n for maior que resultado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior([-5, -2, -8])",
+              "esperado": -2,
+              "explicacao_erro": "Com números negativos o maior é -2. Confira o sinal de comparação.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior([7])",
+              "esperado": 7,
+              "explicacao_erro": "Uma lista com um número só: o maior é ele mesmo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "py-5",
+          "titulo": "Contador de vogais",
+          "enunciado": "Escreva `contar_vogais(texto)`, que devolve quantas vogais (a, e, i, o, u) o texto tem. Considere maiúsculas e minúsculas, sem acento.",
+          "tipo": "escrever",
+          "codigo_inicial": "def contar_vogais(texto):\n    total = 0\n    # percorra cada letra do texto\n    return total\n",
+          "xp": 35,
+          "ordem": 5,
+          "dicas": [
+            "Use um for para passar por cada letra: for letra in texto:",
+            "Transforme a letra em minúscula com letra.lower() e confira se ela está em \"aeiou\" com o operador in.",
+            "Dentro do for: if letra.lower() in \"aeiou\": total += 1"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    for letra in texto:\n        if letra.lower() in \"aeiou\":\n            total += 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "contar_vogais(\"banana\")",
+              "esperado": 3,
+              "explicacao_erro": "\"banana\" tem 3 vogais (a, a, a). Use um for para passar por cada letra e some 1 quando ela for vogal.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contar_vogais(\"PYTHON\")",
+              "esperado": 1,
+              "explicacao_erro": "Letras maiúsculas também contam. Experimente comparar com letra.lower().",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contar_vogais(\"\")",
+              "esperado": 0,
+              "explicacao_erro": "Um texto vazio tem 0 vogais.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }
