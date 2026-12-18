@@ -3,12 +3,18 @@
 
 const CHAVE = "tentativa-e-erro:progresso";
 
+/** Cada dica aberta tira este tanto do prêmio do desafio (nunca do XP já ganho). */
+export const CUSTO_DICA = 5;
+
 function vazio() {
   return {
     versao: 1,
     xp: 0,
     concluidos: {}, // { [desafioId]: { concluido_em, usou_dica } }
     falhas: {}, // { [desafioId]: número de execuções que falharam }
+    dicas: {}, // { [desafioId]: quantas dicas foram abertas }
+    dominados: {}, // { [desafioId]: true } liberados pelo teste de nivelamento, sem XP
+    nivelamento: null, // { feito_em, nivel_declarado, acertos: { html, css, js } }
     sequencia_dias: 0,
     ultimo_dia: null, // "AAAA-MM-DD" do último desafio concluído
   };
@@ -69,6 +75,29 @@ export function estaConcluido(progresso, id) {
   return Boolean(progresso.concluidos[id]);
 }
 
+export function dicasAbertas(progresso, id) {
+  return progresso.dicas[id] || 0;
+}
+
+/** Abre a próxima dica do desafio. Devolve quantas estão abertas agora. */
+export function abrirDica(progresso, id, total) {
+  progresso.dicas[id] = Math.min(dicasAbertas(progresso, id) + 1, total);
+  salvar(progresso);
+  return progresso.dicas[id];
+}
+
+/** XP que o desafio ainda paga, descontadas as dicas abertas antes de concluir. */
+export function premioAtual(progresso, desafio) {
+  return Math.max(desafio.xp - dicasAbertas(progresso, desafio.id) * CUSTO_DICA, 0);
+}
+
+export function registrarNivelamento(progresso, { nivelDeclarado, acertos, dominados }) {
+  progresso.nivelamento = { feito_em: new Date().toISOString(), nivel_declarado: nivelDeclarado, acertos };
+  progresso.dominados = {};
+  for (const id of dominados) progresso.dominados[id] = true;
+  salvar(progresso);
+}
+
 export function registrarFalha(progresso, id) {
   progresso.falhas[id] = (progresso.falhas[id] || 0) + 1;
   salvar(progresso);
@@ -85,8 +114,9 @@ export function registrarConclusao(progresso, desafio, agora = new Date()) {
   }
 
   const nivelAntes = nivelDe(progresso.xp).nivel;
-  progresso.xp += desafio.xp;
-  progresso.concluidos[desafio.id] = { concluido_em: agora.toISOString(), usou_dica: false };
+  const ganho = premioAtual(progresso, desafio);
+  progresso.xp += ganho;
+  progresso.concluidos[desafio.id] = { concluido_em: agora.toISOString(), usou_dica: dicasAbertas(progresso, desafio.id) > 0 };
 
   const hoje = diaLocal(agora);
   if (progresso.ultimo_dia !== hoje) {
@@ -98,7 +128,8 @@ export function registrarConclusao(progresso, desafio, agora = new Date()) {
   const nivelDepois = nivelDe(progresso.xp).nivel;
   return {
     primeiraVez: true,
-    xpGanho: desafio.xp,
+    xpGanho: ganho,
+    usouDica: dicasAbertas(progresso, desafio.id) > 0,
     subiuNivel: nivelDepois > nivelAntes,
     nivel: nivelDepois,
     sequencia: progresso.sequencia_dias,

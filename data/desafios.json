@@ -14,15 +14,26 @@
           "codigo_inicial": "<!-- Escreva seu título aqui -->\n",
           "xp": 20,
           "ordem": 1,
+          "dicas": [
+            "Títulos em HTML usam tags que vão de <h1> (o mais importante) até <h6>.",
+            "Uma tag tem abertura e fechamento: <h1> abre e </h1> fecha. O texto fica entre as duas.",
+            "Escreva exatamente: <h1>Olá, mundo</h1>"
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "h1" },
+              "entrada_ou_verificacao": {
+                "verificar": "existe",
+                "seletor": "h1"
+              },
               "esperado": "um elemento <h1>",
               "explicacao_erro": "Não encontrei nenhum <h1>. Um título abre com <h1> e fecha com </h1>, assim: <h1>Texto</h1>.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "h1" },
+              "entrada_ou_verificacao": {
+                "verificar": "texto",
+                "seletor": "h1"
+              },
               "esperado": "Olá, mundo",
               "explicacao_erro": "O <h1> existe, mas o texto dentro dele está diferente. Confira acentos, a vírgula e as letras maiúsculas.",
               "oculto": false
@@ -37,21 +48,35 @@
           "codigo_inicial": "<p>Beber água é importante para o cérebro.</p>\n",
           "xp": 20,
           "ordem": 2,
+          "dicas": [
+            "Existe uma tag que dá importância (e negrito) a um trecho do texto: <strong>.",
+            "Coloque <strong> logo antes da palavra e </strong> logo depois, sem mexer no resto da frase.",
+            "Fica assim: <p>Beber água é <strong>importante</strong> para o cérebro.</p>"
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "p strong" },
+              "entrada_ou_verificacao": {
+                "verificar": "existe",
+                "seletor": "p strong"
+              },
               "esperado": "um <strong> dentro do <p>",
               "explicacao_erro": "Não achei um <strong> dentro do parágrafo. Envolva a palavra assim: <strong>importante</strong>, sem tirar ela de dentro do <p>.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "p strong" },
+              "entrada_ou_verificacao": {
+                "verificar": "texto",
+                "seletor": "p strong"
+              },
               "esperado": "importante",
               "explicacao_erro": "O <strong> está lá, mas envolve o texto errado. Só a palavra \"importante\" deve ficar dentro dele.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "p" },
+              "entrada_ou_verificacao": {
+                "verificar": "texto",
+                "seletor": "p"
+              },
               "esperado": "Beber água é importante para o cérebro.",
               "explicacao_erro": "O texto do parágrafo mudou. Só acrescente as tags em volta da palavra, sem apagar ou trocar o resto da frase.",
               "oculto": true
@@ -66,21 +91,36 @@
           "codigo_inicial": "<a>Meu GitHub</a>\n",
           "xp": 25,
           "ordem": 3,
+          "dicas": [
+            "Um link precisa saber para onde vai. Isso é um atributo dentro da tag de abertura.",
+            "O atributo do destino se chama href e o valor vai entre aspas: href=\"...\".",
+            "Fica assim: <a href=\"https://github.com\">Meu GitHub</a>"
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "a[href]" },
+              "entrada_ou_verificacao": {
+                "verificar": "existe",
+                "seletor": "a[href]"
+              },
               "esperado": "um <a> com o atributo href",
               "explicacao_erro": "O link ainda não tem o atributo href, que é o endereço do destino. Ele vai dentro da tag de abertura: <a href=\"...\">.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "atributo", "seletor": "a", "atributo": "href" },
+              "entrada_ou_verificacao": {
+                "verificar": "atributo",
+                "seletor": "a",
+                "atributo": "href"
+              },
               "esperado": "https://github.com",
               "explicacao_erro": "O href existe, mas o endereço está diferente. Escreva exatamente https://github.com, entre aspas.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "a" },
+              "entrada_ou_verificacao": {
+                "verificar": "texto",
+                "seletor": "a"
+              },
               "esperado": "Meu GitHub",
               "explicacao_erro": "O texto que aparece no link mudou. Mantenha \"Meu GitHub\" entre <a ...> e </a>.",
               "oculto": true
@@ -95,21 +135,35 @@
           "codigo_inicial": "<!-- Sua lista aqui -->\n",
           "xp": 25,
           "ordem": 4,
+          "dicas": [
+            "Listas com marcadores usam duas tags: uma para a lista inteira e outra para cada item.",
+            "A lista é <ul>...</ul> e cada item é <li>...</li>, todos dentro do <ul>.",
+            "Fica assim: <ul><li>pão</li><li>leite</li><li>café</li></ul>"
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "ul" },
+              "entrada_ou_verificacao": {
+                "verificar": "existe",
+                "seletor": "ul"
+              },
               "esperado": "um elemento <ul>",
               "explicacao_erro": "Não encontrei a lista. Uma lista com marcadores começa com <ul> e termina com </ul>.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "contagem", "seletor": "ul > li" },
+              "entrada_ou_verificacao": {
+                "verificar": "contagem",
+                "seletor": "ul > li"
+              },
               "esperado": 3,
               "explicacao_erro": "A lista precisa ter exatamente 3 itens. Cada item fica dentro de um <li>...</li>, e todos dentro do <ul>.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "texto", "seletor": "ul > li:nth-child(3)" },
+              "entrada_ou_verificacao": {
+                "verificar": "texto",
+                "seletor": "ul > li:nth-child(3)"
+              },
               "esperado": "café",
               "explicacao_erro": "O terceiro item deveria ser \"café\". Confira a ordem: pão, leite e café.",
               "oculto": false
@@ -124,21 +178,37 @@
           "codigo_inicial": "<img src=\"gato.jpg\">\n",
           "xp": 30,
           "ordem": 5,
+          "dicas": [
+            "Atributos ficam dentro da tag, separados por espaço, no formato nome=\"valor\".",
+            "O atributo que descreve a imagem se chama alt. Coloque ele depois do src.",
+            "Fica assim: <img src=\"gato.jpg\" alt=\"Gato dormindo no sofá\">"
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "existe", "seletor": "img" },
+              "entrada_ou_verificacao": {
+                "verificar": "existe",
+                "seletor": "img"
+              },
               "esperado": "um elemento <img>",
               "explicacao_erro": "A imagem sumiu. Mantenha a tag <img src=\"gato.jpg\"> e só acrescente o alt.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "atributo_preenchido", "seletor": "img", "atributo": "alt" },
+              "entrada_ou_verificacao": {
+                "verificar": "atributo_preenchido",
+                "seletor": "img",
+                "atributo": "alt"
+              },
               "esperado": "um alt com texto",
               "explicacao_erro": "A imagem precisa de um alt com texto, por exemplo: <img src=\"gato.jpg\" alt=\"Gato dormindo no sofá\">.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "atributo", "seletor": "img", "atributo": "src" },
+              "entrada_ou_verificacao": {
+                "verificar": "atributo",
+                "seletor": "img",
+                "atributo": "src"
+              },
               "esperado": "gato.jpg",
               "explicacao_erro": "O src da imagem mudou. Ele deve continuar \"gato.jpg\".",
               "oculto": true
@@ -162,15 +232,28 @@
           "codigo_inicial": "h1 {\n  \n}\n",
           "xp": 20,
           "ordem": 1,
+          "dicas": [
+            "Dentro das chaves do h1 vão as propriedades, no formato propriedade: valor;",
+            "A propriedade que muda a cor do texto se chama color.",
+            "Fica assim: h1 { color: #D7263D; }"
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": "h1", "propriedade": "color" },
+              "entrada_ou_verificacao": {
+                "verificar": "estilo",
+                "seletor": "h1",
+                "propriedade": "color"
+              },
               "esperado": "rgb(215, 38, 61)",
               "explicacao_erro": "O título não ficou vermelho. Dentro das chaves do h1, escreva color: #D7263D; (com dois-pontos e ponto e vírgula).",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": "p", "propriedade": "color" },
+              "entrada_ou_verificacao": {
+                "verificar": "estilo",
+                "seletor": "p",
+                "propriedade": "color"
+              },
               "esperado": "rgb(0, 0, 0)",
               "explicacao_erro": "O parágrafo também mudou de cor. A regra deve valer só para o h1, não para a página toda.",
               "oculto": true
@@ -186,9 +269,18 @@
           "codigo_inicial": "p {\n  font-size: ;\n}\n",
           "xp": 20,
           "ordem": 2,
+          "dicas": [
+            "Falta só o valor depois de font-size:",
+            "Tamanhos em CSS levam unidade colada no número, como px.",
+            "Fica assim: font-size: 20px;"
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": "p", "propriedade": "font-size" },
+              "entrada_ou_verificacao": {
+                "verificar": "estilo",
+                "seletor": "p",
+                "propriedade": "font-size"
+              },
               "esperado": "20px",
               "explicacao_erro": "O tamanho não ficou 20px. Escreva o número junto da unidade, sem espaço: 20px.",
               "oculto": false
@@ -204,15 +296,28 @@
           "codigo_inicial": ".botao {\n  background-colour: #D7263D;\n  color: white;\n}\n",
           "xp": 25,
           "ordem": 3,
+          "dicas": [
+            "O navegador ignora em silêncio propriedades com nome errado. Leia cada nome com calma.",
+            "O CSS usa inglês americano: color, e não colour.",
+            "Troque background-colour por background-color."
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".botao", "propriedade": "background-color" },
+              "entrada_ou_verificacao": {
+                "verificar": "estilo",
+                "seletor": ".botao",
+                "propriedade": "background-color"
+              },
               "esperado": "rgb(215, 38, 61)",
               "explicacao_erro": "O fundo ainda não ficou vermelho. O CSS usa a grafia americana: é background-color, não background-colour. Propriedade escrita errado é ignorada em silêncio.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".botao", "propriedade": "color" },
+              "entrada_ou_verificacao": {
+                "verificar": "estilo",
+                "seletor": ".botao",
+                "propriedade": "color"
+              },
               "esperado": "rgb(255, 255, 255)",
               "explicacao_erro": "O texto do botão deixou de ser branco. Mantenha a linha color: white;.",
               "oculto": true
@@ -228,15 +333,28 @@
           "codigo_inicial": "/* Esconda o .aviso */\n",
           "xp": 25,
           "ordem": 4,
+          "dicas": [
+            "Uma classe é selecionada com um ponto na frente do nome: .aviso",
+            "A propriedade display controla se e como o elemento aparece. Um dos valores some com ele.",
+            "Fica assim: .aviso { display: none; }"
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".aviso", "propriedade": "display" },
+              "entrada_ou_verificacao": {
+                "verificar": "estilo",
+                "seletor": ".aviso",
+                "propriedade": "display"
+              },
               "esperado": "none",
               "explicacao_erro": "O aviso continua visível. Use o seletor .aviso (com ponto, porque é uma classe) e display: none;.",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".texto", "propriedade": "display" },
+              "entrada_ou_verificacao": {
+                "verificar": "estilo",
+                "seletor": ".texto",
+                "propriedade": "display"
+              },
               "esperado": "block",
               "explicacao_erro": "Outro parágrafo também sumiu. A regra deve pegar só o .aviso.",
               "oculto": true
@@ -252,15 +370,28 @@
           "codigo_inicial": ".menu {\n  \n}\n",
           "xp": 30,
           "ordem": 5,
+          "dicas": [
+            "As duas propriedades vão na regra do container (.menu), não nos links.",
+            "display: flex coloca os filhos lado a lado. justify-content distribui o espaço entre eles.",
+            "Fica assim: .menu { display: flex; justify-content: space-between; }"
+          ],
           "casos_teste": [
             {
-              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".menu", "propriedade": "display" },
+              "entrada_ou_verificacao": {
+                "verificar": "estilo",
+                "seletor": ".menu",
+                "propriedade": "display"
+              },
               "esperado": "flex",
               "explicacao_erro": "O menu ainda não virou flexbox. Coloque display: flex; dentro da regra do .menu (não dos links).",
               "oculto": false
             },
             {
-              "entrada_ou_verificacao": { "verificar": "estilo", "seletor": ".menu", "propriedade": "justify-content" },
+              "entrada_ou_verificacao": {
+                "verificar": "estilo",
+                "seletor": ".menu",
+                "propriedade": "justify-content"
+              },
               "esperado": "space-between",
               "explicacao_erro": "Os itens estão lado a lado, mas não foram para as pontas. Acrescente justify-content: space-between; no .menu.",
               "oculto": false
@@ -283,6 +414,11 @@
           "codigo_inicial": "function somar(a, b) {\n  return a - b;\n}\n",
           "xp": 20,
           "ordem": 1,
+          "dicas": [
+            "A lógica está quase certa. Olhe com atenção a conta que a função devolve.",
+            "O sinal entre a e b está subtraindo.",
+            "Troque return a - b; por return a + b;"
+          ],
           "casos_teste": [
             {
               "entrada_ou_verificacao": "somar(2, 3)",
@@ -312,6 +448,11 @@
           "codigo_inicial": "function ehPar(n) {\n  // seu código aqui\n}\n",
           "xp": 25,
           "ordem": 2,
+          "dicas": [
+            "O operador % dá o resto da divisão. Todo número par tem resto 0 quando dividido por 2.",
+            "Compare o resto com zero usando ===. E não esqueça do return.",
+            "Fica assim: return n % 2 === 0;"
+          ],
           "casos_teste": [
             {
               "entrada_ou_verificacao": "ehPar(4)",
@@ -341,6 +482,11 @@
           "codigo_inicial": "function maior(a, b) {\n  if (/* complete aqui */) {\n    return a;\n  }\n  return b;\n}\n",
           "xp": 25,
           "ordem": 3,
+          "dicas": [
+            "O if deve ser verdadeiro quando a é o maior.",
+            "Use um operador de comparação entre a e b: >, <, >= ou <=.",
+            "Fica assim: if (a > b) {"
+          ],
           "casos_teste": [
             {
               "entrada_ou_verificacao": "maior(8, 3)",
@@ -370,6 +516,11 @@
           "codigo_inicial": "function contarVogais(texto) {\n  let total = 0;\n  // percorra cada letra do texto\n  return total;\n}\n",
           "xp": 35,
           "ordem": 4,
+          "dicas": [
+            "Percorra o texto letra por letra com um for, de 0 até texto.length.",
+            "Transforme a letra em minúscula com toLowerCase() e confira se ela está em \"aeiou\" com includes().",
+            "Dentro do for: if (\"aeiou\".includes(texto[i].toLowerCase())) { total++; }"
+          ],
           "casos_teste": [
             {
               "entrada_ou_verificacao": "contarVogais(\"banana\")",
@@ -399,6 +550,11 @@
           "codigo_inicial": "function fatorial(n) {\n  let resultado = 1;\n  let i = 1;\n  while (i <= n) {\n    resultado = resultado * i;\n  }\n  return resultado;\n}\n",
           "xp": 40,
           "ordem": 5,
+          "dicas": [
+            "Um while só termina quando a condição fica falsa. Alguma coisa precisa mudar a cada volta.",
+            "O i começa em 1 e nunca cresce, então i <= n é verdade para sempre.",
+            "Acrescente i++; dentro do while, depois da multiplicação."
+          ],
           "casos_teste": [
             {
               "entrada_ou_verificacao": "fatorial(3)",

@@ -9,9 +9,13 @@ try {
 
   const proximo = proximoDesafio(progresso, trilhas);
   const comecar = document.getElementById("comecar");
-  if (proximo) {
+  const jaComecou = Object.keys(progresso.concluidos).length > 0;
+  if (!jaComecou && !progresso.nivelamento) {
+    // Primeira visita: passa pelo teste de nível (que pode ser pulado)
+    comecar.href = "nivelamento.html";
+  } else if (proximo) {
     comecar.href = linkDesafio(proximo.id);
-    if (Object.keys(progresso.concluidos).length > 0) comecar.textContent = "Continuar de onde parei";
+    comecar.textContent = "Continuar de onde parei";
   }
 
   document.getElementById("lista-trilhas").innerHTML = trilhas

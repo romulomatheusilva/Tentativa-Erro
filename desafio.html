@@ -53,8 +53,17 @@
 
   <div class="acoes-desafio">
     <button type="button" class="botao botao-principal" data-executar>Executar</button>
-    <span class="atalho">ou <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+    <button type="button" class="botao botao-secundario lampada" data-lampada aria-controls="painel-dicas">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1V17h6v-.2c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+      <span data-lampada-texto>Dica</span>
+    </button>
+    <span class="atalho">Executar: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
   </div>
+
+  <section class="adesivo dicas" id="painel-dicas" data-dicas hidden aria-live="polite" aria-label="Dicas">
+    <ol data-lista-dicas></ol>
+    <p class="custo-dica" data-custo-dica></p>
+  </section>
 
   <section class="janela previa" data-previa hidden aria-label="Como fica na tela">
     <div class="janela-barra">

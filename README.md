@@ -2,6 +2,8 @@
 
 Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe com desafios curtos resolvidos por tentativa e erro. Quando o código falha, o aluno vê o que entrou, o que era esperado, o que saiu e uma explicação em português, e tenta de novo.
 
+**Acesse:** https://tentativa-erro.vercel.app
+
 > **Fase 1:** o jogo inteiro roda no navegador, sem cadastro e sem servidor.
 
 ## Tecnologias desta fase
@@ -18,10 +20,12 @@ Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe 
 
 ## Como funciona
 
-1. O aluno escolhe uma trilha (HTML, CSS ou JavaScript) e um desafio liberado.
-2. Escreve, completa ou conserta o código no editor e clica em **Executar** (ou `Ctrl + Enter`).
-3. Cada caso de teste mostra ✓ ou ✗. Nos que falham aparecem o esperado, o obtido e a `explicacao_erro` daquele teste.
-4. Passou em todos: ganha XP, a sequência de dias sobe e o próximo desafio é liberado.
+1. Na primeira visita, um teste de nível rápido (que dá pra pular) pergunta o nível do aluno e faz 6 perguntas, 2 por trilha. Cada acerto libera desafios daquela trilha, sem dar XP, para quem já sabe não começar do zero.
+2. O aluno escolhe uma trilha (HTML, CSS ou JavaScript) e um desafio liberado.
+3. Escreve, completa ou conserta o código no editor e clica em **Executar** (ou `Ctrl + Enter`).
+4. Se travar, a **lâmpada** abre até 3 dicas, da mais leve à quase resposta. Cada dica tira 5 XP do prêmio daquele desafio, nunca do XP já ganho. Depois de 3 falhas, a lâmpada pisca.
+5. Cada caso de teste mostra ✓ ou ✗. Nos que falham aparecem o esperado, o obtido e a `explicacao_erro` daquele teste.
+6. Passou em todos: ganha XP, a sequência de dias sobe e o próximo desafio é liberado.
 
 ### Execução segura no navegador
 
@@ -39,6 +43,7 @@ Para passar do nível N para o N+1 são necessários **100 × N XP**. O XP de um
 
 ```
 index.html            página inicial (hero e trilhas)
+nivelamento.html      teste de nível antes de começar
 desafio.html          tela de desafio (?id=js-1)
 css/estilo.css        identidade visual
 js/progresso.js       XP, nível e sequência no localStorage
@@ -47,6 +52,7 @@ js/executores.js      executor de JS (Web Worker) e de HTML/CSS (iframe)
 js/worker-js.js       código que roda dentro do Web Worker
 js/desafio.js         tela de desafio: editor, execução e resultado
 js/inicio.js          página inicial
+js/nivelamento.js     perguntas do teste de nível e o que cada acerto libera
 data/desafios.json    trilhas → desafios → casos de teste
 vendor/codemirror/    editor de código
 ```
@@ -66,7 +72,7 @@ python3 -m http.server 8000
 ## Próximas fases
 
 - **Fase 2:** API em Laravel (PHP 8) com MySQL, login por e-mail e senha, e sincronização do progresso local com a conta. A API vai rodar no Render, Railway ou Fly.io, porque a Vercel não roda Laravel. No plano grátis do Render o servidor "dorme" depois de 15 minutos parado e o primeiro acesso demora alguns segundos.
-- **Fase 3:** dica na 3ª falha (−10 XP), conquistas, painel admin para cadastrar desafios e a tela "onde os alunos mais erram".
+- **Fase 3:** conquistas, painel admin para cadastrar desafios e a tela "onde os alunos mais erram".
 - **Fase 4:** PHP, Python e Java, com execução no servidor.
 
 ## Licença

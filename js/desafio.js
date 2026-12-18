@@ -1,4 +1,14 @@
-import { carregar, mostrarPlacar, registrarConclusao, registrarFalha, estaConcluido } from "./progresso.js";
+import {
+  carregar,
+  mostrarPlacar,
+  registrarConclusao,
+  registrarFalha,
+  estaConcluido,
+  dicasAbertas,
+  abrirDica,
+  premioAtual,
+  CUSTO_DICA,
+} from "./progresso.js";
 import {
   carregarTrilhas,
   acharDesafio,
@@ -11,6 +21,7 @@ import {
 } from "./desafios.js";
 import { executarJS, executarWeb } from "./executores.js";
 
+const FALHAS_PARA_PISCAR = 3;
 const NOMES_TIPO = { escrever: "Escrever", consertar: "Consertar", completar: "Completar" };
 const ARQUIVOS = { html: "index.html", css: "estilo.css", js: "script.js" };
 const MODOS = { html: "htmlmixed", css: "css", js: "javascript" };
@@ -64,7 +75,12 @@ if (!achado) {
     const $ = (sel) => area.querySelector(sel);
 
     $("[data-tipo]").textContent = NOMES_TIPO[desafio.tipo] || desafio.tipo;
-    $("[data-xp]").textContent = estaConcluido(progresso, desafio.id) ? `${desafio.xp} XP · concluído` : `+${desafio.xp} XP`;
+    const atualizarSeloXp = () => {
+      $("[data-xp]").textContent = estaConcluido(progresso, desafio.id)
+        ? "Concluído"
+        : `+${premioAtual(progresso, desafio)} XP`;
+    };
+    atualizarSeloXp();
     $("[data-titulo]").textContent = desafio.titulo;
     $("[data-enunciado]").innerHTML = formatarEnunciado(desafio.enunciado);
     $("[data-arquivo]").textContent = ARQUIVOS[trilha.id] || "codigo.txt";
@@ -116,6 +132,39 @@ if (!achado) {
     });
     botao.addEventListener("click", () => executar());
 
+    // ---------- Lâmpada de dicas ----------
+    const lampada = $("[data-lampada]");
+    const painelDicas = $("[data-dicas]");
+    const dicas = desafio.dicas || [];
+    if (dicas.length === 0) lampada.hidden = true;
+
+    function mostrarDicas() {
+      const abertas = dicasAbertas(progresso, desafio.id);
+      const concluido = estaConcluido(progresso, desafio.id);
+      painelDicas.hidden = abertas === 0;
+      $("[data-lista-dicas]").innerHTML = dicas
+        .slice(0, abertas)
+        .map((d, i) => `<li><strong>Dica ${i + 1}.</strong> ${escaparHtml(d)}</li>`)
+        .join("");
+      const restam = dicas.length - abertas;
+      $("[data-lampada-texto]").textContent =
+        restam === 0 ? "Sem mais dicas" : abertas === 0 ? "Dica" : `Mais uma dica (${restam})`;
+      lampada.disabled = restam === 0;
+      lampada.setAttribute("aria-expanded", String(abertas > 0));
+      $("[data-custo-dica]").textContent = concluido
+        ? "Você já concluiu este desafio: as dicas não custam nada aqui."
+        : `Cada dica tira ${CUSTO_DICA} XP do prêmio deste desafio. Prêmio agora: ${premioAtual(progresso, desafio)} XP.`;
+      lampada.title = concluido ? "Abrir dica" : `Abrir dica (−${CUSTO_DICA} XP no prêmio)`;
+    }
+
+    lampada.addEventListener("click", () => {
+      abrirDica(progresso, desafio.id, dicas.length);
+      lampada.classList.remove("piscando");
+      mostrarDicas();
+      atualizarSeloXp();
+    });
+    mostrarDicas();
+
     if (ehWeb) {
       previa.hidden = false;
       iframe.srcdoc = "";
@@ -153,8 +202,11 @@ if (!achado) {
         const ganho = registrarConclusao(progresso, desafio);
         comemorar(ganho);
       } else {
-        registrarFalha(progresso, desafio.id);
+        const falhas = registrarFalha(progresso, desafio.id);
         mostrarTentativas();
+        if (falhas >= FALHAS_PARA_PISCAR && dicasAbertas(progresso, desafio.id) < dicas.length) {
+          lampada.classList.add("piscando");
+        }
       }
       mostrarPlacar(placar, progresso);
       atualizarLista();
@@ -226,6 +278,7 @@ if (!achado) {
       if (ganho.primeiraVez) {
         partes.push(`<span class="xp-ganho">+${ganho.xpGanho} XP</span>`);
         let texto = `Passou em todos os testes! Sequência de ${ganho.sequencia} ${ganho.sequencia === 1 ? "dia" : "dias"}.`;
+        if (!ganho.usouDica) texto += " E sem nenhuma dica!";
         if (ganho.subiuNivel) texto += ` Você chegou ao nível ${ganho.nivel}!`;
         partes.push(`<p>${texto}</p>`);
       } else {
@@ -240,7 +293,8 @@ if (!achado) {
       }
       vitoria.innerHTML = partes.join("");
       vitoria.hidden = false;
-      $("[data-xp]").textContent = `${desafio.xp} XP · concluído`;
+      atualizarSeloXp();
+      mostrarDicas();
       seloTentativas.hidden = true;
     }
   }
