@@ -22,6 +22,7 @@ import {
   formatarEnunciado,
   escaparHtml,
 } from "./desafios.js";
+import { mostrarApresentacao, jaViu } from "./apresentacao.js";
 import { executarJS, executarWeb, executarPython, prepararPython, acompanharPython } from "./executores.js";
 
 const FALHAS_PARA_PISCAR = 3;
@@ -56,6 +57,13 @@ if (!achado) {
   const { trilha, desafio, indice } = achado;
   document.getElementById("nome-trilha").textContent = trilha.aula ? `Módulo ${trilha.nome}` : `Trilha ${trilha.nome}`;
   if (trilha.area === "zero") escolherLinguagemZero(trilha.linguagem);
+  // Primeira vez no módulo: card de apresentação por cima da página
+  if (trilha.apresentacao && !jaViu(trilha) && estaLiberado(progresso, trilha, indice)) {
+    mostrarApresentacao(trilha, trilhas, {
+      principal: "Começar o módulo",
+      secundario: trilha.aula ? { texto: "Ler a aula antes", href: `aula.html?trilha=${encodeURIComponent(trilha.id)}` } : null,
+    });
+  }
   if (trilha.aula) {
     // Módulos do zero: link para rever a aula
     const link = document.createElement("a");

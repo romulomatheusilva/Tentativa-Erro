@@ -958,3 +958,37 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .lingua.trancada { background: transparent; border-style: dashed; opacity: 0.75; cursor: not-allowed; }
 .aviso-lingua { margin: 8px 0 0; font-size: 14px; font-weight: 600; min-height: 1em; }
 .aula-troca { margin: -4px 0 16px; font-size: 14px; }
+
+/* Card de apresentação dos módulos do zero (janela do editor sobre a página desfocada) */
+.apresentacao {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: visible;
+}
+.apresentacao::backdrop {
+  background: rgba(43, 26, 36, 0.38);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+.apresentacao-janela { box-shadow: 0 8px 0 var(--ameixa); max-height: calc(100dvh - 32px); overflow-y: auto; }
+.apresentacao-corpo { padding: 28px clamp(20px, 4vw, 36px) 32px; display: flex; flex-direction: column; gap: 16px; }
+.apresentacao-corpo p { margin: 0; font-size: 17px; line-height: 1.5; }
+.apresentacao-comentario { font: 700 14px var(--fonte-codigo) !important; color: var(--vermelho-escuro); }
+.apresentacao h2 { margin: 0; font: 800 clamp(30px, 6vw, 40px)/1.05 var(--fonte-titulo); }
+.apresentacao-codigo {
+  margin: 0;
+  padding: 14px 18px !important;
+  background: #FFFAFC;
+  border: 2px dashed #C9A9B7;
+  border-radius: 12px;
+  font: 500 15px/1.6 var(--fonte-codigo) !important;
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow-x: auto;
+}
+.apresentacao-topicos { font: 500 14px var(--fonte-codigo) !important; }
+.apresentacao-acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+.apresentacao-acoes .botao-texto { display: inline-flex; align-items: center; min-height: 48px; margin: 0; padding: 0 8px; }

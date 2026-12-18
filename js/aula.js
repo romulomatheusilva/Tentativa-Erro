@@ -1,5 +1,6 @@
 // Aula curta antes de um módulo "do zero": explica a ideia com exemplos e leva ao primeiro desafio.
 
+import { mostrarApresentacao, jaViu } from "./apresentacao.js";
 import { carregar, mostrarPlacar, estaConcluido } from "./progresso.js";
 import { carregarTrilhas, linkDesafio, escaparHtml, formatarEnunciado, estaDominado, trilhaAberta, trilhaRequerida, escolherLinguagemZero } from "./desafios.js";
 
@@ -44,6 +45,13 @@ if (!trilha) {
       </section>`
     )
     .join("");
+
+  if (trilha.apresentacao && !jaViu(trilha) && aberta) {
+    mostrarApresentacao(trilha, trilhas, {
+      principal: "Ler a aula",
+      secundario: { texto: "Ir direto aos desafios", href: linkDesafio(proximo.id) },
+    });
+  }
 
   cartao.innerHTML = `
     <p class="passo">Módulo ${posicao} · ${escaparHtml(trilha.nome)} · ${NOMES[trilha.linguagem] ?? trilha.linguagem}</p>

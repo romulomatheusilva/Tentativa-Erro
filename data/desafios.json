@@ -209,7 +209,12 @@
             }
           ]
         }
-      ]
+      ],
+      "apresentacao": {
+        "resumo": "Guardar um texto ou um número com um nome, para usar depois. É o primeiro passo de qualquer programa.",
+        "topicos": "criar variáveis, fazer contas e juntar textos",
+        "codigo": "let nome = \"Ana\";\nconst idade = 15;\nconsole.log(nome, idade + 1);"
+      }
     },
     {
       "id": "zero-variaveis",
@@ -378,7 +383,12 @@
           ]
         }
       ],
-      "modulo": "variaveis"
+      "modulo": "variaveis",
+      "apresentacao": {
+        "resumo": "Guardar um texto ou um número com um nome, para usar depois. É o primeiro passo de qualquer programa.",
+        "topicos": "criar variáveis, fazer contas e juntar textos",
+        "codigo": "nome = \"Ana\"\nidade = 15\nprint(nome, idade + 1)"
+      }
     },
     {
       "id": "zero-lacos-js",
@@ -569,7 +579,12 @@
             }
           ]
         }
-      ]
+      ],
+      "apresentacao": {
+        "resumo": "Escreva uma vez, repita quantas vezes quiser. Olha a cara do que você vai aprender:",
+        "topicos": "for, while e somar dentro do laço",
+        "codigo": "for (let i = 1; i <= 3; i++) {\n  console.log(\"volta\", i);\n}"
+      }
     },
     {
       "id": "zero-lacos",
@@ -760,7 +775,12 @@
             }
           ]
         }
-      ]
+      ],
+      "apresentacao": {
+        "resumo": "Escreva uma vez, repita quantas vezes quiser. Olha a cara do que você vai aprender:",
+        "topicos": "for, while e somar dentro do laço",
+        "codigo": "for i in range(1, 4):\n    print(\"volta\", i)"
+      }
     },
     {
       "id": "zero-funcoes-js",
@@ -966,7 +986,12 @@
             }
           ]
         }
-      ]
+      ],
+      "apresentacao": {
+        "resumo": "Dar um nome a um pedaço de código e usar de novo, quantas vezes precisar, recebendo valores e devolvendo um resultado.",
+        "topicos": "parâmetros, return e funções com if e laços",
+        "codigo": "function dobro(n) {\n  return n * 2;\n}\n\nconsole.log(dobro(21));"
+      }
     },
     {
       "id": "zero-funcoes",
@@ -1172,7 +1197,12 @@
             }
           ]
         }
-      ]
+      ],
+      "apresentacao": {
+        "resumo": "Dar um nome a um pedaço de código e usar de novo, quantas vezes precisar, recebendo valores e devolvendo um resultado.",
+        "topicos": "parâmetros, return e funções com if e laços",
+        "codigo": "def dobro(n):\n    return n * 2\n\nprint(dobro(21))"
+      }
     },
     {
       "id": "zero-hackathon-js",
@@ -1399,7 +1429,12 @@
             }
           ]
         }
-      ]
+      ],
+      "apresentacao": {
+        "resumo": "Problemas maiores, contados como uma história. Você junta variáveis, laços e funções para resolver cada um.",
+        "topicos": "quebrar o problema em passos e testar com casos pequenos",
+        "codigo": "function senhaForte(senha) {\n  // passo 1: tamanho\n  // passo 2: tem número?\n}"
+      }
     },
     {
       "id": "zero-hackathon",
@@ -1626,7 +1661,12 @@
             }
           ]
         }
-      ]
+      ],
+      "apresentacao": {
+        "resumo": "Problemas maiores, contados como uma história. Você junta variáveis, laços e funções para resolver cada um.",
+        "topicos": "quebrar o problema em passos e testar com casos pequenos",
+        "codigo": "def senha_forte(senha):\n    # passo 1: tamanho\n    # passo 2: tem número?\n    ..."
+      }
     },
     {
       "id": "html",
