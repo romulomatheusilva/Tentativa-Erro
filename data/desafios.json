@@ -7,10 +7,6 @@
       "ordem": 0,
       "modulos_em_breve": [
         {
-          "nome": "Funções",
-          "descricao": "Dar nome a um pedaço de código e usar de novo: def e return."
-        },
-        {
           "nome": "Desafios estilo hackathon",
           "descricao": "Problemas maiores, com várias partes, juntando tudo o que você aprendeu."
         }
@@ -766,6 +762,418 @@
               "entrada_ou_verificacao": "len(tabuada)",
               "esperado": 10,
               "explicacao_erro": "São 10 resultados, de 7 × 1 até 7 × 10.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-funcoes-js",
+      "nome": "Funções",
+      "descricao": "Dar nome a um pedaço de código e usar de novo, com return.",
+      "ordem": 0.2,
+      "area": "zero",
+      "linguagem": "js",
+      "modulo": "funcoes",
+      "requer": "zero-lacos-js",
+      "aula": {
+        "titulo": "Funções: um nome para um pedaço de código",
+        "partes": [
+          {
+            "texto": "Uma função guarda um pedaço de código com um nome, para usar quantas vezes quiser. Você cria com `function`, e o que vai entre parênteses são os parâmetros: os valores que ela recebe.",
+            "codigo": "function ola(nome) {\n  console.log(`Olá, ${nome}!`);\n}\n\nola(\"Ana\");\nola(\"Bia\");",
+            "saida": "Olá, Ana!\nOlá, Bia!"
+          },
+          {
+            "titulo": "return: devolvendo o resultado",
+            "texto": "O `console.log` só mostra na tela. Para a função entregar um valor que dá pra guardar e usar depois, use `return`.",
+            "codigo": "function dobro(n) {\n  return n * 2;\n}\n\nconst resultado = dobro(4);\nconsole.log(resultado + 1);",
+            "saida": "9"
+          },
+          {
+            "titulo": "Funções com decisões",
+            "texto": "Dentro da função vale tudo o que você já aprendeu: variáveis, `if` e laços.",
+            "codigo": "function sinal(n) {\n  if (n >= 0) {\n    return \"positivo\";\n  }\n  return \"negativo\";\n}\n\nconsole.log(sinal(-3));",
+            "saida": "negativo"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "desafios": [
+        {
+          "id": "zfj-1",
+          "titulo": "Mostrou, mas não devolveu",
+          "enunciado": "A função `dobro(n)` mostra o resultado na tela, mas não devolve nada. Conserte para ela devolver o dobro de `n`.",
+          "tipo": "consertar",
+          "codigo_inicial": "function dobro(n) {\n  console.log(n * 2);\n}\n",
+          "xp": 20,
+          "ordem": 1,
+          "dicas": [
+            "console.log só mostra na tela. Quem entrega o valor para quem chamou é o return.",
+            "Troque o console.log por return.",
+            "A linha 2 fica: return n * 2;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return n * 2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "dobro(4)",
+              "esperado": 8,
+              "explicacao_erro": "dobro(4) deve devolver 8. Use return em vez de console.log.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "dobro(0)",
+              "esperado": 0,
+              "explicacao_erro": "O dobro de 0 é 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zfj-2",
+          "titulo": "Área do retângulo",
+          "enunciado": "Complete o `return` para que `area(base, altura)` devolva a área do retângulo.",
+          "tipo": "completar",
+          "codigo_inicial": "function area(base, altura) {\n  return ___;\n}\n",
+          "xp": 20,
+          "ordem": 2,
+          "dicas": [
+            "A área do retângulo é base vezes altura.",
+            "Use os dois parâmetros que a função recebe.",
+            "Fica assim: return base * altura;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return base * altura;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "area(3, 4)",
+              "esperado": 12,
+              "explicacao_erro": "Um retângulo de 3 por 4 tem área 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "area(5, 1)",
+              "esperado": 5,
+              "explicacao_erro": "5 × 1 = 5.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zfj-3",
+          "titulo": "Pode entrar?",
+          "enunciado": "Escreva `podeEntrar(idade)`, que devolve true se a idade for 18 ou mais e false se for menos.",
+          "tipo": "escrever",
+          "codigo_inicial": "function podeEntrar(idade) {\n  // use um if\n  return false;\n}\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Compare a idade com 18 usando >=.",
+            "Se idade >= 18, devolva true.",
+            "Fica assim: if (idade >= 18) { return true; }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  if (idade >= 18) {\n    return true;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "podeEntrar(20)",
+              "esperado": true,
+              "explicacao_erro": "Com 20 anos pode entrar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "podeEntrar(18)",
+              "esperado": true,
+              "explicacao_erro": "Com 18 também pode: use >= e não >.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "podeEntrar(15)",
+              "esperado": false,
+              "explicacao_erro": "Com 15 não pode.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zfj-4",
+          "titulo": "Somando a lista",
+          "enunciado": "Escreva `somar(numeros)`, que devolve a soma de todos os números do array, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "function somar(numeros) {\n  let total = 0;\n  // passe por cada número\n  return total;\n}\n",
+          "xp": 25,
+          "ordem": 4,
+          "dicas": [
+            "Use um for...of para passar por cada número do array.",
+            "A cada volta, some o número ao total.",
+            "Dentro do for: total = total + n;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "  for (const n of numeros) {\n    total = total + n;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "somar([1, 2, 3])",
+              "esperado": 6,
+              "explicacao_erro": "1 + 2 + 3 = 6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar([10, -4])",
+              "esperado": 6,
+              "explicacao_erro": "10 + (-4) = 6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar([])",
+              "esperado": 0,
+              "explicacao_erro": "Array vazio soma 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zfj-5",
+          "titulo": "Termômetro",
+          "enunciado": "Escreva `paraFahrenheit(celsius)`, que converte a temperatura: multiplique por 9, divida por 5 e some 32.",
+          "tipo": "escrever",
+          "codigo_inicial": "function paraFahrenheit(celsius) {\n  return 0;\n}\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "A fórmula é celsius × 9 / 5 + 32.",
+            "No JavaScript: celsius * 9 / 5 + 32",
+            "Fica assim: return celsius * 9 / 5 + 32;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return celsius * 9 / 5 + 32;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "paraFahrenheit(0)",
+              "esperado": 32,
+              "explicacao_erro": "0 °C são 32 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "paraFahrenheit(100)",
+              "esperado": 212,
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "paraFahrenheit(-40)",
+              "esperado": -40,
+              "explicacao_erro": "-40 °C é igual a -40 °F.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-funcoes",
+      "nome": "Funções",
+      "descricao": "Dar nome a um pedaço de código e usar de novo, com return.",
+      "ordem": 0.2,
+      "area": "zero",
+      "linguagem": "py",
+      "modulo": "funcoes",
+      "requer": "zero-lacos",
+      "aula": {
+        "titulo": "Funções: um nome para um pedaço de código",
+        "partes": [
+          {
+            "texto": "Uma função guarda um pedaço de código com um nome, para usar quantas vezes quiser. Você cria com `def`, e o que vai entre parênteses são os parâmetros: os valores que ela recebe.",
+            "codigo": "def ola(nome):\n    print(f\"Olá, {nome}!\")\n\nola(\"Ana\")\nola(\"Bia\")",
+            "saida": "Olá, Ana!\nOlá, Bia!"
+          },
+          {
+            "titulo": "return: devolvendo o resultado",
+            "texto": "O `print` só mostra na tela. Para a função entregar um valor que dá pra guardar e usar depois, use `return`.",
+            "codigo": "def dobro(n):\n    return n * 2\n\nresultado = dobro(4)\nprint(resultado + 1)",
+            "saida": "9"
+          },
+          {
+            "titulo": "Funções com decisões",
+            "texto": "Dentro da função vale tudo o que você já aprendeu: variáveis, `if` e laços.",
+            "codigo": "def sinal(n):\n    if n >= 0:\n        return \"positivo\"\n    return \"negativo\"\n\nprint(sinal(-3))",
+            "saida": "negativo"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "desafios": [
+        {
+          "id": "zf-1",
+          "titulo": "Mostrou, mas não devolveu",
+          "enunciado": "A função `dobro(n)` mostra o resultado na tela, mas não devolve nada. Conserte para ela devolver o dobro de `n`.",
+          "tipo": "consertar",
+          "codigo_inicial": "def dobro(n):\n    print(n * 2)\n",
+          "xp": 20,
+          "ordem": 1,
+          "dicas": [
+            "print só mostra na tela. Quem entrega o valor para quem chamou é o return.",
+            "Troque o print por return.",
+            "A linha 2 fica: return n * 2"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return n * 2",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "dobro(4)",
+              "esperado": 8,
+              "explicacao_erro": "dobro(4) deve devolver 8. Use return em vez de print.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "dobro(0)",
+              "esperado": 0,
+              "explicacao_erro": "O dobro de 0 é 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zf-2",
+          "titulo": "Área do retângulo",
+          "enunciado": "Complete o `return` para que `area(base, altura)` devolva a área do retângulo.",
+          "tipo": "completar",
+          "codigo_inicial": "def area(base, altura):\n    return ___\n",
+          "xp": 20,
+          "ordem": 2,
+          "dicas": [
+            "A área do retângulo é base vezes altura.",
+            "Use os dois parâmetros que a função recebe.",
+            "Fica assim: return base * altura"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return base * altura",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "area(3, 4)",
+              "esperado": 12,
+              "explicacao_erro": "Um retângulo de 3 por 4 tem área 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "area(5, 1)",
+              "esperado": 5,
+              "explicacao_erro": "5 × 1 = 5.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zf-3",
+          "titulo": "Pode entrar?",
+          "enunciado": "Escreva `pode_entrar(idade)`, que devolve True se a idade for 18 ou mais e False se for menos.",
+          "tipo": "escrever",
+          "codigo_inicial": "def pode_entrar(idade):\n    # use um if\n    return False\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Compare a idade com 18 usando >=.",
+            "Se idade >= 18, devolva True.",
+            "Fica assim: if idade >= 18: return True (e depois return False)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    if idade >= 18:\n        return True",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "pode_entrar(20)",
+              "esperado": true,
+              "explicacao_erro": "Com 20 anos pode entrar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "pode_entrar(18)",
+              "esperado": true,
+              "explicacao_erro": "Com 18 também pode: use >= e não >.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "pode_entrar(15)",
+              "esperado": false,
+              "explicacao_erro": "Com 15 não pode.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zf-4",
+          "titulo": "Somando a lista",
+          "enunciado": "Escreva `somar(numeros)`, que devolve a soma de todos os números da lista, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "def somar(numeros):\n    total = 0\n    # passe por cada número\n    return total\n",
+          "xp": 25,
+          "ordem": 4,
+          "dicas": [
+            "Use um for para passar por cada número da lista.",
+            "A cada volta, some o número ao total.",
+            "Dentro do for: total = total + n"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    for n in numeros:\n        total = total + n",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "somar([1, 2, 3])",
+              "esperado": 6,
+              "explicacao_erro": "1 + 2 + 3 = 6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar([10, -4])",
+              "esperado": 6,
+              "explicacao_erro": "10 + (-4) = 6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar([])",
+              "esperado": 0,
+              "explicacao_erro": "Lista vazia soma 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zf-5",
+          "titulo": "Termômetro",
+          "enunciado": "Escreva `para_fahrenheit(celsius)`, que converte a temperatura: multiplique por 9, divida por 5 e some 32.",
+          "tipo": "escrever",
+          "codigo_inicial": "def para_fahrenheit(celsius):\n    return 0\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "A fórmula é celsius × 9 / 5 + 32.",
+            "No Python: celsius * 9 / 5 + 32",
+            "Fica assim: return celsius * 9 / 5 + 32"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return celsius * 9 / 5 + 32",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "para_fahrenheit(0)",
+              "esperado": 32,
+              "explicacao_erro": "0 °C são 32 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "para_fahrenheit(100)",
+              "esperado": 212,
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "para_fahrenheit(-40)",
+              "esperado": -40,
+              "explicacao_erro": "-40 °C é igual a -40 °F.",
               "oculto": true
             }
           ]
