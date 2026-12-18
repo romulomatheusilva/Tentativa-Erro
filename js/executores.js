@@ -61,8 +61,15 @@ export function executarWeb(iframe, conteudo, casos) {
   });
 }
 
+// Mesmo critério dos workers: sem acento, maiúsculas, pontuação e espaços extras.
 function normalizarTexto(texto) {
-  return String(texto ?? "").replace(/\s+/g, " ").trim();
+  return String(texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function rgbParaHex(valor) {
@@ -98,17 +105,17 @@ export function verificar(doc, caso) {
 
     case "texto": {
       if (!el) return naoAchou;
-      const texto = normalizarTexto(el.textContent);
-      return { passou: texto === normalizarTexto(caso.esperado), obtido: JSON.stringify(texto) };
+      const visto = el.textContent.replace(/\s+/g, " ").trim();
+      return { passou: normalizarTexto(visto) === normalizarTexto(caso.esperado), obtido: JSON.stringify(visto) };
     }
 
     case "texto_preenchido": {
       // O objetivo é a tag, não o texto: qualquer texto serve, só não pode ficar vazio
       if (!el) return naoAchou;
-      const vazios = [...elementos].filter((e) => normalizarTexto(e.textContent) === "").length;
+      const vazios = [...elementos].filter((e) => e.textContent.trim() === "").length;
       return {
         passou: vazios === 0,
-        obtido: vazios === 0 ? JSON.stringify(normalizarTexto(el.textContent)) : elementos.length > 1 ? `${vazios} vazio(s)` : "vazio",
+        obtido: vazios === 0 ? JSON.stringify(el.textContent.replace(/\s+/g, " ").trim()) : elementos.length > 1 ? `${vazios} vazio(s)` : "vazio",
       };
     }
 

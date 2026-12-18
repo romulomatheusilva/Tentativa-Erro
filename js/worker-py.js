@@ -102,6 +102,23 @@ function explicarErro({ tipo, msg, linha }) {
 }
 
 // Compara valores sem depender da ordem das chaves de um dicionário.
+// Textos são comparados sem ligar para acento, maiúsculas, pontuação e espaços extras:
+// "Ola bia" vale o mesmo que "Olá, Bia!". O que se testa é a lógica, não a digitação.
+function normalizarTexto(texto) {
+  return String(texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function comparar(obtido, esperado) {
+  if (typeof obtido === "string" && typeof esperado === "string") return normalizarTexto(obtido) === normalizarTexto(esperado);
+  return iguais(obtido, esperado);
+}
+
 function iguais(a, b) {
   if (Array.isArray(a) || Array.isArray(b)) {
     return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => iguais(x, b[i]));
@@ -133,7 +150,7 @@ self.onmessage = async (evento) => {
     if (r.logs) logs.push(...r.logs.trimEnd().split("\n").slice(0, 20));
     if (!r.ok) return { passou: false, obtido: "erro", erro: explicarErro(r) };
     const valor = JSON.parse(r.valor);
-    return { passou: iguais(valor, caso.esperado), obtido: r.repr, devolveuUndefined: r.repr === "None" };
+    return { passou: comparar(valor, caso.esperado), obtido: r.repr, devolveuUndefined: r.repr === "None" };
   });
 
   self.postMessage({ resultados, logs: logs.slice(0, 50) });
