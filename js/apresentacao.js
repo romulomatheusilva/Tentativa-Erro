@@ -4,8 +4,8 @@
 import { escaparHtml, formatarEnunciado } from "./desafios.js";
 
 const CHAVE = "tentativa-e-erro:modulo-visto:";
-const EXTENSAO = { py: "py", js: "js" };
-const MODO = { py: "python", js: "javascript" };
+const EXTENSAO = { py: "py", js: "js", java: "java" };
+const MODO = { py: "python", js: "javascript", java: "text/x-java" };
 
 export function jaViu(trilha) {
   try {

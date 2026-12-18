@@ -23,12 +23,14 @@ import {
   escaparHtml,
 } from "./desafios.js";
 import { mostrarApresentacao, jaViu } from "./apresentacao.js";
-import { executarJS, executarWeb, executarPython, prepararPython, acompanharPython } from "./executores.js";
+import { executarJS, executarWeb, executarPython, prepararPython, acompanharPython, executarJava, prepararJava, acompanharJava } from "./executores.js";
 
 const FALHAS_PARA_PISCAR = 3;
 const NOMES_TIPO = { escrever: "Escrever", consertar: "Consertar", completar: "Completar" };
-const ARQUIVOS = { html: "index.html", css: "estilo.css", js: "script.js", py: "main.py" };
-const MODOS = { html: "htmlmixed", css: "css", js: "javascript", py: "python" };
+const ARQUIVOS = { html: "index.html", css: "estilo.css", js: "script.js", py: "main.py", java: "Main.java" };
+const MODOS = { html: "htmlmixed", css: "css", js: "javascript", py: "python", java: "text/x-java" };
+// Python e Java usam 4 espaços de recuo; o resto, 2
+const RECUO = { py: 4, java: 4 };
 const CHAVE_RASCUNHO = (id) => `tentativa-e-erro:rascunho:${id}`;
 
 const area = document.getElementById("conteudo");
@@ -133,8 +135,8 @@ if (!achado) {
       editor = window.CodeMirror.fromTextArea(textarea, {
         mode: MODOS[lang],
         lineNumbers: true,
-        tabSize: lang === "py" ? 4 : 2,
-        indentUnit: lang === "py" ? 4 : 2,
+        tabSize: RECUO[lang] || 2,
+        indentUnit: RECUO[lang] || 2,
         indentWithTabs: false,
         // Fecha sozinho aspas, parênteses, colchetes e chaves, com o cursor no meio (no JS, a crase também)
         autoCloseBrackets: lang === "js" ? "()[]{}''\"\"``" : true,
@@ -146,7 +148,7 @@ if (!achado) {
         extraKeys: {
           "Ctrl-Enter": () => executar(),
           "Cmd-Enter": () => executar(),
-          Tab: (cm) => cm.replaceSelection(lang === "py" ? "    " : "  "),
+          Tab: (cm) => cm.replaceSelection(" ".repeat(RECUO[lang] || 2)),
           // Esc libera o foco do editor para quem navega pelo teclado
           Esc: (cm) => cm.getInputField().blur(),
         },
@@ -264,16 +266,23 @@ if (!achado) {
 
     // ---------- Executar ----------
     let rodando = false;
-    // Python: começa a carregar assim que a tela abre, para o primeiro Executar ser rápido
+    // Python e Java: começam a carregar assim que a tela abre, para o primeiro Executar ser rápido
     let pythonPronto = false;
+    let javaPronto = false;
     if (lang === "py") {
-      mostrarDownloadPython();
+      mostrarDownload("Python", acompanharPython);
       prepararPython()
         .then(() => (pythonPronto = true))
         .catch(() => {});
     }
-    // Barra que mostra o download do Python (uns 12 MB na primeira vez; depois vem do cache)
-    function mostrarDownloadPython() {
+    if (lang === "java") {
+      mostrarDownload("Java", acompanharJava);
+      prepararJava()
+        .then(() => (javaPronto = true))
+        .catch(() => {});
+    }
+    // Barra que mostra o download do Python (uns 12 MB) ou do Java (uns 7,5 MB) na primeira vez; depois vem do cache
+    function mostrarDownload(nome, acompanhar) {
       const caixa = area.querySelector("[data-baixando]");
       const texto = area.querySelector("[data-baixando-texto]");
       const pct = area.querySelector("[data-baixando-pct]");
@@ -288,7 +297,8 @@ if (!achado) {
         pct.textContent = valor + "%";
         trilho.setAttribute("aria-valuenow", String(valor));
       };
-      acompanharPython((estado) => {
+      trilho.setAttribute("aria-label", `Download do ${nome}`);
+      acompanhar((estado) => {
         clearTimeout(sumir);
         if (estado === "pronto") {
           clearTimeout(espera);
@@ -296,7 +306,7 @@ if (!achado) {
           primeiraVez = false;
           if (caixa.hidden) return;
           pintar(1);
-          texto.textContent = "Python pronto!";
+          texto.textContent = `${nome} pronto!`;
           caixa.classList.add("pronto");
           sumir = setTimeout(() => (caixa.hidden = true), 900);
           return;
@@ -306,13 +316,13 @@ if (!achado) {
           espera = null;
           caixa.hidden = false;
           caixa.classList.add("falhou");
-          texto.textContent = "Não consegui baixar o Python. Confira a internet e recarregue a página.";
+          texto.textContent = `Não consegui baixar o ${nome}. Confira a internet e recarregue a página.`;
           return;
         }
         caixa.classList.remove("pronto", "falhou");
         pintar(estado);
         texto.textContent =
-          estado >= 1 ? "Ligando o Python…" : primeiraVez ? "Baixando o Python… (só na primeira vez)" : "Ligando o Python de novo…";
+          estado >= 1 ? `Ligando o ${nome}…` : primeiraVez ? `Baixando o ${nome}… (só na primeira vez)` : `Ligando o ${nome} de novo…`;
         // Só aparece se demorar: quando o Python já está no cache, a barra nem pisca
         if (caixa.hidden && !espera) espera = setTimeout(() => (caixa.hidden = false), 250);
       });
@@ -335,6 +345,10 @@ if (!achado) {
           if (!pythonPronto) botao.textContent = "Carregando o Python…";
           saida = await executarPython(codigo, desafio.casos_teste);
           pythonPronto = !saida.tempoEsgotado;
+        } else if (lang === "java") {
+          botao.textContent = javaPronto ? "Compilando…" : "Carregando o Java…";
+          saida = await executarJava(codigo, desafio.casos_teste);
+          javaPronto = !saida.tempoEsgotado;
         } else {
           saida = await executarJS(codigo, desafio.casos_teste);
         }
@@ -391,7 +405,7 @@ if (!achado) {
       }
 
       if (saida.logs && saida.logs.length) {
-        const rotulo = lang === "py" ? "print" : "console.log";
+        const rotulo = lang === "py" ? "print" : lang === "java" ? "System.out.println" : "console.log";
         linhas.push(`<pre class="logs">${rotulo}:\n${escaparHtml(saida.logs.join("\n"))}</pre>`);
       }
       resultado.innerHTML = linhas.join("");
@@ -403,16 +417,23 @@ if (!achado) {
 
       let detalhe = "";
       if (!caso.oculto) {
-        const entrada = typeof caso.entrada_ou_verificacao === "string" ? caso.entrada_ou_verificacao : descreverVerificacao(caso.entrada_ou_verificacao);
+        const entrada =
+          lang === "java"
+            ? descreverJava(caso)
+            : typeof caso.entrada_ou_verificacao === "string"
+              ? caso.entrada_ou_verificacao
+              : descreverVerificacao(caso.entrada_ou_verificacao);
         const esperado =
           r.esperadoLegivel ??
           (lang === "py"
             ? comoPython(caso.esperado)
-            : typeof caso.esperado === "string" && lang === "js"
-              ? JSON.stringify(caso.esperado)
-              : String(caso.esperado));
+            : lang === "java"
+              ? esperadoJava(caso)
+              : typeof caso.esperado === "string" && lang === "js"
+                ? JSON.stringify(caso.esperado)
+                : String(caso.esperado));
         detalhe = `<dl class="detalhe">
-            <dt>${lang === "js" || lang === "py" ? "entrada" : "conferi"}</dt><dd>${escaparHtml(entrada)}</dd>
+            <dt>${lang === "js" || lang === "py" || lang === "java" ? "entrada" : "conferi"}</dt><dd>${escaparHtml(entrada)}</dd>
             <dt>esperado</dt><dd>${escaparHtml(esperado)}</dd>
             <dt>obtido</dt><dd>${escaparHtml(r.obtido)}</dd>
           </dl>`;
@@ -493,6 +514,28 @@ function salvarRascunho(id, codigo) {
   } catch {
     // sem storage: o rascunho só não sobrevive ao recarregar
   }
+}
+
+/** O que um teste de Java confere, em palavras. */
+function descreverJava(caso) {
+  if (caso.entrada_ou_verificacao === "@saida") return "o que o programa mostra na tela (System.out)";
+  if (caso.entrada_ou_verificacao === "@fonte") return "o seu código";
+  return caso.entrada_ou_verificacao;
+}
+
+/** O valor esperado de um teste de Java, do jeito que o Java escreveria. */
+function esperadoJava(caso) {
+  if (caso.comparar === "preenchida") return "qualquer texto (só não pode ficar vazio)";
+  if (caso.entrada_ou_verificacao === "@fonte") return caso.descricao_fonte || "encontrado no código";
+  if (caso.comparar === "contem") return `um texto com “${caso.esperado}”`;
+  return comoJava(caso.esperado);
+}
+
+function comoJava(valor) {
+  if (valor === null) return "null";
+  if (typeof valor === "string") return `"${valor}"`;
+  if (Array.isArray(valor)) return `[${valor.map((v) => (typeof v === "string" ? v : comoJava(v))).join(", ")}]`;
+  return String(valor);
 }
 
 /** Mostra um valor do desafios.json do jeito que o Python escreveria. */

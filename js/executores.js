@@ -230,3 +230,83 @@ export async function executarPython(codigo, casos, limiteMs = LIMITE_PY_MS) {
     });
   });
 }
+
+/* ---------- Java (teavm-javac num Web Worker) ---------- */
+
+// O tempo limite só conta depois que o código compila (compilar leva 1 ou 2 segundos)
+export const LIMITE_JAVA_MS = 3000;
+const LIMITE_COMPILAR_MS = 60000;
+let workerJava = null;
+let carregandoJava = null;
+let avisarProgressoJava = null;
+
+/** Recebe o andamento do download do compilador de Java: um número de 0 a 1, e "pronto" quando liga. */
+export function acompanharJava(funcao) {
+  avisarProgressoJava = funcao;
+}
+
+/** Liga o compilador de Java em segundo plano. Na primeira vez o navegador baixa uns 7,5 MB; depois fica em cache. */
+export function prepararJava() {
+  if (carregandoJava) return carregandoJava;
+  workerJava = new Worker("js/worker-java.js", { type: "module" });
+  carregandoJava = new Promise((resolver, rejeitar) => {
+    workerJava.addEventListener("message", function aoCarregar(e) {
+      if (e.data.progresso !== undefined) {
+        avisarProgressoJava?.(e.data.progresso);
+      } else if (e.data.pronto) {
+        workerJava.removeEventListener("message", aoCarregar);
+        avisarProgressoJava?.("pronto");
+        resolver();
+      } else if (e.data.falhaAoCarregar) {
+        avisarProgressoJava?.("falhou");
+        rejeitar(new Error(e.data.falhaAoCarregar));
+      }
+    });
+    workerJava.addEventListener("error", (e) => {
+      avisarProgressoJava?.("falhou");
+      rejeitar(new Error(e.message || "falha ao carregar o Java"));
+    });
+  });
+  carregandoJava.catch(() => {
+    workerJava?.terminate();
+    workerJava = null;
+    carregandoJava = null;
+  });
+  return carregandoJava;
+}
+
+export async function executarJava(codigo, casos, limiteMs = LIMITE_JAVA_MS) {
+  try {
+    await prepararJava();
+  } catch {
+    return { erroGeral: "Não consegui carregar o Java. Confira sua internet e recarregue a página.", logs: [] };
+  }
+  const worker = workerJava;
+  return new Promise((resolver) => {
+    let relogio = null;
+    const encerrar = () => {
+      // Loop infinito: encerra o worker. O próximo Executar liga o compilador de novo (já em cache).
+      worker.removeEventListener("message", ouvir);
+      worker.terminate();
+      workerJava = null;
+      carregandoJava = null;
+      resolver({ tempoEsgotado: true, erroGeral: MENSAGEM_TEMPO, logs: [] });
+    };
+    const ouvir = (e) => {
+      if (e.data.rodando) {
+        clearTimeout(relogio);
+        relogio = setTimeout(encerrar, limiteMs);
+        return;
+      }
+      clearTimeout(relogio);
+      worker.removeEventListener("message", ouvir);
+      resolver(e.data);
+    };
+    relogio = setTimeout(encerrar, LIMITE_COMPILAR_MS);
+    worker.addEventListener("message", ouvir);
+    worker.postMessage({
+      codigo,
+      casos: casos.map((c) => ({ entrada_ou_verificacao: c.entrada_ou_verificacao, esperado: c.esperado, comparar: c.comparar })),
+    });
+  });
+}

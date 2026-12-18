@@ -19,7 +19,7 @@ if (!trilha) {
   escolherLinguagemZero(trilha.linguagem);
   const posicao = trilhas.filter((t) => t.area === trilha.area && t.linguagem === trilha.linguagem).indexOf(trilha) + 1;
   const versoes = trilhas.filter((t) => t.aula && t.modulo && t.modulo === trilha.modulo);
-  const NOMES = { js: "JavaScript", py: "Python" };
+  const NOMES = { js: "JavaScript", py: "Python", java: "Java" };
   const troca =
     versoes.length > 1
       ? `<p class="aula-troca">Ver em: ${versoes
