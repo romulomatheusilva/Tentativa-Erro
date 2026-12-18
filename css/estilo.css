@@ -836,6 +836,8 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   padding-right: 36px;
   font-size: 14px;
 }
+.dica-fantasma { user-select: none; -webkit-user-select: none; }
+.dica-fantasma pre.sem-copiar::before { content: attr(data-codigo); }
 .dica-fantasma pre {
   margin: 6px 0 0;
   font: italic 500 15px/1.6 var(--fonte-codigo);
@@ -921,3 +923,38 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   border-radius: 14px;
   font-weight: 600;
 }
+
+/* Aula dos módulos do zero */
+.aula-parte h2 { font-family: var(--fonte-titulo); font-weight: 800; font-size: 22px; margin: 28px 0 8px; }
+.aula-parte p { margin: 0 0 12px; font-size: 17px; }
+.aula-codigo, .aula-saida {
+  margin: 0 0 8px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--ameixa);
+  font: 500 15px/1.6 var(--fonte-codigo);
+  font-variant-ligatures: none;
+  white-space: pre-wrap;
+  overflow-x: auto;
+}
+.aula-codigo { background: var(--branco); }
+.aula-saida { background: var(--ameixa); color: var(--rosa-claro); }
+.aula-saida::before { content: "na tela: "; color: var(--rosa); }
+.link-aula { font-weight: 600; font-size: 14px; }
+
+/* Escolha da linguagem em "Comece do zero" */
+.seletor-lingua { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.lingua {
+  font: 600 15px var(--fonte-texto);
+  min-height: 40px;
+  padding: 0 16px;
+  border: 2px solid var(--ameixa);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--ameixa);
+  cursor: pointer;
+}
+.lingua[aria-pressed="true"] { background: var(--ameixa); color: var(--branco); box-shadow: 0 3px 0 var(--vermelho); }
+.lingua.trancada { background: transparent; border-style: dashed; opacity: 0.75; cursor: not-allowed; }
+.aviso-lingua { margin: 8px 0 0; font-size: 14px; font-weight: 600; min-height: 1em; }
+.aula-troca { margin: -4px 0 16px; font-size: 14px; }

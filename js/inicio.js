@@ -9,6 +9,8 @@ import {
   trilhaCompleta,
   trilhaAberta,
   trilhaRequerida,
+  linguagemZero,
+  escolherLinguagemZero,
 } from "./desafios.js";
 
 const progresso = carregar();
@@ -51,32 +53,73 @@ try {
             <div class="barra" role="progressbar" aria-label="Progresso em ${escaparHtml(trilha.nome)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${feitos}"><span style="width:${pct}%"></span></div>
             <span class="barra-legenda">${legenda}</span>
           </div>
+          ${trilha.aula ? `<a class="link-aula" href="aula.html?trilha=${encodeURIComponent(trilha.id)}">Ler a aula antes →</a>` : ""}
           <ul class="lista-desafios">${listaDaTrilha(progresso, trilha)}</ul>
         </article>`;
   };
-
-  const blocos = areas().map((area) => {
-    const daArea = trilhas.filter((t) => t.area === area.id);
-    const cartoes = area.em_breve
-      ? `<article class="adesivo trilha em-breve" aria-labelledby="trilha-${area.id}">
+  const emBreve = (titulo, descricao, chave) => `
+        <article class="adesivo trilha em-breve" aria-labelledby="trilha-${chave}">
           <span class="selo-em-breve" aria-hidden="true">Em breve</span>
-          <h4 id="trilha-${area.id}">Primeiros passos em ${escaparHtml(area.nome)}<span class="sr-only"> (em breve)</span></h4>
-          <p>${escaparHtml(area.descricao)}</p>
+          <h4 id="trilha-${chave}">${escaparHtml(titulo)}<span class="sr-only"> (em breve)</span></h4>
+          <p>${escaparHtml(descricao)}</p>
           <p class="barra-legenda">Estamos preparando os desafios.</p>
-        </article>`
-      : daArea.map(cartao).join("");
+        </article>`;
+
+  const NOMES_LINGUA = { js: "JavaScript", py: "Python", java: "Java" };
+  const desenharArea = (area) => {
+    // "Comece do zero" deixa escolher a linguagem; as outras áreas mostram tudo
+    const lingua = area.linguagens ? linguagemZero() : null;
+    const daArea = trilhas.filter((t) => t.area === area.id && (!lingua || t.linguagem === lingua));
+    const cartoes = area.em_breve
+      ? emBreve(`Primeiros passos em ${area.nome}`, area.descricao, area.id)
+      : daArea.map(cartao).join("") +
+        (area.modulos_em_breve || []).map((m, i) => emBreve(m.nome, m.descricao, `${area.id}-breve-${i}`)).join("");
     const completa = daArea.length > 0 && daArea.every((t) => trilhaCompleta(progresso, t));
+    const seletor = area.linguagens
+      ? `<div class="seletor-lingua" role="group" aria-label="Linguagem dos módulos">
+          ${area.linguagens
+            .map((l) =>
+              l.em_breve
+                ? `<button type="button" class="lingua trancada" data-lingua="${l.id}" aria-disabled="true"><span aria-hidden="true">🔒</span> ${escaparHtml(l.nome)}<span class="sr-only"> (em breve)</span></button>`
+                : `<button type="button" class="lingua" data-lingua="${l.id}" aria-pressed="${l.id === lingua}">${escaparHtml(l.nome)}</button>`
+            )
+            .join("")}
+        </div>
+        <p class="aviso-lingua" data-aviso-lingua aria-live="polite"></p>`
+      : "";
     return `
-      <div class="area-bloco${area.em_breve ? " area-em-breve" : ""}">
+      <div class="area-bloco${area.em_breve ? " area-em-breve" : ""}" data-area="${area.id}">
         <div class="area-cabeca">
           <h3 class="area-titulo">${escaparHtml(area.nome)}${completa ? ' <span class="selo-concluida">✓ Área concluída</span>' : ""}</h3>
           ${area.em_breve ? "" : `<p>${escaparHtml(area.descricao)}</p>`}
+          ${seletor}
         </div>
-        <div class="trilhas" data-carrossel="${escaparHtml(area.nome)}">${cartoes}</div>
+        <div class="trilhas" data-carrossel="${escaparHtml(lingua ? NOMES_LINGUA[lingua] : area.nome)}">${cartoes}</div>
       </div>`;
-  });
-  document.getElementById("lista-trilhas").innerHTML = blocos.join("");
+  };
+  document.getElementById("lista-trilhas").innerHTML = areas().map(desenharArea).join("");
   document.querySelectorAll("[data-carrossel]").forEach((lista) => marcarCarrossel(lista, `as trilhas de ${lista.dataset.carrossel}`));
+
+  // Troca de linguagem em "Comece do zero"
+  document.getElementById("lista-trilhas").addEventListener("click", (e) => {
+    const botao = e.target.closest("[data-lingua]");
+    if (!botao) return;
+    const bloco = botao.closest("[data-area]");
+    const area = areas().find((a) => a.id === bloco.dataset.area);
+    const escolhida = area.linguagens.find((l) => l.id === botao.dataset.lingua);
+    if (escolhida.em_breve) {
+      bloco.querySelector("[data-aviso-lingua]").textContent = `${escolhida.nome} ainda está trancado. Os módulos chegam em breve.`;
+      return;
+    }
+    escolherLinguagemZero(escolhida.id);
+    const novo = document.createElement("div");
+    novo.innerHTML = desenharArea(area);
+    const blocoNovo = novo.firstElementChild;
+    bloco.replaceWith(blocoNovo);
+    blocoNovo.classList.add("aparece");
+    marcarCarrossel(blocoNovo.querySelector("[data-carrossel]"), `as trilhas de ${escolhida.nome}`);
+    blocoNovo.querySelector(`[data-lingua="${escolhida.id}"]`).focus();
+  });
 } catch (erro) {
   document.getElementById("lista-trilhas").innerHTML = `<p>${escaparHtml(erro.message)}</p>`;
 }

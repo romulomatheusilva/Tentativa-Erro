@@ -22,7 +22,7 @@ Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe 
 ## Como funciona
 
 1. Na primeira visita, um teste de nível rápido (que dá pra pular) pergunta o nível do aluno e faz 12 perguntas, 2 por trilha (os três níveis de Python contam como trilhas). Cada acerto libera desafios daquela trilha, sem dar XP, para quem já sabe não começar do zero. Quem acerta tudo de um nível de Python já tem os níveis de baixo liberados, e o resultado diz por qual nível começar.
-2. O aluno escolhe uma área e uma trilha: **Web** (HTML, CSS e JavaScript) ou **Python** (iniciante, intermediário e avançado; cada nível abre quando o anterior termina). Java aparece como "em breve". Trilha concluída fica verde, com o selo "Concluída".
+2. O aluno escolhe uma área e uma trilha: **Comece do zero** (módulos com aula curta antes dos desafios, em JavaScript ou Python; Java com cadeado, em breve), **Web** (HTML, CSS e JavaScript) ou **Python** (iniciante, intermediário e avançado; cada nível abre quando o anterior termina). Java aparece como "em breve". Trilha concluída fica verde, com o selo "Concluída".
 3. Escreve, completa ou conserta o código no editor e clica em **Executar** (ou `Ctrl + Enter`).
 4. Se travar, a **lâmpada** abre até 3 dicas dentro do próprio editor. As duas primeiras aparecem num balão colado na linha do problema. A última mostra o código certo em cinza (código fantasma), para o aluno digitar ele mesmo. As dicas são de graça; o progresso só registra que o aluno usou dica (o custo fica em `CUSTO_DICA`, em `js/progresso.js`). Depois de 3 falhas, a lâmpada pisca.
 5. Cada caso de teste mostra ✓ ou ✗. Nos que falham aparecem o esperado, o obtido e a `explicacao_erro` daquele teste.
@@ -56,7 +56,8 @@ js/worker-py.js       Web Worker que carrega o Pyodide e roda o Python
 js/desafio.js         tela de desafio: editor, execução e resultado
 js/inicio.js          página inicial
 js/nivelamento.js     perguntas do teste de nível e o que cada acerto libera
-data/desafios.json    áreas, trilhas → desafios → casos de teste
+data/desafios.json    áreas, trilhas (com aula, nos módulos do zero) → desafios → casos de teste
+aula.html, js/aula.js aula curta de cada módulo do zero
 vendor/codemirror/    editor de código
 vendor/pyodide/       Python para o navegador (licença MPL-2.0)
 ```

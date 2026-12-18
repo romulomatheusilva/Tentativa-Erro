@@ -90,7 +90,7 @@ function explicarErro({ tipo, msg, linha }) {
     return `"${m[1]}" não existe${onde}. Confira se o nome está escrito igual (maiúsculas contam) e se a função foi criada com def.`;
   }
   if (tipo === "TypeError" && /can only concatenate str/.test(msg)) {
-    return `Tentou juntar texto com número usando +${onde}. Transforme o número em texto com str(numero).`;
+    return `Tentou juntar texto com número usando +${onde}. Para fazer conta, transforme o texto em número com int(texto). Para juntar textos, use str(numero).`;
   }
   if (tipo === "TypeError" && (m = msg.match(/missing (\d+) required positional argument/))) {
     return `A função foi chamada com argumentos a menos${onde}. Confira quantos ela recebe no def.`;

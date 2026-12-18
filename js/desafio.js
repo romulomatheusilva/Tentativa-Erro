@@ -15,6 +15,7 @@ import {
   estaLiberado,
   estaDominado,
   trilhaRequerida,
+  escolherLinguagemZero,
   proximoDesafio,
   linkDesafio,
   listaDaTrilha,
@@ -53,7 +54,16 @@ if (!achado) {
   avisar("Desafio não encontrado", `<p>Não existe um desafio com esse endereço.</p><p><a class="botao botao-principal" href="./#trilhas">Ver as trilhas</a></p>`);
 } else {
   const { trilha, desafio, indice } = achado;
-  document.getElementById("nome-trilha").textContent = `Trilha ${trilha.nome}`;
+  document.getElementById("nome-trilha").textContent = trilha.aula ? `Módulo ${trilha.nome}` : `Trilha ${trilha.nome}`;
+  if (trilha.area === "zero") escolherLinguagemZero(trilha.linguagem);
+  if (trilha.aula) {
+    // Módulos do zero: link para rever a aula
+    const link = document.createElement("a");
+    link.className = "link-aula";
+    link.href = `aula.html?trilha=${encodeURIComponent(trilha.id)}`;
+    link.textContent = "Rever a aula";
+    document.getElementById("nome-trilha").after(link);
+  }
   atualizarLista();
 
   if (!estaLiberado(progresso, trilha, indice) && indice === 0) {
@@ -183,7 +193,13 @@ if (!achado) {
           <div class="dica-topo"><strong>Dica ${abertas} de ${dicas.length}</strong>
             <span>${vazia ? `Digite isto na linha ${linha + 1}` : `Troque a linha ${linha + 1} por isto`}, letra por letra:</span>
             <button type="button" class="dica-fechar" aria-label="Esconder dica">×</button></div>
-          <pre>${escaparHtml(desafio.codigo_fantasma)}</pre>`;
+          <pre class="sem-copiar" aria-label="${escaparHtml(desafio.codigo_fantasma)}"></pre>`;
+        // O código é desenhado pelo CSS (::before), então não dá pra selecionar, copiar nem arrastar:
+        // a ideia da dica é o aluno digitar
+        el.querySelector("pre").dataset.codigo = desafio.codigo_fantasma;
+        for (const evento of ["copy", "cut", "dragstart", "selectstart", "contextmenu"]) {
+          el.addEventListener(evento, (e) => e.preventDefault());
+        }
       } else {
         el.className = "dica-balao";
         el.innerHTML = `

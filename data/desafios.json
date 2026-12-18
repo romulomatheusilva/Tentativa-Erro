@@ -1,6 +1,41 @@
 {
   "areas": [
     {
+      "id": "zero",
+      "nome": "Comece do zero",
+      "descricao": "Nunca programou? Comece aqui. Escolha a linguagem; cada módulo tem uma aula curta e desafios pequenos.",
+      "ordem": 0,
+      "modulos_em_breve": [
+        {
+          "nome": "Laços de repetição",
+          "descricao": "Repetir uma tarefa sem copiar o código: for e while."
+        },
+        {
+          "nome": "Funções",
+          "descricao": "Dar nome a um pedaço de código e usar de novo: def e return."
+        },
+        {
+          "nome": "Desafios estilo hackathon",
+          "descricao": "Problemas maiores, com várias partes, juntando tudo o que você aprendeu."
+        }
+      ],
+      "linguagens": [
+        {
+          "id": "js",
+          "nome": "JavaScript"
+        },
+        {
+          "id": "py",
+          "nome": "Python"
+        },
+        {
+          "id": "java",
+          "nome": "Java",
+          "em_breve": true
+        }
+      ]
+    },
+    {
       "id": "web",
       "nome": "Web",
       "descricao": "Monte páginas de verdade: a estrutura com HTML, a aparência com CSS e a lógica com JavaScript.",
@@ -21,6 +56,356 @@
     }
   ],
   "trilhas": [
+    {
+      "id": "zero-variaveis-js",
+      "nome": "Variáveis",
+      "descricao": "Guardar textos e números com um nome e fazer contas com eles.",
+      "ordem": 0,
+      "area": "zero",
+      "linguagem": "js",
+      "modulo": "variaveis",
+      "aula": {
+        "titulo": "Variáveis: caixinhas com nome",
+        "partes": [
+          {
+            "texto": "Uma variável é uma caixinha com nome onde o programa guarda um valor para usar depois. No JavaScript você cria com `let` (quando o valor pode mudar) ou `const` (quando não muda). O nome fica à esquerda do `=` e o valor à direita.",
+            "codigo": "let nome = \"Ana\";\nconst idade = 15;\nconsole.log(nome);\nconsole.log(idade);",
+            "saida": "Ana\n15"
+          },
+          {
+            "titulo": "Texto e número são coisas diferentes",
+            "texto": "Texto vai entre aspas (\"Ana\"). Número vai sem aspas (15). Com números dá pra fazer contas: `+` soma, `-` subtrai, `*` multiplica e `/` divide.",
+            "codigo": "const preco = 10;\nconst quantidade = 3;\nconst total = preco * quantidade;\nconsole.log(total);",
+            "saida": "30"
+          },
+          {
+            "titulo": "Mudando o valor",
+            "texto": "Para mudar o que está na caixinha, use o `=` de novo (só funciona com `let`). O lado direito é calculado primeiro, e o resultado vai para a variável da esquerda.",
+            "codigo": "let pontos = 10;\npontos = pontos + 5;\nconsole.log(pontos);",
+            "saida": "15"
+          },
+          {
+            "titulo": "Juntando textos",
+            "texto": "O `+` também junta textos. Outro jeito é a template string: use crases em vez de aspas e coloque a variável dentro de `${ }`.",
+            "codigo": "const nome = \"Bia\";\nconsole.log(\"Oi, \" + nome);\nconsole.log(`Oi, ${nome}!`);",
+            "saida": "Oi, Bia\nOi, Bia!"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios curtos. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "desafios": [
+        {
+          "id": "zvj-1",
+          "titulo": "Sua primeira variável",
+          "enunciado": "Crie uma variável chamada `nome` guardando o texto \"Ana\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a variável nome aqui\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Uma variável se cria com let nome = valor;",
+            "Texto vai entre aspas: \"Ana\".",
+            "Troque o comentário por: let nome = \"Ana\";"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "let nome = \"Ana\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "nome",
+              "esperado": "Ana",
+              "explicacao_erro": "A variável nome precisa guardar exatamente \"Ana\", com A maiúsculo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "typeof nome",
+              "esperado": "string",
+              "explicacao_erro": "O valor precisa ser um texto, entre aspas.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zvj-2",
+          "titulo": "Conta de padaria",
+          "enunciado": "Complete a última linha para que `total` guarde o preço de 3 pães: o `preco` vezes a `quantidade`.",
+          "tipo": "completar",
+          "codigo_inicial": "const preco = 2;\nconst quantidade = 3;\nconst total = ___;\n",
+          "xp": 10,
+          "ordem": 2,
+          "dicas": [
+            "Você já tem duas variáveis prontas. Dá pra fazer conta com elas.",
+            "Multiplicação no JavaScript é o asterisco *.",
+            "Fica assim: const total = preco * quantidade;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "const total = preco * quantidade;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 6,
+              "explicacao_erro": "3 pães de 2 reais dão 6. Multiplique preco por quantidade com *.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zvj-3",
+          "titulo": "Os pontos que não somaram",
+          "enunciado": "O jogador tinha 10 pontos e ganhou mais 5, mas `pontos` continua 10. Conserte para que `pontos` termine valendo 15.",
+          "tipo": "consertar",
+          "codigo_inicial": "let pontos = 10;\npontos + 5;\nconsole.log(pontos);\n",
+          "xp": 15,
+          "ordem": 3,
+          "dicas": [
+            "A linha 2 faz a conta, mas o resultado não é guardado em lugar nenhum.",
+            "Para guardar o resultado, use o = e diga em qual variável ele vai.",
+            "Troque a linha 2 por: pontos = pontos + 5;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "pontos = pontos + 5;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "pontos",
+              "esperado": 15,
+              "explicacao_erro": "A conta pontos + 5 precisa ser guardada de volta em pontos: pontos = pontos + 5;",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zvj-4",
+          "titulo": "Bom dia personalizado",
+          "enunciado": "Complete `saudacao` para que ela guarde \"Olá, Bia!\" usando a variável `nome` (não escreva Bia de novo).",
+          "tipo": "completar",
+          "codigo_inicial": "const nome = \"Bia\";\nconst saudacao = ___;\nconsole.log(saudacao);\n",
+          "xp": 15,
+          "ordem": 4,
+          "dicas": [
+            "Dá pra juntar textos com + ou usar uma template string, com crases.",
+            "Na template string, a variável vai dentro de ${ }.",
+            "Fica assim: const saudacao = `Olá, ${nome}!`;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const saudacao = `Olá, ${nome}!`;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "saudacao",
+              "esperado": "Olá, Bia!",
+              "explicacao_erro": "saudacao precisa ser \"Olá, Bia!\", com vírgula, espaço e exclamação.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zvj-5",
+          "titulo": "Texto que vira número",
+          "enunciado": "A idade veio de um formulário como texto (\"15\"). A conta deu \"151\" em vez de 16! Conserte para que `idade` valha 16.",
+          "tipo": "consertar",
+          "codigo_inicial": "const idadeTexto = \"15\";\nconst idade = idadeTexto + 1;\n",
+          "xp": 20,
+          "ordem": 5,
+          "dicas": [
+            "\"15\" entre aspas é texto. Texto + número junta os dois: \"15\" + 1 vira \"151\".",
+            "A função Number() transforma um texto com número em número de verdade.",
+            "Troque a linha 2 por: const idade = Number(idadeTexto) + 1;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const idade = Number(idadeTexto) + 1;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "idade",
+              "esperado": 16,
+              "explicacao_erro": "Deu \"151\" porque o + juntou textos. Transforme em número com Number(idadeTexto) antes de somar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "typeof idade",
+              "esperado": "number",
+              "explicacao_erro": "idade precisa ser um número, não texto.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-variaveis",
+      "nome": "Variáveis",
+      "descricao": "Guardar textos e números com um nome e fazer contas com eles.",
+      "ordem": 0,
+      "area": "zero",
+      "linguagem": "py",
+      "aula": {
+        "titulo": "Variáveis: caixinhas com nome",
+        "partes": [
+          {
+            "texto": "Uma variável é uma caixinha com nome onde o programa guarda um valor para usar depois. Você cria com o sinal `=`: o nome fica à esquerda e o valor à direita.",
+            "codigo": "nome = \"Ana\"\nidade = 15\nprint(nome)\nprint(idade)",
+            "saida": "Ana\n15"
+          },
+          {
+            "titulo": "Texto e número são coisas diferentes",
+            "texto": "Texto vai entre aspas (\"Ana\"). Número vai sem aspas (15). Com números dá pra fazer contas: `+` soma, `-` subtrai, `*` multiplica e `/` divide.",
+            "codigo": "preco = 10\nquantidade = 3\ntotal = preco * quantidade\nprint(total)",
+            "saida": "30"
+          },
+          {
+            "titulo": "Mudando o valor",
+            "texto": "Para mudar o que está na caixinha, use o `=` de novo. O lado direito é calculado primeiro, e o resultado vai para a variável da esquerda.",
+            "codigo": "pontos = 10\npontos = pontos + 5\nprint(pontos)",
+            "saida": "15"
+          },
+          {
+            "titulo": "Juntando textos",
+            "texto": "O `+` também junta textos. Outro jeito é a f-string: coloque um `f` antes das aspas e o nome da variável entre chaves.",
+            "codigo": "nome = \"Bia\"\nprint(\"Oi, \" + nome)\nprint(f\"Oi, {nome}!\")",
+            "saida": "Oi, Bia\nOi, Bia!"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios curtos. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "desafios": [
+        {
+          "id": "zv-1",
+          "titulo": "Sua primeira variável",
+          "enunciado": "Crie uma variável chamada `nome` guardando o texto \"Ana\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a variável nome aqui\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Uma variável se cria com nome = valor.",
+            "Texto vai entre aspas: \"Ana\".",
+            "Troque o comentário por: nome = \"Ana\""
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "nome = \"Ana\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "nome",
+              "esperado": "Ana",
+              "explicacao_erro": "A variável nome precisa guardar exatamente \"Ana\", com A maiúsculo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "type(nome).__name__",
+              "esperado": "str",
+              "explicacao_erro": "O valor precisa ser um texto, entre aspas.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zv-2",
+          "titulo": "Conta de padaria",
+          "enunciado": "Complete a última linha para que `total` guarde o preço de 3 pães: o `preco` vezes a `quantidade`.",
+          "tipo": "completar",
+          "codigo_inicial": "preco = 2\nquantidade = 3\ntotal = ___\n",
+          "xp": 10,
+          "ordem": 2,
+          "dicas": [
+            "Você já tem duas variáveis prontas. Dá pra fazer conta com elas.",
+            "Multiplicação no Python é o asterisco *.",
+            "Fica assim: total = preco * quantidade"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "total = preco * quantidade",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 6,
+              "explicacao_erro": "3 pães de 2 reais dão 6. Multiplique preco por quantidade com *.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zv-3",
+          "titulo": "Os pontos que não somaram",
+          "enunciado": "O jogador tinha 10 pontos e ganhou mais 5, mas `pontos` continua 10. Conserte para que `pontos` termine valendo 15.",
+          "tipo": "consertar",
+          "codigo_inicial": "pontos = 10\npontos + 5\nprint(pontos)\n",
+          "xp": 15,
+          "ordem": 3,
+          "dicas": [
+            "A linha 2 faz a conta, mas o resultado não é guardado em lugar nenhum.",
+            "Para guardar o resultado, use o = e diga em qual variável ele vai.",
+            "Troque a linha 2 por: pontos = pontos + 5"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "pontos = pontos + 5",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "pontos",
+              "esperado": 15,
+              "explicacao_erro": "A conta pontos + 5 precisa ser guardada de volta em pontos: pontos = pontos + 5.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zv-4",
+          "titulo": "Bom dia personalizado",
+          "enunciado": "Complete `saudacao` para que ela guarde \"Olá, Bia!\" usando a variável `nome` (não escreva Bia de novo).",
+          "tipo": "completar",
+          "codigo_inicial": "nome = \"Bia\"\nsaudacao = ___\nprint(saudacao)\n",
+          "xp": 15,
+          "ordem": 4,
+          "dicas": [
+            "Dá pra juntar textos com + ou usar uma f-string.",
+            "Com f-string: coloque f antes das aspas e a variável entre chaves.",
+            "Fica assim: saudacao = f\"Olá, {nome}!\""
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "saudacao = f\"Olá, {nome}!\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "saudacao",
+              "esperado": "Olá, Bia!",
+              "explicacao_erro": "saudacao precisa ser \"Olá, Bia!\", com vírgula, espaço e exclamação.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zv-5",
+          "titulo": "Texto que vira número",
+          "enunciado": "A idade veio de um formulário como texto (\"15\"). Conserte a conta para que `idade` valha 16.",
+          "tipo": "consertar",
+          "codigo_inicial": "idade_texto = \"15\"\nidade = idade_texto + 1\n",
+          "xp": 20,
+          "ordem": 5,
+          "dicas": [
+            "\"15\" entre aspas é texto, não número. Texto + número dá erro.",
+            "A função int() transforma um texto com número em número de verdade.",
+            "Troque a linha 2 por: idade = int(idade_texto) + 1"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "idade = int(idade_texto) + 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "idade",
+              "esperado": 16,
+              "explicacao_erro": "Transforme o texto em número com int(idade_texto) antes de somar 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "type(idade).__name__",
+              "esperado": "int",
+              "explicacao_erro": "idade precisa ser um número, não texto.",
+              "oculto": true
+            }
+          ]
+        }
+      ],
+      "modulo": "variaveis"
+    },
     {
       "id": "html",
       "nome": "HTML",

@@ -34,6 +34,9 @@ function explicarErro(erro) {
   if (erro instanceof SyntaxError) {
     return `Erro de sintaxe: o JavaScript não entendeu o código (${msg}). Confira parênteses, chaves, aspas e vírgulas.`;
   }
+  if (/^_+ is not defined$/.test(msg)) {
+    return "Ainda tem uma lacuna ___ no código. Troque ela pelo trecho que falta.";
+  }
   if ((m = msg.match(/^(\S+) is not defined$/))) {
     return `"${m[1]}" não existe. Confira se o nome está escrito igual (maiúsculas contam) e se foi declarado.`;
   }

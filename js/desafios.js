@@ -64,8 +64,28 @@ export function trilhaAberta(progresso, trilha) {
   return trilhaCompleta(progresso, anterior) || trilha.desafios.some((d) => estaDominado(progresso, d.id));
 }
 
+// Linguagem escolhida em "Comece do zero" (JavaScript ou Python). Fica salva neste navegador.
+const CHAVE_LINGUAGEM = "tentativa-e-erro:linguagem-zero";
+export function linguagemZero() {
+  try {
+    return localStorage.getItem(CHAVE_LINGUAGEM) || "py";
+  } catch {
+    return "py";
+  }
+}
+export function escolherLinguagemZero(linguagem) {
+  try {
+    localStorage.setItem(CHAVE_LINGUAGEM, linguagem);
+  } catch {
+    /* sem localStorage: só não lembra a escolha */
+  }
+}
+
 /** Próximo desafio ainda não concluído: primeiro na mesma trilha, depois nas seguintes. */
-export function proximoDesafio(progresso, trilhas, trilhaAtualId = null) {
+export function proximoDesafio(progresso, todas, trilhaAtualId = null) {
+  // Dos módulos do zero, só entram os da linguagem escolhida
+  const lingua = linguagemZero();
+  const trilhas = todas.filter((t) => t.area !== "zero" || t.linguagem === lingua);
   const ordem = trilhaAtualId
     ? [
         ...trilhas.filter((t) => t.id === trilhaAtualId),

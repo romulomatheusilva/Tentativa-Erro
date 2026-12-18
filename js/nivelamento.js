@@ -244,6 +244,8 @@ function concluir() {
     if (acertos[t.id] !== 2) continue;
     for (let antes = trilhaRequerida(t); antes; antes = trilhaRequerida(antes)) liberados[antes.id] = antes.desafios.length;
   }
+  // Módulos do zero: quem acertou alguma pergunta da linguagem já passa direto por eles
+  for (const t of trilhas) if (t.area === "zero" && acertos[t.linguagem] >= 1) liberados[t.id] = t.desafios.length;
   for (const t of trilhas) t.desafios.slice(0, liberados[t.id]).forEach((d) => dominados.push(d.id));
 
   registrarNivelamento(progresso, { nivelDeclarado: estado.nivel, acertos, dominados });
@@ -253,6 +255,7 @@ function concluir() {
   const fezTeste = estado.nivel !== "nunca" && estado.nivel !== "pulou";
 
   const linhas = trilhas
+    .filter((t) => PERGUNTAS.some((p) => p.trilha === t.id))
     .map((t) => {
       const n = liberados[t.id];
       const total = PERGUNTAS.filter((p) => p.trilha === t.id).length;
@@ -286,10 +289,16 @@ function concluir() {
     <h1>${fezTeste ? "Pronto, já sabemos por onde começar" : "Vamos do começo, um passo de cada vez"}</h1>
     ${fezTeste ? `<p>Os desafios liberados não dão XP, mas ficam abertos pra você treinar.</p><div class="resultado-nivel">${linhas}</div>${dicaPython}` : "<p>Cada desafio é curto e, se errar, você vê o porquê explicado em português.</p>"}
     <div class="acoes">
-      ${proximo ? `<a class="botao botao-principal" href="${linkDesafio(proximo.id)}">Começar por “${escaparHtml(proximo.titulo)}”</a>` : ""}
+      ${proximo ? `<a class="botao botao-principal" href="${linkComeco(proximo)}">Começar por “${escaparHtml(proximo.titulo)}”</a>` : ""}
       <a class="botao botao-secundario" href="./#trilhas">Ver as trilhas</a>
     </div>`;
   focar();
+}
+
+/** O primeiro desafio de um módulo com aula começa pela aula. */
+function linkComeco(desafio) {
+  const trilha = trilhas.find((t) => t.desafios.includes(desafio));
+  return trilha?.aula && trilha.desafios[0] === desafio ? `aula.html?trilha=${encodeURIComponent(trilha.id)}` : linkDesafio(desafio.id);
 }
 
 /** Mostra trechos com < > como código. */
