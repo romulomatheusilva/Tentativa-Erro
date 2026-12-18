@@ -1,0 +1,13 @@
+{
+  "name": "tentativa-erro",
+  "private": true,
+  "description": "Plataforma que gamifica lógica de programação. Site estático, sem etapa de build.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes http-server -p 8080 -c-1 .",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
