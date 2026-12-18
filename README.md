@@ -4,6 +4,18 @@ Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe 
 
 **Acesse:** https://tentativa-erro.vercel.app
 
+[![Testes](https://github.com/romulomatheusilva/Tentativa-Erro/actions/workflows/testes.yml/badge.svg)](https://github.com/romulomatheusilva/Tentativa-Erro/actions/workflows/testes.yml)
+
+![Resolvendo um desafio: o código falha, a dica aparece na linha do erro, o aluno corrige e ganha XP](docs/img/desafio.gif)
+
+| Página inicial | Trilhas com progresso |
+|---|---|
+| ![Página inicial](docs/img/inicio.png) | ![Módulos do Comece do zero: um concluído, um em andamento e um trancado](docs/img/trilhas.png) |
+
+| Erro explicado em português | Dica com código fantasma, no celular |
+|---|---|
+| ![Resultado dos testes com esperado, obtido e explicação](docs/img/erro-explicado.png) | <img src="docs/img/celular-dica.png" alt="Terceira dica mostrando o código certo em cinza, sem poder copiar" width="300"> |
+
 > **Fase 1:** o jogo inteiro roda no navegador, sem cadastro e sem servidor.
 
 ## Tecnologias desta fase
@@ -32,10 +44,22 @@ Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe 
 
 - **JavaScript:** o código vai para um Web Worker. Cada teste roda num escopo novo. Se o código não terminar em 2 s, o worker é encerrado e o aluno vê *"Seu código demorou demais. Tem um loop que nunca termina?"*. A aba nunca trava.
 - **Python:** roda no navegador com o Pyodide, sem servidor. Na primeira vez o navegador baixa uns 10 MB (o Python inteiro) e depois guarda em cache; a tela de desafio já começa a carregar assim que abre. Cada teste roda num espaço novo, e erros como `IndentationError` e `NameError` são explicados em português. Se o código passar de 3 s, o worker é encerrado.
-- **HTML/CSS:** o código é renderizado num iframe com `sandbox="allow-same-origin"` (sem scripts). Os testes conferem se o elemento existe, o texto, atributos, quantidade e estilos computados.
+- **HTML/CSS:** o código é renderizado num iframe com `sandbox="allow-same-origin"` (sem scripts). O documento do iframe também leva uma Content-Security-Policy `default-src 'none'`, então o HTML e o CSS do aluno não conseguem buscar nada na internet (imagens, fontes ou folhas de estilo externas). Os testes conferem se o elemento existe, o texto, atributos, quantidade e estilos computados.
 - Os erros mais comuns do JavaScript (sintaxe, variável inexistente, falta de `return`) são traduzidos para português.
 
-Os testes rodam no navegador, então dá para burlar. Para um projeto de estudo isso é aceitável, e a validação no servidor fica para depois.
+#### Segurança
+
+O código do aluno roda só no navegador dele, nunca num servidor, e não há login nem dados de outras pessoas no site. Por isso o risco principal é o código do aluno travar a página ou fazer requisições para fora. O que protege contra isso:
+
+| Risco | Proteção |
+|---|---|
+| Loop infinito travando a aba | Web Workers com tempo limite (2 s no JavaScript, 3 s no Python); o worker é encerrado |
+| HTML do aluno rodando scripts | iframe com `sandbox` sem `allow-scripts` |
+| HTML/CSS do aluno chamando outros sites | CSP `default-src 'none'` dentro do iframe |
+| Texto dos desafios ou saída do aluno virando HTML | tudo passa por `escaparHtml` antes de entrar na página |
+| Site embutido em outro, scripts de terceiros, conexões para fora | cabeçalhos em `vercel.json`: Content-Security-Policy (só scripts do próprio site, `connect-src 'self'`, `frame-ancestors 'none'`), `X-Content-Type-Options`, `Referrer-Policy` e `Permissions-Policy` |
+
+Limites conhecidos: a CSP precisa de `'unsafe-eval'` (o corretor de JavaScript usa `new Function`) e de `'wasm-unsafe-eval'` (o Python roda em WebAssembly). E como a correção acontece no navegador, um aluno que queira burlar consegue marcar um desafio como feito; o progresso é só dele, então isso não afeta ninguém. A validação no servidor entra na Fase 2.
 
 ### Nível
 
@@ -56,6 +80,9 @@ js/worker-py.js       Web Worker que carrega o Pyodide e roda o Python
 js/desafio.js         tela de desafio: editor, execução e resultado
 js/inicio.js          página inicial
 js/nivelamento.js     perguntas do teste de nível e o que cada acerto libera
+tests/                testes automatizados (node --test)
+docs/img/             prints e GIF deste README
+vercel.json           cabeçalhos de cache e de segurança
 data/desafios.json    áreas, trilhas (com aula, nos módulos do zero) → desafios → casos de teste
 aula.html, js/aula.js aula curta de cada módulo do zero
 vendor/codemirror/    editor de código
@@ -66,13 +93,31 @@ vendor/pyodide/       Python para o navegador (licença MPL-2.0)
 
 ## Rodar localmente
 
-O site usa ES Modules e `fetch`, então precisa de um servidor local (abrir o arquivo direto não funciona):
+Precisa do [Node.js](https://nodejs.org) 20 ou mais novo (ou só do Python 3, se não for rodar os testes). Não há dependências para instalar nem etapa de build.
 
 ```bash
-npx serve .
-# ou
-python3 -m http.server 8000
+git clone https://github.com/romulomatheusilva/Tentativa-Erro.git
+cd Tentativa-Erro
+npm start          # abre em http://localhost:8080
 ```
+
+O site usa ES Modules, `fetch` e Web Workers, então precisa ser servido por HTTP: abrir o `index.html` direto pelo arquivo não funciona. Sem Node, `python3 -m http.server 8080` serve do mesmo jeito.
+
+O progresso fica no `localStorage` do navegador. Para começar do zero, limpe os dados do site em `localhost` nas ferramentas do navegador.
+
+## Testes
+
+```bash
+npm test
+```
+
+Usa o executor de testes do próprio Node (`node --test`), sem bibliotecas, e roda no GitHub Actions a cada push. São quase 100 testes, em uns 10 segundos:
+
+- **Progresso** (`tests/progresso.test.js`): XP só na primeira conclusão, fórmula de nível, sequência de dias (incluindo pular um dia), progresso salvo e recarregado, `localStorage` corrompido ou bloqueado.
+- **Desbloqueio** (`tests/desafios.test.js`): só o primeiro desafio da trilha começa aberto, trilhas que requerem outra, teste de nível liberando desafios, próximo desafio sugerido e escolha de linguagem no Comece do zero.
+- **Corretor de JavaScript** (`tests/worker-js.test.js`): comparação de texto sem ligar para acento e pontuação, mensagens de erro em português, escopo novo a cada teste e tempo limite contra loop infinito.
+- **Todos os desafios** (`tests/dados.test.js`): para cada desafio de JavaScript e Python, o código inicial precisa falhar e o código da 3ª dica precisa passar. O Python roda no mesmo Pyodide do site, dentro de uma `worker_thread` do Node. Também confere ids únicos e as 3 dicas de cada desafio.
+- **Isolamento do HTML** (`tests/executores.test.js`): o iframe do aluno sai com a política que bloqueia a internet.
 
 ## Próximas fases
 
