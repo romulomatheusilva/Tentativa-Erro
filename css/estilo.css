@@ -7,6 +7,9 @@
   --vermelho-escuro: #B0152A;
   --ameixa: #2B1A24;
   --erro-terminal: #FF6B7D;
+  --verde: #1E9E5A;
+  --verde-escuro: #12663A;
+  --verde-claro: #DDF5E7;
   --sombra: 0 6px 0 var(--ameixa);
   --fonte-titulo: "Bricolage Grotesque", system-ui, sans-serif;
   --fonte-texto: Inter, system-ui, sans-serif;
@@ -375,13 +378,57 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .trilha:nth-child(1) { transform: rotate(-1.5deg); }
 .trilha:nth-child(2) { transform: rotate(1deg); }
 .trilha:nth-child(3) { transform: rotate(-0.5deg); }
-.trilha h3 {
+.trilha h4 {
   margin: 0;
   font-family: var(--fonte-titulo);
   font-weight: 800;
   font-size: 30px;
 }
 .trilha p { margin: 0; }
+/* Áreas: Web, Python (em níveis) e Java em breve */
+.areas { display: flex; flex-direction: column; gap: 56px; }
+.area-cabeca { margin-bottom: 24px; max-width: 640px; }
+.area-cabeca p { margin: 6px 0 0; }
+.area-titulo {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-weight: 800;
+  font-size: 36px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.area-em-breve .trilhas { grid-template-columns: minmax(0, 420px); }
+.area-titulo .selo-concluida { position: static; transform: rotate(-2deg); }
+
+/* Trilha concluída: fica verde, com selo */
+.trilha { position: relative; }
+.trilha.concluida { background: var(--verde-claro); }
+.trilha.concluida .barra { background: var(--branco); }
+.trilha.concluida .barra span { background: var(--verde); }
+.trilha.concluida .barra-legenda { color: var(--verde-escuro); }
+.selo-concluida, .selo-em-breve {
+  position: absolute;
+  top: -14px;
+  right: 18px;
+  transform: rotate(4deg);
+  background: var(--verde);
+  color: var(--branco);
+  border: 2px solid var(--ameixa);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--ameixa);
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.selo-em-breve { background: var(--rosa); color: var(--ameixa); }
+
+/* Nível trancado e Java em breve: apagados, mas legíveis */
+.trilha.trancada, .trilha.em-breve { background: var(--rosa-claro); border-style: dashed; box-shadow: none; }
+.trilha.trancada h4, .trilha.em-breve h4 { opacity: 0.75; }
+
 .barra {
   height: 12px;
   border-radius: 999px;
@@ -833,6 +880,7 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
     scroll-padding: 0 20px;
     scrollbar-width: none;
   }
+  .trilhas { padding-top: 20px; } /* espaço para o selo "Concluída" não ser cortado */
   .trilhas::-webkit-scrollbar, .passos::-webkit-scrollbar { display: none; }
   .trilha, .passos li {
     flex: 0 0 84%;
@@ -841,7 +889,9 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   }
   .passos li { flex-basis: 72%; padding: 20px; }
   .trilha { padding: 20px; gap: 12px; }
-  .trilha h3 { font-size: 26px; }
+  .trilha h4 { font-size: 26px; }
+  .areas { gap: 40px; }
+  .area-titulo { font-size: 28px; }
   .lista-desafios a, .lista-desafios .bloqueado { padding: 6px 8px; }
 
   .rolar-dica {
@@ -861,3 +911,13 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 }
 /* Textos .sr-only dentro do carrossel não podem escapar dele (alargavam a página no celular) */
 .trilha, .passos li, .lista-desafios li { position: relative; }
+
+.trilha.concluida .estado.feito { background: var(--verde); border-color: var(--verde); }
+.recomendacao {
+  margin: 20px 0 0;
+  padding: 12px 16px;
+  background: var(--rosa-claro);
+  border: 2px solid var(--ameixa);
+  border-radius: 14px;
+  font-weight: 600;
+}

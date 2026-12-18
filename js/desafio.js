@@ -13,6 +13,8 @@ import {
   carregarTrilhas,
   acharDesafio,
   estaLiberado,
+  estaDominado,
+  trilhaRequerida,
   proximoDesafio,
   linkDesafio,
   listaDaTrilha,
@@ -54,7 +56,16 @@ if (!achado) {
   document.getElementById("nome-trilha").textContent = `Trilha ${trilha.nome}`;
   atualizarLista();
 
-  if (!estaLiberado(progresso, trilha, indice)) {
+  if (!estaLiberado(progresso, trilha, indice) && indice === 0) {
+    // Nível de Python ainda fechado: manda terminar o nível anterior
+    const nivelAnterior = trilhaRequerida(trilha);
+    const falta = nivelAnterior?.desafios.find((d) => !estaConcluido(progresso, d.id) && !estaDominado(progresso, d.id));
+    avisar(
+      "Esse nível ainda está trancado",
+      `<p>Termine a trilha <strong>${escaparHtml(nivelAnterior?.nome ?? "anterior")}</strong> para abrir esta.</p>
+       ${falta ? `<p><a class="botao botao-principal" href="${linkDesafio(falta.id)}">Continuar em “${escaparHtml(falta.titulo)}”</a></p>` : ""}`
+    );
+  } else if (!estaLiberado(progresso, trilha, indice)) {
     const anterior = trilha.desafios[indice - 1];
     avisar(
       "Esse ainda está trancado",
@@ -83,9 +94,11 @@ if (!achado) {
     atualizarSeloXp();
     $("[data-titulo]").textContent = desafio.titulo;
     $("[data-enunciado]").innerHTML = formatarEnunciado(desafio.enunciado);
-    $("[data-arquivo]").textContent = ARQUIVOS[trilha.id] || "codigo.txt";
+    // A linguagem do editor e dos testes (as trilhas de Python em níveis usam a mesma: py)
+    const lang = trilha.linguagem || trilha.id;
+    $("[data-arquivo]").textContent = ARQUIVOS[lang] || "codigo.txt";
 
-    const ehWeb = trilha.id === "html" || trilha.id === "css";
+    const ehWeb = lang === "html" || lang === "css";
     const previa = $("[data-previa]");
     const iframe = $("[data-iframe]");
     const resultado = $("[data-resultado]");
@@ -99,22 +112,22 @@ if (!achado) {
     let editor = null;
     if (window.CodeMirror) {
       editor = window.CodeMirror.fromTextArea(textarea, {
-        mode: MODOS[trilha.id],
+        mode: MODOS[lang],
         lineNumbers: true,
-        tabSize: trilha.id === "py" ? 4 : 2,
-        indentUnit: trilha.id === "py" ? 4 : 2,
+        tabSize: lang === "py" ? 4 : 2,
+        indentUnit: lang === "py" ? 4 : 2,
         indentWithTabs: false,
         // Fecha sozinho aspas, parênteses, colchetes e chaves, com o cursor no meio (no JS, a crase também)
-        autoCloseBrackets: trilha.id === "js" ? "()[]{}''\"\"``" : true,
+        autoCloseBrackets: lang === "js" ? "()[]{}''\"\"``" : true,
         // No HTML, ao digitar <p> o editor já escreve o </p>
-        autoCloseTags: trilha.id === "html" ? { indentTags: [] } : false,
+        autoCloseTags: lang === "html" ? { indentTags: [] } : false,
         lineWrapping: true,
         viewportMargin: Infinity,
         screenReaderLabel: "Seu código",
         extraKeys: {
           "Ctrl-Enter": () => executar(),
           "Cmd-Enter": () => executar(),
-          Tab: (cm) => cm.replaceSelection(trilha.id === "py" ? "    " : "  "),
+          Tab: (cm) => cm.replaceSelection(lang === "py" ? "    " : "  "),
           // Esc libera o foco do editor para quem navega pelo teclado
           Esc: (cm) => cm.getInputField().blur(),
         },
@@ -228,7 +241,7 @@ if (!achado) {
     let rodando = false;
     // Python: começa a carregar assim que a tela abre, para o primeiro Executar ser rápido
     let pythonPronto = false;
-    if (trilha.id === "py") {
+    if (lang === "py") {
       mostrarDownloadPython();
       prepararPython()
         .then(() => (pythonPronto = true))
@@ -291,9 +304,9 @@ if (!achado) {
       let saida;
       try {
         if (ehWeb) {
-          const conteudo = trilha.id === "css" ? { html: desafio.html_base || "", css: codigo } : { html: codigo };
+          const conteudo = lang === "css" ? { html: desafio.html_base || "", css: codigo } : { html: codigo };
           saida = await executarWeb(iframe, conteudo, desafio.casos_teste);
-        } else if (trilha.id === "py") {
+        } else if (lang === "py") {
           if (!pythonPronto) botao.textContent = "Carregando o Python…";
           saida = await executarPython(codigo, desafio.casos_teste);
           pythonPronto = !saida.tempoEsgotado;
@@ -334,7 +347,7 @@ if (!achado) {
     function mostrarResultado(saida, passouTudo) {
       const linhas = [
         `<div class="bolinhas" aria-hidden="true"><span class="bolinha vermelha"></span><span class="bolinha rosa"></span><span class="bolinha"></span></div>`,
-        `<div class="linha-comando">$ executar ${escaparHtml(ARQUIVOS[trilha.id])}</div>`,
+        `<div class="linha-comando">$ executar ${escaparHtml(ARQUIVOS[lang])}</div>`,
       ];
 
       if (saida.erroGeral) {
@@ -353,7 +366,7 @@ if (!achado) {
       }
 
       if (saida.logs && saida.logs.length) {
-        const rotulo = trilha.id === "py" ? "print" : "console.log";
+        const rotulo = lang === "py" ? "print" : "console.log";
         linhas.push(`<pre class="logs">${rotulo}:\n${escaparHtml(saida.logs.join("\n"))}</pre>`);
       }
       resultado.innerHTML = linhas.join("");
@@ -368,13 +381,13 @@ if (!achado) {
         const entrada = typeof caso.entrada_ou_verificacao === "string" ? caso.entrada_ou_verificacao : descreverVerificacao(caso.entrada_ou_verificacao);
         const esperado =
           r.esperadoLegivel ??
-          (trilha.id === "py"
+          (lang === "py"
             ? comoPython(caso.esperado)
-            : typeof caso.esperado === "string" && trilha.id === "js"
+            : typeof caso.esperado === "string" && lang === "js"
               ? JSON.stringify(caso.esperado)
               : String(caso.esperado));
         detalhe = `<dl class="detalhe">
-            <dt>${trilha.id === "js" || trilha.id === "py" ? "entrada" : "conferi"}</dt><dd>${escaparHtml(entrada)}</dd>
+            <dt>${lang === "js" || lang === "py" ? "entrada" : "conferi"}</dt><dd>${escaparHtml(entrada)}</dd>
             <dt>esperado</dt><dd>${escaparHtml(esperado)}</dd>
             <dt>obtido</dt><dd>${escaparHtml(r.obtido)}</dd>
           </dl>`;
@@ -382,7 +395,7 @@ if (!achado) {
       const extras = [];
       if (r.erro) extras.push(r.erro);
       if (r.devolveuUndefined) {
-        extras.push(trilha.id === "py" ? "A função devolveu None. Faltou um return?" : "A função devolveu undefined. Faltou um return?");
+        extras.push(lang === "py" ? "A função devolveu None. Faltou um return?" : "A função devolveu undefined. Faltou um return?");
       }
       if (r.semElemento && caso.entrada_ou_verificacao.verificar !== "existe") {
         extras.push(`Ainda não existe nenhum ${caso.entrada_ou_verificacao.seletor}, então não deu pra conferir este teste. Resolva o de cima primeiro.`);
@@ -464,5 +477,8 @@ function comoPython(valor) {
   if (valor === null) return "None";
   if (typeof valor === "string") return `'${valor}'`;
   if (Array.isArray(valor)) return `[${valor.map(comoPython).join(", ")}]`;
+  if (valor && typeof valor === "object") {
+    return `{${Object.entries(valor).map(([k, v]) => `${comoPython(k)}: ${comoPython(v)}`).join(", ")}}`;
+  }
   return String(valor);
 }

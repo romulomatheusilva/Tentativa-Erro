@@ -1,8 +1,8 @@
-// Teste de nivelamento: uma pergunta sobre o nível declarado e 2 perguntas por trilha.
+// Teste de nivelamento: uma pergunta sobre o nível declarado e 2 perguntas por trilha (os 3 níveis de Python contam como trilhas).
 // Cada acerto numa trilha libera desafios dela (sem XP), para quem já sabe não começar do zero.
 
 import { carregar, mostrarPlacar, registrarNivelamento } from "./progresso.js";
-import { carregarTrilhas, proximoDesafio, linkDesafio, escaparHtml } from "./desafios.js";
+import { carregarTrilhas, proximoDesafio, linkDesafio, escaparHtml, trilhaRequerida } from "./desafios.js";
 
 const NIVEIS = [
   { id: "nunca", rotulo: "Nunca programei", detalhe: "Começo do primeiro desafio, sem pressa." },
@@ -77,6 +77,39 @@ const PERGUNTAS = [
     certa: 2,
     explicacao: "É o print(). console.log() é do JavaScript, echo é do PHP e System.out.println() é do Java.",
   },
+  {
+    trilha: "py-inter",
+    texto: "O que `[1, 2, 3][-1]` devolve em Python?",
+    opcoes: ["1", "3", "Um erro", "[3]"],
+    certa: 1,
+    explicacao: "Índice negativo conta a partir do fim: -1 é o último item da lista.",
+  },
+  {
+    trilha: "py-inter",
+    texto: "Quanto vale `10 // 3` em Python?",
+    opcoes: ["3.33", "3", "1", "4"],
+    certa: 1,
+    explicacao: "O // é a divisão inteira: corta a parte depois da vírgula. Quem dá o resto (1) é o %.",
+  },
+  {
+    trilha: "py-avanc",
+    texto: 'O que `{"a": 1}.get("b", 0)` devolve?',
+    opcoes: ["Um erro KeyError", "None", "0", '"b"'],
+    certa: 2,
+    explicacao: "O get procura a chave e, se ela não existir, devolve o valor padrão que você passou (0). Só o dicionário[\"b\"] daria KeyError.",
+  },
+  {
+    trilha: "py-avanc",
+    texto: "O que acontece com uma função recursiva que não tem caso base?",
+    opcoes: [
+      "Ela devolve None",
+      "Chama a si mesma até dar RecursionError",
+      "Roda só uma vez",
+      "O Python ignora a chamada",
+    ],
+    certa: 1,
+    explicacao: "Sem um caso que pare, ela se chama para sempre, até o Python desistir com RecursionError.",
+  },
 ];
 
 /** Quantos desafios de uma trilha liberar para cada número de acertos (de 2 perguntas). */
@@ -98,7 +131,7 @@ function telaNivel() {
   cartao.innerHTML = `
     <p class="passo">Antes de começar</p>
     <h1>Qual é o seu nível em programação?</h1>
-    <p>São 8 perguntas rápidas, 2 de cada trilha. Pelo resultado, liberamos os desafios que você já sabe e indicamos por onde começar. Leva uns 2 minutos.</p>
+    <p>São ${PERGUNTAS.length} perguntas rápidas, 2 de cada trilha, incluindo os três níveis de Python. Pelo resultado, liberamos os desafios que você já sabe e indicamos por onde começar. Leva uns 3 minutos.</p>
     <form id="form-nivel">
       <fieldset>
         <legend class="sr-only">Seu nível</legend>
@@ -204,10 +237,14 @@ function concluir() {
   });
 
   const dominados = [];
+  const liberados = {};
+  for (const t of trilhas) liberados[t.id] = LIBERAR_POR_ACERTOS[acertos[t.id]] ?? 0;
+  // Níveis de Python: acertou tudo de um nível, os níveis de baixo ficam liberados inteiros
   for (const t of trilhas) {
-    const n = LIBERAR_POR_ACERTOS[acertos[t.id]] ?? 0;
-    t.desafios.slice(0, n).forEach((d) => dominados.push(d.id));
+    if (acertos[t.id] !== 2) continue;
+    for (let antes = trilhaRequerida(t); antes; antes = trilhaRequerida(antes)) liberados[antes.id] = antes.desafios.length;
   }
+  for (const t of trilhas) t.desafios.slice(0, liberados[t.id]).forEach((d) => dominados.push(d.id));
 
   registrarNivelamento(progresso, { nivelDeclarado: estado.nivel, acertos, dominados });
   mostrarPlacar(document.getElementById("placar"), progresso);
@@ -217,11 +254,15 @@ function concluir() {
 
   const linhas = trilhas
     .map((t) => {
-      const liberados = LIBERAR_POR_ACERTOS[acertos[t.id]] ?? 0;
+      const n = liberados[t.id];
       const total = PERGUNTAS.filter((p) => p.trilha === t.id).length;
-      const pct = Math.round((liberados / t.desafios.length) * 100);
+      const pct = Math.round((n / t.desafios.length) * 100);
       const legenda =
-        liberados === 0 ? "Começa do primeiro desafio." : `${liberados} desafios liberados. Você pode refazer eles quando quiser.`;
+        n === 0
+          ? "Começa do primeiro desafio."
+          : n === t.desafios.length
+            ? "Trilha inteira liberada."
+            : `${n} desafios liberados. Você pode refazer eles quando quiser.`;
       return `<div class="linha">
           <b>${escaparHtml(t.nome)}</b>
           <div class="barra" role="img" aria-label="${acertos[t.id]} de ${total} acertos"><span style="width:${pct}%"></span></div>
@@ -230,10 +271,20 @@ function concluir() {
     })
     .join("");
 
+  // Python: o primeiro nível que ainda não está liberado inteiro é por onde começar
+  const niveisPy = trilhas.filter((t) => t.area === "python");
+  const nivelPy = niveisPy.find((t) => liberados[t.id] < t.desafios.length);
+  const primeiroPy = nivelPy?.desafios.find((d) => !dominados.includes(d.id));
+  const dicaPython = nivelPy
+    ? `<p class="recomendacao">No Python, comece pelo nível <strong>${escaparHtml(nivelPy.rotulo || nivelPy.nome)}</strong>. ${
+        primeiroPy ? `<a href="${linkDesafio(primeiroPy.id)}">Ir para “${escaparHtml(primeiroPy.titulo)}”</a>` : ""
+      }</p>`
+    : "";
+
   cartao.innerHTML = `
     <p class="passo">Resultado</p>
     <h1>${fezTeste ? "Pronto, já sabemos por onde começar" : "Vamos do começo, um passo de cada vez"}</h1>
-    ${fezTeste ? `<p>Os desafios liberados não dão XP, mas ficam abertos pra você treinar.</p><div class="resultado-nivel">${linhas}</div>` : "<p>Cada desafio é curto e, se errar, você vê o porquê explicado em português.</p>"}
+    ${fezTeste ? `<p>Os desafios liberados não dão XP, mas ficam abertos pra você treinar.</p><div class="resultado-nivel">${linhas}</div>${dicaPython}` : "<p>Cada desafio é curto e, se errar, você vê o porquê explicado em português.</p>"}
     <div class="acoes">
       ${proximo ? `<a class="botao botao-principal" href="${linkDesafio(proximo.id)}">Começar por “${escaparHtml(proximo.titulo)}”</a>` : ""}
       <a class="botao botao-secundario" href="./#trilhas">Ver as trilhas</a>
@@ -243,7 +294,9 @@ function concluir() {
 
 /** Mostra trechos com < > como código. */
 function formatarPergunta(texto) {
-  return escaparHtml(texto).replace(/(&lt;[a-z0-9]+&gt;|return|7 % 2|class=&quot;aviso&quot;|print\(\))/g, "<code>$1</code>");
+  return escaparHtml(texto)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/(&lt;[a-z0-9]+&gt;|return|7 % 2|class=&quot;aviso&quot;|print\(\))/g, "<code>$1</code>");
 }
 
 function formatarOpcao(texto) {

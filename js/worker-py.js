@@ -101,8 +101,16 @@ function explicarErro({ tipo, msg, linha }) {
   return `${tipo}${onde}: ${msg}`;
 }
 
+// Compara valores sem depender da ordem das chaves de um dicionário.
 function iguais(a, b) {
-  return JSON.stringify(a) === JSON.stringify(b);
+  if (Array.isArray(a) || Array.isArray(b)) {
+    return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => iguais(x, b[i]));
+  }
+  if (a && b && typeof a === "object" && typeof b === "object") {
+    const ka = Object.keys(a);
+    return ka.length === Object.keys(b).length && ka.every((k) => Object.hasOwn(b, k) && iguais(a[k], b[k]));
+  }
+  return a === b;
 }
 
 self.onmessage = async (evento) => {

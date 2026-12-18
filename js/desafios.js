@@ -4,12 +4,19 @@
 import { estaConcluido } from "./progresso.js";
 
 let cache = null;
+let areasCache = [];
+
+/** Áreas da página inicial (Web, Python, Java…), na ordem. Chame depois de carregarTrilhas(). */
+export function areas() {
+  return areasCache;
+}
 
 export async function carregarTrilhas() {
   if (!cache) {
     const resposta = await fetch("data/desafios.json");
     if (!resposta.ok) throw new Error(`Não consegui carregar os desafios (${resposta.status}).`);
     const dados = await resposta.json();
+    areasCache = (dados.areas || []).slice().sort((a, b) => a.ordem - b.ordem);
     cache = dados.trilhas
       .slice()
       .sort((a, b) => a.ordem - b.ordem)
@@ -35,17 +42,40 @@ export function estaDominado(progresso, id) {
  * concluído, ou quando o teste de nivelamento mostrou que o aluno já domina o anterior.
  */
 export function estaLiberado(progresso, trilha, indice) {
-  if (indice === 0 || estaDominado(progresso, trilha.desafios[indice].id)) return true;
+  if (estaDominado(progresso, trilha.desafios[indice].id)) return true;
+  if (indice === 0) return trilhaAberta(progresso, trilha);
   const anterior = trilha.desafios[indice - 1].id;
   return estaConcluido(progresso, anterior) || estaDominado(progresso, anterior);
+}
+
+/** Todos os desafios da trilha concluídos (ou liberados pelo teste de nível). */
+export function trilhaCompleta(progresso, trilha) {
+  return trilha.desafios.every((d) => estaConcluido(progresso, d.id) || estaDominado(progresso, d.id));
+}
+
+/** Trilha que vem depois de outra (os níveis de Python) só abre quando a anterior termina. */
+export function trilhaRequerida(trilha) {
+  return trilha.requer ? (cache || []).find((t) => t.id === trilha.requer) ?? null : null;
+}
+
+export function trilhaAberta(progresso, trilha) {
+  const anterior = trilhaRequerida(trilha);
+  if (!anterior) return true;
+  return trilhaCompleta(progresso, anterior) || trilha.desafios.some((d) => estaDominado(progresso, d.id));
 }
 
 /** Próximo desafio ainda não concluído: primeiro na mesma trilha, depois nas seguintes. */
 export function proximoDesafio(progresso, trilhas, trilhaAtualId = null) {
   const ordem = trilhaAtualId
-    ? [...trilhas.filter((t) => t.id === trilhaAtualId), ...trilhas.filter((t) => t.id !== trilhaAtualId)]
+    ? [
+        ...trilhas.filter((t) => t.id === trilhaAtualId),
+        // Depois do nível que acabou, o próximo nível da mesma linguagem
+        ...trilhas.filter((t) => t.requer === trilhaAtualId),
+        ...trilhas.filter((t) => t.id !== trilhaAtualId && t.requer !== trilhaAtualId),
+      ]
     : trilhas;
   for (const trilha of ordem) {
+    if (!trilhaAberta(progresso, trilha)) continue;
     const d = trilha.desafios.find((x) => !estaConcluido(progresso, x.id) && !estaDominado(progresso, x.id));
     if (d) return d;
   }

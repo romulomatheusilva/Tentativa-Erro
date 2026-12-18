@@ -1,10 +1,33 @@
 {
+  "areas": [
+    {
+      "id": "web",
+      "nome": "Web",
+      "descricao": "Monte páginas de verdade: a estrutura com HTML, a aparência com CSS e a lógica com JavaScript.",
+      "ordem": 1
+    },
+    {
+      "id": "python",
+      "nome": "Python",
+      "descricao": "Uma linguagem só, em três níveis. Cada nível abre quando você termina o anterior.",
+      "ordem": 2
+    },
+    {
+      "id": "java",
+      "nome": "Java",
+      "descricao": "Classes, tipos e orientação a objetos.",
+      "ordem": 3,
+      "em_breve": true
+    }
+  ],
   "trilhas": [
     {
       "id": "html",
       "nome": "HTML",
       "descricao": "A estrutura da página: títulos, textos, listas, links e imagens.",
       "ordem": 1,
+      "area": "web",
+      "linguagem": "html",
       "desafios": [
         {
           "id": "html-1",
@@ -214,6 +237,8 @@
       "nome": "CSS",
       "descricao": "A aparência: cores, tamanhos, o que aparece e como se organiza.",
       "ordem": 2,
+      "area": "web",
+      "linguagem": "css",
       "desafios": [
         {
           "id": "css-1",
@@ -407,6 +432,8 @@
       "nome": "JavaScript",
       "descricao": "A lógica: funções, condições, laços e textos.",
       "ordem": 3,
+      "area": "web",
+      "linguagem": "js",
       "desafios": [
         {
           "id": "js-1",
@@ -592,9 +619,12 @@
     },
     {
       "id": "py",
-      "nome": "Python",
-      "descricao": "A linguagem mais usada pra começar: funções, indentação, listas e laços.",
+      "nome": "Python iniciante",
+      "descricao": "O começo: funções, indentação, if, listas e laços.",
       "ordem": 4,
+      "area": "python",
+      "linguagem": "py",
+      "rotulo": "Iniciante",
       "desafios": [
         {
           "id": "py-1",
@@ -766,6 +796,428 @@
               "entrada_ou_verificacao": "contar_vogais(\"\")",
               "esperado": 0,
               "explicacao_erro": "Um texto vazio tem 0 vogais.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-inter",
+      "nome": "Python intermediário",
+      "rotulo": "Intermediário",
+      "descricao": "Listas, textos e condições encadeadas.",
+      "ordem": 5,
+      "area": "python",
+      "linguagem": "py",
+      "requer": "py",
+      "desafios": [
+        {
+          "id": "pyi-1",
+          "titulo": "Média das notas",
+          "enunciado": "Escreva `media(notas)`, que devolve a média dos números da lista. Se a lista estiver vazia, devolva 0.",
+          "tipo": "escrever",
+          "codigo_inicial": "def media(notas):\n    # some as notas e divida pela quantidade\n    return 0\n",
+          "xp": 30,
+          "ordem": 1,
+          "dicas": [
+            "A média é a soma de tudo dividida por quantos números tem.",
+            "O Python já tem sum(lista) para somar e len(lista) para contar.",
+            "Antes de dividir, confira se a lista está vazia: if len(notas) == 0: return 0"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    if len(notas) == 0:\n        return 0\n    return sum(notas) / len(notas)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "media([7, 8, 9])",
+              "esperado": 8,
+              "explicacao_erro": "A média de 7, 8 e 9 é 8: (7 + 8 + 9) / 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "media([5, 6])",
+              "esperado": 5.5,
+              "explicacao_erro": "A média de 5 e 6 é 5.5. Use / para a divisão com vírgula.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "media([])",
+              "esperado": 0,
+              "explicacao_erro": "Com a lista vazia, dividir por len(notas) daria divisão por zero. Devolva 0 antes.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pyi-2",
+          "titulo": "Só os pares",
+          "enunciado": "Complete a condição para que `so_pares(numeros)` devolva uma lista nova só com os números pares.",
+          "tipo": "completar",
+          "codigo_inicial": "def so_pares(numeros):\n    pares = []\n    for n in numeros:\n        if ___:\n            pares.append(n)\n    return pares\n",
+          "xp": 30,
+          "ordem": 2,
+          "dicas": [
+            "Um número é par quando o resto da divisão por 2 é zero.",
+            "O operador % dá o resto da divisão: 7 % 2 dá 1, 8 % 2 dá 0.",
+            "Fica assim:         if n % 2 == 0:"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        if n % 2 == 0:",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "so_pares([1, 2, 3, 4])",
+              "esperado": [
+                2,
+                4
+              ],
+              "explicacao_erro": "Em [1, 2, 3, 4] os pares são 2 e 4. Confira se n % 2 é igual a 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "so_pares([1, 3, 5])",
+              "esperado": [],
+              "explicacao_erro": "Nenhum número ímpar entra. A lista volta vazia.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "so_pares([0, -2, 7])",
+              "esperado": [
+                0,
+                -2
+              ],
+              "explicacao_erro": "Zero e números negativos também podem ser pares.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pyi-3",
+          "titulo": "Texto ao contrário",
+          "enunciado": "A função `inverter(texto)` deveria devolver o texto de trás pra frente, mas tem um erro. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "def inverter(texto):\n    return texto[::1]\n",
+          "xp": 30,
+          "ordem": 3,
+          "dicas": [
+            "O [início:fim:passo] fatia o texto. O passo diz de quanto em quanto andar.",
+            "Com passo 1 o texto fica igual. Pra andar de trás pra frente o passo é negativo.",
+            "Troque o 1 por -1: return texto[::-1]"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return texto[::-1]",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "inverter(\"python\")",
+              "esperado": "nohtyp",
+              "explicacao_erro": "\"python\" ao contrário é \"nohtyp\". O passo do fatiamento precisa ser -1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "inverter(\"arara\")",
+              "esperado": "arara",
+              "explicacao_erro": "\"arara\" é igual dos dois lados.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "inverter(\"\")",
+              "esperado": "",
+              "explicacao_erro": "Texto vazio continua vazio.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pyi-4",
+          "titulo": "FizzBuzz",
+          "enunciado": "Escreva `fizzbuzz(n)`: devolva \"FizzBuzz\" se n for divisível por 3 e por 5, \"Fizz\" se só por 3, \"Buzz\" se só por 5 e, nos outros casos, o próprio número como texto.",
+          "tipo": "escrever",
+          "codigo_inicial": "def fizzbuzz(n):\n    # use if, elif e else\n    return str(n)\n",
+          "xp": 35,
+          "ordem": 4,
+          "dicas": [
+            "Divisível quer dizer que o resto da divisão é zero: n % 3 == 0.",
+            "A ordem importa: teste primeiro o caso de 3 e 5 juntos, senão o \"Fizz\" ganha antes.",
+            "Comece com: if n % 3 == 0 and n % 5 == 0: return \"FizzBuzz\""
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    if n % 3 == 0 and n % 5 == 0:\n        return \"FizzBuzz\"\n    elif n % 3 == 0:\n        return \"Fizz\"\n    elif n % 5 == 0:\n        return \"Buzz\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "fizzbuzz(9)",
+              "esperado": "Fizz",
+              "explicacao_erro": "9 é divisível por 3, então deve devolver \"Fizz\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fizzbuzz(10)",
+              "esperado": "Buzz",
+              "explicacao_erro": "10 é divisível por 5, então deve devolver \"Buzz\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fizzbuzz(15)",
+              "esperado": "FizzBuzz",
+              "explicacao_erro": "15 é divisível por 3 e por 5. Teste esse caso antes dos outros.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fizzbuzz(7)",
+              "esperado": "7",
+              "explicacao_erro": "7 não é divisível nem por 3 nem por 5: devolva \"7\", como texto.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pyi-5",
+          "titulo": "A maior palavra",
+          "enunciado": "Escreva `maior_palavra(frase)`, que devolve a palavra mais comprida da frase. Se houver empate, fica a que aparece primeiro.",
+          "tipo": "escrever",
+          "codigo_inicial": "def maior_palavra(frase):\n    palavras = frase.split()\n    # procure a mais comprida\n    return \"\"\n",
+          "xp": 40,
+          "ordem": 5,
+          "dicas": [
+            "O frase.split() já separou as palavras numa lista.",
+            "Guarde a maior até agora e compare o tamanho com len(palavra).",
+            "Dentro de um for: if len(p) > len(maior): maior = p"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    maior = \"\"\n    for p in palavras:\n        if len(p) > len(maior):\n            maior = p\n    return maior",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "maior_palavra(\"eu gosto de programar\")",
+              "esperado": "programar",
+              "explicacao_erro": "A palavra mais comprida é \"programar\", com 9 letras.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior_palavra(\"sol mar céu\")",
+              "esperado": "sol",
+              "explicacao_erro": "Todas têm 3 letras. No empate fica a primeira: use > e não >=.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior_palavra(\"oi\")",
+              "esperado": "oi",
+              "explicacao_erro": "Com uma palavra só, ela é a maior.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py-avanc",
+      "nome": "Python avançado",
+      "rotulo": "Avançado",
+      "descricao": "Recursão, dicionários e ordenação com lambda.",
+      "ordem": 6,
+      "area": "python",
+      "linguagem": "py",
+      "requer": "py-inter",
+      "desafios": [
+        {
+          "id": "pya-1",
+          "titulo": "Fatorial com recursão",
+          "enunciado": "A função `fatorial(n)` chama a si mesma, mas nunca para. Coloque o caso que encerra a recursão: o fatorial de 0 e de 1 é 1.",
+          "tipo": "consertar",
+          "codigo_inicial": "def fatorial(n):\n    return n * fatorial(n - 1)\n",
+          "xp": 40,
+          "ordem": 1,
+          "dicas": [
+            "Toda recursão precisa de um ponto de parada, o caso base.",
+            "Antes do return, confira se n é 0 ou 1.",
+            "Na linha 2, coloque: if n <= 1: return 1"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    if n <= 1:\n        return 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "fatorial(5)",
+              "esperado": 120,
+              "explicacao_erro": "5! = 5 × 4 × 3 × 2 × 1 = 120. A função precisa parar quando n chegar a 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fatorial(1)",
+              "esperado": 1,
+              "explicacao_erro": "O fatorial de 1 é 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fatorial(0)",
+              "esperado": 1,
+              "explicacao_erro": "O fatorial de 0 também é 1. Use n <= 1 no caso base.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pya-2",
+          "titulo": "Palíndromo",
+          "enunciado": "Escreva `eh_palindromo(texto)`, que devolve True se o texto for igual de trás pra frente, ignorando espaços e maiúsculas.",
+          "tipo": "escrever",
+          "codigo_inicial": "def eh_palindromo(texto):\n    limpo = texto\n    # tire os espaços e deixe tudo minúsculo\n    return False\n",
+          "xp": 45,
+          "ordem": 2,
+          "dicas": [
+            "Primeiro limpe o texto: sem espaços e tudo em minúsculas.",
+            "texto.replace(\" \", \"\") tira os espaços e .lower() deixa minúsculo. Pra inverter, use [::-1].",
+            "limpo = texto.replace(\" \", \"\").lower() e depois return limpo == limpo[::-1]"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    limpo = texto.replace(\" \", \"\").lower()\n    return limpo == limpo[::-1]",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "eh_palindromo(\"arara\")",
+              "esperado": true,
+              "explicacao_erro": "\"arara\" é igual de trás pra frente.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_palindromo(\"Socorram me subi no onibus em Marrocos\")",
+              "esperado": true,
+              "explicacao_erro": "Sem espaços e em minúsculas, essa frase é um palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_palindromo(\"python\")",
+              "esperado": false,
+              "explicacao_erro": "\"python\" ao contrário é \"nohtyp\": não é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_palindromo(\"Ana\")",
+              "esperado": true,
+              "explicacao_erro": "Maiúsculas não contam: \"Ana\" vira \"ana\".",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pya-3",
+          "titulo": "Sem repetidos",
+          "enunciado": "Escreva `remover_duplicados(lista)`, que devolve uma lista nova sem itens repetidos, mantendo a ordem em que eles aparecem.",
+          "tipo": "escrever",
+          "codigo_inicial": "def remover_duplicados(lista):\n    resultado = []\n    # adicione cada item só uma vez\n    return resultado\n",
+          "xp": 45,
+          "ordem": 3,
+          "dicas": [
+            "Passe pela lista com um for e só adicione o item se ele ainda não estiver no resultado.",
+            "O operador not in confere se um item não está numa lista.",
+            "Dentro do for: if item not in resultado: resultado.append(item)"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    for item in lista:\n        if item not in resultado:\n            resultado.append(item)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "remover_duplicados([1, 2, 2, 3, 1])",
+              "esperado": [
+                1,
+                2,
+                3
+              ],
+              "explicacao_erro": "Cada número aparece uma vez, na ordem em que surgiu: [1, 2, 3].",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "remover_duplicados([\"a\", \"b\", \"a\"])",
+              "esperado": [
+                "a",
+                "b"
+              ],
+              "explicacao_erro": "Funciona com textos também: [\"a\", \"b\"].",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "remover_duplicados([])",
+              "esperado": [],
+              "explicacao_erro": "Lista vazia continua vazia.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pya-4",
+          "titulo": "Contando palavras",
+          "enunciado": "Escreva `contar_palavras(frase)`, que devolve um dicionário com cada palavra e quantas vezes ela aparece.",
+          "tipo": "escrever",
+          "codigo_inicial": "def contar_palavras(frase):\n    contagem = {}\n    # percorra as palavras de frase.split()\n    return contagem\n",
+          "xp": 50,
+          "ordem": 4,
+          "dicas": [
+            "Um dicionário guarda pares chave: valor. Aqui a chave é a palavra e o valor é quantas vezes ela apareceu.",
+            "contagem.get(palavra, 0) devolve o número atual, ou 0 se a palavra ainda não existe.",
+            "No for: contagem[palavra] = contagem.get(palavra, 0) + 1"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    for palavra in frase.split():\n        contagem[palavra] = contagem.get(palavra, 0) + 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "contar_palavras(\"o gato e o rato\")",
+              "esperado": {
+                "o": 2,
+                "gato": 1,
+                "e": 1,
+                "rato": 1
+              },
+              "explicacao_erro": "\"o\" aparece 2 vezes e as outras palavras 1 vez.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contar_palavras(\"oi\")",
+              "esperado": {
+                "oi": 1
+              },
+              "explicacao_erro": "Uma palavra só: {\"oi\": 1}.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contar_palavras(\"\")",
+              "esperado": {},
+              "explicacao_erro": "Frase vazia: dicionário vazio.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pya-5",
+          "titulo": "Ranking da turma",
+          "enunciado": "`alunos` é uma lista de pares (nome, nota). Complete `ranking(alunos)` para devolver só os nomes, da maior nota para a menor.",
+          "tipo": "completar",
+          "codigo_inicial": "def ranking(alunos):\n    ordenados = sorted(alunos, key=___, reverse=True)\n    return [nome for nome, nota in ordenados]\n",
+          "xp": 50,
+          "ordem": 5,
+          "dicas": [
+            "O sorted ordena a lista, e o key diz por qual informação ordenar.",
+            "Cada aluno é um par (nome, nota). A nota fica na posição 1.",
+            "Use uma função lambda: key=lambda aluno: aluno[1]"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    ordenados = sorted(alunos, key=lambda aluno: aluno[1], reverse=True)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "ranking([(\"Ana\", 7), (\"Bia\", 9), (\"Caio\", 8)])",
+              "esperado": [
+                "Bia",
+                "Caio",
+                "Ana"
+              ],
+              "explicacao_erro": "Bia tem 9, Caio 8 e Ana 7. Ordene pela nota, que está na posição 1 do par.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ranking([(\"Davi\", 5)])",
+              "esperado": [
+                "Davi"
+              ],
+              "explicacao_erro": "Um aluno só fica sozinho no ranking.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ranking([])",
+              "esperado": [],
+              "explicacao_erro": "Turma vazia, ranking vazio.",
               "oculto": true
             }
           ]
