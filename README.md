@@ -83,3 +83,5 @@ python3 -m http.server 8000
 ## Licença
 
 O código deste projeto é de Romulo Matheus. O CodeMirror é distribuído sob a licença MIT (`vendor/codemirror/LICENSE`) e o Pyodide sob a licença MPL-2.0 ([código-fonte](https://github.com/pyodide/pyodide)).
+
+Os módulos de prática em Python do "Comece do zero" (de Contas do dia a dia até Funções na prática) foram inspirados nos exercícios do curso de Python do [Curso em Vídeo](https://www.cursoemvideo.com/), do professor Gustavo Guanabara. Os enunciados foram reescritos e adaptados para rodar no navegador.
