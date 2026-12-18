@@ -70,9 +70,10 @@ if (!achado) {
     // Nível de Python ainda fechado: manda terminar o nível anterior
     const nivelAnterior = trilhaRequerida(trilha);
     const falta = nivelAnterior?.desafios.find((d) => !estaConcluido(progresso, d.id) && !estaDominado(progresso, d.id));
+    const ehModulo = trilha.area === "zero";
     avisar(
-      "Esse nível ainda está trancado",
-      `<p>Termine a trilha <strong>${escaparHtml(nivelAnterior?.nome ?? "anterior")}</strong> para abrir esta.</p>
+      ehModulo ? "Esse módulo ainda está trancado" : "Esse nível ainda está trancado",
+      `<p>Termine ${ehModulo ? "o módulo" : "a trilha"} <strong>${escaparHtml(nivelAnterior?.nome ?? "anterior")}</strong> para abrir ${ehModulo ? "este" : "esta"}.</p>
        ${falta ? `<p><a class="botao botao-principal" href="${linkDesafio(falta.id)}">Continuar em “${escaparHtml(falta.titulo)}”</a></p>` : ""}`
     );
   } else if (!estaLiberado(progresso, trilha, indice)) {

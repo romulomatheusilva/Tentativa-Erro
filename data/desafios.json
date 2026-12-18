@@ -7,10 +7,6 @@
       "ordem": 0,
       "modulos_em_breve": [
         {
-          "nome": "Laços de repetição",
-          "descricao": "Repetir uma tarefa sem copiar o código: for e while."
-        },
-        {
           "nome": "Funções",
           "descricao": "Dar nome a um pedaço de código e usar de novo: def e return."
         },
@@ -393,6 +389,388 @@
         }
       ],
       "modulo": "variaveis"
+    },
+    {
+      "id": "zero-lacos-js",
+      "nome": "Laços de repetição",
+      "descricao": "Repetir uma tarefa sem copiar o código: for e while.",
+      "ordem": 0.1,
+      "area": "zero",
+      "linguagem": "js",
+      "modulo": "lacos",
+      "requer": "zero-variaveis-js",
+      "aula": {
+        "titulo": "Laços: repetir sem copiar",
+        "partes": [
+          {
+            "texto": "Um laço repete um pedaço de código várias vezes. O `for` tem três partes: onde começa, até quando repete e quanto muda a cada volta.",
+            "codigo": "for (let i = 1; i <= 3; i++) {\n  console.log(i);\n}",
+            "saida": "1\n2\n3"
+          },
+          {
+            "titulo": "Acumulando um resultado",
+            "texto": "Para somar dentro de um laço, crie uma variável antes dele e vá aumentando ela a cada volta.",
+            "codigo": "let total = 0;\nfor (let i = 1; i <= 3; i++) {\n  total = total + i;\n}\nconsole.log(total);",
+            "saida": "6"
+          },
+          {
+            "titulo": "Passando por uma lista",
+            "texto": "O `for...of` passa por cada item de um array. Com `.push()` você coloca itens num array novo.",
+            "codigo": "const nomes = [\"ana\", \"bia\"];\nconst gritos = [];\nfor (const nome of nomes) {\n  gritos.push(nome.toUpperCase());\n}\nconsole.log(gritos);",
+            "saida": "[\"ANA\",\"BIA\"]"
+          },
+          {
+            "titulo": "While: repete enquanto for verdade",
+            "texto": "O `while` repete enquanto a condição for verdadeira. Cuidado: se nada mudar lá dentro, ele nunca para.",
+            "codigo": "let contador = 0;\nwhile (contador < 3) {\n  console.log(contador);\n  contador++;\n}",
+            "saida": "0\n1\n2"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "desafios": [
+        {
+          "id": "zlj-1",
+          "titulo": "Contando até 5",
+          "enunciado": "Complete a condição do `for` para que o array `numeros` termine com 1, 2, 3, 4 e 5.",
+          "tipo": "completar",
+          "codigo_inicial": "const numeros = [];\nfor (let i = 1; ___; i++) {\n  numeros.push(i);\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [
+            "A parte do meio diz até quando o laço repete.",
+            "Ele deve repetir enquanto i for menor ou igual a 5.",
+            "Fica assim: for (let i = 1; i <= 5; i++) {"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (let i = 1; i <= 5; i++) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "numeros",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "O array precisa ser [1, 2, 3, 4, 5]. Use i <= 5 na condição.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zlj-2",
+          "titulo": "Soma de 1 a 100",
+          "enunciado": "Use um laço para que `total` guarde a soma de todos os números de 1 a 100.",
+          "tipo": "escrever",
+          "codigo_inicial": "let total = 0;\n// use um for para somar de 1 a 100\n",
+          "xp": 20,
+          "ordem": 2,
+          "dicas": [
+            "Passe por todos os números com for (let i = 1; i <= 100; i++)",
+            "A cada volta, some i ao total.",
+            "Dentro do for: total = total + i;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (let i = 1; i <= 100; i++) {\n  total = total + i;\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 5050,
+              "explicacao_erro": "1 + 2 + ... + 100 dá 5050. Confira se o laço vai até 100.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zlj-3",
+          "titulo": "O laço que não para",
+          "enunciado": "Este `while` nunca termina. Conserte para que ele pare e `contador` termine valendo 3.",
+          "tipo": "consertar",
+          "codigo_inicial": "let contador = 0;\nwhile (contador < 3) {\n  console.log(contador);\n}\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "O while repete enquanto contador < 3. Se contador nunca muda, ele repete para sempre.",
+            "Dentro do laço, aumente o contador em 1 a cada volta.",
+            "Depois do console.log: contador++;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "  console.log(contador);\n  contador++;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "contador",
+              "esperado": 3,
+              "explicacao_erro": "Quando o laço termina, contador vale 3. Aumente ele dentro do while.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zlj-4",
+          "titulo": "Gritando os nomes",
+          "enunciado": "Complete o laço para que `gritos` tenha cada nome em letras maiúsculas.",
+          "tipo": "completar",
+          "codigo_inicial": "const nomes = [\"ana\", \"bia\", \"caio\"];\nconst gritos = [];\nfor (const nome of nomes) {\n  ___;\n}\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Para colocar um item no fim do array, use .push().",
+            "nome.toUpperCase() devolve o nome em maiúsculas.",
+            "Fica assim: gritos.push(nome.toUpperCase());"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "  gritos.push(nome.toUpperCase());",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "gritos",
+              "esperado": [
+                "ANA",
+                "BIA",
+                "CAIO"
+              ],
+              "explicacao_erro": "gritos precisa ser [\"ANA\", \"BIA\", \"CAIO\"]. Use gritos.push(nome.toUpperCase()).",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zlj-5",
+          "titulo": "Tabuada do 7",
+          "enunciado": "Monte o array `tabuada` com os resultados de 7 × 1 até 7 × 10.",
+          "tipo": "escrever",
+          "codigo_inicial": "const tabuada = [];\n// use um for de 1 a 10\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Passe pelos números de 1 a 10 com um for.",
+            "A cada volta, coloque 7 * i no array.",
+            "Dentro do for: tabuada.push(7 * i);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (let i = 1; i <= 10; i++) {\n  tabuada.push(7 * i);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "tabuada",
+              "esperado": [
+                7,
+                14,
+                21,
+                28,
+                35,
+                42,
+                49,
+                56,
+                63,
+                70
+              ],
+              "explicacao_erro": "A tabuada do 7 vai de 7 a 70: [7, 14, 21, ..., 70].",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "tabuada.length",
+              "esperado": 10,
+              "explicacao_erro": "São 10 resultados, de 7 × 1 até 7 × 10.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-lacos",
+      "nome": "Laços de repetição",
+      "descricao": "Repetir uma tarefa sem copiar o código: for e while.",
+      "ordem": 0.1,
+      "area": "zero",
+      "linguagem": "py",
+      "modulo": "lacos",
+      "requer": "zero-variaveis",
+      "aula": {
+        "titulo": "Laços: repetir sem copiar",
+        "partes": [
+          {
+            "texto": "Um laço repete um pedaço de código várias vezes. O `for` com `range` conta para você: `range(1, 4)` vai de 1 até 3 (o último número não entra).",
+            "codigo": "for i in range(1, 4):\n    print(i)",
+            "saida": "1\n2\n3"
+          },
+          {
+            "titulo": "Acumulando um resultado",
+            "texto": "Para somar dentro de um laço, crie uma variável antes dele e vá aumentando ela a cada volta.",
+            "codigo": "total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)",
+            "saida": "6"
+          },
+          {
+            "titulo": "Passando por uma lista",
+            "texto": "O `for` também passa por cada item de uma lista. Com `.append()` você coloca itens numa lista nova.",
+            "codigo": "nomes = [\"ana\", \"bia\"]\ngritos = []\nfor nome in nomes:\n    gritos.append(nome.upper())\nprint(gritos)",
+            "saida": "['ANA', 'BIA']"
+          },
+          {
+            "titulo": "While: repete enquanto for verdade",
+            "texto": "O `while` repete enquanto a condição for verdadeira. Cuidado: se nada mudar lá dentro, ele nunca para.",
+            "codigo": "contador = 0\nwhile contador < 3:\n    print(contador)\n    contador = contador + 1",
+            "saida": "0\n1\n2"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "desafios": [
+        {
+          "id": "zl-1",
+          "titulo": "Contando até 5",
+          "enunciado": "Complete o `range` para que a lista `numeros` termine com 1, 2, 3, 4 e 5.",
+          "tipo": "completar",
+          "codigo_inicial": "numeros = []\nfor i in range(1, ___):\n    numeros.append(i)\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [
+            "O range(início, fim) para um número antes do fim.",
+            "Para chegar até 5, o fim precisa ser um a mais.",
+            "Fica assim: for i in range(1, 6):"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for i in range(1, 6):",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "numeros",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "A lista precisa ser [1, 2, 3, 4, 5]. Lembre que o range não inclui o último número.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zl-2",
+          "titulo": "Soma de 1 a 100",
+          "enunciado": "Use um laço para que `total` guarde a soma de todos os números de 1 a 100.",
+          "tipo": "escrever",
+          "codigo_inicial": "total = 0\n# use um for para somar de 1 a 100\n",
+          "xp": 20,
+          "ordem": 2,
+          "dicas": [
+            "Passe por todos os números com for i in range(1, 101):",
+            "A cada volta, some i ao total.",
+            "Dentro do for: total = total + i"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for i in range(1, 101):\n    total = total + i",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 5050,
+              "explicacao_erro": "1 + 2 + ... + 100 dá 5050. Confira se o range vai até 101.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zl-3",
+          "titulo": "O laço que não para",
+          "enunciado": "Este `while` nunca termina. Conserte para que ele pare e `contador` termine valendo 3.",
+          "tipo": "consertar",
+          "codigo_inicial": "contador = 0\nwhile contador < 3:\n    print(contador)\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "O while repete enquanto contador < 3. Se contador nunca muda, ele repete para sempre.",
+            "Dentro do laço, aumente o contador em 1 a cada volta.",
+            "Na linha 4, dentro do while: contador = contador + 1"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    print(contador)\n    contador = contador + 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "contador",
+              "esperado": 3,
+              "explicacao_erro": "Quando o laço termina, contador vale 3. Aumente ele dentro do while.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zl-4",
+          "titulo": "Gritando os nomes",
+          "enunciado": "Complete o laço para que `gritos` tenha cada nome em letras maiúsculas.",
+          "tipo": "completar",
+          "codigo_inicial": "nomes = [\"ana\", \"bia\", \"caio\"]\ngritos = []\nfor nome in nomes:\n    ___\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Para colocar um item no fim da lista, use .append().",
+            "nome.upper() devolve o nome em maiúsculas.",
+            "Fica assim: gritos.append(nome.upper())"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "    gritos.append(nome.upper())",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "gritos",
+              "esperado": [
+                "ANA",
+                "BIA",
+                "CAIO"
+              ],
+              "explicacao_erro": "gritos precisa ser ['ANA', 'BIA', 'CAIO']. Use gritos.append(nome.upper()).",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zl-5",
+          "titulo": "Tabuada do 7",
+          "enunciado": "Monte a lista `tabuada` com os resultados de 7 × 1 até 7 × 10.",
+          "tipo": "escrever",
+          "codigo_inicial": "tabuada = []\n# use um for de 1 a 10\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Passe pelos números de 1 a 10 com range(1, 11).",
+            "A cada volta, coloque 7 * i na lista.",
+            "Dentro do for: tabuada.append(7 * i)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for i in range(1, 11):\n    tabuada.append(7 * i)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "tabuada",
+              "esperado": [
+                7,
+                14,
+                21,
+                28,
+                35,
+                42,
+                49,
+                56,
+                63,
+                70
+              ],
+              "explicacao_erro": "A tabuada do 7 vai de 7 a 70: [7, 14, 21, ..., 70].",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "len(tabuada)",
+              "esperado": 10,
+              "explicacao_erro": "São 10 resultados, de 7 × 1 até 7 × 10.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "html",
