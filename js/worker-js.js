@@ -15,6 +15,23 @@ function formatar(valor) {
   }
 }
 
+// Textos são comparados sem ligar para acento, maiúsculas, pontuação e espaços extras:
+// "Ola bia" vale o mesmo que "Olá, Bia!". O que se testa é a lógica, não a digitação.
+function normalizarTexto(texto) {
+  return String(texto ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function comparar(obtido, esperado) {
+  if (typeof obtido === "string" && typeof esperado === "string") return normalizarTexto(obtido) === normalizarTexto(esperado);
+  return iguais(obtido, esperado);
+}
+
 function iguais(a, b) {
   if (Object.is(a, b)) return true;
   if (typeof a === "object" && typeof b === "object" && a && b) {
@@ -76,7 +93,7 @@ self.onmessage = (evento) => {
       // Cada teste roda num escopo novo: o que um teste muda não vaza para o próximo.
       const executar = new Function(`${codigo}\n;return (${caso.entrada_ou_verificacao});`);
       const obtido = executar();
-      return { passou: iguais(obtido, caso.esperado), obtido: formatar(obtido), devolveuUndefined: obtido === undefined };
+      return { passou: comparar(obtido, caso.esperado), obtido: formatar(obtido), devolveuUndefined: obtido === undefined };
     } catch (erro) {
       return { passou: false, obtido: "erro", erro: explicarErro(erro) };
     }

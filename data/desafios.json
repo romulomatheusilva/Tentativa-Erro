@@ -100,30 +100,24 @@
         {
           "id": "zvj-1",
           "titulo": "Sua primeira variável",
-          "enunciado": "Crie uma variável chamada `nome` guardando o texto \"Ana\".",
+          "enunciado": "Crie uma variável chamada `nome` guardando um texto. Pode ser o seu nome.",
           "tipo": "escrever",
           "codigo_inicial": "// crie a variável nome aqui\n",
           "xp": 10,
           "ordem": 1,
           "dicas": [
             "Uma variável se cria com let nome = valor;",
-            "Texto vai entre aspas: \"Ana\".",
+            "Texto vai entre aspas, por exemplo \"Ana\".",
             "Troque o comentário por: let nome = \"Ana\";"
           ],
           "linha_dica": 1,
           "codigo_fantasma": "let nome = \"Ana\";",
           "casos_teste": [
             {
-              "entrada_ou_verificacao": "nome",
-              "esperado": "Ana",
-              "explicacao_erro": "A variável nome precisa guardar exatamente \"Ana\", com A maiúsculo.",
+              "entrada_ou_verificacao": "typeof nome === \"string\" && nome.trim() !== \"\"",
+              "esperado": true,
+              "explicacao_erro": "A variável nome precisa guardar um texto entre aspas, por exemplo let nome = \"Ana\";",
               "oculto": false
-            },
-            {
-              "entrada_ou_verificacao": "typeof nome",
-              "esperado": "string",
-              "explicacao_erro": "O valor precisa ser um texto, entre aspas.",
-              "oculto": true
             }
           ]
         },
@@ -274,30 +268,24 @@
         {
           "id": "zv-1",
           "titulo": "Sua primeira variável",
-          "enunciado": "Crie uma variável chamada `nome` guardando o texto \"Ana\".",
+          "enunciado": "Crie uma variável chamada `nome` guardando um texto. Pode ser o seu nome.",
           "tipo": "escrever",
           "codigo_inicial": "# crie a variável nome aqui\n",
           "xp": 10,
           "ordem": 1,
           "dicas": [
             "Uma variável se cria com nome = valor.",
-            "Texto vai entre aspas: \"Ana\".",
+            "Texto vai entre aspas, por exemplo \"Ana\".",
             "Troque o comentário por: nome = \"Ana\""
           ],
           "linha_dica": 1,
           "codigo_fantasma": "nome = \"Ana\"",
           "casos_teste": [
             {
-              "entrada_ou_verificacao": "nome",
-              "esperado": "Ana",
-              "explicacao_erro": "A variável nome precisa guardar exatamente \"Ana\", com A maiúsculo.",
+              "entrada_ou_verificacao": "isinstance(nome, str) and nome.strip() != \"\"",
+              "esperado": true,
+              "explicacao_erro": "A variável nome precisa guardar um texto entre aspas, por exemplo nome = \"Ana\".",
               "oculto": false
-            },
-            {
-              "entrada_ou_verificacao": "type(nome).__name__",
-              "esperado": "str",
-              "explicacao_erro": "O valor precisa ser um texto, entre aspas.",
-              "oculto": true
             }
           ]
         },
