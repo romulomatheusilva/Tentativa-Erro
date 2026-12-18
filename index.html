@@ -19,18 +19,13 @@
   <a class="logo" href="./">tentativa<span>&amp;</span>erro</a>
   <nav aria-label="Principal">
     <a href="#trilhas">Trilhas</a>
-    <a href="#como">Como funciona</a>
+    <a class="so-desktop" href="#como">Como funciona</a>
     <div class="placar" id="placar" aria-label="Seu progresso"></div>
   </nav>
 </header>
 
 <main id="conteudo">
   <section class="hero" aria-labelledby="titulo-hero">
-    <div class="adesivo adesivo-xp" aria-hidden="true">+30 XP</div>
-    <div class="adesivo adesivo-teste" aria-hidden="true">
-      <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
-      Teste passou
-    </div>
 
     <div class="hero-conteudo">
       <span class="etiqueta">Lógica de programação na prática</span>
@@ -44,6 +39,7 @@
 
     <div class="hero-janelas" aria-hidden="true">
       <div class="janela hero-janela-editor">
+        <div class="adesivo adesivo-xp">+30 XP</div>
         <div class="janela-barra">
           <span class="bolinha vermelha"></span><span class="bolinha"></span><span class="bolinha"></span>
           <span class="janela-nome">soma.js</span>
@@ -53,6 +49,10 @@
 }</pre>
       </div>
       <div class="terminal hero-janela-terminal">
+        <div class="adesivo adesivo-teste">
+      <span class="check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+      Teste passou
+    </div>
         <div class="bolinhas"><span class="bolinha vermelha"></span><span class="bolinha rosa"></span><span class="bolinha"></span></div>
         <div><span class="ok">$</span> executar soma.js</div>
         <div class="ok">✓ teste 1 passou</div>

@@ -200,12 +200,15 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .falhou { color: var(--erro-terminal); }
 
 /* ---------- Hero ---------- */
+/* No computador o hero ocupa exatamente o resto da primeira tela (abaixo do topo). */
 .hero {
   position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  min-height: 720px;
-  padding: 0 clamp(20px, 5.5vw, 80px) 64px;
+  height: calc(100svh - var(--altura-topo, 84px));
+  min-height: 560px;
+  max-height: 940px;
+  padding: 0 clamp(20px, 5.5vw, 80px);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -217,8 +220,8 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 24px;
-  padding: 72px 0 150px;
+  gap: clamp(12px, 2.4vh, 24px);
+  padding: clamp(8px, 3vh, 40px) 0 clamp(120px, 21vh, 210px);
   position: relative;
   z-index: 1;
 }
@@ -234,7 +237,7 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   margin: 0;
   font-family: var(--fonte-titulo);
   font-weight: 800;
-  font-size: clamp(42px, 5.8vw, 84px);
+  font-size: clamp(38px, min(5.8vw, 8vh), 84px);
   line-height: 0.98;
   letter-spacing: -0.03em;
   max-width: 980px;
@@ -242,42 +245,56 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .hero h1 em { font-style: normal; color: var(--vermelho); }
 .hero-sub {
   margin: 0;
-  font-size: clamp(17px, 1.5vw, 20px);
-  max-width: 620px;
+  font-size: clamp(16px, min(1.5vw, 2.5vh), 20px);
+  max-width: 640px;
 }
 .hero-acoes {
   display: flex;
   gap: 14px;
-  margin-top: 8px;
+  margin-top: clamp(0px, 1vh, 8px);
   flex-wrap: wrap;
   justify-content: center;
 }
 
-.adesivo-xp {
+/* Janelas de código nos cantos de baixo, com os adesivos grudados nelas (nunca sobre o título) */
+.hero-janela-editor, .hero-janela-terminal {
   position: absolute;
-  left: 96px;
-  top: 110px;
-  transform: rotate(-8deg);
-  padding: 14px 20px;
+  bottom: clamp(20px, 5vh, 64px);
+  width: clamp(230px, 20vw, 290px);
+  z-index: 2;
+}
+.hero-janela-editor { left: clamp(20px, 4vw, 60px); transform: rotate(-5deg); }
+.hero-janela-terminal { right: clamp(20px, 4vw, 60px); transform: rotate(4deg); }
+.hero-janelas .janela pre { font-size: 13px; padding: 10px 14px; }
+.hero-janelas .terminal { font-size: 13px; padding: 12px 16px; }
+
+.adesivo-xp, .adesivo-teste { position: absolute; z-index: 3; }
+.adesivo-xp {
+  right: -34px;
+  top: -40px;
+  transform: rotate(10deg);
+  padding: 10px 16px;
   font-family: var(--fonte-titulo);
   font-weight: 800;
-  font-size: 30px;
+  font-size: 24px;
 }
 .adesivo-teste {
-  position: absolute;
-  right: 104px;
-  top: 90px;
-  transform: rotate(6deg);
-  padding: 14px 18px;
+  left: -48px;
+  top: -46px;
+  transform: rotate(-8deg);
+  padding: 10px 14px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  font-family: var(--fonte-texto);
   font-weight: 600;
-  font-size: 18px;
+  font-size: 16px;
+  color: var(--ameixa);
+  line-height: 1;
 }
 .adesivo-teste .check {
-  width: 30px;
-  height: 30px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
   background: var(--vermelho);
   color: var(--branco);
@@ -285,42 +302,45 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   align-items: center;
   justify-content: center;
 }
-.hero-janela-editor {
-  position: absolute;
-  left: 60px;
-  bottom: 70px;
-  width: 280px;
-  transform: rotate(-5deg);
-}
-.hero-janela-terminal {
-  position: absolute;
-  right: 60px;
-  bottom: 76px;
-  width: 300px;
-  transform: rotate(4deg);
+
+/* Telas largas mas baixas (notebook 1366×768 etc.): janelas menores */
+@media (min-width: 1181px) and (max-height: 820px) {
+  .hero-janela-editor, .hero-janela-terminal { width: 240px; }
+  .adesivo-xp { font-size: 20px; }
+  .adesivo-teste { font-size: 14px; }
 }
 
+/* Tablet: as janelas saem dos cantos e ficam lado a lado embaixo do texto */
 @media (max-width: 1180px) {
-  .adesivo-xp { left: 24px; top: 96px; font-size: 24px; }
-  .adesivo-teste { right: 24px; top: 80px; font-size: 16px; }
-  .hero-conteudo { padding: 120px 0 40px; }
+  .hero { height: auto; min-height: 0; max-height: none; padding-bottom: 56px; }
+  .hero-conteudo { padding: 40px 0 40px; }
   .hero-janelas {
     display: flex;
     justify-content: center;
-    gap: 32px;
+    gap: 56px;
     flex-wrap: wrap;
-    padding-top: 8px;
+    padding-top: 40px;
   }
-  .hero-janela-editor, .hero-janela-terminal { position: static; }
+  .hero-janela-editor, .hero-janela-terminal { position: relative; left: auto; right: auto; bottom: auto; width: 280px; }
 }
 
+/* Celular: tudo mais compacto; fica só o terminal, sem adesivos */
 @media (max-width: 760px) {
-  .hero { min-height: 0; padding-bottom: 48px; }
-  .hero-conteudo { padding: 48px 0 32px; gap: 20px; }
-  .adesivo-xp, .adesivo-teste { display: none; }
-  .hero-janelas { gap: 20px; }
-  .hero-janela-editor, .hero-janela-terminal { width: min(300px, 100%); }
-  .hero-acoes .botao { width: 100%; }
+  .topo { padding-top: 16px; gap: 10px; }
+  .topo nav { gap: 12px; }
+  .topo nav .so-desktop { display: none; }
+  .logo { font-size: 22px; }
+  .placar .ficha { padding: 6px 10px; font-size: 13px; }
+  .hero { padding-bottom: 32px; }
+  .hero-conteudo { padding: 24px 0 20px; gap: 16px; }
+  .etiqueta { font-size: 13px; padding: 6px 12px; }
+  .hero h1 { font-size: clamp(34px, 10.5vw, 44px); }
+  .hero-sub { font-size: 16px; }
+  .hero-acoes { width: 100%; gap: 10px; }
+  .hero-acoes .botao { width: 100%; min-height: 48px; padding: 12px 20px; font-size: 17px; }
+  .adesivo-xp, .adesivo-teste, .hero-janela-editor { display: none; }
+  .hero-janelas { padding-top: 8px; }
+  .hero-janela-terminal { width: 100%; max-width: 340px; transform: rotate(-1.5deg); }
 }
 
 /* ---------- Seções da página inicial ---------- */
@@ -757,3 +777,53 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   border-radius: 50%;
 }
 .dica-fechar:hover { background: var(--rosa-claro); }
+
+/* Adesivo grudado na janela do hero não pode ser cortado */
+.hero-janela-editor { overflow: visible; }
+.hero-janela-editor .janela-barra { border-radius: 14px 14px 0 0; }
+
+/* ---------- Celular: cards rolam para o lado ---------- */
+@media (max-width: 760px) {
+  .secao { padding: 40px 20px; }
+  .secao h2 { font-size: 32px; }
+  .secao-intro { font-size: 16px; margin-bottom: 20px; }
+
+  .trilhas, .passos {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin: 0 -20px;
+    padding: 8px 20px 20px;
+    scroll-padding: 0 20px;
+    scrollbar-width: none;
+  }
+  .trilhas::-webkit-scrollbar, .passos::-webkit-scrollbar { display: none; }
+  .trilha, .passos li {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    transform: none !important;
+  }
+  .passos li { flex-basis: 72%; padding: 20px; }
+  .trilha { padding: 20px; gap: 12px; }
+  .trilha h3 { font-size: 26px; }
+  .lista-desafios a, .lista-desafios .bloqueado { padding: 6px 8px; }
+
+  .rolar-dica {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    margin: -8px 0 4px;
+  }
+  .pontos { display: flex; gap: 6px; }
+  .pontos span { width: 8px; height: 8px; border-radius: 50%; background: var(--branco); border: 2px solid var(--ameixa); }
+  .pontos span.ativo { background: var(--ameixa); }
+}
+@media (min-width: 761px) {
+  .rolar-dica { display: none; }
+}
+/* Textos .sr-only dentro do carrossel não podem escapar dele (alargavam a página no celular) */
+.trilha, .passos li, .lista-desafios li { position: relative; }
