@@ -42,7 +42,9 @@ try {
     const legenda = completa
       ? "Trilha concluída!"
       : !aberta
-        ? `Abre quando você terminar o ${escaparHtml((anterior.rotulo || anterior.nome).toLowerCase())}.`
+        ? trilha.area === "zero"
+          ? `Abre quando você terminar o módulo ${escaparHtml(anterior.nome)}.`
+          : `Abre quando você terminar o ${escaparHtml((anterior.rotulo || anterior.nome).toLowerCase())}.`
         : `${feitos} de ${total} concluídos`;
     return `
         <article class="adesivo trilha${classe}" aria-labelledby="trilha-${trilha.id}">
