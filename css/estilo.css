@@ -552,6 +552,40 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   font-size: 12px;
 }
 
+/* Barra de download do Python */
+.baixando-python {
+  background: var(--branco);
+  border: 2px solid var(--ameixa);
+  border-radius: 14px;
+  box-shadow: 0 4px 0 var(--ameixa);
+  padding: 10px 14px 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.baixando-linha { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.baixando-pct { font-family: var(--fonte-codigo); font-variant-numeric: tabular-nums; }
+.baixando-trilho {
+  height: 12px;
+  background: var(--rosa-claro);
+  border: 2px solid var(--ameixa);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.baixando-barra {
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(-45deg, var(--vermelho) 0 10px, var(--vermelho-escuro) 10px 20px);
+  background-size: 28px 28px;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+  animation: listras 0.8s linear infinite;
+}
+.baixando-python.pronto .baixando-barra { animation: none; background: var(--vermelho); }
+.baixando-python.falhou { border-color: var(--vermelho); color: var(--vermelho-escuro); }
+.baixando-python.falhou .baixando-trilho { display: none; }
+.baixando-python.falhou .baixando-pct { display: none; }
+@keyframes listras { to { background-position: 28px 0; } }
+
 .previa iframe {
   display: block;
   width: 100%;

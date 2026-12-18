@@ -61,6 +61,11 @@
     <span class="atalho">Executar: <kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
   </div>
 
+  <div class="baixando-python" data-baixando hidden role="status">
+    <div class="baixando-linha"><span data-baixando-texto>Baixando o Python… (só na primeira vez)</span><span class="baixando-pct" data-baixando-pct>0%</span></div>
+    <div class="baixando-trilho" role="progressbar" aria-label="Download do Python" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-baixando-trilho><div class="baixando-barra" data-baixando-barra></div></div>
+  </div>
+
   <section class="adesivo dicas" id="painel-dicas" data-dicas hidden aria-live="polite" aria-label="Dicas">
     <ol data-lista-dicas></ol>
     <p class="custo-dica" data-custo-dica></p>
@@ -88,6 +93,9 @@
 <script src="vendor/codemirror/mode/css/css.js"></script>
 <script src="vendor/codemirror/mode/htmlmixed/htmlmixed.js"></script>
 <script src="vendor/codemirror/mode/python/python.js"></script>
+<script src="vendor/codemirror/addon/edit/closebrackets.js"></script>
+<script src="vendor/codemirror/addon/fold/xml-fold.js"></script>
+<script src="vendor/codemirror/addon/edit/closetag.js"></script>
 <script type="module" src="js/desafio.js"></script>
 <script type="module" src="js/animacoes.js"></script>
 </body>

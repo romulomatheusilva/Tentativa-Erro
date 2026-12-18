@@ -19,7 +19,7 @@ import {
   formatarEnunciado,
   escaparHtml,
 } from "./desafios.js";
-import { executarJS, executarWeb, executarPython, prepararPython } from "./executores.js";
+import { executarJS, executarWeb, executarPython, prepararPython, acompanharPython } from "./executores.js";
 
 const FALHAS_PARA_PISCAR = 3;
 const NOMES_TIPO = { escrever: "Escrever", consertar: "Consertar", completar: "Completar" };
@@ -104,6 +104,10 @@ if (!achado) {
         tabSize: trilha.id === "py" ? 4 : 2,
         indentUnit: trilha.id === "py" ? 4 : 2,
         indentWithTabs: false,
+        // Fecha sozinho aspas, parênteses, colchetes e chaves, com o cursor no meio (no JS, a crase também)
+        autoCloseBrackets: trilha.id === "js" ? "()[]{}''\"\"``" : true,
+        // No HTML, ao digitar <p> o editor já escreve o </p>
+        autoCloseTags: trilha.id === "html" ? { indentTags: [] } : false,
         lineWrapping: true,
         viewportMargin: Infinity,
         screenReaderLabel: "Seu código",
@@ -225,10 +229,57 @@ if (!achado) {
     // Python: começa a carregar assim que a tela abre, para o primeiro Executar ser rápido
     let pythonPronto = false;
     if (trilha.id === "py") {
+      mostrarDownloadPython();
       prepararPython()
         .then(() => (pythonPronto = true))
         .catch(() => {});
     }
+    // Barra que mostra o download do Python (uns 12 MB na primeira vez; depois vem do cache)
+    function mostrarDownloadPython() {
+      const caixa = area.querySelector("[data-baixando]");
+      const texto = area.querySelector("[data-baixando-texto]");
+      const pct = area.querySelector("[data-baixando-pct]");
+      const trilho = area.querySelector("[data-baixando-trilho]");
+      const barra = area.querySelector("[data-baixando-barra]");
+      let primeiraVez = true;
+      let espera = null;
+      let sumir = null;
+      const pintar = (fracao) => {
+        const valor = Math.round(fracao * 100);
+        barra.style.width = valor + "%";
+        pct.textContent = valor + "%";
+        trilho.setAttribute("aria-valuenow", String(valor));
+      };
+      acompanharPython((estado) => {
+        clearTimeout(sumir);
+        if (estado === "pronto") {
+          clearTimeout(espera);
+          espera = null;
+          primeiraVez = false;
+          if (caixa.hidden) return;
+          pintar(1);
+          texto.textContent = "Python pronto!";
+          caixa.classList.add("pronto");
+          sumir = setTimeout(() => (caixa.hidden = true), 900);
+          return;
+        }
+        if (estado === "falhou") {
+          clearTimeout(espera);
+          espera = null;
+          caixa.hidden = false;
+          caixa.classList.add("falhou");
+          texto.textContent = "Não consegui baixar o Python. Confira a internet e recarregue a página.";
+          return;
+        }
+        caixa.classList.remove("pronto", "falhou");
+        pintar(estado);
+        texto.textContent =
+          estado >= 1 ? "Ligando o Python…" : primeiraVez ? "Baixando o Python… (só na primeira vez)" : "Ligando o Python de novo…";
+        // Só aparece se demorar: quando o Python já está no cache, a barra nem pisca
+        if (caixa.hidden && !espera) espera = setTimeout(() => (caixa.hidden = false), 250);
+      });
+    }
+
     async function executar() {
       if (rodando) return;
       rodando = true;

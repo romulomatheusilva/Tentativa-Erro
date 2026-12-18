@@ -3,6 +3,32 @@
 
 import { loadPyodide } from "../vendor/pyodide/pyodide.mjs";
 
+// Conta os bytes que chegam dos dois arquivos grandes (o Python em WebAssembly e a biblioteca padrão)
+// para a página mostrar a barra de download. Os tamanhos são dos arquivos em vendor/pyodide.
+const TAMANHOS = { "pyodide.asm.wasm": 9597892, "python_stdlib.zip": 2545550 };
+const TOTAL = Object.values(TAMANHOS).reduce((a, b) => a + b, 0);
+let recebidos = 0;
+let ultimoAviso = 0;
+const fetchOriginal = self.fetch.bind(self);
+self.fetch = async (recurso, opcoes) => {
+  const resposta = await fetchOriginal(recurso, opcoes);
+  const url = String(recurso?.url ?? recurso);
+  const nome = Object.keys(TAMANHOS).find((n) => url.includes(n));
+  if (!nome || !resposta.ok || !resposta.body) return resposta;
+  const contador = new TransformStream({
+    transform(pedaco, controle) {
+      recebidos += pedaco.byteLength;
+      const agora = Date.now();
+      if (agora - ultimoAviso > 80) {
+        ultimoAviso = agora;
+        self.postMessage({ progresso: Math.min(recebidos / TOTAL, 1) });
+      }
+      controle.enqueue(pedaco);
+    },
+  });
+  return new Response(resposta.body.pipeThrough(contador), { status: resposta.status, headers: resposta.headers });
+};
+
 const pronto = loadPyodide({ indexURL: new URL("../vendor/pyodide/", import.meta.url).href }).then(async (py) => {
   // Funções auxiliares em Python: rodam cada teste num espaço novo e devolvem o resultado em JSON.
   py.runPython(`

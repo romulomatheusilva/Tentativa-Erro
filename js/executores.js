@@ -151,6 +151,12 @@ export function verificar(doc, caso) {
 export const LIMITE_PY_MS = 3000;
 let workerPy = null;
 let carregandoPy = null;
+let avisarProgressoPy = null;
+
+/** Recebe o andamento do download do Python: um número de 0 a 1, e "pronto" quando liga. */
+export function acompanharPython(funcao) {
+  avisarProgressoPy = funcao;
+}
 
 /** Liga o Python em segundo plano. Na primeira vez o navegador baixa uns 10 MB; depois fica em cache. */
 export function prepararPython() {
@@ -158,14 +164,21 @@ export function prepararPython() {
   workerPy = new Worker("js/worker-py.js", { type: "module" });
   carregandoPy = new Promise((resolver, rejeitar) => {
     workerPy.addEventListener("message", function aoCarregar(e) {
-      if (e.data.pronto) {
+      if (e.data.progresso !== undefined) {
+        avisarProgressoPy?.(e.data.progresso);
+      } else if (e.data.pronto) {
         workerPy.removeEventListener("message", aoCarregar);
+        avisarProgressoPy?.("pronto");
         resolver();
       } else if (e.data.falhaAoCarregar) {
+        avisarProgressoPy?.("falhou");
         rejeitar(new Error(e.data.falhaAoCarregar));
       }
     });
-    workerPy.addEventListener("error", (e) => rejeitar(new Error(e.message || "falha ao carregar o Python")));
+    workerPy.addEventListener("error", (e) => {
+      avisarProgressoPy?.("falhou");
+      rejeitar(new Error(e.message || "falha ao carregar o Python"));
+    });
   });
   carregandoPy.catch(() => {
     workerPy?.terminate();
