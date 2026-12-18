@@ -13,7 +13,8 @@ export function areas() {
 
 export async function carregarTrilhas() {
   if (!cache) {
-    const resposta = await fetch("data/desafios.json");
+    // no-cache: o navegador sempre confere se há desafios novos (o servidor responde 304 se nada mudou)
+    const resposta = await fetch("data/desafios.json", { cache: "no-cache" });
     if (!resposta.ok) throw new Error(`Não consegui carregar os desafios (${resposta.status}).`);
     const dados = await resposta.json();
     areasCache = (dados.areas || []).slice().sort((a, b) => a.ordem - b.ordem);
