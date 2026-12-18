@@ -35,9 +35,8 @@
     {
       "id": "java",
       "nome": "Java",
-      "descricao": "Classes, tipos e orientação a objetos.",
-      "ordem": 3,
-      "em_breve": true
+      "descricao": "Tipos, classes e orientação a objetos, em três níveis. Cada nível abre quando você termina o anterior.",
+      "ordem": 3
     }
   ],
   "trilhas": [
@@ -3748,6 +3747,688 @@
               "entrada_ou_verificacao": "Main.classificar(5)",
               "esperado": "Assassino",
               "explicacao_erro": "Um teste escondido falhou: cinco sim é assassino.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java-inic",
+      "nome": "Java iniciante",
+      "rotulo": "Iniciante",
+      "descricao": "O começo: métodos, if, switch, arrays e laços.",
+      "ordem": 7,
+      "area": "java",
+      "linguagem": "java",
+      "desafios": [
+        {
+          "id": "ji-1",
+          "titulo": "Dia da semana",
+          "enunciado": "O método `diaDaSemana(n)` devolve o nome do dia: 1 é \"Domingo\", 2 é \"Segunda\"... 7 é \"Sábado\", e \"Valor inválido\" para outro número. Só que para 1 ele devolve \"Segunda\". Encontre o erro e conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    static String diaDaSemana(int n) {\n        String nome;\n        switch (n) {\n            case 1: nome = \"Domingo\";\n            case 2: nome = \"Segunda\"; break;\n            case 3: nome = \"Terça\"; break;\n            case 4: nome = \"Quarta\"; break;\n            case 5: nome = \"Quinta\"; break;\n            case 6: nome = \"Sexta\"; break;\n            case 7: nome = \"Sábado\"; break;\n            default: nome = \"Valor inválido\";\n        }\n        return nome;\n    }\n}\n",
+          "xp": 20,
+          "ordem": 1,
+          "dicas": [
+            "Compare a linha do case 1 com as outras. O que as outras têm no fim?",
+            "No switch, depois que um case combina, o Java continua rodando os de baixo até achar um break.",
+            "Fica assim: case 1: nome = \"Domingo\"; break;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "            case 1: nome = \"Domingo\"; break;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.diaDaSemana(1)",
+              "esperado": "Domingo",
+              "explicacao_erro": "1 é Domingo. Sem o break, o Java segue para o case 2 e troca o nome.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.diaDaSemana(4)",
+              "esperado": "Quarta",
+              "explicacao_erro": "4 é Quarta.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.diaDaSemana(7)",
+              "esperado": "Sábado",
+              "explicacao_erro": "7 é Sábado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.diaDaSemana(9)",
+              "esperado": "Valor inválido",
+              "explicacao_erro": "9 não é dia da semana: Valor inválido.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ji-2",
+          "titulo": "Média do bimestre",
+          "enunciado": "Escreva `media(n1, n2, n3, n4)`, que recebe as quatro notas bimestrais e devolve a média aritmética.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static double media(double n1, double n2, double n3, double n4) {\n        return 0;\n    }\n}\n",
+          "xp": 20,
+          "ordem": 2,
+          "dicas": [
+            "A média é a soma das notas dividida pela quantidade de notas.",
+            "Some as quatro entre parênteses antes de dividir.",
+            "return (n1 + n2 + n3 + n4) / 4;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return (n1 + n2 + n3 + n4) / 4;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.media(7, 8, 9, 10)",
+              "esperado": 8.5,
+              "explicacao_erro": "(7 + 8 + 9 + 10) / 4 = 8.5. Os parênteses estão certos?",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.media(5, 5, 5, 5)",
+              "esperado": 5,
+              "explicacao_erro": "Quatro notas 5 dão média 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.media(0, 10, 4, 6)",
+              "esperado": 5,
+              "explicacao_erro": "Um teste escondido falhou: (0 + 10 + 4 + 6) / 4 = 5.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ji-3",
+          "titulo": "O mais barato",
+          "enunciado": "Na hora de comprar, a regra é sempre levar o mais barato. Escreva `maisBarato(preco1, preco2, preco3)`, que devolve o número do produto mais barato: 1, 2 ou 3. Se houver empate, devolva o de menor número.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int maisBarato(double preco1, double preco2, double preco3) {\n        // devolva 1, 2 ou 3: o número do produto mais barato\n        return 0;\n    }\n}\n",
+          "xp": 25,
+          "ordem": 3,
+          "dicas": [
+            "O produto 1 é o mais barato se for menor ou igual aos outros dois.",
+            "Junte duas condições com && (e).",
+            "if (preco1 <= preco2 && preco1 <= preco3) return 1; depois if (preco2 <= preco3) return 2; e return 3;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        if (preco1 <= preco2 && preco1 <= preco3) return 1;\n        if (preco2 <= preco3) return 2;\n        return 3;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.maisBarato(10, 5, 8)",
+              "esperado": 2,
+              "explicacao_erro": "O produto 2 custa 5, o menor preço.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maisBarato(3, 5, 8)",
+              "esperado": 1,
+              "explicacao_erro": "O produto 1 custa 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maisBarato(9, 9.5, 2)",
+              "esperado": 3,
+              "explicacao_erro": "O produto 3 custa 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maisBarato(4, 4, 4)",
+              "esperado": 1,
+              "explicacao_erro": "Um teste escondido falhou: no empate, devolva o de menor número.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ji-4",
+          "titulo": "Somando um array",
+          "enunciado": "Um array guarda vários valores do mesmo tipo. Complete o `for` para que `somar(numeros)` passe por todos os números do array e devolva a soma.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    static int somar(int[] numeros) {\n        int total = 0;\n        for (int n : ___) {\n            total = total + n;\n        }\n        return total;\n    }\n}\n",
+          "xp": 30,
+          "ordem": 4,
+          "dicas": [
+            "Esse é o for-each: ele passa por cada item de um array.",
+            "Depois dos dois-pontos vem o array que vai ser percorrido.",
+            "Fica assim: for (int n : numeros) {"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        for (int n : numeros) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.somar(new int[]{1, 2, 3})",
+              "esperado": 6,
+              "explicacao_erro": "1 + 2 + 3 = 6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somar(new int[]{})",
+              "esperado": 0,
+              "explicacao_erro": "Um array vazio soma 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somar(new int[]{-1, 5, 10})",
+              "esperado": 14,
+              "explicacao_erro": "Um teste escondido falhou: -1 + 5 + 10 = 14.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ji-5",
+          "titulo": "Quantos são pares?",
+          "enunciado": "Escreva `contarPares(numeros)`, que devolve quantos números do array são pares.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int contarPares(int[] numeros) {\n        // conte quantos números são pares\n        return 0;\n    }\n}\n",
+          "xp": 35,
+          "ordem": 5,
+          "dicas": [
+            "Crie um contador antes do laço, começando em 0.",
+            "Um número é par quando n % 2 == 0.",
+            "int pares = 0; um for (int n : numeros) com if (n % 2 == 0) pares++; e return pares;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int pares = 0;\n        for (int n : numeros) {\n            if (n % 2 == 0) pares++;\n        }\n        return pares;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.contarPares(new int[]{1, 2, 3, 4})",
+              "esperado": 2,
+              "explicacao_erro": "2 e 4 são pares: 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contarPares(new int[]{1, 3, 5})",
+              "esperado": 0,
+              "explicacao_erro": "Nenhum par.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contarPares(new int[]{0, -2, 7})",
+              "esperado": 2,
+              "explicacao_erro": "0 e -2 também são pares.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contarPares(new int[]{10, 20, 30, 41})",
+              "esperado": 3,
+              "explicacao_erro": "Um teste escondido falhou: 10, 20 e 30 são pares.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java-inter",
+      "nome": "Java intermediário",
+      "rotulo": "Intermediário",
+      "descricao": "Arrays, textos, ArrayList e HashMap.",
+      "ordem": 8,
+      "area": "java",
+      "linguagem": "java",
+      "requer": "java-inic",
+      "desafios": [
+        {
+          "id": "jm-1",
+          "titulo": "Lista ao contrário",
+          "enunciado": "Complete a posição para que `inverter(v)` devolva um array novo com os números na ordem inversa.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    static int[] inverter(int[] v) {\n        int[] resultado = new int[v.length];\n        for (int i = 0; i < v.length; i++) {\n            resultado[i] = v[___];\n        }\n        return resultado;\n    }\n}\n",
+          "xp": 30,
+          "ordem": 1,
+          "dicas": [
+            "As posições do array vão de 0 até v.length - 1.",
+            "Quando i é 0, você quer o último. Quando i é 1, o penúltimo...",
+            "Fica assim: resultado[i] = v[v.length - 1 - i];"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "            resultado[i] = v[v.length - 1 - i];",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.inverter(new int[]{1, 2, 3})",
+              "esperado": [
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "[1, 2, 3] ao contrário é [3, 2, 1].",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.inverter(new int[]{5})",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "Com um número só, nada muda.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.inverter(new int[]{})",
+              "esperado": [],
+              "explicacao_erro": "Array vazio continua vazio.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.inverter(new int[]{9, 8, 7, 6})",
+              "esperado": [
+                6,
+                7,
+                8,
+                9
+              ],
+              "explicacao_erro": "Um teste escondido falhou: [9, 8, 7, 6] vira [6, 7, 8, 9].",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "jm-2",
+          "titulo": "Menor, maior e soma",
+          "enunciado": "Escreva `menorMaiorSoma(v)`: devolva um array com três números, nesta ordem: o menor valor de `v`, o maior e a soma de todos. O array sempre tem pelo menos um número.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int[] menorMaiorSoma(int[] v) {\n        // devolva new int[]{menor, maior, soma}\n        return new int[]{0, 0, 0};\n    }\n}\n",
+          "xp": 30,
+          "ordem": 2,
+          "dicas": [
+            "Comece menor e maior com o primeiro número, v[0]. A soma começa em 0.",
+            "Passe pelo array: troque o menor quando achar um número menor, e o mesmo para o maior.",
+            "int menor = v[0], maior = v[0], soma = 0; um for-each que atualiza os três; e return new int[]{menor, maior, soma};"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int menor = v[0], maior = v[0], soma = 0;\n        for (int n : v) {\n            if (n < menor) menor = n;\n            if (n > maior) maior = n;\n            soma += n;\n        }\n        return new int[]{menor, maior, soma};",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.menorMaiorSoma(new int[]{3, 9, 1, 5})",
+              "esperado": [
+                1,
+                9,
+                18
+              ],
+              "explicacao_erro": "Menor 1, maior 9, soma 18.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.menorMaiorSoma(new int[]{7})",
+              "esperado": [
+                7,
+                7,
+                7
+              ],
+              "explicacao_erro": "Com um número só, ele é o menor, o maior e a soma.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.menorMaiorSoma(new int[]{-2, 4})",
+              "esperado": [
+                -2,
+                4,
+                2
+              ],
+              "explicacao_erro": "Menor -2, maior 4, soma 2. Começou o menor com v[0]?",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.menorMaiorSoma(new int[]{-5, -9, -1})",
+              "esperado": [
+                -9,
+                -1,
+                -15
+              ],
+              "explicacao_erro": "Um teste escondido falhou: com todos negativos, menor -9, maior -1.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "jm-3",
+          "titulo": "Senhas iguais que não batem",
+          "enunciado": "O login compara a senha digitada com a salva, mas às vezes recusa a senha certa. Conserte `mesmaSenha(digitada, salva)` para comparar o conteúdo dos textos.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    static boolean mesmaSenha(String digitada, String salva) {\n        return digitada == salva;\n    }\n}\n",
+          "xp": 30,
+          "ordem": 3,
+          "dicas": [
+            "No Java, String é um objeto. O == confere se é o mesmo objeto, não se o texto é igual.",
+            "Para comparar o conteúdo de dois textos, use o método equals.",
+            "Fica assim: return digitada.equals(salva);"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return digitada.equals(salva);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.mesmaSenha(\"abc123\", new String(\"abc123\"))",
+              "esperado": true,
+              "explicacao_erro": "Os dois textos são iguais, mesmo sendo objetos diferentes. Use equals em vez de ==.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.mesmaSenha(\"abc123\", \"abc124\")",
+              "esperado": false,
+              "explicacao_erro": "Textos diferentes não podem passar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.mesmaSenha(new String(\"Java\"), \"Java\")",
+              "esperado": true,
+              "explicacao_erro": "Um teste escondido falhou: compare o conteúdo com equals.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "jm-4",
+          "titulo": "Separando os pares",
+          "enunciado": "Uma `ArrayList` é uma lista que cresce. Escreva `pares(numeros)`: devolva uma lista nova só com os números pares, na mesma ordem.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.*;\n\npublic class Main {\n    static List<Integer> pares(List<Integer> numeros) {\n        List<Integer> resultado = new ArrayList<>();\n        // coloque no resultado só os pares\n        return resultado;\n    }\n}\n",
+          "xp": 35,
+          "ordem": 4,
+          "dicas": [
+            "Passe pela lista com um for-each.",
+            "Para colocar um item na lista, use resultado.add(n).",
+            "for (int n : numeros) { if (n % 2 == 0) resultado.add(n); }"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        for (int n : numeros) {\n            if (n % 2 == 0) resultado.add(n);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.pares(List.of(1, 2, 3, 4, 6))",
+              "esperado": [
+                2,
+                4,
+                6
+              ],
+              "explicacao_erro": "Os pares de [1, 2, 3, 4, 6] são [2, 4, 6].",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.pares(List.of(1, 3))",
+              "esperado": [],
+              "explicacao_erro": "Sem pares, a lista fica vazia.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.pares(List.of(10, -4, 7, 0))",
+              "esperado": [
+                10,
+                -4,
+                0
+              ],
+              "explicacao_erro": "Um teste escondido falhou: -4 e 0 também são pares.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "jm-5",
+          "titulo": "Contador de palavras",
+          "enunciado": "Um `HashMap` guarda pares de chave e valor. Escreva `contarPalavras(frase)`: devolva um mapa em que cada palavra da frase aponta para quantas vezes ela aparece. As palavras são separadas por um espaço.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.*;\n\npublic class Main {\n    static Map<String, Integer> contarPalavras(String frase) {\n        Map<String, Integer> contagem = new HashMap<>();\n        // separe as palavras e conte cada uma\n        return contagem;\n    }\n}\n",
+          "xp": 40,
+          "ordem": 5,
+          "dicas": [
+            "frase.split(\" \") corta a frase num array de palavras.",
+            "contagem.getOrDefault(p, 0) devolve quantas vezes a palavra já apareceu (0 se nunca). Some 1 e guarde com put.",
+            "for (String p : frase.split(\" \")) { contagem.put(p, contagem.getOrDefault(p, 0) + 1); }"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        for (String p : frase.split(\" \")) {\n            contagem.put(p, contagem.getOrDefault(p, 0) + 1);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.contarPalavras(\"o gato e o rato\").get(\"o\")",
+              "esperado": 2,
+              "explicacao_erro": "\"o\" aparece duas vezes.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contarPalavras(\"o gato e o rato\").get(\"rato\")",
+              "esperado": 1,
+              "explicacao_erro": "\"rato\" aparece uma vez.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contarPalavras(\"o gato e o rato\").size()",
+              "esperado": 4,
+              "explicacao_erro": "São 4 palavras diferentes: o, gato, e, rato.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contarPalavras(\"bis bis bis\").get(\"bis\")",
+              "esperado": 3,
+              "explicacao_erro": "Um teste escondido falhou: bis aparece 3 vezes.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "java-avanc",
+      "nome": "Java avançado",
+      "rotulo": "Avançado",
+      "descricao": "Orientação a objetos: classes, construtores, herança e interfaces.",
+      "ordem": 9,
+      "area": "java",
+      "linguagem": "java",
+      "requer": "java-inter",
+      "desafios": [
+        {
+          "id": "ja-1",
+          "titulo": "Conta sem cheque especial",
+          "enunciado": "A classe `Conta` deixa sacar mais do que o saldo. Conserte o método `sacar`: se o valor for maior que o saldo, ele não mexe no saldo e devolve `false`; se der, desconta e devolve `true`.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Conta {\n    private double saldo;\n\n    Conta(double saldoInicial) {\n        saldo = saldoInicial;\n    }\n\n    double getSaldo() {\n        return saldo;\n    }\n\n    boolean sacar(double valor) {\n        saldo = saldo - valor;\n        return true;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 40,
+          "ordem": 1,
+          "dicas": [
+            "Antes de descontar, confira se o saldo é suficiente.",
+            "Se o valor for maior que o saldo, saia do método com return false, sem mexer no saldo.",
+            "if (valor > saldo) { return false; } e só depois saldo = saldo - valor;"
+          ],
+          "linha_dica": 13,
+          "codigo_fantasma": "        if (valor > saldo) {\n            return false;\n        }\n        saldo = saldo - valor;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Conta c = new Conta(100); return c.sacar(30);",
+              "esperado": true,
+              "explicacao_erro": "Com 100 de saldo, dá pra sacar 30.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta c = new Conta(100); c.sacar(30); return c.getSaldo();",
+              "esperado": 70,
+              "explicacao_erro": "Depois de sacar 30 de 100, sobram 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta c = new Conta(100); return c.sacar(150);",
+              "esperado": false,
+              "explicacao_erro": "Com 100 de saldo, não dá pra sacar 150: devolva false.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta c = new Conta(100); c.sacar(150); return c.getSaldo();",
+              "esperado": 100,
+              "explicacao_erro": "Saque recusado não pode mexer no saldo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ja-2",
+          "titulo": "Pessoa com peso opcional",
+          "enunciado": "Complete a classe `Pessoa` com dois construtores: `Pessoa(nome, idade)`, com peso 0, e `Pessoa(nome, idade, peso)`. Crie também o método `apresentar()`, que devolve um texto como \"Ana, 20 anos\".",
+          "tipo": "escrever",
+          "codigo_inicial": "class Pessoa {\n    String nome;\n    int idade;\n    double peso;\n\n    // crie os dois construtores e o método apresentar\n}\n\npublic class Main {\n}\n",
+          "xp": 45,
+          "ordem": 2,
+          "dicas": [
+            "O construtor tem o mesmo nome da classe e não tem tipo de retorno. Dá pra ter dois, com parâmetros diferentes.",
+            "Use this.nome = nome para guardar o parâmetro no atributo. Um construtor pode chamar o outro com this(...).",
+            "Pessoa(String nome, int idade) { this(nome, idade, 0); }, o construtor com os três parâmetros e String apresentar() { return nome + \", \" + idade + \" anos\"; }"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "    Pessoa(String nome, int idade) {\n        this(nome, idade, 0);\n    }\n\n    Pessoa(String nome, int idade, double peso) {\n        this.nome = nome;\n        this.idade = idade;\n        this.peso = peso;\n    }\n\n    String apresentar() {\n        return nome + \", \" + idade + \" anos\";\n    }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Pessoa(\"Ana\", 20).apresentar()",
+              "esperado": "Ana, 20 anos",
+              "explicacao_erro": "Deveria devolver \"Ana, 20 anos\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Pessoa(\"Caio\", 18).peso",
+              "esperado": 0,
+              "explicacao_erro": "Sem peso, ele vale 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Pessoa(\"Bia\", 31, 60.5).peso",
+              "esperado": 60.5,
+              "explicacao_erro": "O construtor com peso deve guardar o peso.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Pessoa(\"Duda\", 42, 70).apresentar()",
+              "esperado": "Duda, 42 anos",
+              "explicacao_erro": "Um teste escondido falhou: o construtor com peso também deve guardar nome e idade.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ja-3",
+          "titulo": "O elevador",
+          "enunciado": "Complete a classe `Elevador` com quatro métodos `void`: `entra()` põe uma pessoa (só se couber), `sai()` tira uma (só se houver alguém), `sobe()` sobe um andar (só se não estiver no último) e `desce()` desce um (só se não estiver no térreo, o andar 0).",
+          "tipo": "escrever",
+          "codigo_inicial": "class Elevador {\n    int andar = 0;\n    int pessoas = 0;\n    int capacidade;\n    int totalAndares;\n\n    Elevador(int capacidade, int totalAndares) {\n        this.capacidade = capacidade;\n        this.totalAndares = totalAndares;\n    }\n\n    // crie os métodos entra, sai, sobe e desce\n}\n\npublic class Main {\n}\n",
+          "xp": 45,
+          "ordem": 3,
+          "dicas": [
+            "Cada método confere um limite com if antes de mudar o atributo.",
+            "entra confere a capacidade, sai confere se pessoas > 0, sobe confere totalAndares e desce confere se andar > 0.",
+            "void entra() { if (pessoas < capacidade) pessoas++; } e os outros três no mesmo jeito."
+          ],
+          "linha_dica": 12,
+          "codigo_fantasma": "    void entra() {\n        if (pessoas < capacidade) pessoas++;\n    }\n\n    void sai() {\n        if (pessoas > 0) pessoas--;\n    }\n\n    void sobe() {\n        if (andar < totalAndares) andar++;\n    }\n\n    void desce() {\n        if (andar > 0) andar--;\n    }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Elevador e = new Elevador(2, 5); e.entra(); e.entra(); e.entra(); return e.pessoas;",
+              "esperado": 2,
+              "explicacao_erro": "Com capacidade 2, a terceira pessoa não entra.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Elevador e = new Elevador(2, 5); e.sai(); return e.pessoas;",
+              "esperado": 0,
+              "explicacao_erro": "Elevador vazio: sai() não deixa ficar negativo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Elevador e = new Elevador(2, 3); for (int i = 0; i < 10; i++) e.sobe(); return e.andar;",
+              "esperado": 3,
+              "explicacao_erro": "Num prédio de 3 andares, ele para no 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Elevador e = new Elevador(2, 3); e.desce(); return e.andar;",
+              "esperado": 0,
+              "explicacao_erro": "No térreo, desce() não faz nada.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Elevador e = new Elevador(4, 8); e.sobe(); e.sobe(); e.desce(); e.entra(); return e.andar * 10 + e.pessoas;",
+              "esperado": 11,
+              "explicacao_erro": "Um teste escondido falhou: subir 2, descer 1 e entrar 1 pessoa deixa o elevador no andar 1 com 1 pessoa.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ja-4",
+          "titulo": "Professor também é funcionário",
+          "enunciado": "`Professor` herda de `Funcionario` e tem um bônus maior. Complete o construtor de `Professor`: ele precisa passar o nome e o salário para o construtor da classe mãe.",
+          "tipo": "completar",
+          "codigo_inicial": "class Funcionario {\n    String nome;\n    double salario;\n\n    Funcionario(String nome, double salario) {\n        this.nome = nome;\n        this.salario = salario;\n    }\n\n    double bonus() {\n        return salario * 0.1;\n    }\n}\n\nclass Professor extends Funcionario {\n    Professor(String nome, double salario) {\n        ___;\n    }\n\n    @Override\n    double bonus() {\n        return salario * 0.2;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 50,
+          "ordem": 4,
+          "dicas": [
+            "Com extends, Professor ganha os atributos e métodos de Funcionario.",
+            "Para chamar o construtor da classe mãe, use super(...) na primeira linha do construtor.",
+            "Fica assim: super(nome, salario);"
+          ],
+          "linha_dica": 17,
+          "codigo_fantasma": "        super(nome, salario);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Funcionario f = new Professor(\"Ana\", 3000); return f.bonus();",
+              "esperado": 600,
+              "explicacao_erro": "O professor ganha 20% de bônus: 600. O @Override vale mesmo guardando num Funcionario.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Funcionario(\"Bia\", 3000).bonus()",
+              "esperado": 300,
+              "explicacao_erro": "Um funcionário comum ganha 10%: 300.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Professor(\"Caio\", 2500).nome",
+              "esperado": "Caio",
+              "explicacao_erro": "O nome precisa ir para a classe mãe com super.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Professor(\"Duda\", 1000).salario",
+              "esperado": 1000,
+              "explicacao_erro": "Um teste escondido falhou: o salário também precisa ir para o super.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ja-5",
+          "titulo": "Formas de todo tipo",
+          "enunciado": "Retângulos e círculos implementam a interface `Forma`, então os dois têm `area()`. Escreva `areaTotal(formas)`, que soma a área de todas as formas da lista, sem precisar saber de que tipo cada uma é.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.*;\n\ninterface Forma {\n    double area();\n}\n\nclass Retangulo implements Forma {\n    double largura, altura;\n\n    Retangulo(double largura, double altura) {\n        this.largura = largura;\n        this.altura = altura;\n    }\n\n    public double area() {\n        return largura * altura;\n    }\n}\n\nclass Circulo implements Forma {\n    double raio;\n\n    Circulo(double raio) {\n        this.raio = raio;\n    }\n\n    public double area() {\n        return Math.PI * raio * raio;\n    }\n}\n\npublic class Main {\n    static double areaTotal(List<Forma> formas) {\n        // some a área de todas as formas\n        return 0;\n    }\n}\n",
+          "xp": 50,
+          "ordem": 5,
+          "dicas": [
+            "Isso é polimorfismo: cada forma sabe calcular a própria área.",
+            "Passe pela lista com for (Forma f : formas) e some f.area().",
+            "double total = 0; for (Forma f : formas) { total += f.area(); } return total;"
+          ],
+          "linha_dica": 35,
+          "codigo_fantasma": "        double total = 0;\n        for (Forma f : formas) {\n            total += f.area();\n        }\n        return total;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.areaTotal(List.of(new Retangulo(2, 3), new Retangulo(1, 1)))",
+              "esperado": 7,
+              "explicacao_erro": "Áreas 6 e 1: total 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.areaTotal(List.of())",
+              "esperado": 0,
+              "explicacao_erro": "Lista vazia: área total 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.areaTotal(List.of(new Circulo(1), new Retangulo(2, 2)))",
+              "esperado": 7.141592653589793,
+              "explicacao_erro": "Um círculo de raio 1 (π) mais um quadrado de lado 2 (4).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.areaTotal(List.of(new Circulo(2)))",
+              "esperado": 12.566370614359172,
+              "explicacao_erro": "Um teste escondido falhou: um círculo de raio 2 tem área 4π.",
               "oculto": true
             }
           ]

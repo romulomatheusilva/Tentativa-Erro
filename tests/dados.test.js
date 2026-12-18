@@ -1,9 +1,10 @@
 // Confere o data/desafios.json inteiro: estrutura, dicas e, principalmente, que cada desafio tem solução.
-// Para cada desafio de JavaScript e Python: o código inicial NÃO passa e o código da 3ª dica passa.
+// Para cada desafio de JavaScript, Python e Java: o código inicial NÃO passa e o código da 3ª dica passa.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { lerDesafios, rodarWorkerJS, aplicarFantasma } from "./ajuda.js";
 import { criarPython } from "./python.js";
+import { criarJava } from "./java.js";
 
 const dados = lerDesafios();
 const todos = dados.trilhas.flatMap((t) => t.desafios.map((d) => ({ trilha: t, desafio: d })));
@@ -50,6 +51,19 @@ test("Python: código inicial falha e a solução da 3ª dica passa", { timeout:
     await t.test(`${trilha.id} / ${d.id}`, async () => {
       assert.equal(passou(await python.rodar(d.codigo_inicial, d.casos_teste)), false, "o código inicial já passa");
       const r = await python.rodar(aplicarFantasma(d), d.casos_teste);
+      assert.ok(passou(r), JSON.stringify(r));
+    });
+  }
+});
+
+const java = criarJava();
+after(() => java.encerrar());
+
+test("Java: código inicial falha e a solução da 3ª dica passa", { timeout: 300000 }, async (t) => {
+  for (const { trilha, desafio: d } of todos.filter((x) => linguagem(x.trilha) === "java")) {
+    await t.test(`${trilha.id} / ${d.id}`, async () => {
+      assert.equal(passou(await java.rodar(d.codigo_inicial, d.casos_teste)), false, "o código inicial já passa");
+      const r = await java.rodar(aplicarFantasma(d), d.casos_teste);
       assert.ok(passou(r), JSON.stringify(r));
     });
   }
