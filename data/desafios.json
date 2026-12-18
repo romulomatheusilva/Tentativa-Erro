@@ -5,12 +5,6 @@
       "nome": "Comece do zero",
       "descricao": "Nunca programou? Comece aqui. Escolha a linguagem; cada módulo tem uma aula curta e desafios pequenos.",
       "ordem": 0,
-      "modulos_em_breve": [
-        {
-          "nome": "Desafios estilo hackathon",
-          "descricao": "Problemas maiores, com várias partes, juntando tudo o que você aprendeu."
-        }
-      ],
       "linguagens": [
         {
           "id": "js",
@@ -1174,6 +1168,460 @@
               "entrada_ou_verificacao": "para_fahrenheit(-40)",
               "esperado": -40,
               "explicacao_erro": "-40 °C é igual a -40 °F.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-hackathon-js",
+      "nome": "Desafios estilo hackathon",
+      "descricao": "Problemas maiores, com uma história, juntando tudo o que você aprendeu.",
+      "ordem": 0.30000000000000004,
+      "area": "zero",
+      "linguagem": "js",
+      "modulo": "hackathon",
+      "requer": "zero-funcoes-js",
+      "aula": {
+        "titulo": "Hackathon: resolvendo problemas de verdade",
+        "partes": [
+          {
+            "texto": "Num hackathon os problemas são maiores e vêm como uma história. O segredo é não sair digitando: leia, descubra o que entra e o que sai, e quebre em passos pequenos.",
+            "codigo": "// Problema: quantas palavras têm mais de 3 letras?\n// Entra: uma frase.  Sai: um número.\n// Passos: separar as palavras, olhar cada uma, contar.\nfunction contarLongas(frase) {\n  let total = 0;\n  for (const palavra of frase.split(\" \")) {\n    if (palavra.length > 3) {\n      total++;\n    }\n  }\n  return total;\n}\n\nconsole.log(contarLongas(\"eu amo programar em javascript\"));",
+            "saida": "2"
+          },
+          {
+            "titulo": "Duas ferramentas novas",
+            "texto": "`x.length` diz o tamanho de um texto ou de um array. `texto.split(\" \")` corta uma frase em um array de palavras. Para saber se um caractere é número, use `/[0-9]/.test(caractere)`.",
+            "codigo": "console.log(\"casa\".length);\nconsole.log(\"bom dia\".split(\" \"));\nconsole.log(/[0-9]/.test(\"7\"));",
+            "saida": "4\n[\"bom\",\"dia\"]\ntrue"
+          },
+          {
+            "titulo": "Teste com casos pequenos",
+            "texto": "Antes de executar, pense em um exemplo e no resultado que você espera. Se o teste falhar, o terminal mostra a entrada e o esperado: compare com o que o seu código fez."
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "desafios": [
+        {
+          "id": "zhj-1",
+          "titulo": "Senha forte",
+          "enunciado": "O app do colégio precisa validar senhas. Escreva `senhaForte(senha)`: devolva true se a senha tiver pelo menos 8 caracteres **e** pelo menos um número.",
+          "tipo": "escrever",
+          "codigo_inicial": "function senhaForte(senha) {\n  // passo 1: confira o tamanho\n  // passo 2: procure um número\n  return false;\n}\n",
+          "xp": 35,
+          "ordem": 1,
+          "dicas": [
+            "Quebre em dois passos: o tamanho com senha.length e a procura de um número com um for.",
+            "Para cada caractere, /[0-9]/.test(c) diz se ele é número.",
+            "if (senha.length < 8) return false; depois um for...of que devolve true ao achar um número"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  if (senha.length < 8) return false;\n  for (const c of senha) {\n    if (/[0-9]/.test(c)) return true;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "senhaForte(\"javascript2024\")",
+              "esperado": true,
+              "explicacao_erro": "\"javascript2024\" tem 14 caracteres e números: é forte.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "senhaForte(\"abc1\")",
+              "esperado": false,
+              "explicacao_erro": "\"abc1\" tem número, mas só 4 caracteres.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "senhaForte(\"senhasemnumero\")",
+              "esperado": false,
+              "explicacao_erro": "Tem tamanho, mas nenhum número.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "senhaForte(\"12345678\")",
+              "esperado": true,
+              "explicacao_erro": "8 caracteres e números: é forte.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zhj-2",
+          "titulo": "Caixa da cantina",
+          "enunciado": "A cantina guarda os preços num array e as quantidades em outro, na mesma ordem. Escreva `totalPedido(precos, quantidades)` que devolve quanto o aluno vai pagar.",
+          "tipo": "escrever",
+          "codigo_inicial": "function totalPedido(precos, quantidades) {\n  let total = 0;\n  // cada preço vezes a quantidade da mesma posição\n  return total;\n}\n",
+          "xp": 35,
+          "ordem": 2,
+          "dicas": [
+            "O preço da posição 0 vai com a quantidade da posição 0, e assim por diante.",
+            "Use for (let i = 0; i < precos.length; i++) para passar pelas posições.",
+            "Dentro do for: total = total + precos[i] * quantidades[i];"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "  for (let i = 0; i < precos.length; i++) {\n    total = total + precos[i] * quantidades[i];\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "totalPedido([5, 3], [2, 1])",
+              "esperado": 13,
+              "explicacao_erro": "2 itens de 5 e 1 de 3: 10 + 3 = 13.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "totalPedido([4], [0])",
+              "esperado": 0,
+              "explicacao_erro": "Quantidade zero não paga nada.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "totalPedido([], [])",
+              "esperado": 0,
+              "explicacao_erro": "Pedido vazio custa 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zhj-3",
+          "titulo": "Eleição do grêmio",
+          "enunciado": "Os votos chegam num array de nomes. Escreva `vencedor(votos)` que devolve o nome com mais votos.",
+          "tipo": "escrever",
+          "codigo_inicial": "function vencedor(votos) {\n  let melhor = \"\";\n  let maisVotos = 0;\n  // para cada nome, conte quantas vezes ele aparece\n  return melhor;\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [
+            "votos.filter((v) => v === nome).length diz quantas vezes um nome aparece.",
+            "Passe por cada nome e guarde o que tiver a maior contagem até agora.",
+            "No for: const n = votos.filter((v) => v === nome).length; if (n > maisVotos) { maisVotos = n; melhor = nome; }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "  for (const nome of votos) {\n    const n = votos.filter((v) => v === nome).length;\n    if (n > maisVotos) {\n      maisVotos = n;\n      melhor = nome;\n    }\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "vencedor([\"Ana\", \"Bia\", \"Ana\"])",
+              "esperado": "Ana",
+              "explicacao_erro": "Ana teve 2 votos e Bia 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "vencedor([\"Caio\", \"Bia\", \"Bia\", \"Caio\", \"Bia\"])",
+              "esperado": "Bia",
+              "explicacao_erro": "Bia teve 3 votos e Caio 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "vencedor([\"Davi\"])",
+              "esperado": "Davi",
+              "explicacao_erro": "Com um voto só, ele vence.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zhj-4",
+          "titulo": "Mensagem secreta",
+          "enunciado": "Escreva `cifrar(texto)`, que troca cada letra minúscula pela letra seguinte do alfabeto (a vira b, z vira a). Espaços continuam espaços.",
+          "tipo": "escrever",
+          "codigo_inicial": "function cifrar(texto) {\n  const alfabeto = \"abcdefghijklmnopqrstuvwxyz\";\n  let resultado = \"\";\n  // para cada letra, ache a posição dela e pegue a próxima\n  return resultado;\n}\n",
+          "xp": 45,
+          "ordem": 4,
+          "dicas": [
+            "alfabeto.indexOf(letra) dá a posição da letra (ou -1 se não for letra). A próxima está na posição + 1.",
+            "Para o z voltar para o a, use o resto da divisão: (posição + 1) % 26.",
+            "No for: const i = alfabeto.indexOf(letra); resultado += i === -1 ? letra : alfabeto[(i + 1) % 26];"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "  for (const letra of texto) {\n    const i = alfabeto.indexOf(letra);\n    resultado += i === -1 ? letra : alfabeto[(i + 1) % 26];\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "cifrar(\"abc\")",
+              "esperado": "bcd",
+              "explicacao_erro": "Cada letra anda uma casa: abc vira bcd.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "cifrar(\"oi zeca\")",
+              "esperado": "pj afdb",
+              "explicacao_erro": "O espaço fica igual e o z volta para o a.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "cifrar(\"\")",
+              "esperado": "",
+              "explicacao_erro": "Texto vazio continua vazio.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zhj-5",
+          "titulo": "Boletim da turma",
+          "enunciado": "Escreva `aprovados(nomes, notas)`: devolva o array dos nomes com nota 6 ou mais, em ordem alfabética.",
+          "tipo": "escrever",
+          "codigo_inicial": "function aprovados(nomes, notas) {\n  const lista = [];\n  // passo 1: separe quem tirou 6 ou mais\n  // passo 2: coloque em ordem alfabética\n  return lista;\n}\n",
+          "xp": 50,
+          "ordem": 5,
+          "dicas": [
+            "Os arrays andam juntos: nomes[i] tirou notas[i].",
+            "Depois de separar, lista.sort() coloca em ordem alfabética.",
+            "for (let i = 0; i < nomes.length; i++) { if (notas[i] >= 6) lista.push(nomes[i]); } e no fim return lista.sort();"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "  for (let i = 0; i < nomes.length; i++) {\n    if (notas[i] >= 6) lista.push(nomes[i]);\n  }\n  return lista.sort();",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "aprovados([\"Caio\", \"Ana\", \"Bia\"], [7, 9, 4])",
+              "esperado": [
+                "Ana",
+                "Caio"
+              ],
+              "explicacao_erro": "Ana (9) e Caio (7) passaram, em ordem alfabética. Bia tirou 4.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "aprovados([\"Davi\"], [6])",
+              "esperado": [
+                "Davi"
+              ],
+              "explicacao_erro": "Nota 6 já aprova: use >=.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "aprovados([\"Eva\"], [5])",
+              "esperado": [],
+              "explicacao_erro": "Ninguém aprovado: array vazio.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-hackathon",
+      "nome": "Desafios estilo hackathon",
+      "descricao": "Problemas maiores, com uma história, juntando tudo o que você aprendeu.",
+      "ordem": 0.30000000000000004,
+      "area": "zero",
+      "linguagem": "py",
+      "modulo": "hackathon",
+      "requer": "zero-funcoes",
+      "aula": {
+        "titulo": "Hackathon: resolvendo problemas de verdade",
+        "partes": [
+          {
+            "texto": "Num hackathon os problemas são maiores e vêm como uma história. O segredo é não sair digitando: leia, descubra o que entra e o que sai, e quebre em passos pequenos.",
+            "codigo": "# Problema: quantas palavras têm mais de 3 letras?\n# Entra: uma frase.  Sai: um número.\n# Passos: separar as palavras, olhar cada uma, contar.\ndef contar_longas(frase):\n    total = 0\n    for palavra in frase.split():\n        if len(palavra) > 3:\n            total = total + 1\n    return total\n\nprint(contar_longas(\"eu amo programar em python\"))",
+            "saida": "2"
+          },
+          {
+            "titulo": "Duas ferramentas novas",
+            "texto": "`len(x)` diz o tamanho de um texto ou de uma lista. `texto.split()` corta uma frase em uma lista de palavras. Para saber se um caractere é número, use `caractere.isdigit()`.",
+            "codigo": "print(len(\"casa\"))\nprint(\"bom dia\".split())\nprint(\"7\".isdigit())",
+            "saida": "4\n['bom', 'dia']\nTrue"
+          },
+          {
+            "titulo": "Teste com casos pequenos",
+            "texto": "Antes de executar, pense em um exemplo e no resultado que você espera. Se o teste falhar, o terminal mostra a entrada e o esperado: compare com o que o seu código fez."
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "desafios": [
+        {
+          "id": "zh-1",
+          "titulo": "Senha forte",
+          "enunciado": "O app do colégio precisa validar senhas. Escreva `senha_forte(senha)`: devolva True se a senha tiver pelo menos 8 caracteres **e** pelo menos um número.",
+          "tipo": "escrever",
+          "codigo_inicial": "def senha_forte(senha):\n    # passo 1: confira o tamanho\n    # passo 2: procure um número\n    return False\n",
+          "xp": 35,
+          "ordem": 1,
+          "dicas": [
+            "Quebre em dois passos: o tamanho com len(senha) e a procura de um número com um for.",
+            "Para cada caractere, c.isdigit() diz se ele é número.",
+            "if len(senha) < 8: return False, depois um for que devolve True ao achar um c.isdigit()"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    if len(senha) < 8:\n        return False\n    for c in senha:\n        if c.isdigit():\n            return True",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "senha_forte(\"python2024\")",
+              "esperado": true,
+              "explicacao_erro": "\"python2024\" tem 10 caracteres e números: é forte.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "senha_forte(\"abc1\")",
+              "esperado": false,
+              "explicacao_erro": "\"abc1\" tem número, mas só 4 caracteres.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "senha_forte(\"senhasemnumero\")",
+              "esperado": false,
+              "explicacao_erro": "Tem tamanho, mas nenhum número.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "senha_forte(\"12345678\")",
+              "esperado": true,
+              "explicacao_erro": "8 caracteres e números: é forte.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zh-2",
+          "titulo": "Caixa da cantina",
+          "enunciado": "A cantina guarda os preços numa lista e as quantidades em outra, na mesma ordem. Escreva `total_pedido(precos, quantidades)` que devolve quanto o aluno vai pagar.",
+          "tipo": "escrever",
+          "codigo_inicial": "def total_pedido(precos, quantidades):\n    total = 0\n    # cada preço vezes a quantidade da mesma posição\n    return total\n",
+          "xp": 35,
+          "ordem": 2,
+          "dicas": [
+            "O preço da posição 0 vai com a quantidade da posição 0, e assim por diante.",
+            "Use for i in range(len(precos)): para passar pelas posições.",
+            "Dentro do for: total = total + precos[i] * quantidades[i]"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    for i in range(len(precos)):\n        total = total + precos[i] * quantidades[i]",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "total_pedido([5, 3], [2, 1])",
+              "esperado": 13,
+              "explicacao_erro": "2 itens de 5 e 1 de 3: 10 + 3 = 13.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total_pedido([4], [0])",
+              "esperado": 0,
+              "explicacao_erro": "Quantidade zero não paga nada.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total_pedido([], [])",
+              "esperado": 0,
+              "explicacao_erro": "Pedido vazio custa 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zh-3",
+          "titulo": "Eleição do grêmio",
+          "enunciado": "Os votos chegam numa lista de nomes. Escreva `vencedor(votos)` que devolve o nome com mais votos.",
+          "tipo": "escrever",
+          "codigo_inicial": "def vencedor(votos):\n    melhor = \"\"\n    mais_votos = 0\n    # para cada nome, conte quantas vezes ele aparece\n    return melhor\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [
+            "votos.count(nome) diz quantas vezes um nome aparece na lista.",
+            "Passe por cada nome e guarde o que tiver a maior contagem até agora.",
+            "No for: if votos.count(nome) > mais_votos: guarde o nome e a contagem"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "    for nome in votos:\n        if votos.count(nome) > mais_votos:\n            mais_votos = votos.count(nome)\n            melhor = nome",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "vencedor([\"Ana\", \"Bia\", \"Ana\"])",
+              "esperado": "Ana",
+              "explicacao_erro": "Ana teve 2 votos e Bia 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "vencedor([\"Caio\", \"Bia\", \"Bia\", \"Caio\", \"Bia\"])",
+              "esperado": "Bia",
+              "explicacao_erro": "Bia teve 3 votos e Caio 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "vencedor([\"Davi\"])",
+              "esperado": "Davi",
+              "explicacao_erro": "Com um voto só, ele vence.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zh-4",
+          "titulo": "Mensagem secreta",
+          "enunciado": "Escreva `cifrar(texto)`, que troca cada letra minúscula pela letra seguinte do alfabeto (a vira b, z vira a). Espaços continuam espaços.",
+          "tipo": "escrever",
+          "codigo_inicial": "def cifrar(texto):\n    alfabeto = \"abcdefghijklmnopqrstuvwxyz\"\n    resultado = \"\"\n    # para cada letra, ache a posição dela e pegue a próxima\n    return resultado\n",
+          "xp": 45,
+          "ordem": 4,
+          "dicas": [
+            "alfabeto.index(letra) dá a posição da letra. A próxima está na posição + 1.",
+            "Para o z voltar para o a, use o resto da divisão: (posição + 1) % 26.",
+            "No for: if letra in alfabeto: resultado += alfabeto[(alfabeto.index(letra) + 1) % 26] else: resultado += letra"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "    for letra in texto:\n        if letra in alfabeto:\n            resultado += alfabeto[(alfabeto.index(letra) + 1) % 26]\n        else:\n            resultado += letra",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "cifrar(\"abc\")",
+              "esperado": "bcd",
+              "explicacao_erro": "Cada letra anda uma casa: abc vira bcd.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "cifrar(\"oi zeca\")",
+              "esperado": "pj afdb",
+              "explicacao_erro": "O espaço fica igual e o z volta para o a.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "cifrar(\"\")",
+              "esperado": "",
+              "explicacao_erro": "Texto vazio continua vazio.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zh-5",
+          "titulo": "Boletim da turma",
+          "enunciado": "Escreva `aprovados(nomes, notas)`: devolva a lista dos nomes com nota 6 ou mais, em ordem alfabética.",
+          "tipo": "escrever",
+          "codigo_inicial": "def aprovados(nomes, notas):\n    lista = []\n    # passo 1: separe quem tirou 6 ou mais\n    # passo 2: coloque em ordem alfabética\n    return lista\n",
+          "xp": 50,
+          "ordem": 5,
+          "dicas": [
+            "As listas andam juntas: nomes[i] tirou notas[i].",
+            "Depois de separar, sorted(lista) coloca em ordem alfabética.",
+            "for i in range(len(nomes)): if notas[i] >= 6: lista.append(nomes[i]) e no fim return sorted(lista)"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    for i in range(len(nomes)):\n        if notas[i] >= 6:\n            lista.append(nomes[i])\n    return sorted(lista)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "aprovados([\"Caio\", \"Ana\", \"Bia\"], [7, 9, 4])",
+              "esperado": [
+                "Ana",
+                "Caio"
+              ],
+              "explicacao_erro": "Ana (9) e Caio (7) passaram, em ordem alfabética. Bia tirou 4.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "aprovados([\"Davi\"], [6])",
+              "esperado": [
+                "Davi"
+              ],
+              "explicacao_erro": "Nota 6 já aprova: use >=.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "aprovados([\"Eva\"], [5])",
+              "esperado": [],
+              "explicacao_erro": "Ninguém aprovado: lista vazia.",
               "oculto": true
             }
           ]
