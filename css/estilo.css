@@ -842,7 +842,9 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   margin: 6px 0 0;
   font: italic 500 15px/1.6 var(--fonte-codigo);
   color: #8A6B79;
-  white-space: pre-wrap;
+  /* Código não quebra linha: no celular a linha longa rola para o lado em vez de virar outra linha */
+  white-space: pre;
+  overflow-x: auto;
   font-variant-ligatures: none;
 }
 .dica-fechar {
