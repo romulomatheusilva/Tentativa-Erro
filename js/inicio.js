@@ -9,6 +9,7 @@ import {
   trilhaCompleta,
   trilhaAberta,
   trilhaRequerida,
+  estaDominado,
   linguagemZero,
   escolherLinguagemZero,
 } from "./desafios.js";
@@ -46,10 +47,21 @@ try {
           ? `Abre quando você terminar o módulo ${escaparHtml(anterior.nome)}.`
           : `Abre quando você terminar o ${escaparHtml((anterior.rotulo || anterior.nome).toLowerCase())}.`
         : `${feitos} de ${total} concluídos`;
+    // Botão para entrar direto no próximo desafio da trilha
+    const proximoDaTrilha = trilha.desafios.find((d) => !estaConcluido(progresso, d.id) && !estaDominado(progresso, d.id)) || trilha.desafios[0];
+    const nomeEsc = escaparHtml(trilha.nome);
+    const botaoTrilha = !aberta
+      ? `<span class="play-trilha play-trancado" aria-hidden="true">🔒</span>`
+      : completa
+        ? `<a class="play-trilha play-feito" href="${linkDesafio(trilha.desafios[0].id)}" aria-label="Praticar ${nomeEsc} de novo" title="Praticar de novo"><span aria-hidden="true">↺</span></a>`
+        : `<a class="play-trilha" href="${linkDesafio(proximoDaTrilha.id)}" aria-label="${feitos === 0 ? "Começar" : "Continuar"} ${nomeEsc}" title="${feitos === 0 ? "Começar" : "Continuar"}"><span aria-hidden="true">▶</span></a>`;
     return `
         <article class="adesivo trilha${classe}" aria-labelledby="trilha-${trilha.id}">
           ${completa ? '<span class="selo-concluida" aria-hidden="true">✓ Concluída</span>' : ""}
-          <h4 id="trilha-${trilha.id}">${escaparHtml(nome)}${completa ? '<span class="sr-only"> (concluída)</span>' : ""}</h4>
+          <div class="trilha-cabeca">
+            <h4 id="trilha-${trilha.id}">${escaparHtml(nome)}${completa ? '<span class="sr-only"> (concluída)</span>' : ""}</h4>
+            ${botaoTrilha}
+          </div>
           <p>${escaparHtml(trilha.descricao)}</p>
           <div>
             <div class="barra" role="progressbar" aria-label="Progresso em ${escaparHtml(trilha.nome)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${feitos}"><span style="width:${pct}%"></span></div>

@@ -992,3 +992,20 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .apresentacao-topicos { font: 500 14px var(--fonte-codigo) !important; }
 .apresentacao-acoes { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
 .apresentacao-acoes .botao-texto { display: inline-flex; align-items: center; min-height: 48px; margin: 0; padding: 0 8px; }
+.trilha > .selo-concluida { right: auto; left: 18px; transform: rotate(-3deg); }
+.trilha-cabeca { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.play-trilha {
+  flex: none; width: 52px; height: 52px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--vermelho); color: var(--branco); font-size: 20px; text-decoration: none;
+  border: 2px solid var(--ameixa); box-shadow: 0 4px 0 var(--vermelho-escuro);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.play-trilha span { transform: translateX(2px); }
+.play-trilha:hover { transform: translateY(-2px) scale(1.05); color: var(--branco); }
+.play-trilha:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--vermelho-escuro); }
+.play-trilha:focus-visible { outline: 3px solid var(--ameixa); outline-offset: 3px; }
+.play-trilha.play-feito { background: var(--verde); box-shadow: 0 3px 0 var(--ameixa); font-size: 22px; }
+.play-trilha.play-feito span { transform: none; }
+.play-trancado { background: transparent; border-style: dashed; box-shadow: none; font-size: 18px; opacity: .6; }
+@media (prefers-reduced-motion: reduce) { .play-trilha { transition: none; } }
