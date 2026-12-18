@@ -1,3 +1,5 @@
+<p align="center"><img src="img/logo.png" alt="Logo do tentativa&amp;erro: um cérebro vermelho com o símbolo de código &lt;/&gt;" width="120"></p>
+
 # tentativa&erro
 
 Plataforma web que gamifica o aprendizado de lógica de programação e sintaxe com desafios curtos resolvidos por tentativa e erro. Quando o código falha, o aluno vê o que entrou, o que era esperado, o que saiu e uma explicação em português, e tenta de novo.
@@ -82,6 +84,8 @@ js/inicio.js          página inicial
 js/nivelamento.js     perguntas do teste de nível e o que cada acerto libera
 tests/                testes automatizados (node --test)
 docs/img/             prints e GIF deste README
+img/                  logo, ícones e imagem de compartilhamento
+site.webmanifest      nome e ícones para instalar no celular
 vercel.json           cabeçalhos de cache e de segurança
 data/desafios.json    áreas, trilhas (com aula, nos módulos do zero) → desafios → casos de teste
 aula.html, js/aula.js aula curta de cada módulo do zero
