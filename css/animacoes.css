@@ -1,0 +1,137 @@
+/*
+ * Animações do tentativa&erro.
+ * Regra da casa: cada elemento já tem a aparência final no estilo normal; as animações só
+ * descrevem o caminho até ela. Quem pede menos movimento no sistema
+ * (prefers-reduced-motion) vê tudo parado e completo: estilo.css desliga todas.
+ */
+
+/* ---------- Entrada do hero, em cascata ---------- */
+.entra { animation: entrar 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(18px); }
+}
+
+/* ---------- Janelas e adesivos flutuando ---------- */
+.flutua { animation: boiar 5s ease-in-out var(--atraso, 0s) infinite; }
+.hero-janela-editor.flutua { --giro: -5deg; }
+.hero-janela-terminal.flutua { --giro: 4deg; }
+@keyframes boiar {
+  0%, 100% { transform: translateY(0) rotate(var(--giro, 0deg)); }
+  50% { transform: translateY(-10px) rotate(calc(var(--giro, 0deg) * 0.6)); }
+}
+.adesivo-xp, .adesivo-teste { animation: balancar 3.2s ease-in-out infinite; }
+.adesivo-teste { animation-delay: -1.6s; }
+@keyframes balancar {
+  0%, 100% { rotate: 0deg; }
+  50% { rotate: 4deg; }
+}
+@media (max-width: 1180px) {
+  .flutua { animation-name: boiar-suave; }
+  @keyframes boiar-suave { 50% { translate: 0 -6px; } }
+}
+
+/* ---------- A história do erro: o "-" vira "+" e o teste passa ---------- */
+.troca { display: inline-grid; }
+.troca > * { grid-area: 1 / 1; }
+.troca-linha { display: grid; }
+.estado-b { opacity: 0; }
+.marca-certa { background: #DDF3E4; color: #1E6B3A; padding: 0 4px; border-radius: 4px; }
+.estado-a { animation: estado-a 8s steps(1) infinite; }
+.estado-b { animation: estado-b 8s steps(1) infinite; }
+@keyframes estado-a { 0% { opacity: 1; } 55% { opacity: 0; } }
+@keyframes estado-b { 0% { opacity: 0; } 55% { opacity: 1; } }
+.marca-certa.estado-b { animation-name: estado-b, piscar-certo; animation-duration: 8s, 8s; animation-timing-function: steps(1), ease-out; }
+@keyframes piscar-certo { 55% { transform: scale(1.5); } 62% { transform: scale(1); } }
+
+/* ---------- Cards aparecendo ao rolar ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .revelar-filhos > .esperando { opacity: 0; translate: 0 28px; }
+  .revelar-filhos > .aparece {
+    animation: aparecer 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--ordem, 0) * 90ms);
+  }
+}
+@keyframes aparecer { from { opacity: 0; translate: 0 28px; } }
+
+/* Barras de progresso enchendo */
+.barra span { animation: encher 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both; transform-origin: left; }
+@keyframes encher { from { transform: scaleX(0); } }
+
+/* ---------- Botões e adesivos com vida ---------- */
+.botao { transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease; }
+.botao:hover:not([disabled]) { transform: translateY(-2px); }
+.botao-principal:hover:not([disabled]) { box-shadow: 0 7px 0 var(--ameixa); }
+.botao-principal:active:not([disabled]) { transform: translateY(3px); box-shadow: 0 2px 0 var(--ameixa); }
+.trilha, .passos li { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+@media (hover: hover) and (min-width: 761px) {
+  .trilha:hover, .passos li:hover { transform: rotate(0deg) translateY(-6px); box-shadow: 0 12px 0 var(--ameixa); }
+}
+.lista-desafios a .estado { transition: transform 0.2s ease; }
+.lista-desafios a:hover .estado { transform: rotate(-12deg) scale(1.12); }
+.placar .ficha.pulo { animation: pulo 0.6s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes pulo { 40% { transform: scale(1.18) rotate(-4deg); background: var(--rosa-claro); } }
+
+/* ---------- Tela de desafio ---------- */
+.executando::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 3px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 0.7s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.resultado ul > li, .resultado .resumo, .resultado > .falhou, .resultado > .explicacao {
+  animation: linha-terminal 0.35s ease-out both;
+  animation-delay: calc(var(--i, 0) * 120ms);
+}
+@keyframes linha-terminal { from { opacity: 0; transform: translateX(-8px); } }
+
+.tremer { animation: tremer 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes tremer {
+  20%, 60% { transform: translateX(-7px); }
+  40%, 80% { transform: translateX(7px); }
+}
+
+.vitoria:not([hidden]) { animation: vitoria 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes vitoria { from { opacity: 0; transform: rotate(-1deg) scale(0.8); } }
+
+.dica-balao, .dica-fantasma { animation: balao 0.35s cubic-bezier(0.3, 1.5, 0.5, 1) both; transform-origin: 24px 0; }
+@keyframes balao { from { opacity: 0; transform: scale(0.85) translateY(-6px); } }
+
+.confete {
+  position: fixed;
+  z-index: 50;
+  pointer-events: none;
+  font: 800 18px var(--fonte-titulo);
+  color: var(--vermelho);
+  left: 0;
+  top: 0;
+}
+
+/* ---------- Teste de nível ---------- */
+.nivelamento .cartao > * { animation: entrar 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.opcao { transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease; }
+.opcao:hover { transform: translateX(4px); }
+.opcao.certa { animation: certa 0.5s cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes certa { 40% { transform: scale(1.03); } }
+.opcao.errada { animation: tremer 0.4s ease; }
+.retorno { animation: balao 0.35s ease-out both; }
+
+/* ---------- Troca de página e de seção ---------- */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: sair-pagina 0.22s ease-in both; }
+::view-transition-new(root) { animation: entrar-pagina 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes sair-pagina { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes entrar-pagina { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+/* Títulos e textos das seções também chegam ao rolar */
+@media (prefers-reduced-motion: no-preference) {
+  .revelar.esperando { opacity: 0; translate: 0 24px; }
+  .revelar.aparece { animation: aparecer 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+}
