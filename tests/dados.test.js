@@ -1,0 +1,56 @@
+// Confere o data/desafios.json inteiro: estrutura, dicas e, principalmente, que cada desafio tem solução.
+// Para cada desafio de JavaScript e Python: o código inicial NÃO passa e o código da 3ª dica passa.
+import { test, after } from "node:test";
+import assert from "node:assert/strict";
+import { lerDesafios, rodarWorkerJS, aplicarFantasma } from "./ajuda.js";
+import { criarPython } from "./python.js";
+
+const dados = lerDesafios();
+const todos = dados.trilhas.flatMap((t) => t.desafios.map((d) => ({ trilha: t, desafio: d })));
+const passou = (r) => !r.erroGeral && !r.tempoEsgotado && r.resultados.every((t) => t.passou);
+
+test("ids de trilhas e desafios são únicos", () => {
+  const ids = (lista) => lista.filter((x, i) => lista.indexOf(x) !== i);
+  assert.deepEqual(ids(dados.trilhas.map((t) => t.id)), []);
+  assert.deepEqual(ids(todos.map((x) => x.desafio.id)), []);
+});
+
+test("toda trilha pertence a uma área que existe", () => {
+  const areas = new Set(dados.areas.map((a) => a.id));
+  for (const t of dados.trilhas) assert.ok(areas.has(t.area), `${t.id}: área ${t.area}`);
+});
+
+test("todo desafio tem enunciado, 3 dicas, código fantasma e ao menos um teste", () => {
+  for (const { desafio: d } of todos) {
+    assert.ok(d.titulo && d.enunciado, d.id);
+    assert.equal(d.dicas.length, 3, `${d.id}: precisa de 3 dicas`);
+    assert.ok(d.codigo_fantasma, `${d.id}: sem código fantasma`);
+    assert.ok(d.casos_teste.length > 0, `${d.id}: sem testes`);
+    assert.ok(d.xp > 0, `${d.id}: sem XP`);
+  }
+});
+
+const linguagem = (t) => t.linguagem || t.id;
+
+test("JavaScript: código inicial falha e a solução da 3ª dica passa", async (t) => {
+  for (const { trilha, desafio: d } of todos.filter((x) => linguagem(x.trilha) === "js")) {
+    await t.test(`${trilha.id} / ${d.id}`, () => {
+      assert.equal(passou(rodarWorkerJS(d.codigo_inicial, d.casos_teste, 1000)), false, "o código inicial já passa");
+      const r = rodarWorkerJS(aplicarFantasma(d), d.casos_teste, 1000);
+      assert.ok(passou(r), JSON.stringify(r));
+    });
+  }
+});
+
+const python = criarPython();
+after(() => python.encerrar());
+
+test("Python: código inicial falha e a solução da 3ª dica passa", { timeout: 120000 }, async (t) => {
+  for (const { trilha, desafio: d } of todos.filter((x) => linguagem(x.trilha) === "py")) {
+    await t.test(`${trilha.id} / ${d.id}`, async () => {
+      assert.equal(passou(await python.rodar(d.codigo_inicial, d.casos_teste)), false, "o código inicial já passa");
+      const r = await python.rodar(aplicarFantasma(d), d.casos_teste);
+      assert.ok(passou(r), JSON.stringify(r));
+    });
+  }
+});
