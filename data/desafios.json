@@ -26,12 +26,6 @@
       ],
       "modulos_em_breve": [
         {
-          "nome": "Objetos e dicionários",
-          "subtitulo": "dados com nome e valor",
-          "descricao": "Juntar informações que andam juntas, como nome, idade e e-mail de uma pessoa.",
-          "ordem": 0.25
-        },
-        {
           "nome": "Classes",
           "subtitulo": "seus próprios tipos",
           "descricao": "Criar seus próprios tipos, com construtor e métodos.",
@@ -2662,6 +2656,211 @@
       }
     },
     {
+      "id": "zero-objetos-js",
+      "nome": "Objetos e dicionários",
+      "subtitulo": "dados com nome e valor",
+      "descricao": "Juntar informações que andam juntas, como nome, idade e e-mail de uma pessoa.",
+      "ordem": 0.25,
+      "area": "zero",
+      "linguagem": "js",
+      "modulo": "objetos",
+      "requer": "zero-funcoes-js",
+      "aula": {
+        "titulo": "Objetos: cada valor com um nome",
+        "partes": [
+          {
+            "texto": "Num array você pega o item pela posição. Num objeto, cada valor tem um nome, a propriedade. Ele vai entre chaves `{ }`, no formato `nome: valor`, e você lê com ponto.",
+            "codigo": "const pessoa = { nome: \"Ana\", idade: 15 };\nconsole.log(pessoa.nome);\nconsole.log(pessoa.idade);",
+            "saida": "Ana\n15"
+          },
+          {
+            "titulo": "Mudando e acrescentando",
+            "texto": "Com `objeto.propriedade = valor` você troca um valor ou cria uma propriedade nova. Quando o nome está numa variável, use colchetes: `objeto[nome]`.",
+            "codigo": "const pessoa = { nome: \"Ana\", idade: 15 };\npessoa.idade = 16;\npessoa.cidade = \"Recife\";\nconsole.log(pessoa);",
+            "saida": "{\"nome\":\"Ana\",\"idade\":16,\"cidade\":\"Recife\"}"
+          },
+          {
+            "titulo": "Quando a propriedade não existe",
+            "texto": "Ler uma propriedade que não existe dá `undefined`, e conta com `undefined` vira `NaN`. O `??` escolhe um valor padrão nesse caso.",
+            "codigo": "const estoque = { maca: 5 };\nconsole.log(estoque.uva);\nconsole.log(estoque.uva ?? 0);",
+            "saida": "undefined\n0"
+          },
+          {
+            "titulo": "Passando pelas propriedades",
+            "texto": "O `for...in` passa pelos nomes das propriedades.",
+            "codigo": "const estoque = { maca: 5, pera: 2 };\nfor (const fruta in estoque) {\n  console.log(fruta, estoque[fruta]);\n}",
+            "saida": "maca 5\npera 2"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Guardar informações que andam juntas com um nome para cada uma: em vez de posição, você pega pelo nome (a chave).",
+        "topicos": "objetos, propriedades, ??, for...in",
+        "codigo": "const pessoa = { nome: \"Ana\", idade: 15 };\nconsole.log(pessoa.nome);"
+      },
+      "desafios": [
+        {
+          "id": "zoj-1",
+          "titulo": "Ficha da pessoa",
+          "enunciado": "Crie um objeto `pessoa` com a propriedade `nome` (um texto) e a propriedade `idade` (um número).",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie o objeto pessoa aqui\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Objeto vai entre chaves { }, no formato nome: valor.",
+            "As propriedades se chamam nome e idade.",
+            "Fica assim: const pessoa = { nome: \"Ana\", idade: 15 };"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "const pessoa = { nome: \"Ana\", idade: 15 };",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "typeof pessoa.nome === \"string\"",
+              "esperado": true,
+              "explicacao_erro": "A propriedade nome precisa guardar um texto.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "typeof pessoa.idade === \"number\"",
+              "esperado": true,
+              "explicacao_erro": "A propriedade idade precisa guardar um número, sem aspas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zoj-2",
+          "titulo": "Quanto custa?",
+          "enunciado": "Guarde em `preco` o preço do produto, pegando pela propriedade.",
+          "tipo": "completar",
+          "codigo_inicial": "const produto = { nome: \"café\", preco: 4.5 };\nconst preco = ___;\nconsole.log(preco);\n",
+          "xp": 10,
+          "ordem": 2,
+          "dicas": [
+            "Num objeto você pega o valor pelo nome da propriedade.",
+            "Use o ponto: objeto.propriedade.",
+            "Fica assim: const preco = produto.preco;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const preco = produto.preco;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "preco",
+              "esperado": 4.5,
+              "explicacao_erro": "O preço do café é 4.5.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zoj-3",
+          "titulo": "Feliz aniversário",
+          "enunciado": "Hoje é aniversário da Ana. Complete a linha para a idade dela no objeto aumentar 1.",
+          "tipo": "completar",
+          "codigo_inicial": "const pessoa = { nome: \"Ana\", idade: 15 };\n___\nconsole.log(pessoa);\n",
+          "xp": 15,
+          "ordem": 3,
+          "dicas": [
+            "Use pessoa.idade dos dois lados do =.",
+            "O lado direito calcula a idade nova; o esquerdo guarda.",
+            "Fica assim: pessoa.idade = pessoa.idade + 1;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "pessoa.idade = pessoa.idade + 1;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "pessoa.idade",
+              "esperado": 16,
+              "explicacao_erro": "A Ana tinha 15 e agora tem 16.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "pessoa.nome",
+              "esperado": "Ana",
+              "explicacao_erro": "O nome continua Ana.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zoj-4",
+          "titulo": "A fruta que faltou",
+          "enunciado": "O estoque não tem uva, e o total sai NaN. Conserte para que uva conte como 0.",
+          "tipo": "consertar",
+          "codigo_inicial": "const estoque = { maca: 5, pera: 2 };\nconst uvas = estoque.uva;\nconst total = estoque.maca + uvas;\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Ler uma propriedade que não existe dá undefined, e 5 + undefined dá NaN.",
+            "O ?? escolhe um valor padrão quando o da esquerda é undefined.",
+            "Troque a linha 2 por: const uvas = estoque.uva ?? 0;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const uvas = estoque.uva ?? 0;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "uvas",
+              "esperado": 0,
+              "explicacao_erro": "Sem uva no estoque, uvas vale 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 5,
+              "explicacao_erro": "5 maçãs + 0 uvas dá 5.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zoj-5",
+          "titulo": "Contando votos",
+          "enunciado": "Escreva `contar(votos)`, que recebe o array de votos e devolve um objeto com quantos votos cada nome teve.",
+          "tipo": "escrever",
+          "codigo_inicial": "function contar(votos) {\n  const resultado = {};\n  // passe pelos votos e conte\n  return resultado;\n}\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Passe pelos votos com um for...of.",
+            "Para cada voto, some 1 no que já tinha. Use resultado[voto], com colchetes, porque o nome está numa variável.",
+            "for (const voto of votos) { resultado[voto] = (resultado[voto] ?? 0) + 1; }"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "  for (const voto of votos) {\n    resultado[voto] = (resultado[voto] ?? 0) + 1;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "contar([\"ana\", \"bia\", \"ana\"])",
+              "esperado": {
+                "ana": 2,
+                "bia": 1
+              },
+              "explicacao_erro": "Ana teve 2 votos e Bia teve 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contar([])",
+              "esperado": {},
+              "explicacao_erro": "Sem votos, o objeto fica vazio.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contar([\"caio\", \"caio\", \"caio\", \"caio\"])",
+              "esperado": {
+                "caio": 4
+              },
+              "explicacao_erro": "Caio teve 4 votos.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "zero-funcoes",
       "nome": "Funções",
       "subtitulo": "blocos que você reaproveita",
@@ -2872,6 +3071,211 @@
         "topicos": "parâmetros, return e funções com if e laços",
         "codigo": "def dobro(n):\n    return n * 2\n\nprint(dobro(21))"
       }
+    },
+    {
+      "id": "zero-objetos",
+      "nome": "Objetos e dicionários",
+      "subtitulo": "dados com nome e valor",
+      "descricao": "Juntar informações que andam juntas, como nome, idade e e-mail de uma pessoa.",
+      "ordem": 0.25,
+      "area": "zero",
+      "linguagem": "py",
+      "modulo": "objetos",
+      "requer": "zero-funcoes",
+      "aula": {
+        "titulo": "Dicionários: cada valor com um nome",
+        "partes": [
+          {
+            "texto": "Numa lista você pega o item pela posição. Num dicionário, cada valor tem um nome, a chave. Ele vai entre chaves `{ }`, no formato `chave: valor`.",
+            "codigo": "pessoa = {\"nome\": \"Ana\", \"idade\": 15}\nprint(pessoa[\"nome\"])\nprint(pessoa[\"idade\"])",
+            "saida": "Ana\n15"
+          },
+          {
+            "titulo": "Mudando e acrescentando",
+            "texto": "Com `dicionario[chave] = valor` você troca um valor que já existe ou cria uma chave nova.",
+            "codigo": "pessoa = {\"nome\": \"Ana\", \"idade\": 15}\npessoa[\"idade\"] = 16\npessoa[\"cidade\"] = \"Recife\"\nprint(pessoa)",
+            "saida": "{'nome': 'Ana', 'idade': 16, 'cidade': 'Recife'}"
+          },
+          {
+            "titulo": "Quando a chave não existe",
+            "texto": "Pedir uma chave que não existe dá `KeyError`. O `.get(chave, padrão)` devolve o padrão em vez de dar erro.",
+            "codigo": "estoque = {\"maçã\": 5}\nprint(estoque.get(\"uva\", 0))",
+            "saida": "0"
+          },
+          {
+            "titulo": "Passando pelas chaves",
+            "texto": "O `for` passa pelas chaves. Com `.items()` você pega chave e valor juntos.",
+            "codigo": "estoque = {\"maçã\": 5, \"pera\": 2}\nfor fruta, qtd in estoque.items():\n    print(fruta, qtd)",
+            "saida": "maçã 5\npera 2"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Guardar informações que andam juntas com um nome para cada uma: em vez de posição, você pega pelo nome (a chave).",
+        "topicos": "dicionários, chaves, get() e items()",
+        "codigo": "pessoa = {\"nome\": \"Ana\", \"idade\": 15}\nprint(pessoa[\"nome\"])"
+      },
+      "desafios": [
+        {
+          "id": "zo-1",
+          "titulo": "Ficha da pessoa",
+          "enunciado": "Crie um dicionário `pessoa` com a chave \"nome\" (um texto) e a chave \"idade\" (um número).",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie o dicionário pessoa aqui\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Dicionário vai entre chaves { }, no formato chave: valor.",
+            "As chaves são textos: \"nome\" e \"idade\".",
+            "Fica assim: pessoa = {\"nome\": \"Ana\", \"idade\": 15}"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "pessoa = {\"nome\": \"Ana\", \"idade\": 15}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "isinstance(pessoa.get(\"nome\"), str)",
+              "esperado": true,
+              "explicacao_erro": "A chave \"nome\" precisa guardar um texto.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "isinstance(pessoa.get(\"idade\"), int)",
+              "esperado": true,
+              "explicacao_erro": "A chave \"idade\" precisa guardar um número, sem aspas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zo-2",
+          "titulo": "Quanto custa?",
+          "enunciado": "Guarde em `preco` o preço do produto, pegando pela chave.",
+          "tipo": "completar",
+          "codigo_inicial": "produto = {\"nome\": \"café\", \"preco\": 4.5}\npreco = ___\nprint(preco)\n",
+          "xp": 10,
+          "ordem": 2,
+          "dicas": [
+            "Num dicionário você pega o valor pelo nome da chave.",
+            "A chave vai entre colchetes, como texto.",
+            "Fica assim: preco = produto[\"preco\"]"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "preco = produto[\"preco\"]",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "preco",
+              "esperado": 4.5,
+              "explicacao_erro": "O preço do café é 4.5.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zo-3",
+          "titulo": "Feliz aniversário",
+          "enunciado": "Hoje é aniversário da Ana. Complete a linha para a idade dela no dicionário aumentar 1.",
+          "tipo": "completar",
+          "codigo_inicial": "pessoa = {\"nome\": \"Ana\", \"idade\": 15}\n___\nprint(pessoa)\n",
+          "xp": 15,
+          "ordem": 3,
+          "dicas": [
+            "Use pessoa[\"idade\"] dos dois lados do =.",
+            "O lado direito calcula a idade nova; o esquerdo guarda.",
+            "Fica assim: pessoa[\"idade\"] = pessoa[\"idade\"] + 1"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "pessoa[\"idade\"] = pessoa[\"idade\"] + 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "pessoa[\"idade\"]",
+              "esperado": 16,
+              "explicacao_erro": "A Ana tinha 15 e agora tem 16.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "pessoa[\"nome\"]",
+              "esperado": "Ana",
+              "explicacao_erro": "O nome continua Ana.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zo-4",
+          "titulo": "A fruta que faltou",
+          "enunciado": "O estoque não tem uva, e o programa dá erro ao procurar. Conserte para que uva conte como 0.",
+          "tipo": "consertar",
+          "codigo_inicial": "estoque = {\"maçã\": 5, \"pera\": 2}\nuvas = estoque[\"uva\"]\ntotal = estoque[\"maçã\"] + uvas\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Pedir uma chave que não existe dá KeyError.",
+            "O .get() aceita um valor padrão para quando a chave não existe.",
+            "Troque a linha 2 por: uvas = estoque.get(\"uva\", 0)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "uvas = estoque.get(\"uva\", 0)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "uvas",
+              "esperado": 0,
+              "explicacao_erro": "Sem uva no estoque, uvas vale 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 5,
+              "explicacao_erro": "5 maçãs + 0 uvas dá 5.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zo-5",
+          "titulo": "Contando votos",
+          "enunciado": "Escreva `contar(votos)`, que recebe a lista de votos e devolve um dicionário com quantos votos cada nome teve.",
+          "tipo": "escrever",
+          "codigo_inicial": "def contar(votos):\n    resultado = {}\n    # passe pelos votos e conte\n    return resultado\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Passe pelos votos com um for.",
+            "Para cada voto, some 1 no que já tinha. O .get(nome, 0) ajuda quando o nome ainda não apareceu.",
+            "for voto in votos: resultado[voto] = resultado.get(voto, 0) + 1"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    for voto in votos:\n        resultado[voto] = resultado.get(voto, 0) + 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "contar([\"ana\", \"bia\", \"ana\"])",
+              "esperado": {
+                "ana": 2,
+                "bia": 1
+              },
+              "explicacao_erro": "Ana teve 2 votos e Bia teve 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contar([])",
+              "esperado": {},
+              "explicacao_erro": "Sem votos, o dicionário fica vazio.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contar([\"caio\"] * 4)",
+              "esperado": {
+                "caio": 4
+              },
+              "explicacao_erro": "Caio teve 4 votos.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "zero-hackathon-js",
@@ -5987,6 +6391,221 @@
               "entrada_ou_verificacao": "Main.situacao(7, 7)",
               "esperado": "Aprovado",
               "explicacao_erro": "Um teste escondido falhou: média 7 exata já é aprovado (use >=).",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-objetos-java",
+      "nome": "Mapas (HashMap)",
+      "subtitulo": "dados com nome e valor",
+      "descricao": "Juntar informações que andam juntas, como nome, idade e e-mail de uma pessoa.",
+      "ordem": 0.25,
+      "area": "zero",
+      "linguagem": "java",
+      "modulo": "objetos",
+      "requer": "zero-funcoes-java",
+      "aula": {
+        "titulo": "HashMap: cada valor com um nome",
+        "partes": [
+          {
+            "texto": "Num vetor você pega o item pela posição. Num `HashMap`, cada valor tem uma chave. Você diz o tipo da chave e do valor: `HashMap<String, Integer>` liga textos a números. Precisa do `import java.util.HashMap;`.",
+            "codigo": "HashMap<String, Integer> idades = new HashMap<>();\nidades.put(\"Ana\", 15);\nidades.put(\"Bia\", 17);\nSystem.out.println(idades.get(\"Ana\"));",
+            "saida": "15"
+          },
+          {
+            "titulo": "Mudando o valor",
+            "texto": "O `put` com uma chave que já existe troca o valor. O `size()` diz quantas chaves tem.",
+            "codigo": "HashMap<String, Integer> idades = new HashMap<>();\nidades.put(\"Ana\", 15);\nidades.put(\"Ana\", idades.get(\"Ana\") + 1);\nSystem.out.println(idades.get(\"Ana\") + \" \" + idades.size());",
+            "saida": "16 1"
+          },
+          {
+            "titulo": "Quando a chave não existe",
+            "texto": "O `get` de uma chave que não existe devolve `null`, e usar `null` como número dá erro. O `getOrDefault(chave, padrão)` resolve.",
+            "codigo": "HashMap<String, Integer> estoque = new HashMap<>();\nestoque.put(\"maçã\", 5);\nSystem.out.println(estoque.getOrDefault(\"uva\", 0));",
+            "saida": "0"
+          },
+          {
+            "titulo": "Passando pelas chaves",
+            "texto": "O `keySet()` dá todas as chaves, e o for-each passa por elas.",
+            "codigo": "for (String fruta : estoque.keySet()) {\n    System.out.println(fruta + \" \" + estoque.get(fruta));\n}",
+            "saida": "maçã 5"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Guardar informações que andam juntas com um nome para cada uma: em vez de posição, você pega pelo nome (a chave).",
+        "topicos": "HashMap, put, get, getOrDefault e keySet",
+        "codigo": "HashMap<String, Integer> idades = new HashMap<>();\nidades.put(\"Ana\", 15);\nSystem.out.println(idades.get(\"Ana\"));"
+      },
+      "desafios": [
+        {
+          "id": "zojv-1",
+          "titulo": "Agenda de idades",
+          "enunciado": "Coloque no mapa `idades` a Ana com 20 anos e a Bia com 22. As linhas de baixo mostram o tamanho e a idade da Ana.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> idades = new HashMap<>();\n        // coloque a Ana e a Bia aqui\n        System.out.println(idades.size());\n        System.out.println(idades.get(\"Ana\"));\n    }\n}\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Para colocar um par chave e valor, use put.",
+            "Um put para cada pessoa, com o nome entre aspas.",
+            "idades.put(\"Ana\", 20); e idades.put(\"Bia\", 22);"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        idades.put(\"Ana\", 20);\n        idades.put(\"Bia\", 22);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                20
+              ],
+              "explicacao_erro": "O mapa precisa ter 2 pessoas, e a Ana tem 20.",
+              "oculto": false,
+              "comparar": "numeros"
+            }
+          ]
+        },
+        {
+          "id": "zojv-2",
+          "titulo": "Quanto tem?",
+          "enunciado": "Guarde em `bananas` quantas bananas tem no estoque, pegando pela chave.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> estoque = new HashMap<>();\n        estoque.put(\"banana\", 12);\n        estoque.put(\"maçã\", 5);\n        int bananas = ___;\n        System.out.println(bananas);\n    }\n}\n",
+          "xp": 10,
+          "ordem": 2,
+          "dicas": [
+            "Num mapa você pega o valor pela chave.",
+            "O método é get, com a chave entre aspas.",
+            "Fica assim: int bananas = estoque.get(\"banana\");"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "        int bananas = estoque.get(\"banana\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "Tem 12 bananas no estoque.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\.get\\s*\\(\\s*\"banana\"\\s*\\)",
+              "explicacao_erro": "Pegue o valor pelo mapa, com estoque.get(\"banana\").",
+              "oculto": false,
+              "descricao_fonte": "estoque.get(\"banana\")"
+            }
+          ]
+        },
+        {
+          "id": "zojv-3",
+          "titulo": "Feliz aniversário",
+          "enunciado": "Hoje é aniversário da Ana. Complete a linha para a idade dela no mapa aumentar 1.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> idades = new HashMap<>();\n        idades.put(\"Ana\", 15);\n        ___\n        System.out.println(idades.get(\"Ana\"));\n    }\n}\n",
+          "xp": 15,
+          "ordem": 3,
+          "dicas": [
+            "Um put com a mesma chave troca o valor.",
+            "O valor novo é o antigo (get) mais 1.",
+            "Fica assim: idades.put(\"Ana\", idades.get(\"Ana\") + 1);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        idades.put(\"Ana\", idades.get(\"Ana\") + 1);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                16
+              ],
+              "explicacao_erro": "A Ana tinha 15 e agora tem 16.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "idades\\.get\\s*\\(\\s*\"Ana\"\\s*\\)\\s*\\+\\s*1",
+              "explicacao_erro": "Calcule a idade nova a partir da antiga: idades.get(\"Ana\") + 1.",
+              "oculto": false,
+              "descricao_fonte": "idades.get(\"Ana\") + 1"
+            }
+          ]
+        },
+        {
+          "id": "zojv-4",
+          "titulo": "A fruta que faltou",
+          "enunciado": "O estoque não tem uva, e o programa para com erro. Conserte para que uva conte como 0.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> estoque = new HashMap<>();\n        estoque.put(\"maçã\", 5);\n        int uvas = estoque.get(\"uva\");\n        System.out.println(\"Total: \" + (estoque.get(\"maçã\") + uvas));\n    }\n}\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "O get de uma chave que não existe devolve null, e null não vira int.",
+            "O HashMap tem um get com valor padrão.",
+            "Troque por: int uvas = estoque.getOrDefault(\"uva\", 0);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int uvas = estoque.getOrDefault(\"uva\", 0);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "5 maçãs + 0 uvas dá 5.",
+              "oculto": false,
+              "comparar": "numeros"
+            }
+          ]
+        },
+        {
+          "id": "zojv-5",
+          "titulo": "Contando votos",
+          "enunciado": "Escreva `contar(votos)`, que recebe o vetor de votos e devolve um mapa com quantos votos cada nome teve.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    static HashMap<String, Integer> contar(String[] votos) {\n        HashMap<String, Integer> resultado = new HashMap<>();\n        // passe pelos votos e conte\n        return resultado;\n    }\n}\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Passe pelos votos com um for-each.",
+            "Para cada voto, some 1 no que já tinha. O getOrDefault(voto, 0) ajuda quando o nome ainda não apareceu.",
+            "for (String voto : votos) { resultado.put(voto, resultado.getOrDefault(voto, 0) + 1); }"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        for (String voto : votos) {\n            resultado.put(voto, resultado.getOrDefault(voto, 0) + 1);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.contar(new String[]{\"ana\", \"bia\", \"ana\"}).get(\"ana\")",
+              "esperado": 2,
+              "explicacao_erro": "Ana teve 2 votos.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contar(new String[]{\"ana\", \"bia\", \"ana\"}).get(\"bia\")",
+              "esperado": 1,
+              "explicacao_erro": "Bia teve 1 voto.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contar(new String[]{}).size()",
+              "esperado": 0,
+              "explicacao_erro": "Sem votos, o mapa fica vazio.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contar(new String[]{\"caio\", \"caio\", \"caio\"}).get(\"caio\")",
+              "esperado": 3,
+              "explicacao_erro": "Caio teve 3 votos.",
               "oculto": true
             }
           ]
