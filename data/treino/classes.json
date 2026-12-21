@@ -1,0 +1,2387 @@
+{
+  "modulo": "classes",
+  "trilhas": [
+    {
+      "id": "treino-classes-js",
+      "nome": "Classes",
+      "subtitulo": "seus próprios tipos",
+      "ordem": 0.27,
+      "area": "treino",
+      "linguagem": "js",
+      "modulo": "classes",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-classes-js-1",
+          "titulo": "Um ponto no mapa",
+          "enunciado": "Complete o construtor para o ponto guardar o `x` e o `y` que recebe.",
+          "tipo": "completar",
+          "codigo_inicial": "class Ponto {\n  constructor(x, y) {\n    ___\n  }\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Cada objeto guarda os próprios valores nos atributos.",
+            "Python: self.x = x. JavaScript e Java: this.x = x. Faça o mesmo com o y.",
+            "Fica assim: this.x = x; this.y = y;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    this.x = x;\n    this.y = y;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Ponto(2, 3).x",
+              "esperado": 2,
+              "explicacao_erro": "Ponto(2, 3) precisa ter x = 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Ponto(2, 3).y",
+              "esperado": 3,
+              "explicacao_erro": "Ponto(2, 3) precisa ter y = 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Ponto(-1, 7).y",
+              "esperado": 7,
+              "explicacao_erro": "Cada ponto guarda o próprio y.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-2",
+          "titulo": "Ficha de livro",
+          "enunciado": "Crie a classe `Livro` com construtor que recebe `titulo` e `paginas` e guarda os dois.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a classe Livro aqui\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Uma classe com um construtor de dois parâmetros.",
+            "Guarde cada parâmetro num atributo de mesmo nome.",
+            "Fica assim: class Livro { constructor(titulo, paginas) { this.titulo = titulo; this.paginas = paginas; } }"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Livro {\n  constructor(titulo, paginas) {\n    this.titulo = titulo;\n    this.paginas = paginas;\n  }\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Livro(\"Duna\", 412).titulo",
+              "esperado": "Duna",
+              "explicacao_erro": "O título precisa ser o recebido.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Livro(\"Duna\", 412).paginas",
+              "esperado": 412,
+              "explicacao_erro": "As páginas precisam ser as recebidas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-3",
+          "titulo": "Área do retângulo",
+          "enunciado": "Complete o método `area` para devolver a base vezes a altura do retângulo.",
+          "tipo": "completar",
+          "codigo_inicial": "class Retangulo {\n  constructor(base, altura) {\n    this.base = base;\n    this.altura = altura;\n  }\n\n  area() {\n    return ___;\n  }\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Dentro do método, use os atributos do próprio objeto.",
+            "Python: return self.base * self.altura. JavaScript: this.base * this.altura.",
+            "Fica assim: return this.base * this.altura;"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "    return this.base * this.altura;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Retangulo(3, 4).area()",
+              "esperado": 12,
+              "explicacao_erro": "3 por 4 dá 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Retangulo(5, 5).area()",
+              "esperado": 25,
+              "explicacao_erro": "5 por 5 dá 25.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-4",
+          "titulo": "Perímetro",
+          "enunciado": "Adicione à classe um método `perimetro` que devolve a soma dos quatro lados (2 vezes a base mais 2 vezes a altura).",
+          "tipo": "escrever",
+          "codigo_inicial": "class Retangulo {\n  constructor(base, altura) {\n    this.base = base;\n    this.altura = altura;\n  }\n\n  // crie o método perimetro aqui\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Escreva um método novo dentro da classe.",
+            "Perímetro = 2 * base + 2 * altura.",
+            "Fica assim: perimetro() { return 2 * this.base + 2 * this.altura; }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "  perimetro() {\n    return 2 * this.base + 2 * this.altura;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Retangulo(3, 4).perimetro()",
+              "esperado": 14,
+              "explicacao_erro": "O perímetro de 3 por 4 é 14.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Retangulo(10, 1).perimetro()",
+              "esperado": 22,
+              "explicacao_erro": "O perímetro de 10 por 1 é 22.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-5",
+          "titulo": "Contador de cliques",
+          "enunciado": "O contador começa em 0. Complete o método `clicar` para somar 1 no `valor` a cada clique.",
+          "tipo": "completar",
+          "codigo_inicial": "class Contador {\n  constructor() {\n    this.valor = 0;\n  }\n\n  clicar() {\n    ___\n  }\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "O método muda o atributo do próprio objeto.",
+            "Python: self.valor += 1. JavaScript e Java: this.valor++.",
+            "Fica assim: this.valor++;"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "    this.valor++;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Contador(); o.clicar(); o.clicar(); o.clicar(); return o.valor; })()",
+              "esperado": 3,
+              "explicacao_erro": "Depois de 3 cliques, valor é 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Contador().valor",
+              "esperado": 0,
+              "explicacao_erro": "Sem cliques, valor é 0.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-6",
+          "titulo": "Esqueceu do objeto",
+          "enunciado": "O construtor recebe o nome mas não guarda no objeto: o atributo fica vazio. Conserte a linha do construtor.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Gato {\n  constructor(nome) {\n    nome = nome;\n  }\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Sem self (Python) ou this (JavaScript e Java), o valor vai pra lugar nenhum.",
+            "Python: self.nome = nome. JavaScript e Java: this.nome = nome.",
+            "Fica assim: this.nome = nome;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    this.nome = nome;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Gato(\"Mimi\").nome",
+              "esperado": "Mimi",
+              "explicacao_erro": "O gato criado com Mimi precisa ter nome Mimi.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Gato(\"Tom\").nome",
+              "esperado": "Tom",
+              "explicacao_erro": "Cada gato guarda o próprio nome.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-7",
+          "titulo": "Conta com depósito",
+          "enunciado": "A conta começa com saldo 0. Complete o método `depositar` para somar o valor ao saldo.",
+          "tipo": "completar",
+          "codigo_inicial": "class Conta {\n  constructor() {\n    this.saldo = 0;\n  }\n\n  depositar(valor) {\n    ___\n  }\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "O valor chega pelo parâmetro.",
+            "Some o valor no atributo saldo.",
+            "Fica assim: this.saldo += valor;"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "    this.saldo += valor;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Conta(); o.depositar(100); o.depositar(50); return o.saldo; })()",
+              "esperado": 150,
+              "explicacao_erro": "Depositando 100 e 50, o saldo fica 150.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Conta(); o.depositar(10); return o.saldo; })()",
+              "esperado": 10,
+              "explicacao_erro": "Depositando 10, o saldo fica 10.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-8",
+          "titulo": "Saque com regra",
+          "enunciado": "Complete o método `sacar`: ele só tira o valor do saldo se tiver dinheiro suficiente. Se não tiver, o saldo fica igual.",
+          "tipo": "completar",
+          "codigo_inicial": "class Conta {\n  constructor(saldo) {\n    this.saldo = saldo;\n  }\n\n  sacar(valor) {\n    ___\n  }\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Primeiro um if que compara o valor com o saldo.",
+            "Só subtraia quando valor <= saldo.",
+            "Fica assim: if (valor <= this.saldo) this.saldo -= valor;"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "    if (valor <= this.saldo) this.saldo -= valor;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Conta(100); o.sacar(30); return o.saldo; })()",
+              "esperado": 70,
+              "explicacao_erro": "Com 100, sacar 30 deixa 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Conta(100); o.sacar(500); return o.saldo; })()",
+              "esperado": 100,
+              "explicacao_erro": "Não dá pra sacar 500 de 100: o saldo fica 100.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Conta(50); o.sacar(50); return o.saldo; })()",
+              "esperado": 0,
+              "explicacao_erro": "Sacar tudo pode.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-9",
+          "titulo": "Liga e desliga",
+          "enunciado": "A lâmpada começa apagada (`ligada` falso). Escreva os métodos `ligar` e `desligar`, que mudam o atributo `ligada`.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Lampada {\n  constructor() {\n    this.ligada = false;\n  }\n\n  // crie ligar e desligar aqui\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Cada método só muda o atributo para verdadeiro ou falso.",
+            "ligar: ligada = verdadeiro. desligar: ligada = falso.",
+            "Fica assim: ligar() { this.ligada = true; }  desligar() { this.ligada = false; }"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "  ligar() {\n    this.ligada = true;\n  }\n\n  desligar() {\n    this.ligada = false;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Lampada().ligada",
+              "esperado": false,
+              "explicacao_erro": "Uma lâmpada nova começa apagada.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Lampada(); o.ligar(); return o.ligada; })()",
+              "esperado": true,
+              "explicacao_erro": "Depois de ligar, ligada é verdadeiro.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Lampada(); o.ligar(); o.desligar(); return o.ligada; })()",
+              "esperado": false,
+              "explicacao_erro": "Ligou e desligou: apagada.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-10",
+          "titulo": "Feliz aniversário",
+          "enunciado": "Complete o método `aniversario` para a pessoa ficar 1 ano mais velha.",
+          "tipo": "completar",
+          "codigo_inicial": "class Pessoa {\n  constructor(nome, idade) {\n    this.nome = nome;\n    this.idade = idade;\n  }\n\n  aniversario() {\n    ___\n  }\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "O método muda o atributo idade.",
+            "Some 1 na idade.",
+            "Fica assim: this.idade++;"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "    this.idade++;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Pessoa(\"Ana\", 15); o.aniversario(); return o.idade; })()",
+              "esperado": 16,
+              "explicacao_erro": "Ana tinha 15 e fez 16.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Pessoa(\"Leo\", 40); o.aniversario(); o.aniversario(); return o.idade; })()",
+              "esperado": 42,
+              "explicacao_erro": "Dois aniversários: 42.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-11",
+          "titulo": "Etiqueta de preço",
+          "enunciado": "Complete o método `descricao` para devolver o nome do produto, a palavra \"custa\" e o preço. Para café de 12: \"Café custa 12\".",
+          "tipo": "completar",
+          "codigo_inicial": "class Produto {\n  constructor(nome, preco) {\n    this.nome = nome;\n    this.preco = preco;\n  }\n\n  descricao() {\n    return ___;\n  }\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Monte o texto com os atributos do objeto.",
+            "Junte nome, \" custa \" e preço.",
+            "Fica assim: return `${this.nome} custa ${this.preco}`;"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "    return `${this.nome} custa ${this.preco}`;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Produto(\"Café\", 12).descricao()",
+              "esperado": "Café custa 12",
+              "explicacao_erro": "Para Café de 12, devolva \"Café custa 12\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Produto(\"Pão\", 3).descricao()",
+              "esperado": "Pão custa 3",
+              "explicacao_erro": "Use o nome e o preço do objeto.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-12",
+          "titulo": "Termômetro",
+          "enunciado": "Adicione um método `fahrenheit` que devolve a temperatura em Fahrenheit (celsius vezes 9, dividido por 5, mais 32).",
+          "tipo": "escrever",
+          "codigo_inicial": "class Termometro {\n  constructor(celsius) {\n    this.celsius = celsius;\n  }\n\n  // crie o método fahrenheit aqui\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Escreva o método dentro da classe, usando o atributo celsius.",
+            "return celsius * 9 / 5 + 32",
+            "Fica assim: fahrenheit() { return this.celsius * 9 / 5 + 32; }"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "  fahrenheit() {\n    return this.celsius * 9 / 5 + 32;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Termometro(25).fahrenheit()",
+              "esperado": 77,
+              "explicacao_erro": "25 °C são 77 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Termometro(100).fahrenheit()",
+              "esperado": 212,
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-13",
+          "titulo": "Boletim do aluno",
+          "enunciado": "O aluno guarda as notas numa lista. Complete o método `media` para devolver a média das notas.",
+          "tipo": "completar",
+          "codigo_inicial": "class Aluno {\n  constructor() {\n    this.notas = [];\n  }\n\n  adicionar(nota) {\n    this.notas.push(nota);\n  }\n\n  media() {\n    return ___;\n  }\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Some as notas da lista e divida pela quantidade.",
+            "Python: sum(self.notas) / len(self.notas) ou um laço. Java: percorra a lista.",
+            "Fica assim: return this.notas.reduce((a, b) => a + b, 0) / this.notas.length;"
+          ],
+          "linha_dica": 11,
+          "codigo_fantasma": "    return this.notas.reduce((a, b) => a + b, 0) / this.notas.length;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Aluno(); o.adicionar(6); o.adicionar(8); return o.media(); })()",
+              "esperado": 7,
+              "explicacao_erro": "A média de 6 e 8 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Aluno(); o.adicionar(10); o.adicionar(5); o.adicionar(6); return o.media(); })()",
+              "esperado": 7,
+              "explicacao_erro": "A média de 10, 5 e 6 é 7.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-14",
+          "titulo": "Carrinho de compras",
+          "enunciado": "Complete o método `adicionar`: ele soma o preço no `total` e conta mais 1 em `itens`.",
+          "tipo": "completar",
+          "codigo_inicial": "class Carrinho {\n  constructor() {\n    this.total = 0;\n    this.itens = 0;\n  }\n\n  adicionar(preco) {\n    ___\n  }\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "São duas coisas para atualizar no mesmo método.",
+            "total += preco e itens += 1.",
+            "Fica assim: this.total += preco; this.itens++;"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "    this.total += preco;\n    this.itens++;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Carrinho(); o.adicionar(10); o.adicionar(5.5); return o.total; })()",
+              "esperado": 15.5,
+              "explicacao_erro": "10 + 5.5 dá 15.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Carrinho(); o.adicionar(10); o.adicionar(5.5); return o.itens; })()",
+              "esperado": 2,
+              "explicacao_erro": "Foram 2 itens.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Carrinho().itens",
+              "esperado": 0,
+              "explicacao_erro": "Carrinho novo tem 0 itens.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-15",
+          "titulo": "O método que não devolve",
+          "enunciado": "O método calcula a área, mas quem chama recebe nada de volta. Conserte a linha do método.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Quadrado {\n  constructor(lado) {\n    this.lado = lado;\n  }\n\n  area() {\n    this.lado * this.lado;\n  }\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Calcular não é devolver.",
+            "Coloque return antes da conta.",
+            "Fica assim: return this.lado * this.lado;"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "    return this.lado * this.lado;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Quadrado(4).area()",
+              "esperado": 16,
+              "explicacao_erro": "Um quadrado de lado 4 tem área 16.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Quadrado(3).area()",
+              "esperado": 9,
+              "explicacao_erro": "Lado 3: área 9.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-16",
+          "titulo": "É quadrado?",
+          "enunciado": "Adicione um método `quadrado` que devolve verdadeiro se a base e a altura forem iguais, e falso se não forem.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Retangulo {\n  constructor(base, altura) {\n    this.base = base;\n    this.altura = altura;\n  }\n\n  // crie o método quadrado aqui\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "A comparação já é verdadeira ou falsa.",
+            "return base == altura",
+            "Fica assim: quadrado() { return this.base === this.altura; }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "  quadrado() {\n    return this.base === this.altura;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Retangulo(4, 4).quadrado()",
+              "esperado": true,
+              "explicacao_erro": "4 por 4 é quadrado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Retangulo(3, 4).quadrado()",
+              "esperado": false,
+              "explicacao_erro": "3 por 4 não é quadrado.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-17",
+          "titulo": "Subindo de nível",
+          "enunciado": "O jogador ganha pontos com `pontuar`. Complete o método `nivel`: a cada 100 pontos ele sobe um nível, começando no nível 1 (0 a 99 pontos é nível 1, 100 a 199 é nível 2...).",
+          "tipo": "completar",
+          "codigo_inicial": "class Jogador {\n  constructor() {\n    this.pontos = 0;\n  }\n\n  pontuar(n) {\n    this.pontos += n;\n  }\n\n  nivel() {\n    return ___;\n  }\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Divisão inteira por 100 diz quantas centenas de pontos ele tem.",
+            "nivel = pontos dividido por 100 (inteiro) + 1. JavaScript: Math.floor.",
+            "Fica assim: return Math.floor(this.pontos / 100) + 1;"
+          ],
+          "linha_dica": 11,
+          "codigo_fantasma": "    return Math.floor(this.pontos / 100) + 1;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Jogador(); o.pontuar(250); return o.nivel(); })()",
+              "esperado": 3,
+              "explicacao_erro": "Com 250 pontos, nível 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Jogador().nivel()",
+              "esperado": 1,
+              "explicacao_erro": "Com 0 pontos, nível 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Jogador(); o.pontuar(99); return o.nivel(); })()",
+              "esperado": 1,
+              "explicacao_erro": "Com 99 pontos, ainda nível 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Jogador(); o.pontuar(60); o.pontuar(40); return o.nivel(); })()",
+              "esperado": 2,
+              "explicacao_erro": "60 + 40 = 100 pontos: nível 2.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-18",
+          "titulo": "Relógio de segundos",
+          "enunciado": "Complete o método `formatado` para devolver os segundos como minutos e segundos. Para 125: \"2 min 5 s\".",
+          "tipo": "completar",
+          "codigo_inicial": "class Tempo {\n  constructor(segundos) {\n    this.segundos = segundos;\n  }\n\n  formatado() {\n    return ___;\n  }\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Minutos = divisão inteira por 60; segundos que sobram = resto.",
+            "Monte o texto: minutos + \" min \" + resto + \" s\".",
+            "Fica assim: return `${Math.floor(this.segundos / 60)} min ${this.segundos % 60} s`;"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "    return `${Math.floor(this.segundos / 60)} min ${this.segundos % 60} s`;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Tempo(125).formatado()",
+              "esperado": "2 min 5 s",
+              "explicacao_erro": "125 segundos são 2 min 5 s.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Tempo(60).formatado()",
+              "esperado": "1 min 0 s",
+              "explicacao_erro": "60 segundos são 1 min 0 s.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Tempo(59).formatado()",
+              "esperado": "0 min 59 s",
+              "explicacao_erro": "59 segundos são 0 min 59 s.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-19",
+          "titulo": "Pedido com produtos",
+          "enunciado": "Um pedido guarda uma lista de produtos. Complete o método `total` para devolver a soma dos preços de todos os produtos do pedido.",
+          "tipo": "completar",
+          "codigo_inicial": "class Item {\n  constructor(nome, preco) {\n    this.nome = nome;\n    this.preco = preco;\n  }\n}\n\nclass Pedido {\n  constructor() {\n    this.itens = [];\n  }\n\n  adicionar(item) {\n    this.itens.push(item);\n  }\n\n  total() {\n    ___\n  }\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Percorra a lista de produtos do pedido.",
+            "Some o atributo preco de cada produto.",
+            "Fica assim: let soma = 0; for (const item of this.itens) soma += item.preco; return soma;"
+          ],
+          "linha_dica": 18,
+          "codigo_fantasma": "    let soma = 0;\n    for (const item of this.itens) soma += item.preco;\n    return soma;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Pedido(); o.adicionar(new Item(\"café\", 2)); o.adicionar(new Item(\"pão\", 3.5)); return o.total(); })()",
+              "esperado": 5.5,
+              "explicacao_erro": "2 + 3.5 dá 5.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Pedido().total()",
+              "esperado": 0,
+              "explicacao_erro": "Pedido vazio custa 0.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-js-20",
+          "titulo": "Placar do jogo",
+          "enunciado": "Complete o método `resultado` para devolver o placar no formato \"Azul 2 x 1 Vermelho\", usando os nomes e os gols guardados.",
+          "tipo": "completar",
+          "codigo_inicial": "class Placar {\n  constructor(timeA, timeB) {\n    this.timeA = timeA;\n    this.timeB = timeB;\n    this.golsA = 0;\n    this.golsB = 0;\n  }\n\n  golA() {\n    this.golsA++;\n  }\n\n  golB() {\n    this.golsB++;\n  }\n\n  resultado() {\n    return ___;\n  }\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Junte nome do time A, gols A, \" x \", gols B e nome do time B.",
+            "Use os atributos timeA, golsA, golsB e timeB.",
+            "Fica assim: return `${this.timeA} ${this.golsA} x ${this.golsB} ${this.timeB}`;"
+          ],
+          "linha_dica": 18,
+          "codigo_fantasma": "    return `${this.timeA} ${this.golsA} x ${this.golsB} ${this.timeB}`;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Placar(\"Azul\", \"Vermelho\"); o.golA(); o.golA(); o.golB(); return o.resultado(); })()",
+              "esperado": "Azul 2 x 1 Vermelho",
+              "explicacao_erro": "Azul fez 2 e Vermelho 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Placar(\"Leão\", \"Tigre\").resultado()",
+              "esperado": "Leão 0 x 0 Tigre",
+              "explicacao_erro": "Sem gols: 0 x 0.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-classes-py",
+      "nome": "Classes",
+      "subtitulo": "seus próprios tipos",
+      "ordem": 0.27,
+      "area": "treino",
+      "linguagem": "py",
+      "modulo": "classes",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-classes-py-1",
+          "titulo": "Um ponto no mapa",
+          "enunciado": "Complete o construtor para o ponto guardar o `x` e o `y` que recebe.",
+          "tipo": "completar",
+          "codigo_inicial": "class Ponto:\n    def __init__(self, x, y):\n        ___\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Cada objeto guarda os próprios valores nos atributos.",
+            "Python: self.x = x. JavaScript e Java: this.x = x. Faça o mesmo com o y.",
+            "Fica assim: self.x = x self.y = y"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        self.x = x\n        self.y = y",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Ponto(2, 3).x",
+              "esperado": 2,
+              "explicacao_erro": "Ponto(2, 3) precisa ter x = 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Ponto(2, 3).y",
+              "esperado": 3,
+              "explicacao_erro": "Ponto(2, 3) precisa ter y = 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Ponto(-1, 7).y",
+              "esperado": 7,
+              "explicacao_erro": "Cada ponto guarda o próprio y.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-2",
+          "titulo": "Ficha de livro",
+          "enunciado": "Crie a classe `Livro` com construtor que recebe `titulo` e `paginas` e guarda os dois.",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a classe Livro aqui\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Uma classe com um construtor de dois parâmetros.",
+            "Guarde cada parâmetro num atributo de mesmo nome.",
+            "Fica assim: class Livro: def __init__(self, titulo, paginas): self.titulo = titulo self.paginas = paginas"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Livro:\n    def __init__(self, titulo, paginas):\n        self.titulo = titulo\n        self.paginas = paginas",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Livro(\"Duna\", 412).titulo",
+              "esperado": "Duna",
+              "explicacao_erro": "O título precisa ser o recebido.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Livro(\"Duna\", 412).paginas",
+              "esperado": 412,
+              "explicacao_erro": "As páginas precisam ser as recebidas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-3",
+          "titulo": "Área do retângulo",
+          "enunciado": "Complete o método `area` para devolver a base vezes a altura do retângulo.",
+          "tipo": "completar",
+          "codigo_inicial": "class Retangulo:\n    def __init__(self, base, altura):\n        self.base = base\n        self.altura = altura\n\n    def area(self):\n        return ___\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Dentro do método, use os atributos do próprio objeto.",
+            "Python: return self.base * self.altura. JavaScript: this.base * this.altura.",
+            "Fica assim: return self.base * self.altura"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        return self.base * self.altura",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Retangulo(3, 4).area()",
+              "esperado": 12,
+              "explicacao_erro": "3 por 4 dá 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Retangulo(5, 5).area()",
+              "esperado": 25,
+              "explicacao_erro": "5 por 5 dá 25.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-4",
+          "titulo": "Perímetro",
+          "enunciado": "Adicione à classe um método `perimetro` que devolve a soma dos quatro lados (2 vezes a base mais 2 vezes a altura).",
+          "tipo": "escrever",
+          "codigo_inicial": "class Retangulo:\n    def __init__(self, base, altura):\n        self.base = base\n        self.altura = altura\n\n    # crie o método perimetro aqui\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Escreva um método novo dentro da classe.",
+            "Perímetro = 2 * base + 2 * altura.",
+            "Fica assim: def perimetro(self): return 2 * self.base + 2 * self.altura"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "    def perimetro(self):\n        return 2 * self.base + 2 * self.altura",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Retangulo(3, 4).perimetro()",
+              "esperado": 14,
+              "explicacao_erro": "O perímetro de 3 por 4 é 14.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Retangulo(10, 1).perimetro()",
+              "esperado": 22,
+              "explicacao_erro": "O perímetro de 10 por 1 é 22.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-5",
+          "titulo": "Contador de cliques",
+          "enunciado": "O contador começa em 0. Complete o método `clicar` para somar 1 no `valor` a cada clique.",
+          "tipo": "completar",
+          "codigo_inicial": "class Contador:\n    def __init__(self):\n        self.valor = 0\n\n    def clicar(self):\n        ___\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "O método muda o atributo do próprio objeto.",
+            "Python: self.valor += 1. JavaScript e Java: this.valor++.",
+            "Fica assim: self.valor += 1"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        self.valor += 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.clicar(), o.clicar(), o.clicar(), o.valor)[-1])(Contador())",
+              "esperado": 3,
+              "explicacao_erro": "Depois de 3 cliques, valor é 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Contador().valor",
+              "esperado": 0,
+              "explicacao_erro": "Sem cliques, valor é 0.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-6",
+          "titulo": "Esqueceu do objeto",
+          "enunciado": "O construtor recebe o nome mas não guarda no objeto: o atributo fica vazio. Conserte a linha do construtor.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Gato:\n    def __init__(self, nome):\n        nome = nome\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Sem self (Python) ou this (JavaScript e Java), o valor vai pra lugar nenhum.",
+            "Python: self.nome = nome. JavaScript e Java: this.nome = nome.",
+            "Fica assim: self.nome = nome"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        self.nome = nome",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Gato(\"Mimi\").nome",
+              "esperado": "Mimi",
+              "explicacao_erro": "O gato criado com Mimi precisa ter nome Mimi.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Gato(\"Tom\").nome",
+              "esperado": "Tom",
+              "explicacao_erro": "Cada gato guarda o próprio nome.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-7",
+          "titulo": "Conta com depósito",
+          "enunciado": "A conta começa com saldo 0. Complete o método `depositar` para somar o valor ao saldo.",
+          "tipo": "completar",
+          "codigo_inicial": "class Conta:\n    def __init__(self):\n        self.saldo = 0\n\n    def depositar(self, valor):\n        ___\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "O valor chega pelo parâmetro.",
+            "Some o valor no atributo saldo.",
+            "Fica assim: self.saldo += valor"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        self.saldo += valor",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.depositar(100), o.depositar(50), o.saldo)[-1])(Conta())",
+              "esperado": 150,
+              "explicacao_erro": "Depositando 100 e 50, o saldo fica 150.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.depositar(10), o.saldo)[-1])(Conta())",
+              "esperado": 10,
+              "explicacao_erro": "Depositando 10, o saldo fica 10.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-8",
+          "titulo": "Saque com regra",
+          "enunciado": "Complete o método `sacar`: ele só tira o valor do saldo se tiver dinheiro suficiente. Se não tiver, o saldo fica igual.",
+          "tipo": "completar",
+          "codigo_inicial": "class Conta:\n    def __init__(self, saldo):\n        self.saldo = saldo\n\n    def sacar(self, valor):\n        ___\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Primeiro um if que compara o valor com o saldo.",
+            "Só subtraia quando valor <= saldo.",
+            "Fica assim: if valor <= self.saldo: self.saldo -= valor"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        if valor <= self.saldo:\n            self.saldo -= valor",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.sacar(30), o.saldo)[-1])(Conta(100))",
+              "esperado": 70,
+              "explicacao_erro": "Com 100, sacar 30 deixa 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.sacar(500), o.saldo)[-1])(Conta(100))",
+              "esperado": 100,
+              "explicacao_erro": "Não dá pra sacar 500 de 100: o saldo fica 100.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.sacar(50), o.saldo)[-1])(Conta(50))",
+              "esperado": 0,
+              "explicacao_erro": "Sacar tudo pode.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-9",
+          "titulo": "Liga e desliga",
+          "enunciado": "A lâmpada começa apagada (`ligada` falso). Escreva os métodos `ligar` e `desligar`, que mudam o atributo `ligada`.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Lampada:\n    def __init__(self):\n        self.ligada = False\n\n    # crie ligar e desligar aqui\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Cada método só muda o atributo para verdadeiro ou falso.",
+            "ligar: ligada = verdadeiro. desligar: ligada = falso.",
+            "Fica assim: def ligar(self): self.ligada = True  def desligar(self): self.ligada = False"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "    def ligar(self):\n        self.ligada = True\n\n    def desligar(self):\n        self.ligada = False",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Lampada().ligada",
+              "esperado": false,
+              "explicacao_erro": "Uma lâmpada nova começa apagada.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.ligar(), o.ligada)[-1])(Lampada())",
+              "esperado": true,
+              "explicacao_erro": "Depois de ligar, ligada é verdadeiro.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.ligar(), o.desligar(), o.ligada)[-1])(Lampada())",
+              "esperado": false,
+              "explicacao_erro": "Ligou e desligou: apagada.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-10",
+          "titulo": "Feliz aniversário",
+          "enunciado": "Complete o método `aniversario` para a pessoa ficar 1 ano mais velha.",
+          "tipo": "completar",
+          "codigo_inicial": "class Pessoa:\n    def __init__(self, nome, idade):\n        self.nome = nome\n        self.idade = idade\n\n    def aniversario(self):\n        ___\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "O método muda o atributo idade.",
+            "Some 1 na idade.",
+            "Fica assim: self.idade += 1"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        self.idade += 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.aniversario(), o.idade)[-1])(Pessoa(\"Ana\", 15))",
+              "esperado": 16,
+              "explicacao_erro": "Ana tinha 15 e fez 16.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.aniversario(), o.aniversario(), o.idade)[-1])(Pessoa(\"Leo\", 40))",
+              "esperado": 42,
+              "explicacao_erro": "Dois aniversários: 42.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-11",
+          "titulo": "Etiqueta de preço",
+          "enunciado": "Complete o método `descricao` para devolver o nome do produto, a palavra \"custa\" e o preço. Para café de 12: \"Café custa 12\".",
+          "tipo": "completar",
+          "codigo_inicial": "class Produto:\n    def __init__(self, nome, preco):\n        self.nome = nome\n        self.preco = preco\n\n    def descricao(self):\n        return ___\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Monte o texto com os atributos do objeto.",
+            "Junte nome, \" custa \" e preço.",
+            "Fica assim: return f\"{self.nome} custa {self.preco}\""
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        return f\"{self.nome} custa {self.preco}\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Produto(\"Café\", 12).descricao()",
+              "esperado": "Café custa 12",
+              "explicacao_erro": "Para Café de 12, devolva \"Café custa 12\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Produto(\"Pão\", 3).descricao()",
+              "esperado": "Pão custa 3",
+              "explicacao_erro": "Use o nome e o preço do objeto.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-12",
+          "titulo": "Termômetro",
+          "enunciado": "Adicione um método `fahrenheit` que devolve a temperatura em Fahrenheit (celsius vezes 9, dividido por 5, mais 32).",
+          "tipo": "escrever",
+          "codigo_inicial": "class Termometro:\n    def __init__(self, celsius):\n        self.celsius = celsius\n\n    # crie o método fahrenheit aqui\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Escreva o método dentro da classe, usando o atributo celsius.",
+            "return celsius * 9 / 5 + 32",
+            "Fica assim: def fahrenheit(self): return self.celsius * 9 / 5 + 32"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "    def fahrenheit(self):\n        return self.celsius * 9 / 5 + 32",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Termometro(25).fahrenheit()",
+              "esperado": 77,
+              "explicacao_erro": "25 °C são 77 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Termometro(100).fahrenheit()",
+              "esperado": 212,
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-13",
+          "titulo": "Boletim do aluno",
+          "enunciado": "O aluno guarda as notas numa lista. Complete o método `media` para devolver a média das notas.",
+          "tipo": "completar",
+          "codigo_inicial": "class Aluno:\n    def __init__(self):\n        self.notas = []\n\n    def adicionar(self, nota):\n        self.notas.append(nota)\n\n    def media(self):\n        return ___\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Some as notas da lista e divida pela quantidade.",
+            "Python: sum(self.notas) / len(self.notas) ou um laço. Java: percorra a lista.",
+            "Fica assim: return sum(self.notas) / len(self.notas)"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        return sum(self.notas) / len(self.notas)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.adicionar(6), o.adicionar(8), o.media())[-1])(Aluno())",
+              "esperado": 7,
+              "explicacao_erro": "A média de 6 e 8 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.adicionar(10), o.adicionar(5), o.adicionar(6), o.media())[-1])(Aluno())",
+              "esperado": 7,
+              "explicacao_erro": "A média de 10, 5 e 6 é 7.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-14",
+          "titulo": "Carrinho de compras",
+          "enunciado": "Complete o método `adicionar`: ele soma o preço no `total` e conta mais 1 em `itens`.",
+          "tipo": "completar",
+          "codigo_inicial": "class Carrinho:\n    def __init__(self):\n        self.total = 0\n        self.itens = 0\n\n    def adicionar(self, preco):\n        ___\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "São duas coisas para atualizar no mesmo método.",
+            "total += preco e itens += 1.",
+            "Fica assim: self.total += preco self.itens += 1"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        self.total += preco\n        self.itens += 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.adicionar(10), o.adicionar(5.5), o.total)[-1])(Carrinho())",
+              "esperado": 15.5,
+              "explicacao_erro": "10 + 5.5 dá 15.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.adicionar(10), o.adicionar(5.5), o.itens)[-1])(Carrinho())",
+              "esperado": 2,
+              "explicacao_erro": "Foram 2 itens.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Carrinho().itens",
+              "esperado": 0,
+              "explicacao_erro": "Carrinho novo tem 0 itens.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-15",
+          "titulo": "O método que não devolve",
+          "enunciado": "O método calcula a área, mas quem chama recebe nada de volta. Conserte a linha do método.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Quadrado:\n    def __init__(self, lado):\n        self.lado = lado\n\n    def area(self):\n        self.lado * self.lado\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Calcular não é devolver.",
+            "Coloque return antes da conta.",
+            "Fica assim: return self.lado * self.lado"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        return self.lado * self.lado",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Quadrado(4).area()",
+              "esperado": 16,
+              "explicacao_erro": "Um quadrado de lado 4 tem área 16.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Quadrado(3).area()",
+              "esperado": 9,
+              "explicacao_erro": "Lado 3: área 9.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-16",
+          "titulo": "É quadrado?",
+          "enunciado": "Adicione um método `quadrado` que devolve verdadeiro se a base e a altura forem iguais, e falso se não forem.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Retangulo:\n    def __init__(self, base, altura):\n        self.base = base\n        self.altura = altura\n\n    # crie o método quadrado aqui\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "A comparação já é verdadeira ou falsa.",
+            "return base == altura",
+            "Fica assim: def quadrado(self): return self.base == self.altura"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "    def quadrado(self):\n        return self.base == self.altura",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Retangulo(4, 4).quadrado()",
+              "esperado": true,
+              "explicacao_erro": "4 por 4 é quadrado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Retangulo(3, 4).quadrado()",
+              "esperado": false,
+              "explicacao_erro": "3 por 4 não é quadrado.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-17",
+          "titulo": "Subindo de nível",
+          "enunciado": "O jogador ganha pontos com `pontuar`. Complete o método `nivel`: a cada 100 pontos ele sobe um nível, começando no nível 1 (0 a 99 pontos é nível 1, 100 a 199 é nível 2...).",
+          "tipo": "completar",
+          "codigo_inicial": "class Jogador:\n    def __init__(self):\n        self.pontos = 0\n\n    def pontuar(self, n):\n        self.pontos += n\n\n    def nivel(self):\n        return ___\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Divisão inteira por 100 diz quantas centenas de pontos ele tem.",
+            "nivel = pontos dividido por 100 (inteiro) + 1. JavaScript: Math.floor.",
+            "Fica assim: return self.pontos // 100 + 1"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        return self.pontos // 100 + 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.pontuar(250), o.nivel())[-1])(Jogador())",
+              "esperado": 3,
+              "explicacao_erro": "Com 250 pontos, nível 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Jogador().nivel()",
+              "esperado": 1,
+              "explicacao_erro": "Com 0 pontos, nível 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.pontuar(99), o.nivel())[-1])(Jogador())",
+              "esperado": 1,
+              "explicacao_erro": "Com 99 pontos, ainda nível 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.pontuar(60), o.pontuar(40), o.nivel())[-1])(Jogador())",
+              "esperado": 2,
+              "explicacao_erro": "60 + 40 = 100 pontos: nível 2.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-18",
+          "titulo": "Relógio de segundos",
+          "enunciado": "Complete o método `formatado` para devolver os segundos como minutos e segundos. Para 125: \"2 min 5 s\".",
+          "tipo": "completar",
+          "codigo_inicial": "class Tempo:\n    def __init__(self, segundos):\n        self.segundos = segundos\n\n    def formatado(self):\n        return ___\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Minutos = divisão inteira por 60; segundos que sobram = resto.",
+            "Monte o texto: minutos + \" min \" + resto + \" s\".",
+            "Fica assim: return f\"{self.segundos // 60} min {self.segundos % 60} s\""
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        return f\"{self.segundos // 60} min {self.segundos % 60} s\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Tempo(125).formatado()",
+              "esperado": "2 min 5 s",
+              "explicacao_erro": "125 segundos são 2 min 5 s.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Tempo(60).formatado()",
+              "esperado": "1 min 0 s",
+              "explicacao_erro": "60 segundos são 1 min 0 s.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Tempo(59).formatado()",
+              "esperado": "0 min 59 s",
+              "explicacao_erro": "59 segundos são 0 min 59 s.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-19",
+          "titulo": "Pedido com produtos",
+          "enunciado": "Um pedido guarda uma lista de produtos. Complete o método `total` para devolver a soma dos preços de todos os produtos do pedido.",
+          "tipo": "completar",
+          "codigo_inicial": "class Item:\n    def __init__(self, nome, preco):\n        self.nome = nome\n        self.preco = preco\n\nclass Pedido:\n    def __init__(self):\n        self.itens = []\n\n    def adicionar(self, item):\n        self.itens.append(item)\n\n    def total(self):\n        ___\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Percorra a lista de produtos do pedido.",
+            "Some o atributo preco de cada produto.",
+            "Fica assim: soma = 0 for item in self.itens: soma += item.preco return soma"
+          ],
+          "linha_dica": 14,
+          "codigo_fantasma": "        soma = 0\n        for item in self.itens:\n            soma += item.preco\n        return soma",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.adicionar(Item(\"café\", 2)), o.adicionar(Item(\"pão\", 3.5)), o.total())[-1])(Pedido())",
+              "esperado": 5.5,
+              "explicacao_erro": "2 + 3.5 dá 5.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Pedido().total()",
+              "esperado": 0,
+              "explicacao_erro": "Pedido vazio custa 0.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-py-20",
+          "titulo": "Placar do jogo",
+          "enunciado": "Complete o método `resultado` para devolver o placar no formato \"Azul 2 x 1 Vermelho\", usando os nomes e os gols guardados.",
+          "tipo": "completar",
+          "codigo_inicial": "class Placar:\n    def __init__(self, timeA, timeB):\n        self.timeA = timeA\n        self.timeB = timeB\n        self.golsA = 0\n        self.golsB = 0\n\n    def golA(self):\n        self.golsA += 1\n\n    def golB(self):\n        self.golsB += 1\n\n    def resultado(self):\n        return ___\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Junte nome do time A, gols A, \" x \", gols B e nome do time B.",
+            "Use os atributos timeA, golsA, golsB e timeB.",
+            "Fica assim: return f\"{self.timeA} {self.golsA} x {self.golsB} {self.timeB}\""
+          ],
+          "linha_dica": 15,
+          "codigo_fantasma": "        return f\"{self.timeA} {self.golsA} x {self.golsB} {self.timeB}\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.golA(), o.golA(), o.golB(), o.resultado())[-1])(Placar(\"Azul\", \"Vermelho\"))",
+              "esperado": "Azul 2 x 1 Vermelho",
+              "explicacao_erro": "Azul fez 2 e Vermelho 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Placar(\"Leão\", \"Tigre\").resultado()",
+              "esperado": "Leão 0 x 0 Tigre",
+              "explicacao_erro": "Sem gols: 0 x 0.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-classes-java",
+      "nome": "Classes",
+      "subtitulo": "seus próprios tipos",
+      "ordem": 0.27,
+      "area": "treino",
+      "linguagem": "java",
+      "modulo": "classes",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-classes-java-1",
+          "titulo": "Um ponto no mapa",
+          "enunciado": "Complete o construtor para o ponto guardar o `x` e o `y` que recebe.",
+          "tipo": "completar",
+          "codigo_inicial": "class Ponto {\n    int x;\n    int y;\n\n    Ponto(int x, int y) {\n        ___\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Cada objeto guarda os próprios valores nos atributos.",
+            "Python: self.x = x. JavaScript e Java: this.x = x. Faça o mesmo com o y.",
+            "Fica assim: this.x = x; this.y = y;"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        this.x = x;\n        this.y = y;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Ponto(2, 3).x",
+              "esperado": 2,
+              "explicacao_erro": "Ponto(2, 3) precisa ter x = 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Ponto(2, 3).y",
+              "esperado": 3,
+              "explicacao_erro": "Ponto(2, 3) precisa ter y = 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Ponto(-1, 7).y",
+              "esperado": 7,
+              "explicacao_erro": "Cada ponto guarda o próprio y.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-2",
+          "titulo": "Ficha de livro",
+          "enunciado": "Crie a classe `Livro` com construtor que recebe `titulo` e `paginas` e guarda os dois.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a classe Livro aqui\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Uma classe com um construtor de dois parâmetros.",
+            "Guarde cada parâmetro num atributo de mesmo nome.",
+            "Fica assim: class Livro { String titulo; int paginas;  Livro(String titulo, int paginas) { this.titulo = titulo; this.paginas = paginas; } }"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Livro {\n    String titulo;\n    int paginas;\n\n    Livro(String titulo, int paginas) {\n        this.titulo = titulo;\n        this.paginas = paginas;\n    }\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Livro(\"Duna\", 412).titulo",
+              "esperado": "Duna",
+              "explicacao_erro": "O título precisa ser o recebido.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Livro(\"Duna\", 412).paginas",
+              "esperado": 412,
+              "explicacao_erro": "As páginas precisam ser as recebidas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-3",
+          "titulo": "Área do retângulo",
+          "enunciado": "Complete o método `area` para devolver a base vezes a altura do retângulo.",
+          "tipo": "completar",
+          "codigo_inicial": "class Retangulo {\n    int base;\n    int altura;\n\n    Retangulo(int base, int altura) {\n        this.base = base;\n        this.altura = altura;\n    }\n\n    int area() {\n        return ___;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Dentro do método, use os atributos do próprio objeto.",
+            "Python: return self.base * self.altura. JavaScript: this.base * this.altura.",
+            "Fica assim: return base * altura;"
+          ],
+          "linha_dica": 11,
+          "codigo_fantasma": "        return base * altura;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Retangulo(3, 4).area()",
+              "esperado": 12,
+              "explicacao_erro": "3 por 4 dá 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Retangulo(5, 5).area()",
+              "esperado": 25,
+              "explicacao_erro": "5 por 5 dá 25.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-4",
+          "titulo": "Perímetro",
+          "enunciado": "Adicione à classe um método `perimetro` que devolve a soma dos quatro lados (2 vezes a base mais 2 vezes a altura).",
+          "tipo": "escrever",
+          "codigo_inicial": "class Retangulo {\n    int base;\n    int altura;\n\n    Retangulo(int base, int altura) {\n        this.base = base;\n        this.altura = altura;\n    }\n\n    // crie o método perimetro aqui\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Escreva um método novo dentro da classe.",
+            "Perímetro = 2 * base + 2 * altura.",
+            "Fica assim: int perimetro() { return 2 * base + 2 * altura; }"
+          ],
+          "linha_dica": 10,
+          "codigo_fantasma": "    int perimetro() {\n        return 2 * base + 2 * altura;\n    }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Retangulo(3, 4).perimetro()",
+              "esperado": 14,
+              "explicacao_erro": "O perímetro de 3 por 4 é 14.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Retangulo(10, 1).perimetro()",
+              "esperado": 22,
+              "explicacao_erro": "O perímetro de 10 por 1 é 22.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-5",
+          "titulo": "Contador de cliques",
+          "enunciado": "O contador começa em 0. Complete o método `clicar` para somar 1 no `valor` a cada clique.",
+          "tipo": "completar",
+          "codigo_inicial": "class Contador {\n    int valor = 0;\n\n    void clicar() {\n        ___\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "O método muda o atributo do próprio objeto.",
+            "Python: self.valor += 1. JavaScript e Java: this.valor++.",
+            "Fica assim: valor++;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        valor++;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Contador o = new Contador(); o.clicar(); o.clicar(); o.clicar(); return o.valor;",
+              "esperado": 3,
+              "explicacao_erro": "Depois de 3 cliques, valor é 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Contador().valor",
+              "esperado": 0,
+              "explicacao_erro": "Sem cliques, valor é 0.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-6",
+          "titulo": "Esqueceu do objeto",
+          "enunciado": "O construtor recebe o nome mas não guarda no objeto: o atributo fica vazio. Conserte a linha do construtor.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Gato {\n    String nome;\n\n    Gato(String nome) {\n        nome = nome;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Sem self (Python) ou this (JavaScript e Java), o valor vai pra lugar nenhum.",
+            "Python: self.nome = nome. JavaScript e Java: this.nome = nome.",
+            "Fica assim: this.nome = nome;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        this.nome = nome;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Gato(\"Mimi\").nome",
+              "esperado": "Mimi",
+              "explicacao_erro": "O gato criado com Mimi precisa ter nome Mimi.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Gato(\"Tom\").nome",
+              "esperado": "Tom",
+              "explicacao_erro": "Cada gato guarda o próprio nome.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-7",
+          "titulo": "Conta com depósito",
+          "enunciado": "A conta começa com saldo 0. Complete o método `depositar` para somar o valor ao saldo.",
+          "tipo": "completar",
+          "codigo_inicial": "class Conta {\n    double saldo = 0;\n\n    void depositar(double valor) {\n        ___\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "O valor chega pelo parâmetro.",
+            "Some o valor no atributo saldo.",
+            "Fica assim: saldo += valor;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        saldo += valor;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Conta o = new Conta(); o.depositar(100); o.depositar(50); return o.saldo;",
+              "esperado": 150,
+              "explicacao_erro": "Depositando 100 e 50, o saldo fica 150.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta o = new Conta(); o.depositar(10); return o.saldo;",
+              "esperado": 10,
+              "explicacao_erro": "Depositando 10, o saldo fica 10.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-8",
+          "titulo": "Saque com regra",
+          "enunciado": "Complete o método `sacar`: ele só tira o valor do saldo se tiver dinheiro suficiente. Se não tiver, o saldo fica igual.",
+          "tipo": "completar",
+          "codigo_inicial": "class Conta {\n    double saldo;\n\n    Conta(double saldo) {\n        this.saldo = saldo;\n    }\n\n    void sacar(double valor) {\n        ___\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Primeiro um if que compara o valor com o saldo.",
+            "Só subtraia quando valor <= saldo.",
+            "Fica assim: if (valor <= saldo) saldo -= valor;"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        if (valor <= saldo) saldo -= valor;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Conta o = new Conta(100); o.sacar(30); return o.saldo;",
+              "esperado": 70,
+              "explicacao_erro": "Com 100, sacar 30 deixa 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta o = new Conta(100); o.sacar(500); return o.saldo;",
+              "esperado": 100,
+              "explicacao_erro": "Não dá pra sacar 500 de 100: o saldo fica 100.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta o = new Conta(50); o.sacar(50); return o.saldo;",
+              "esperado": 0,
+              "explicacao_erro": "Sacar tudo pode.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-9",
+          "titulo": "Liga e desliga",
+          "enunciado": "A lâmpada começa apagada (`ligada` falso). Escreva os métodos `ligar` e `desligar`, que mudam o atributo `ligada`.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Lampada {\n    boolean ligada = false;\n\n    // crie ligar e desligar aqui\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Cada método só muda o atributo para verdadeiro ou falso.",
+            "ligar: ligada = verdadeiro. desligar: ligada = falso.",
+            "Fica assim: void ligar() { ligada = true; }  void desligar() { ligada = false; }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "    void ligar() {\n        ligada = true;\n    }\n\n    void desligar() {\n        ligada = false;\n    }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Lampada().ligada",
+              "esperado": false,
+              "explicacao_erro": "Uma lâmpada nova começa apagada.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Lampada o = new Lampada(); o.ligar(); return o.ligada;",
+              "esperado": true,
+              "explicacao_erro": "Depois de ligar, ligada é verdadeiro.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Lampada o = new Lampada(); o.ligar(); o.desligar(); return o.ligada;",
+              "esperado": false,
+              "explicacao_erro": "Ligou e desligou: apagada.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-10",
+          "titulo": "Feliz aniversário",
+          "enunciado": "Complete o método `aniversario` para a pessoa ficar 1 ano mais velha.",
+          "tipo": "completar",
+          "codigo_inicial": "class Pessoa {\n    String nome;\n    int idade;\n\n    Pessoa(String nome, int idade) {\n        this.nome = nome;\n        this.idade = idade;\n    }\n\n    void aniversario() {\n        ___\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "O método muda o atributo idade.",
+            "Some 1 na idade.",
+            "Fica assim: idade++;"
+          ],
+          "linha_dica": 11,
+          "codigo_fantasma": "        idade++;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Pessoa o = new Pessoa(\"Ana\", 15); o.aniversario(); return o.idade;",
+              "esperado": 16,
+              "explicacao_erro": "Ana tinha 15 e fez 16.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Pessoa o = new Pessoa(\"Leo\", 40); o.aniversario(); o.aniversario(); return o.idade;",
+              "esperado": 42,
+              "explicacao_erro": "Dois aniversários: 42.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-11",
+          "titulo": "Etiqueta de preço",
+          "enunciado": "Complete o método `descricao` para devolver o nome do produto, a palavra \"custa\" e o preço. Para café de 12: \"Café custa 12\".",
+          "tipo": "completar",
+          "codigo_inicial": "class Produto {\n    String nome;\n    int preco;\n\n    Produto(String nome, int preco) {\n        this.nome = nome;\n        this.preco = preco;\n    }\n\n    String descricao() {\n        return ___;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Monte o texto com os atributos do objeto.",
+            "Junte nome, \" custa \" e preço.",
+            "Fica assim: return nome + \" custa \" + preco;"
+          ],
+          "linha_dica": 11,
+          "codigo_fantasma": "        return nome + \" custa \" + preco;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Produto(\"Café\", 12).descricao()",
+              "esperado": "Café custa 12",
+              "explicacao_erro": "Para Café de 12, devolva \"Café custa 12\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Produto(\"Pão\", 3).descricao()",
+              "esperado": "Pão custa 3",
+              "explicacao_erro": "Use o nome e o preço do objeto.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-12",
+          "titulo": "Termômetro",
+          "enunciado": "Adicione um método `fahrenheit` que devolve a temperatura em Fahrenheit (celsius vezes 9, dividido por 5, mais 32).",
+          "tipo": "escrever",
+          "codigo_inicial": "class Termometro {\n    double celsius;\n\n    Termometro(double celsius) {\n        this.celsius = celsius;\n    }\n\n    // crie o método fahrenheit aqui\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Escreva o método dentro da classe, usando o atributo celsius.",
+            "return celsius * 9 / 5 + 32",
+            "Fica assim: double fahrenheit() { return celsius * 9 / 5 + 32; }"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "    double fahrenheit() {\n        return celsius * 9 / 5 + 32;\n    }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Termometro(25).fahrenheit()",
+              "esperado": 77,
+              "explicacao_erro": "25 °C são 77 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Termometro(100).fahrenheit()",
+              "esperado": 212,
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-13",
+          "titulo": "Boletim do aluno",
+          "enunciado": "O aluno guarda as notas numa lista. Complete o método `media` para devolver a média das notas.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.ArrayList;\n\nclass Aluno {\n    ArrayList<Double> notas = new ArrayList<>();\n\n    void adicionar(double nota) {\n        notas.add(nota);\n    }\n\n    double media() {\n        double total = 0;\n        for (double n : notas) total += n;\n        return ___;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Some as notas da lista e divida pela quantidade.",
+            "Python: sum(self.notas) / len(self.notas) ou um laço. Java: percorra a lista.",
+            "Fica assim: return total / notas.size();"
+          ],
+          "linha_dica": 13,
+          "codigo_fantasma": "        return total / notas.size();",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Aluno o = new Aluno(); o.adicionar(6); o.adicionar(8); return o.media();",
+              "esperado": 7,
+              "explicacao_erro": "A média de 6 e 8 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Aluno o = new Aluno(); o.adicionar(10); o.adicionar(5); o.adicionar(6); return o.media();",
+              "esperado": 7,
+              "explicacao_erro": "A média de 10, 5 e 6 é 7.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-14",
+          "titulo": "Carrinho de compras",
+          "enunciado": "Complete o método `adicionar`: ele soma o preço no `total` e conta mais 1 em `itens`.",
+          "tipo": "completar",
+          "codigo_inicial": "class Carrinho {\n    double total = 0;\n    int itens = 0;\n\n    void adicionar(double preco) {\n        ___\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "São duas coisas para atualizar no mesmo método.",
+            "total += preco e itens += 1.",
+            "Fica assim: total += preco; itens++;"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        total += preco;\n        itens++;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Carrinho o = new Carrinho(); o.adicionar(10); o.adicionar(5.5); return o.total;",
+              "esperado": 15.5,
+              "explicacao_erro": "10 + 5.5 dá 15.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Carrinho o = new Carrinho(); o.adicionar(10); o.adicionar(5.5); return o.itens;",
+              "esperado": 2,
+              "explicacao_erro": "Foram 2 itens.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Carrinho().itens",
+              "esperado": 0,
+              "explicacao_erro": "Carrinho novo tem 0 itens.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-15",
+          "titulo": "O método que não devolve",
+          "enunciado": "O método calcula a área, mas quem chama recebe nada de volta. Conserte a linha do método.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Quadrado {\n    int lado;\n\n    Quadrado(int lado) {\n        this.lado = lado;\n    }\n\n    int area() {\n        int a = lado * lado;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Calcular não é devolver.",
+            "Coloque return antes da conta.",
+            "Fica assim: return lado * lado;"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        return lado * lado;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Quadrado(4).area()",
+              "esperado": 16,
+              "explicacao_erro": "Um quadrado de lado 4 tem área 16.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Quadrado(3).area()",
+              "esperado": 9,
+              "explicacao_erro": "Lado 3: área 9.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-16",
+          "titulo": "É quadrado?",
+          "enunciado": "Adicione um método `quadrado` que devolve verdadeiro se a base e a altura forem iguais, e falso se não forem.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Retangulo {\n    int base;\n    int altura;\n\n    Retangulo(int base, int altura) {\n        this.base = base;\n        this.altura = altura;\n    }\n\n    // crie o método quadrado aqui\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "A comparação já é verdadeira ou falsa.",
+            "return base == altura",
+            "Fica assim: boolean quadrado() { return base == altura; }"
+          ],
+          "linha_dica": 10,
+          "codigo_fantasma": "    boolean quadrado() {\n        return base == altura;\n    }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Retangulo(4, 4).quadrado()",
+              "esperado": true,
+              "explicacao_erro": "4 por 4 é quadrado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Retangulo(3, 4).quadrado()",
+              "esperado": false,
+              "explicacao_erro": "3 por 4 não é quadrado.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-17",
+          "titulo": "Subindo de nível",
+          "enunciado": "O jogador ganha pontos com `pontuar`. Complete o método `nivel`: a cada 100 pontos ele sobe um nível, começando no nível 1 (0 a 99 pontos é nível 1, 100 a 199 é nível 2...).",
+          "tipo": "completar",
+          "codigo_inicial": "class Jogador {\n    int pontos = 0;\n\n    void pontuar(int n) {\n        pontos += n;\n    }\n\n    int nivel() {\n        return ___;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Divisão inteira por 100 diz quantas centenas de pontos ele tem.",
+            "nivel = pontos dividido por 100 (inteiro) + 1. JavaScript: Math.floor.",
+            "Fica assim: return pontos / 100 + 1;"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        return pontos / 100 + 1;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Jogador o = new Jogador(); o.pontuar(250); return o.nivel();",
+              "esperado": 3,
+              "explicacao_erro": "Com 250 pontos, nível 3.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Jogador().nivel()",
+              "esperado": 1,
+              "explicacao_erro": "Com 0 pontos, nível 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Jogador o = new Jogador(); o.pontuar(99); return o.nivel();",
+              "esperado": 1,
+              "explicacao_erro": "Com 99 pontos, ainda nível 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Jogador o = new Jogador(); o.pontuar(60); o.pontuar(40); return o.nivel();",
+              "esperado": 2,
+              "explicacao_erro": "60 + 40 = 100 pontos: nível 2.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-18",
+          "titulo": "Relógio de segundos",
+          "enunciado": "Complete o método `formatado` para devolver os segundos como minutos e segundos. Para 125: \"2 min 5 s\".",
+          "tipo": "completar",
+          "codigo_inicial": "class Tempo {\n    int segundos;\n\n    Tempo(int segundos) {\n        this.segundos = segundos;\n    }\n\n    String formatado() {\n        return ___;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Minutos = divisão inteira por 60; segundos que sobram = resto.",
+            "Monte o texto: minutos + \" min \" + resto + \" s\".",
+            "Fica assim: return segundos / 60 + \" min \" + segundos % 60 + \" s\";"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        return segundos / 60 + \" min \" + segundos % 60 + \" s\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Tempo(125).formatado()",
+              "esperado": "2 min 5 s",
+              "explicacao_erro": "125 segundos são 2 min 5 s.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Tempo(60).formatado()",
+              "esperado": "1 min 0 s",
+              "explicacao_erro": "60 segundos são 1 min 0 s.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Tempo(59).formatado()",
+              "esperado": "0 min 59 s",
+              "explicacao_erro": "59 segundos são 0 min 59 s.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-19",
+          "titulo": "Pedido com produtos",
+          "enunciado": "Um pedido guarda uma lista de produtos. Complete o método `total` para devolver a soma dos preços de todos os produtos do pedido.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.ArrayList;\n\nclass Item {\n    String nome;\n    double preco;\n\n    Item(String nome, double preco) {\n        this.nome = nome;\n        this.preco = preco;\n    }\n}\n\nclass Pedido {\n    ArrayList<Item> itens = new ArrayList<>();\n\n    void adicionar(Item item) {\n        itens.add(item);\n    }\n\n    double total() {\n        ___\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Percorra a lista de produtos do pedido.",
+            "Some o atributo preco de cada produto.",
+            "Fica assim: double soma = 0; for (Item item : itens) soma += item.preco; return soma;"
+          ],
+          "linha_dica": 21,
+          "codigo_fantasma": "        double soma = 0;\n        for (Item item : itens) soma += item.preco;\n        return soma;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Pedido o = new Pedido(); o.adicionar(new Item(\"café\", 2)); o.adicionar(new Item(\"pão\", 3.5)); return o.total();",
+              "esperado": 5.5,
+              "explicacao_erro": "2 + 3.5 dá 5.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Pedido().total()",
+              "esperado": 0,
+              "explicacao_erro": "Pedido vazio custa 0.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-classes-java-20",
+          "titulo": "Placar do jogo",
+          "enunciado": "Complete o método `resultado` para devolver o placar no formato \"Azul 2 x 1 Vermelho\", usando os nomes e os gols guardados.",
+          "tipo": "completar",
+          "codigo_inicial": "class Placar {\n    String timeA;\n    String timeB;\n    int golsA = 0;\n    int golsB = 0;\n\n    Placar(String timeA, String timeB) {\n        this.timeA = timeA;\n        this.timeB = timeB;\n    }\n\n    void golA() {\n        golsA++;\n    }\n\n    void golB() {\n        golsB++;\n    }\n\n    String resultado() {\n        return ___;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Junte nome do time A, gols A, \" x \", gols B e nome do time B.",
+            "Use os atributos timeA, golsA, golsB e timeB.",
+            "Fica assim: return timeA + \" \" + golsA + \" x \" + golsB + \" \" + timeB;"
+          ],
+          "linha_dica": 21,
+          "codigo_fantasma": "        return timeA + \" \" + golsA + \" x \" + golsB + \" \" + timeB;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Placar o = new Placar(\"Azul\", \"Vermelho\"); o.golA(); o.golA(); o.golB(); return o.resultado();",
+              "esperado": "Azul 2 x 1 Vermelho",
+              "explicacao_erro": "Azul fez 2 e Vermelho 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Placar(\"Leão\", \"Tigre\").resultado()",
+              "esperado": "Leão 0 x 0 Tigre",
+              "explicacao_erro": "Sem gols: 0 x 0.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-classes-js",
+      "nome": "Classes",
+      "subtitulo": "seus próprios tipos",
+      "ordem": 0.27,
+      "area": "prova",
+      "linguagem": "js",
+      "modulo": "classes",
+      "desafios": [
+        {
+          "id": "pv-classes-js-1",
+          "titulo": "Ficha do filme",
+          "nivel": "fácil",
+          "enunciado": "Crie a classe `Filme`: o construtor recebe `titulo` e `ano`, e o método `descricao` devolve o título e o ano entre parênteses. Para Matrix de 1999: \"Matrix (1999)\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a classe Filme aqui\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Filme {\n  constructor(titulo, ano) {\n    this.titulo = titulo;\n    this.ano = ano;\n  }\n\n  descricao() {\n    return `${this.titulo} (${this.ano})`;\n  }\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Filme(\"Matrix\", 1999).titulo",
+              "esperado": "Matrix",
+              "explicacao_erro": "O título precisa ser o recebido.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Filme(\"Matrix\", 1999).descricao()",
+              "esperado": "Matrix (1999)",
+              "explicacao_erro": "A descrição de Matrix é \"Matrix (1999)\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Filme(\"Up\", 2009).descricao()",
+              "esperado": "Up (2009)",
+              "explicacao_erro": "Use os dados de cada filme.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-classes-js-2",
+          "titulo": "Conta bancária",
+          "nivel": "média",
+          "enunciado": "Crie a classe `Conta`, que começa com `saldo` 0 e tem dois métodos: `depositar(valor)` soma ao saldo, e `sacar(valor)` tira do saldo e devolve verdadeiro, mas só se tiver dinheiro; se não tiver, não mexe no saldo e devolve falso.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a classe Conta aqui\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Conta {\n  constructor() {\n    this.saldo = 0;\n  }\n\n  depositar(valor) {\n    this.saldo += valor;\n  }\n\n  sacar(valor) {\n    if (valor > this.saldo) return false;\n    this.saldo -= valor;\n    return true;\n  }\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Conta(); o.depositar(100); o.sacar(30); return o.saldo; })()",
+              "esperado": 70,
+              "explicacao_erro": "Depositou 100 e sacou 30: saldo 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Conta(); o.depositar(100); return o.sacar(30); })()",
+              "esperado": true,
+              "explicacao_erro": "Com 100 de saldo, sacar 30 devolve verdadeiro.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Conta(); o.depositar(20); return o.sacar(50); })()",
+              "esperado": false,
+              "explicacao_erro": "Com 20 de saldo, sacar 50 devolve falso.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Conta(); o.depositar(20); o.sacar(50); return o.saldo; })()",
+              "esperado": 20,
+              "explicacao_erro": "Saque negado não mexe no saldo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Conta().saldo",
+              "esperado": 0,
+              "explicacao_erro": "Conta nova começa com saldo 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-classes-js-3",
+          "titulo": "Calculadora com memória",
+          "nivel": "difícil",
+          "enunciado": "Crie a classe `Calculadora` com três coisas: o método `calcular(a, op, b)` devolve o resultado da conta (op é \"+\", \"-\", \"*\" ou \"/\"); o atributo `ultimo` guarda o último resultado (começa em 0); e o método `quantas()` devolve quantas contas já foram feitas.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a classe Calculadora aqui\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Calculadora {\n  constructor() {\n    this.ultimo = 0;\n    this.contas = 0;\n  }\n\n  calcular(a, op, b) {\n    let r;\n    if (op === \"+\") r = a + b;\n    else if (op === \"-\") r = a - b;\n    else if (op === \"*\") r = a * b;\n    else r = a / b;\n    this.ultimo = r;\n    this.contas++;\n    return r;\n  }\n\n  quantas() {\n    return this.contas;\n  }\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Calculadora().calcular(8, \"+\", 2)",
+              "esperado": 10,
+              "explicacao_erro": "8 + 2 dá 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Calculadora().calcular(9, \"/\", 4)",
+              "esperado": 2.25,
+              "explicacao_erro": "9 / 4 dá 2.25.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Calculadora(); o.calcular(6, \"*\", 7); return o.ultimo; })()",
+              "esperado": 42,
+              "explicacao_erro": "Depois de 6 * 7, ultimo é 42.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Calculadora(); o.calcular(1, \"+\", 1); o.calcular(3, \"-\", 10); o.calcular(2, \"*\", 2); return o.quantas(); })()",
+              "esperado": 3,
+              "explicacao_erro": "Foram feitas 3 contas.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Calculadora().quantas()",
+              "esperado": 0,
+              "explicacao_erro": "Calculadora nova: 0 contas.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const o = new Calculadora(); o.calcular(1, \"+\", 1); o.calcular(3, \"-\", 10); return o.ultimo; })()",
+              "esperado": -7,
+              "explicacao_erro": "O último resultado foi 3 - 10 = -7.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-classes-py",
+      "nome": "Classes",
+      "subtitulo": "seus próprios tipos",
+      "ordem": 0.27,
+      "area": "prova",
+      "linguagem": "py",
+      "modulo": "classes",
+      "desafios": [
+        {
+          "id": "pv-classes-py-1",
+          "titulo": "Ficha do filme",
+          "nivel": "fácil",
+          "enunciado": "Crie a classe `Filme`: o construtor recebe `titulo` e `ano`, e o método `descricao` devolve o título e o ano entre parênteses. Para Matrix de 1999: \"Matrix (1999)\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a classe Filme aqui\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Filme:\n    def __init__(self, titulo, ano):\n        self.titulo = titulo\n        self.ano = ano\n\n    def descricao(self):\n        return f\"{self.titulo} ({self.ano})\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Filme(\"Matrix\", 1999).titulo",
+              "esperado": "Matrix",
+              "explicacao_erro": "O título precisa ser o recebido.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Filme(\"Matrix\", 1999).descricao()",
+              "esperado": "Matrix (1999)",
+              "explicacao_erro": "A descrição de Matrix é \"Matrix (1999)\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Filme(\"Up\", 2009).descricao()",
+              "esperado": "Up (2009)",
+              "explicacao_erro": "Use os dados de cada filme.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-classes-py-2",
+          "titulo": "Conta bancária",
+          "nivel": "média",
+          "enunciado": "Crie a classe `Conta`, que começa com `saldo` 0 e tem dois métodos: `depositar(valor)` soma ao saldo, e `sacar(valor)` tira do saldo e devolve verdadeiro, mas só se tiver dinheiro; se não tiver, não mexe no saldo e devolve falso.",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a classe Conta aqui\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Conta:\n    def __init__(self):\n        self.saldo = 0\n\n    def depositar(self, valor):\n        self.saldo += valor\n\n    def sacar(self, valor):\n        if valor > self.saldo:\n            return False\n        self.saldo -= valor\n        return True",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.depositar(100), o.sacar(30), o.saldo)[-1])(Conta())",
+              "esperado": 70,
+              "explicacao_erro": "Depositou 100 e sacou 30: saldo 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.depositar(100), o.sacar(30))[-1])(Conta())",
+              "esperado": true,
+              "explicacao_erro": "Com 100 de saldo, sacar 30 devolve verdadeiro.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.depositar(20), o.sacar(50))[-1])(Conta())",
+              "esperado": false,
+              "explicacao_erro": "Com 20 de saldo, sacar 50 devolve falso.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.depositar(20), o.sacar(50), o.saldo)[-1])(Conta())",
+              "esperado": 20,
+              "explicacao_erro": "Saque negado não mexe no saldo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta().saldo",
+              "esperado": 0,
+              "explicacao_erro": "Conta nova começa com saldo 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-classes-py-3",
+          "titulo": "Calculadora com memória",
+          "nivel": "difícil",
+          "enunciado": "Crie a classe `Calculadora` com três coisas: o método `calcular(a, op, b)` devolve o resultado da conta (op é \"+\", \"-\", \"*\" ou \"/\"); o atributo `ultimo` guarda o último resultado (começa em 0); e o método `quantas()` devolve quantas contas já foram feitas.",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a classe Calculadora aqui\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Calculadora:\n    def __init__(self):\n        self.ultimo = 0\n        self.contas = 0\n\n    def calcular(self, a, op, b):\n        if op == \"+\":\n            r = a + b\n        elif op == \"-\":\n            r = a - b\n        elif op == \"*\":\n            r = a * b\n        else:\n            r = a / b\n        self.ultimo = r\n        self.contas += 1\n        return r\n\n    def quantas(self):\n        return self.contas",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Calculadora().calcular(8, \"+\", 2)",
+              "esperado": 10,
+              "explicacao_erro": "8 + 2 dá 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Calculadora().calcular(9, \"/\", 4)",
+              "esperado": 2.25,
+              "explicacao_erro": "9 / 4 dá 2.25.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.calcular(6, \"*\", 7), o.ultimo)[-1])(Calculadora())",
+              "esperado": 42,
+              "explicacao_erro": "Depois de 6 * 7, ultimo é 42.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.calcular(1, \"+\", 1), o.calcular(3, \"-\", 10), o.calcular(2, \"*\", 2), o.quantas())[-1])(Calculadora())",
+              "esperado": 3,
+              "explicacao_erro": "Foram feitas 3 contas.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Calculadora().quantas()",
+              "esperado": 0,
+              "explicacao_erro": "Calculadora nova: 0 contas.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda o: (o.calcular(1, \"+\", 1), o.calcular(3, \"-\", 10), o.ultimo)[-1])(Calculadora())",
+              "esperado": -7,
+              "explicacao_erro": "O último resultado foi 3 - 10 = -7.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-classes-java",
+      "nome": "Classes",
+      "subtitulo": "seus próprios tipos",
+      "ordem": 0.27,
+      "area": "prova",
+      "linguagem": "java",
+      "modulo": "classes",
+      "desafios": [
+        {
+          "id": "pv-classes-java-1",
+          "titulo": "Ficha do filme",
+          "nivel": "fácil",
+          "enunciado": "Crie a classe `Filme`: o construtor recebe `titulo` e `ano`, e o método `descricao` devolve o título e o ano entre parênteses. Para Matrix de 1999: \"Matrix (1999)\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a classe Filme aqui\n\npublic class Main {\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Filme {\n    String titulo;\n    int ano;\n\n    Filme(String titulo, int ano) {\n        this.titulo = titulo;\n        this.ano = ano;\n    }\n\n    String descricao() {\n        return titulo + \" (\" + ano + \")\";\n    }\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Filme(\"Matrix\", 1999).titulo",
+              "esperado": "Matrix",
+              "explicacao_erro": "O título precisa ser o recebido.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Filme(\"Matrix\", 1999).descricao()",
+              "esperado": "Matrix (1999)",
+              "explicacao_erro": "A descrição de Matrix é \"Matrix (1999)\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Filme(\"Up\", 2009).descricao()",
+              "esperado": "Up (2009)",
+              "explicacao_erro": "Use os dados de cada filme.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-classes-java-2",
+          "titulo": "Conta bancária",
+          "nivel": "média",
+          "enunciado": "Crie a classe `Conta`, que começa com `saldo` 0 e tem dois métodos: `depositar(valor)` soma ao saldo, e `sacar(valor)` tira do saldo e devolve verdadeiro, mas só se tiver dinheiro; se não tiver, não mexe no saldo e devolve falso.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a classe Conta aqui\n\npublic class Main {\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Conta {\n    double saldo = 0;\n\n    void depositar(double valor) {\n        saldo += valor;\n    }\n\n    boolean sacar(double valor) {\n        if (valor > saldo) return false;\n        saldo -= valor;\n        return true;\n    }\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Conta o = new Conta(); o.depositar(100); o.sacar(30); return o.saldo;",
+              "esperado": 70,
+              "explicacao_erro": "Depositou 100 e sacou 30: saldo 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta o = new Conta(); o.depositar(100); return o.sacar(30);",
+              "esperado": true,
+              "explicacao_erro": "Com 100 de saldo, sacar 30 devolve verdadeiro.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta o = new Conta(); o.depositar(20); return o.sacar(50);",
+              "esperado": false,
+              "explicacao_erro": "Com 20 de saldo, sacar 50 devolve falso.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta o = new Conta(); o.depositar(20); o.sacar(50); return o.saldo;",
+              "esperado": 20,
+              "explicacao_erro": "Saque negado não mexe no saldo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Conta().saldo",
+              "esperado": 0,
+              "explicacao_erro": "Conta nova começa com saldo 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-classes-java-3",
+          "titulo": "Calculadora com memória",
+          "nivel": "difícil",
+          "enunciado": "Crie a classe `Calculadora` com três coisas: o método `calcular(a, op, b)` devolve o resultado da conta (op é \"+\", \"-\", \"*\" ou \"/\"); o atributo `ultimo` guarda o último resultado (começa em 0); e o método `quantas()` devolve quantas contas já foram feitas.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a classe Calculadora aqui\n\npublic class Main {\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "class Calculadora {\n    double ultimo = 0;\n    int contas = 0;\n\n    double calcular(double a, String op, double b) {\n        double r;\n        if (op.equals(\"+\")) r = a + b;\n        else if (op.equals(\"-\")) r = a - b;\n        else if (op.equals(\"*\")) r = a * b;\n        else r = a / b;\n        ultimo = r;\n        contas++;\n        return r;\n    }\n\n    int quantas() {\n        return contas;\n    }\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Calculadora().calcular(8, \"+\", 2)",
+              "esperado": 10,
+              "explicacao_erro": "8 + 2 dá 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Calculadora().calcular(9, \"/\", 4)",
+              "esperado": 2.25,
+              "explicacao_erro": "9 / 4 dá 2.25.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Calculadora o = new Calculadora(); o.calcular(6, \"*\", 7); return o.ultimo;",
+              "esperado": 42,
+              "explicacao_erro": "Depois de 6 * 7, ultimo é 42.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Calculadora o = new Calculadora(); o.calcular(1, \"+\", 1); o.calcular(3, \"-\", 10); o.calcular(2, \"*\", 2); return o.quantas();",
+              "esperado": 3,
+              "explicacao_erro": "Foram feitas 3 contas.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Calculadora().quantas()",
+              "esperado": 0,
+              "explicacao_erro": "Calculadora nova: 0 contas.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Calculadora o = new Calculadora(); o.calcular(1, \"+\", 1); o.calcular(3, \"-\", 10); return o.ultimo;",
+              "esperado": -7,
+              "explicacao_erro": "O último resultado foi 3 - 10 = -7.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
