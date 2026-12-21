@@ -26,12 +26,6 @@
       ],
       "modulos_em_breve": [
         {
-          "nome": "Listas e vetores",
-          "subtitulo": "vários valores numa variável só",
-          "descricao": "Guardar uma coleção de valores e passar por cada um deles.",
-          "ordem": 0.15
-        },
-        {
           "nome": "Objetos e dicionários",
           "subtitulo": "dados com nome e valor",
           "descricao": "Juntar informações que andam juntas, como nome, idade e e-mail de uma pessoa.",
@@ -1869,6 +1863,198 @@
       }
     },
     {
+      "id": "zero-listas-js",
+      "nome": "Listas e vetores",
+      "subtitulo": "vários valores numa variável só",
+      "descricao": "Guardar uma coleção de valores e passar por cada um deles.",
+      "ordem": 0.15,
+      "area": "zero",
+      "linguagem": "js",
+      "modulo": "listas",
+      "requer": "zero-lacos-js",
+      "aula": {
+        "titulo": "Arrays: vários valores numa variável",
+        "partes": [
+          {
+            "texto": "Um array guarda vários valores em ordem, entre colchetes e separados por vírgula. Cada item tem uma posição, e a primeira posição é 0.",
+            "codigo": "const frutas = [\"maçã\", \"banana\", \"uva\"];\nconsole.log(frutas[0]);\nconsole.log(frutas[2]);",
+            "saida": "maçã\nuva"
+          },
+          {
+            "titulo": "Tamanho e último item",
+            "texto": "`.length` diz quantos itens o array tem. O último está na posição `length - 1`.",
+            "codigo": "const frutas = [\"maçã\", \"banana\", \"uva\"];\nconsole.log(frutas.length);\nconsole.log(frutas[frutas.length - 1]);",
+            "saida": "3\nuva"
+          },
+          {
+            "titulo": "Mudando o array",
+            "texto": "`push()` coloca um item no fim. Para trocar um item, use a posição com `=`. Mesmo com `const`, o conteúdo do array pode mudar.",
+            "codigo": "const compras = [\"arroz\"];\ncompras.push(\"feijão\");\ncompras[0] = \"macarrão\";\nconsole.log(compras);",
+            "saida": "[\"macarrão\",\"feijão\"]"
+          },
+          {
+            "titulo": "Passando por todos",
+            "texto": "O `for...of` pega um item de cada vez. É o jeito mais simples de somar, contar ou mostrar tudo.",
+            "codigo": "const notas = [7, 8, 6];\nlet soma = 0;\nfor (const nota of notas) {\n  soma += nota;\n}\nconsole.log(soma);",
+            "saida": "21"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Guardar vários valores numa variável só, pegar cada um pela posição e passar por todos com um laço.",
+        "topicos": "arrays, posições, length, push() e for...of",
+        "codigo": "const frutas = [\"maçã\", \"uva\"];\nfrutas.push(\"pera\");\nconsole.log(frutas.length);"
+      },
+      "desafios": [
+        {
+          "id": "zlsj-1",
+          "titulo": "Sua primeira lista",
+          "enunciado": "Crie uma lista (array) chamada `frutas` com 3 frutas (textos).",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie o array frutas aqui\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Array vai entre colchetes [ ].",
+            "Cada fruta é um texto entre aspas, separados por vírgula.",
+            "Fica assim: const frutas = [\"maçã\", \"banana\", \"uva\"];"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "const frutas = [\"maçã\", \"banana\", \"uva\"];",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "frutas.length",
+              "esperado": 3,
+              "explicacao_erro": "O array precisa ter 3 itens.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "frutas.every((f) => typeof f === \"string\")",
+              "esperado": true,
+              "explicacao_erro": "Cada fruta precisa ser um texto, entre aspas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zlsj-2",
+          "titulo": "O último da fila",
+          "enunciado": "Guarde em `ultima` o último item da lista `frutas`, sem escrever o número da posição na mão.",
+          "tipo": "completar",
+          "codigo_inicial": "const frutas = [\"maçã\", \"banana\", \"uva\"];\nconst ultima = ___;\nconsole.log(ultima);\n",
+          "xp": 10,
+          "ordem": 2,
+          "dicas": [
+            "A primeira posição é 0. Qual é a do último?",
+            "O último fica na posição frutas.length - 1.",
+            "Fica assim: const ultima = frutas[frutas.length - 1];"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const ultima = frutas[frutas.length - 1];",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "ultima",
+              "esperado": "uva",
+              "explicacao_erro": "O último item do array é uva.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zlsj-3",
+          "titulo": "Lista de compras",
+          "enunciado": "A lista de compras começou com \"arroz\". Adicione mais um item qualquer no fim da lista.",
+          "tipo": "completar",
+          "codigo_inicial": "const compras = [\"arroz\"];\n___\nconsole.log(compras);\n",
+          "xp": 15,
+          "ordem": 3,
+          "dicas": [
+            "Para pôr um item no fim, o array tem um método próprio.",
+            "O método é push(), com o item entre parênteses.",
+            "Fica assim: compras.push(\"feijão\");"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "compras.push(\"feijão\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "compras.length",
+              "esperado": 2,
+              "explicacao_erro": "Depois de adicionar, o array precisa ter 2 itens.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "compras[0]",
+              "esperado": "arroz",
+              "explicacao_erro": "O arroz continua sendo o primeiro: adicione no fim, sem trocar.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zlsj-4",
+          "titulo": "Média da turma",
+          "enunciado": "Complete o programa para somar todas as notas com um laço. A média já é calculada a partir da soma.",
+          "tipo": "completar",
+          "codigo_inicial": "const notas = [7, 8, 6, 9];\nlet soma = 0;\n// some as notas com um for\nconst media = soma / notas.length;\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Use um for...of para passar por cada nota.",
+            "Dentro do for, some a nota na variável soma.",
+            "for (const nota of notas) { soma += nota; }"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "for (const nota of notas) {\n  soma += nota;\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "soma",
+              "esperado": 30,
+              "explicacao_erro": "7 + 8 + 6 + 9 dá 30.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "media",
+              "esperado": 7.5,
+              "explicacao_erro": "30 dividido por 4 notas dá 7.5.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zlsj-5",
+          "titulo": "Uma volta a mais",
+          "enunciado": "O laço deveria gritar cada nome da lista, mas passa uma vez a mais e dá erro. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "const nomes = [\"ana\", \"bia\", \"caio\"];\nconst gritos = [];\nfor (let i = 0; i <= nomes.length; i++) {\n  gritos.push(nomes[i].toUpperCase());\n}\n",
+          "xp": 20,
+          "ordem": 5,
+          "dicas": [
+            "As posições vão de 0 até nomes.length - 1.",
+            "Com <=, o laço pede a posição nomes.length, que não existe.",
+            "Troque a linha 3 por: for (let i = 0; i < nomes.length; i++) {"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "for (let i = 0; i < nomes.length; i++) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "gritos",
+              "esperado": [
+                "ANA",
+                "BIA",
+                "CAIO"
+              ],
+              "explicacao_erro": "Cada nome uma vez, em maiúsculas.",
+              "oculto": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "zero-lacos",
       "nome": "Repetindo tarefas",
       "subtitulo": "for, while e do-while",
@@ -2070,6 +2256,198 @@
         "topicos": "for, while, break e somar dentro do laço",
         "codigo": "for i in range(1, 4):\n    print(\"volta\", i)"
       }
+    },
+    {
+      "id": "zero-listas",
+      "nome": "Listas e vetores",
+      "subtitulo": "vários valores numa variável só",
+      "descricao": "Guardar uma coleção de valores e passar por cada um deles.",
+      "ordem": 0.15,
+      "area": "zero",
+      "linguagem": "py",
+      "modulo": "listas",
+      "requer": "zero-lacos",
+      "aula": {
+        "titulo": "Listas: vários valores numa variável",
+        "partes": [
+          {
+            "texto": "Uma lista guarda vários valores em ordem, entre colchetes e separados por vírgula. Cada item tem uma posição, e a primeira posição é 0.",
+            "codigo": "frutas = [\"maçã\", \"banana\", \"uva\"]\nprint(frutas[0])\nprint(frutas[2])",
+            "saida": "maçã\nuva"
+          },
+          {
+            "titulo": "Tamanho e último item",
+            "texto": "`len()` diz quantos itens a lista tem. Posição negativa conta do fim: `-1` é o último.",
+            "codigo": "frutas = [\"maçã\", \"banana\", \"uva\"]\nprint(len(frutas))\nprint(frutas[-1])",
+            "saida": "3\nuva"
+          },
+          {
+            "titulo": "Mudando a lista",
+            "texto": "`append()` coloca um item no fim. Para trocar um item, use a posição com `=`.",
+            "codigo": "compras = [\"arroz\"]\ncompras.append(\"feijão\")\ncompras[0] = \"macarrão\"\nprint(compras)",
+            "saida": "['macarrão', 'feijão']"
+          },
+          {
+            "titulo": "Passando por todos",
+            "texto": "O `for` pega um item de cada vez. É o jeito mais comum de somar, contar ou mostrar tudo.",
+            "codigo": "notas = [7, 8, 6]\nsoma = 0\nfor nota in notas:\n    soma = soma + nota\nprint(soma)",
+            "saida": "21"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Guardar vários valores numa variável só, pegar cada um pela posição e passar por todos com um laço.",
+        "topicos": "listas, posições, len(), append() e for",
+        "codigo": "frutas = [\"maçã\", \"uva\"]\nfrutas.append(\"pera\")\nprint(len(frutas))"
+      },
+      "desafios": [
+        {
+          "id": "zls-1",
+          "titulo": "Sua primeira lista",
+          "enunciado": "Crie uma lista chamada `frutas` com 3 frutas (textos).",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a lista frutas aqui\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Lista vai entre colchetes [ ].",
+            "Cada fruta é um texto entre aspas, separados por vírgula.",
+            "Fica assim: frutas = [\"maçã\", \"banana\", \"uva\"]"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "frutas = [\"maçã\", \"banana\", \"uva\"]",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "len(frutas)",
+              "esperado": 3,
+              "explicacao_erro": "A lista precisa ter 3 itens.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "all(isinstance(f, str) for f in frutas)",
+              "esperado": true,
+              "explicacao_erro": "Cada fruta precisa ser um texto, entre aspas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zls-2",
+          "titulo": "O último da fila",
+          "enunciado": "Guarde em `ultima` o último item da lista `frutas`, sem escrever o número da posição na mão.",
+          "tipo": "completar",
+          "codigo_inicial": "frutas = [\"maçã\", \"banana\", \"uva\"]\nultima = ___\nprint(ultima)\n",
+          "xp": 10,
+          "ordem": 2,
+          "dicas": [
+            "A primeira posição é 0. Qual é a do último?",
+            "Posição negativa conta do fim.",
+            "Fica assim: ultima = frutas[-1]"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "ultima = frutas[-1]",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "ultima",
+              "esperado": "uva",
+              "explicacao_erro": "O último item da lista é uva.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zls-3",
+          "titulo": "Lista de compras",
+          "enunciado": "A lista de compras começou com \"arroz\". Adicione mais um item qualquer no fim da lista.",
+          "tipo": "completar",
+          "codigo_inicial": "compras = [\"arroz\"]\n___\nprint(compras)\n",
+          "xp": 15,
+          "ordem": 3,
+          "dicas": [
+            "Para pôr um item no fim, a lista tem um método próprio.",
+            "O método é append(), com o item entre parênteses.",
+            "Fica assim: compras.append(\"feijão\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "compras.append(\"feijão\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "len(compras)",
+              "esperado": 2,
+              "explicacao_erro": "Depois de adicionar, a lista precisa ter 2 itens.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "compras[0]",
+              "esperado": "arroz",
+              "explicacao_erro": "O arroz continua sendo o primeiro: adicione no fim, sem trocar.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zls-4",
+          "titulo": "Média da turma",
+          "enunciado": "Complete o programa para somar todas as notas com um laço. A média já é calculada a partir da soma.",
+          "tipo": "completar",
+          "codigo_inicial": "notas = [7, 8, 6, 9]\nsoma = 0\n# some as notas com um for\nmedia = soma / len(notas)\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Use um for para passar por cada nota.",
+            "Dentro do for, some a nota na variável soma.",
+            "for nota in notas: soma = soma + nota"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "for nota in notas:\n    soma = soma + nota",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "soma",
+              "esperado": 30,
+              "explicacao_erro": "7 + 8 + 6 + 9 dá 30.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "media",
+              "esperado": 7.5,
+              "explicacao_erro": "30 dividido por 4 notas dá 7.5.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zls-5",
+          "titulo": "Uma volta a mais",
+          "enunciado": "O laço deveria gritar cada nome da lista, mas passa uma vez a mais e dá erro. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "nomes = [\"ana\", \"bia\", \"caio\"]\ngritos = []\nfor i in range(len(nomes) + 1):\n    gritos.append(nomes[i].upper())\n",
+          "xp": 20,
+          "ordem": 5,
+          "dicas": [
+            "As posições vão de 0 até len(nomes) - 1.",
+            "range(n) já para antes de n. O + 1 faz o laço pedir uma posição que não existe.",
+            "Troque a linha 3 por: for i in range(len(nomes)):"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "for i in range(len(nomes)):",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "gritos",
+              "esperado": [
+                "ANA",
+                "BIA",
+                "CAIO"
+              ],
+              "explicacao_erro": "Cada nome uma vez, em maiúsculas.",
+              "oculto": false
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "zero-funcoes-js",
@@ -5165,6 +5543,207 @@
               "explicacao_erro": "Use um laço em vez de escrever um println para cada número.",
               "oculto": false,
               "descricao_fonte": "um for ou while"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-listas-java",
+      "nome": "Listas e vetores",
+      "subtitulo": "vários valores numa variável só",
+      "descricao": "Guardar uma coleção de valores e passar por cada um deles.",
+      "ordem": 0.15,
+      "area": "zero",
+      "linguagem": "java",
+      "modulo": "listas",
+      "requer": "zero-lacos-java",
+      "aula": {
+        "titulo": "Vetores e listas: vários valores numa variável",
+        "partes": [
+          {
+            "texto": "Um vetor (array) guarda vários valores do mesmo tipo, com tamanho fixo. O tipo leva colchetes: `String[]`, `int[]`. A primeira posição é 0.",
+            "codigo": "String[] frutas = {\"maçã\", \"banana\", \"uva\"};\nSystem.out.println(frutas[0]);\nSystem.out.println(frutas[2]);",
+            "saida": "maçã\nuva"
+          },
+          {
+            "titulo": "Tamanho e último item",
+            "texto": "`.length` diz quantos itens o vetor tem. O último está na posição `length - 1`.",
+            "codigo": "String[] frutas = {\"maçã\", \"banana\", \"uva\"};\nSystem.out.println(frutas.length);\nSystem.out.println(frutas[frutas.length - 1]);",
+            "saida": "3\nuva"
+          },
+          {
+            "titulo": "Lista que cresce: ArrayList",
+            "texto": "Vetor não muda de tamanho. Quando precisa adicionar itens, use `ArrayList` (com `import java.util.ArrayList;`): `add()` põe no fim, `get()` pega pela posição e `size()` dá o tamanho.",
+            "codigo": "ArrayList<String> compras = new ArrayList<>();\ncompras.add(\"arroz\");\ncompras.add(\"feijão\");\nSystem.out.println(compras.size());\nSystem.out.println(compras.get(1));",
+            "saida": "2\nfeijão"
+          },
+          {
+            "titulo": "Passando por todos",
+            "texto": "O for-each (`for (tipo item : lista)`) pega um item de cada vez. Funciona com vetor e com ArrayList.",
+            "codigo": "int[] notas = {7, 8, 6};\nint soma = 0;\nfor (int nota : notas) {\n    soma += nota;\n}\nSystem.out.println(soma);",
+            "saida": "21"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Guardar vários valores numa variável só, pegar cada um pela posição e passar por todos com um laço.",
+        "topicos": "vetores, posições, length, ArrayList e for-each",
+        "codigo": "String[] frutas = {\"maçã\", \"uva\"};\nSystem.out.println(frutas.length);"
+      },
+      "desafios": [
+        {
+          "id": "zlsjv-1",
+          "titulo": "Seu primeiro vetor",
+          "enunciado": "Crie um vetor de texto chamado `frutas` com 3 frutas. A linha de baixo já mostra o tamanho.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        // crie o vetor frutas aqui\n        System.out.println(frutas.length);\n    }\n}\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Vetor de texto é String[].",
+            "Os itens vão entre chaves { }, separados por vírgula.",
+            "Fica assim: String[] frutas = {\"maçã\", \"banana\", \"uva\"};"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        String[] frutas = {\"maçã\", \"banana\", \"uva\"};",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "O vetor precisa ter 3 frutas.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "String\\s*\\[\\s*\\]\\s*frutas",
+              "explicacao_erro": "Crie um vetor de String chamado frutas.",
+              "oculto": false,
+              "descricao_fonte": "String[] frutas = {...};"
+            }
+          ]
+        },
+        {
+          "id": "zlsjv-2",
+          "titulo": "O último da fila",
+          "enunciado": "Guarde em `ultima` o último item da vetor `frutas`, sem escrever o número da posição na mão.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String[] frutas = {\"maçã\", \"banana\", \"uva\"};\n        String ultima = ___;\n        System.out.println(ultima);\n    }\n}\n",
+          "xp": 10,
+          "ordem": 2,
+          "dicas": [
+            "A primeira posição é 0. Qual é a do último?",
+            "O último fica na posição frutas.length - 1.",
+            "Fica assim: String ultima = frutas[frutas.length - 1];"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        String ultima = frutas[frutas.length - 1];",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "uva",
+              "explicacao_erro": "O último item do vetor é uva.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "length\\s*-\\s*1",
+              "explicacao_erro": "Use frutas.length - 1 em vez de escrever a posição na mão.",
+              "oculto": false,
+              "descricao_fonte": "frutas.length - 1"
+            }
+          ]
+        },
+        {
+          "id": "zlsjv-3",
+          "titulo": "Lista de compras",
+          "enunciado": "A lista de compras começou com \"arroz\". Adicione mais um item qualquer no fim da lista.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> compras = new ArrayList<>();\n        compras.add(\"arroz\");\n        ___\n        System.out.println(compras.size());\n        System.out.println(compras.get(0));\n    }\n}\n",
+          "xp": 15,
+          "ordem": 3,
+          "dicas": [
+            "ArrayList cresce: tem um método para pôr um item no fim.",
+            "É o mesmo da linha de cima: add().",
+            "Fica assim: compras.add(\"feijão\");"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        compras.add(\"feijão\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Depois de adicionar, a lista precisa ter 2 itens.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "arroz",
+              "explicacao_erro": "O arroz continua sendo o primeiro: adicione no fim, sem trocar.",
+              "oculto": false,
+              "comparar": "contem"
+            }
+          ]
+        },
+        {
+          "id": "zlsjv-4",
+          "titulo": "Média da turma",
+          "enunciado": "Complete o programa para somar todas as notas com um laço. A média já é calculada a partir da soma.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] notas = {7, 8, 6, 9};\n        int soma = 0;\n        // some as notas com um for\n        double media = (double) soma / notas.length;\n        System.out.println(\"Soma: \" + soma);\n        System.out.println(\"Média: \" + media);\n    }\n}\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Use um for-each para passar por cada nota.",
+            "Dentro do for, some a nota na variável soma.",
+            "for (int nota : notas) { soma += nota; }"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        for (int nota : notas) {\n            soma += nota;\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30,
+                7.5
+              ],
+              "explicacao_erro": "A soma é 30 e a média é 7.5.",
+              "oculto": false,
+              "comparar": "numeros"
+            }
+          ]
+        },
+        {
+          "id": "zlsjv-5",
+          "titulo": "Uma volta a mais",
+          "enunciado": "O laço deveria gritar cada nome da vetor, mas passa uma vez a mais e dá erro. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String[] nomes = {\"ana\", \"bia\", \"caio\"};\n        for (int i = 0; i <= nomes.length; i++) {\n            System.out.println(nomes[i].toUpperCase());\n        }\n    }\n}\n",
+          "xp": 20,
+          "ordem": 5,
+          "dicas": [
+            "As posições vão de 0 até nomes.length - 1.",
+            "Com <=, o laço pede a posição nomes.length, que não existe.",
+            "Troque por: for (int i = 0; i < nomes.length; i++) {"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        for (int i = 0; i < nomes.length; i++) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "ANA\nBIA\nCAIO",
+              "explicacao_erro": "Cada nome uma vez, em maiúsculas.",
+              "oculto": false
             }
           ]
         }
