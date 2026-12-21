@@ -1,0 +1,2144 @@
+{
+  "modulo": "objetos",
+  "trilhas": [
+    {
+      "id": "treino-objetos-js",
+      "nome": "Objetos e dicionários",
+      "subtitulo": "dados com nome e valor",
+      "ordem": 0.25,
+      "area": "treino",
+      "linguagem": "js",
+      "modulo": "objetos",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-objetos-js-1",
+          "titulo": "Agenda de idades",
+          "enunciado": "Crie `idades` guardando que Ana tem 20 anos e Bia tem 22. A última linha já mostra a idade da Bia.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie idades aqui\nconsole.log(idades.Bia);\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Cada chave é um nome e cada valor, uma idade.",
+            "Python: {\"Ana\": 20, \"Bia\": 22}. JavaScript: { Ana: 20, Bia: 22 }. Java: new HashMap e put.",
+            "Fica assim: const idades = { Ana: 20, Bia: 22 };"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "const idades = { Ana: 20, Bia: 22 };",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                22
+              ],
+              "explicacao_erro": "A idade da Bia é 22.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-2",
+          "titulo": "Quantas bananas?",
+          "enunciado": "Mostre quantas bananas tem no estoque, pegando o valor pela chave.",
+          "tipo": "escrever",
+          "codigo_inicial": "const estoque = { banana: 12, maçã: 5, leite: 3 };\n// mostre as bananas\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Pegue o valor pela chave \"banana\".",
+            "Python: estoque[\"banana\"]. JavaScript: estoque.banana. Java: estoque.get(\"banana\").",
+            "Fica assim: console.log(estoque.banana);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "console.log(estoque.banana);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "Tem 12 bananas.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-3",
+          "titulo": "Vendeu três",
+          "enunciado": "Venderam 3 bananas. Atualize o estoque e mostre quantas bananas sobraram.",
+          "tipo": "escrever",
+          "codigo_inicial": "const estoque = { banana: 12, maçã: 5, leite: 3 };\n// tire 3 bananas e mostre\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Guarde na mesma chave o valor antigo menos 3.",
+            "Java: estoque.put(\"banana\", estoque.get(\"banana\") - 3).",
+            "Fica assim: estoque.banana -= 3; console.log(estoque.banana);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "estoque.banana -= 3;\nconsole.log(estoque.banana);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "12 - 3 dá 9 bananas.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-4",
+          "titulo": "Mais uma capital",
+          "enunciado": "Adicione a capital de PE (Recife) em `capitais` e mostre ela.",
+          "tipo": "escrever",
+          "codigo_inicial": "const capitais = { SP: \"São Paulo\", BA: \"Salvador\" };\n// adicione PE e mostre\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Para criar uma chave nova é só guardar um valor nela.",
+            "Python: capitais[\"PE\"] = \"Recife\". JavaScript: capitais.PE = \"Recife\". Java: put.",
+            "Fica assim: capitais.PE = \"Recife\"; console.log(capitais.PE);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "capitais.PE = \"Recife\";\nconsole.log(capitais.PE);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recife",
+              "explicacao_erro": "A capital de PE é Recife.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-5",
+          "titulo": "Quantas chaves?",
+          "enunciado": "Mostre quantas capitais estão guardadas, pedindo o tamanho ao próprio dicionário.",
+          "tipo": "escrever",
+          "codigo_inicial": "const capitais = { SP: \"São Paulo\", BA: \"Salvador\", PE: \"Recife\", AM: \"Manaus\" };\n// mostre quantas são\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Python: len(capitais).",
+            "JavaScript: Object.keys(capitais).length. Java: capitais.size().",
+            "Fica assim: console.log(Object.keys(capitais).length);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "console.log(Object.keys(capitais).length);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4
+              ],
+              "explicacao_erro": "São 4 capitais.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-6",
+          "titulo": "Total da feira",
+          "enunciado": "Some os preços de todos os produtos e mostre o total, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "const precos = { pão: 2, leite: 5, café: 12 };\n// mostre o total\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Percorra os valores do dicionário.",
+            "Python: for v in precos.values(). JavaScript: Object.values(precos). Java: precos.values().",
+            "Fica assim: let total = 0; for (const v of Object.values(precos)) total += v; console.log(total);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let total = 0;\nfor (const v of Object.values(precos)) total += v;\nconsole.log(total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                19
+              ],
+              "explicacao_erro": "2 + 5 + 12 dá 19.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-7",
+          "titulo": "Tem ou não tem?",
+          "enunciado": "Confira se existe a chave \"leite\" e mostre \"Tem leite\". Depois confira \"chocolate\" e mostre \"Sem chocolate\" (porque ele não está lá). Use if nos dois.",
+          "tipo": "escrever",
+          "codigo_inicial": "const estoque = { banana: 12, maçã: 5, leite: 3 };\n// confira leite e chocolate\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Dá pra perguntar se a chave existe.",
+            "Python: \"leite\" in estoque. JavaScript: \"leite\" in estoque. Java: estoque.containsKey(\"leite\").",
+            "Fica assim: if (\"leite\" in estoque) console.log(\"Tem leite\"); if (!(\"chocolate\" in estoque)) console.log(\"Sem chocolate\");"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if (\"leite\" in estoque) console.log(\"Tem leite\");\nif (!(\"chocolate\" in estoque)) console.log(\"Sem chocolate\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Tem leite",
+              "explicacao_erro": "Leite está no estoque.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Sem chocolate",
+              "explicacao_erro": "Chocolate não está no estoque.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-8",
+          "titulo": "Tirando do carrinho",
+          "enunciado": "Tire a uva do carrinho e mostre quantos produtos sobraram.",
+          "tipo": "escrever",
+          "codigo_inicial": "const carrinho = { arroz: 1, uva: 2, suco: 3 };\n// tire a uva e mostre quantos sobraram\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Toda estrutura de chave e valor tem um jeito de remover uma chave.",
+            "Python: del carrinho[\"uva\"]. JavaScript: delete carrinho.uva. Java: carrinho.remove(\"uva\").",
+            "Fica assim: delete carrinho.uva; console.log(Object.keys(carrinho).length);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "delete carrinho.uva;\nconsole.log(Object.keys(carrinho).length);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Sem a uva, sobram 2 produtos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-9",
+          "titulo": "Média das matérias",
+          "enunciado": "Mostre a média das notas guardadas em `notas`.",
+          "tipo": "escrever",
+          "codigo_inicial": "const notas = { matemática: 8, português: 6, história: 7 };\n// mostre a média\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Some os valores e divida pela quantidade de chaves.",
+            "Em Java use double no total.",
+            "Fica assim: let total = 0; for (const n of Object.values(notas)) total += n; console.log(total / Object.keys(notas).length);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let total = 0;\nfor (const n of Object.values(notas)) total += n;\nconsole.log(total / Object.keys(notas).length);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "A média de 8, 6 e 7 é 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-10",
+          "titulo": "Quem ganhou a eleição?",
+          "enunciado": "Mostre o nome de quem teve mais votos e quantos votos foram.",
+          "tipo": "escrever",
+          "codigo_inicial": "const votos = { Ana: 12, Bia: 20, Caio: 15 };\n// mostre o vencedor\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "Percorra as chaves guardando quem tem mais votos até agora.",
+            "Guarde duas coisas: o nome e os votos do vencedor.",
+            "Fica assim: let vencedor = \"\"; let mais = -1; for (const nome in votos) { if (votos[nome] > mais) { mais = votos[nome]; vencedor = nome; } } console.log(vencedor, mais);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let vencedor = \"\";\nlet mais = -1;\nfor (const nome in votos) {\n  if (votos[nome] > mais) {\n    mais = votos[nome];\n    vencedor = nome;\n  }\n}\nconsole.log(vencedor, mais);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Bia",
+              "explicacao_erro": "Bia ganhou.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "Bia teve 20 votos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-11",
+          "titulo": "A chave com maiúscula",
+          "enunciado": "O programa tenta pegar o preço com a chave escrita diferente e não acha. Conserte a última linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "const produto = { nome: \"Caderno\", preco: 35 };\nconsole.log(produto.Preco);\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Chaves diferenciam maiúsculas de minúsculas.",
+            "A chave é \"preco\", tudo minúsculo.",
+            "Fica assim: console.log(produto.preco);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "console.log(produto.preco);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                35
+              ],
+              "explicacao_erro": "O preço é 35.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-12",
+          "titulo": "Contando palavras repetidas",
+          "enunciado": "Conte quantas vezes cada palavra aparece na lista, guardando num dicionário, e mostre quantas vezes \"sol\" apareceu.",
+          "tipo": "escrever",
+          "codigo_inicial": "const palavras = [\"sol\", \"mar\", \"sol\", \"lua\", \"sol\"];\n// conte as palavras e mostre a do sol\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Para cada palavra: se ainda não é chave, comece em 1; se já é, some 1.",
+            "Java: getOrDefault(palavra, 0) + 1 resolve os dois casos.",
+            "Fica assim: const contagem = {}; for (const p of palavras) { contagem[p] = (contagem[p] || 0) + 1; } console.log(contagem.sol);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const contagem = {};\nfor (const p of palavras) {\n  contagem[p] = (contagem[p] || 0) + 1;\n}\nconsole.log(contagem.sol);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "\"sol\" aparece 3 vezes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-13",
+          "titulo": "Tradutor com plano B",
+          "enunciado": "Traduza a palavra \"bird\" usando o dicionário. Como ela não está lá, mostre \"não sei\" em vez de dar erro.",
+          "tipo": "escrever",
+          "codigo_inicial": "const traducao = { cat: \"gato\", dog: \"cachorro\" };\n// traduza bird\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Peça a chave com um valor padrão para quando ela não existe.",
+            "Python: traducao.get(\"bird\", \"não sei\"). JavaScript: traducao.bird ?? \"não sei\". Java: getOrDefault.",
+            "Fica assim: console.log(traducao.bird ?? \"não sei\");"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "console.log(traducao.bird ?? \"não sei\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "nao sei",
+              "explicacao_erro": "bird não está no dicionário: mostre \"não sei\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-14",
+          "titulo": "Lista de aprovados",
+          "enunciado": "Mostre o nome de cada aluno com nota 7 ou mais.",
+          "tipo": "escrever",
+          "codigo_inicial": "const notas = { Ana: 8, Bia: 5, Caio: 9 };\n// mostre os aprovados\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Percorra as chaves e olhe o valor de cada uma.",
+            "Um if dentro do laço escolhe quem aparece.",
+            "Fica assim: for (const nome in notas) { if (notas[nome] >= 7) console.log(nome); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (const nome in notas) {\n  if (notas[nome] >= 7) console.log(nome);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana",
+              "explicacao_erro": "Ana tirou 8: aprovada.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Caio",
+              "explicacao_erro": "Caio tirou 9: aprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-15",
+          "titulo": "Tudo 10% mais caro",
+          "enunciado": "Aumente em 10% o preço de todos os produtos e mostre o novo preço do café.",
+          "tipo": "escrever",
+          "codigo_inicial": "const precos = { pão: 2.0, café: 10.0 };\n// aumente os preços e mostre o café\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Percorra as chaves e guarde o valor novo em cada uma.",
+            "Valor novo = valor * 1.1.",
+            "Fica assim: for (const k in precos) { precos[k] = precos[k] * 1.1; } console.log(precos.café.toFixed(2));"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (const k in precos) {\n  precos[k] = precos[k] * 1.1;\n}\nconsole.log(precos.café.toFixed(2));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                11
+              ],
+              "explicacao_erro": "O café custava 10 e passou para 11.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-16",
+          "titulo": "Faltaram as aspas",
+          "enunciado": "O programa dá erro porque a chave está sem aspas. Conserte a última linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "const estoque = { banana: 12, maçã: 5, leite: 3 };\nconsole.log(estoque[banana]);\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Sem aspas, o programa acha que banana é uma variável.",
+            "A chave é o texto \"banana\".",
+            "Fica assim: console.log(estoque[\"banana\"]);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "console.log(estoque[\"banana\"]);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "Tem 12 bananas.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-17",
+          "titulo": "Conta do carrinho",
+          "enunciado": "Calcule o total da compra: para cada produto do carrinho, multiplique a quantidade pelo preço dele em `precos`. Mostre o total.",
+          "tipo": "escrever",
+          "codigo_inicial": "const carrinho = { pão: 3, leite: 2 };\nconst precos = { pão: 0.5, leite: 4.0, café: 12.0 };\n// calcule e mostre o total\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Percorra o carrinho e busque o preço com a mesma chave.",
+            "total += quantidade * precos[produto].",
+            "Fica assim: let total = 0; for (const produto in carrinho) { total += carrinho[produto] * precos[produto]; } console.log(total);"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "let total = 0;\nfor (const produto in carrinho) {\n  total += carrinho[produto] * precos[produto];\n}\nconsole.log(total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9.5
+              ],
+              "explicacao_erro": "3 pães a 0.5 e 2 leites a 4 dão 9.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-18",
+          "titulo": "Placar do jogo",
+          "enunciado": "Cada item de `gols` é o time que marcou. Atualize o `placar` com todos os gols e mostre os gols do Azul e depois os do Vermelho.",
+          "tipo": "escrever",
+          "codigo_inicial": "const placar = { Azul: 0, Vermelho: 0 };\nconst gols = [\"Azul\", \"Vermelho\", \"Azul\", \"Azul\"];\n// conte os gols e mostre o placar\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Para cada gol, some 1 no time que marcou.",
+            "No fim mostre placar do Azul e do Vermelho, nessa ordem.",
+            "Fica assim: for (const time of gols) placar[time]++; console.log(\"Azul\", placar.Azul); console.log(\"Vermelho\", placar.Vermelho);"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "for (const time of gols) placar[time]++;\nconsole.log(\"Azul\", placar.Azul);\nconsole.log(\"Vermelho\", placar.Vermelho);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                1
+              ],
+              "explicacao_erro": "Azul fez 3 e Vermelho fez 1.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-19",
+          "titulo": "O mais barato",
+          "enunciado": "Mostre o nome do produto mais barato.",
+          "tipo": "escrever",
+          "codigo_inicial": "const precos = { bolo: 25, chiclete: 1, suco: 6 };\n// mostre o mais barato\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Guarde o nome e o preço do mais barato até agora.",
+            "Comece com um preço bem alto, ou com o primeiro produto.",
+            "Fica assim: let barato = \"\"; let menor = Infinity; for (const nome in precos) { if (precos[nome] < menor) { menor = precos[nome]; barato = nome; } } console.log(barato);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let barato = \"\";\nlet menor = Infinity;\nfor (const nome in precos) {\n  if (precos[nome] < menor) {\n    menor = precos[nome];\n    barato = nome;\n  }\n}\nconsole.log(barato);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "chiclete",
+              "explicacao_erro": "O mais barato é o chiclete.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-js-20",
+          "titulo": "Agenda de telefones",
+          "enunciado": "O programa lê um nome. Se ele estiver na agenda, mostre o telefone; se não estiver, mostre \"Não encontrado\".",
+          "tipo": "escrever",
+          "codigo_inicial": "const agenda = { Ana: \"9999-1111\", Bia: \"9999-2222\" };\n// leia o nome e mostre o telefone\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Leia o nome e confira se ele é uma chave da agenda.",
+            "Use if com in (Python e JavaScript) ou containsKey (Java).",
+            "Fica assim: const nome = prompt(\"Nome:\"); if (nome in agenda) { console.log(agenda[nome]); } else { console.log(\"Não encontrado\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const nome = prompt(\"Nome:\");\nif (nome in agenda) {\n  console.log(agenda[nome]);\n} else {\n  console.log(\"Não encontrado\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "2222",
+              "explicacao_erro": "O telefone da Bia termina em 2222.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Não encontrado",
+              "explicacao_erro": "Zé não está na agenda.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Zé"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-objetos-py",
+      "nome": "Objetos e dicionários",
+      "subtitulo": "dados com nome e valor",
+      "ordem": 0.25,
+      "area": "treino",
+      "linguagem": "py",
+      "modulo": "objetos",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-objetos-py-1",
+          "titulo": "Agenda de idades",
+          "enunciado": "Crie `idades` guardando que Ana tem 20 anos e Bia tem 22. A última linha já mostra a idade da Bia.",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie idades aqui\nprint(idades[\"Bia\"])\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Cada chave é um nome e cada valor, uma idade.",
+            "Python: {\"Ana\": 20, \"Bia\": 22}. JavaScript: { Ana: 20, Bia: 22 }. Java: new HashMap e put.",
+            "Fica assim: idades = {\"Ana\": 20, \"Bia\": 22}"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "idades = {\"Ana\": 20, \"Bia\": 22}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                22
+              ],
+              "explicacao_erro": "A idade da Bia é 22.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-2",
+          "titulo": "Quantas bananas?",
+          "enunciado": "Mostre quantas bananas tem no estoque, pegando o valor pela chave.",
+          "tipo": "escrever",
+          "codigo_inicial": "estoque = {\"banana\": 12, \"maçã\": 5, \"leite\": 3}\n# mostre as bananas\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Pegue o valor pela chave \"banana\".",
+            "Python: estoque[\"banana\"]. JavaScript: estoque.banana. Java: estoque.get(\"banana\").",
+            "Fica assim: print(estoque[\"banana\"])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "print(estoque[\"banana\"])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "Tem 12 bananas.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-3",
+          "titulo": "Vendeu três",
+          "enunciado": "Venderam 3 bananas. Atualize o estoque e mostre quantas bananas sobraram.",
+          "tipo": "escrever",
+          "codigo_inicial": "estoque = {\"banana\": 12, \"maçã\": 5, \"leite\": 3}\n# tire 3 bananas e mostre\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Guarde na mesma chave o valor antigo menos 3.",
+            "Java: estoque.put(\"banana\", estoque.get(\"banana\") - 3).",
+            "Fica assim: estoque[\"banana\"] -= 3 print(estoque[\"banana\"])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "estoque[\"banana\"] -= 3\nprint(estoque[\"banana\"])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "12 - 3 dá 9 bananas.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-4",
+          "titulo": "Mais uma capital",
+          "enunciado": "Adicione a capital de PE (Recife) em `capitais` e mostre ela.",
+          "tipo": "escrever",
+          "codigo_inicial": "capitais = {\"SP\": \"São Paulo\", \"BA\": \"Salvador\"}\n# adicione PE e mostre\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Para criar uma chave nova é só guardar um valor nela.",
+            "Python: capitais[\"PE\"] = \"Recife\". JavaScript: capitais.PE = \"Recife\". Java: put.",
+            "Fica assim: capitais[\"PE\"] = \"Recife\" print(capitais[\"PE\"])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "capitais[\"PE\"] = \"Recife\"\nprint(capitais[\"PE\"])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recife",
+              "explicacao_erro": "A capital de PE é Recife.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-5",
+          "titulo": "Quantas chaves?",
+          "enunciado": "Mostre quantas capitais estão guardadas, pedindo o tamanho ao próprio dicionário.",
+          "tipo": "escrever",
+          "codigo_inicial": "capitais = {\"SP\": \"São Paulo\", \"BA\": \"Salvador\", \"PE\": \"Recife\", \"AM\": \"Manaus\"}\n# mostre quantas são\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Python: len(capitais).",
+            "JavaScript: Object.keys(capitais).length. Java: capitais.size().",
+            "Fica assim: print(len(capitais))"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "print(len(capitais))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4
+              ],
+              "explicacao_erro": "São 4 capitais.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-6",
+          "titulo": "Total da feira",
+          "enunciado": "Some os preços de todos os produtos e mostre o total, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "precos = {\"pão\": 2, \"leite\": 5, \"café\": 12}\n# mostre o total\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Percorra os valores do dicionário.",
+            "Python: for v in precos.values(). JavaScript: Object.values(precos). Java: precos.values().",
+            "Fica assim: total = 0 for v in precos.values(): total += v print(total)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "total = 0\nfor v in precos.values():\n    total += v\nprint(total)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                19
+              ],
+              "explicacao_erro": "2 + 5 + 12 dá 19.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-7",
+          "titulo": "Tem ou não tem?",
+          "enunciado": "Confira se existe a chave \"leite\" e mostre \"Tem leite\". Depois confira \"chocolate\" e mostre \"Sem chocolate\" (porque ele não está lá). Use if nos dois.",
+          "tipo": "escrever",
+          "codigo_inicial": "estoque = {\"banana\": 12, \"maçã\": 5, \"leite\": 3}\n# confira leite e chocolate\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Dá pra perguntar se a chave existe.",
+            "Python: \"leite\" in estoque. JavaScript: \"leite\" in estoque. Java: estoque.containsKey(\"leite\").",
+            "Fica assim: if \"leite\" in estoque: print(\"Tem leite\") if \"chocolate\" not in estoque: print(\"Sem chocolate\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if \"leite\" in estoque:\n    print(\"Tem leite\")\nif \"chocolate\" not in estoque:\n    print(\"Sem chocolate\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Tem leite",
+              "explicacao_erro": "Leite está no estoque.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Sem chocolate",
+              "explicacao_erro": "Chocolate não está no estoque.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-8",
+          "titulo": "Tirando do carrinho",
+          "enunciado": "Tire a uva do carrinho e mostre quantos produtos sobraram.",
+          "tipo": "escrever",
+          "codigo_inicial": "carrinho = {\"arroz\": 1, \"uva\": 2, \"suco\": 3}\n# tire a uva e mostre quantos sobraram\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Toda estrutura de chave e valor tem um jeito de remover uma chave.",
+            "Python: del carrinho[\"uva\"]. JavaScript: delete carrinho.uva. Java: carrinho.remove(\"uva\").",
+            "Fica assim: del carrinho[\"uva\"] print(len(carrinho))"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "del carrinho[\"uva\"]\nprint(len(carrinho))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Sem a uva, sobram 2 produtos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-9",
+          "titulo": "Média das matérias",
+          "enunciado": "Mostre a média das notas guardadas em `notas`.",
+          "tipo": "escrever",
+          "codigo_inicial": "notas = {\"matemática\": 8, \"português\": 6, \"história\": 7}\n# mostre a média\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Some os valores e divida pela quantidade de chaves.",
+            "Em Java use double no total.",
+            "Fica assim: total = 0 for n in notas.values(): total += n print(total / len(notas))"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "total = 0\nfor n in notas.values():\n    total += n\nprint(total / len(notas))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "A média de 8, 6 e 7 é 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-10",
+          "titulo": "Quem ganhou a eleição?",
+          "enunciado": "Mostre o nome de quem teve mais votos e quantos votos foram.",
+          "tipo": "escrever",
+          "codigo_inicial": "votos = {\"Ana\": 12, \"Bia\": 20, \"Caio\": 15}\n# mostre o vencedor\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "Percorra as chaves guardando quem tem mais votos até agora.",
+            "Guarde duas coisas: o nome e os votos do vencedor.",
+            "Fica assim: vencedor = \"\" mais = -1 for nome in votos: if votos[nome] > mais: mais = votos[nome] vencedor = nome print(vencedor, mais)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "vencedor = \"\"\nmais = -1\nfor nome in votos:\n    if votos[nome] > mais:\n        mais = votos[nome]\n        vencedor = nome\nprint(vencedor, mais)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Bia",
+              "explicacao_erro": "Bia ganhou.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "Bia teve 20 votos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-11",
+          "titulo": "A chave com maiúscula",
+          "enunciado": "O programa tenta pegar o preço com a chave escrita diferente e não acha. Conserte a última linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "produto = {\"nome\": \"Caderno\", \"preco\": 35}\nprint(produto[\"Preco\"])\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Chaves diferenciam maiúsculas de minúsculas.",
+            "A chave é \"preco\", tudo minúsculo.",
+            "Fica assim: print(produto[\"preco\"])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "print(produto[\"preco\"])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                35
+              ],
+              "explicacao_erro": "O preço é 35.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-12",
+          "titulo": "Contando palavras repetidas",
+          "enunciado": "Conte quantas vezes cada palavra aparece na lista, guardando num dicionário, e mostre quantas vezes \"sol\" apareceu.",
+          "tipo": "escrever",
+          "codigo_inicial": "palavras = [\"sol\", \"mar\", \"sol\", \"lua\", \"sol\"]\n# conte as palavras e mostre a do sol\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Para cada palavra: se ainda não é chave, comece em 1; se já é, some 1.",
+            "Java: getOrDefault(palavra, 0) + 1 resolve os dois casos.",
+            "Fica assim: contagem = {} for p in palavras: if p in contagem: contagem[p] += 1 else: contagem[p] = 1 print(contagem[\"sol\"])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "contagem = {}\nfor p in palavras:\n    if p in contagem:\n        contagem[p] += 1\n    else:\n        contagem[p] = 1\nprint(contagem[\"sol\"])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "\"sol\" aparece 3 vezes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-13",
+          "titulo": "Tradutor com plano B",
+          "enunciado": "Traduza a palavra \"bird\" usando o dicionário. Como ela não está lá, mostre \"não sei\" em vez de dar erro.",
+          "tipo": "escrever",
+          "codigo_inicial": "traducao = {\"cat\": \"gato\", \"dog\": \"cachorro\"}\n# traduza bird\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Peça a chave com um valor padrão para quando ela não existe.",
+            "Python: traducao.get(\"bird\", \"não sei\"). JavaScript: traducao.bird ?? \"não sei\". Java: getOrDefault.",
+            "Fica assim: print(traducao.get(\"bird\", \"não sei\"))"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "print(traducao.get(\"bird\", \"não sei\"))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "nao sei",
+              "explicacao_erro": "bird não está no dicionário: mostre \"não sei\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-14",
+          "titulo": "Lista de aprovados",
+          "enunciado": "Mostre o nome de cada aluno com nota 7 ou mais.",
+          "tipo": "escrever",
+          "codigo_inicial": "notas = {\"Ana\": 8, \"Bia\": 5, \"Caio\": 9}\n# mostre os aprovados\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Percorra as chaves e olhe o valor de cada uma.",
+            "Um if dentro do laço escolhe quem aparece.",
+            "Fica assim: for nome in notas: if notas[nome] >= 7: print(nome)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for nome in notas:\n    if notas[nome] >= 7:\n        print(nome)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana",
+              "explicacao_erro": "Ana tirou 8: aprovada.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Caio",
+              "explicacao_erro": "Caio tirou 9: aprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-15",
+          "titulo": "Tudo 10% mais caro",
+          "enunciado": "Aumente em 10% o preço de todos os produtos e mostre o novo preço do café.",
+          "tipo": "escrever",
+          "codigo_inicial": "precos = {\"pão\": 2.0, \"café\": 10.0}\n# aumente os preços e mostre o café\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Percorra as chaves e guarde o valor novo em cada uma.",
+            "Valor novo = valor * 1.1.",
+            "Fica assim: for k in precos: precos[k] = precos[k] * 1.1 print(round(precos[\"café\"], 2))"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for k in precos:\n    precos[k] = precos[k] * 1.1\nprint(round(precos[\"café\"], 2))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                11
+              ],
+              "explicacao_erro": "O café custava 10 e passou para 11.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-16",
+          "titulo": "Faltaram as aspas",
+          "enunciado": "O programa dá erro porque a chave está sem aspas. Conserte a última linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "estoque = {\"banana\": 12, \"maçã\": 5, \"leite\": 3}\nprint(estoque[banana])\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Sem aspas, o programa acha que banana é uma variável.",
+            "A chave é o texto \"banana\".",
+            "Fica assim: print(estoque[\"banana\"])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "print(estoque[\"banana\"])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "Tem 12 bananas.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-17",
+          "titulo": "Conta do carrinho",
+          "enunciado": "Calcule o total da compra: para cada produto do carrinho, multiplique a quantidade pelo preço dele em `precos`. Mostre o total.",
+          "tipo": "escrever",
+          "codigo_inicial": "carrinho = {\"pão\": 3, \"leite\": 2}\nprecos = {\"pão\": 0.5, \"leite\": 4.0, \"café\": 12.0}\n# calcule e mostre o total\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Percorra o carrinho e busque o preço com a mesma chave.",
+            "total += quantidade * precos[produto].",
+            "Fica assim: total = 0 for produto in carrinho: total += carrinho[produto] * precos[produto] print(total)"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "total = 0\nfor produto in carrinho:\n    total += carrinho[produto] * precos[produto]\nprint(total)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9.5
+              ],
+              "explicacao_erro": "3 pães a 0.5 e 2 leites a 4 dão 9.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-18",
+          "titulo": "Placar do jogo",
+          "enunciado": "Cada item de `gols` é o time que marcou. Atualize o `placar` com todos os gols e mostre os gols do Azul e depois os do Vermelho.",
+          "tipo": "escrever",
+          "codigo_inicial": "placar = {\"Azul\": 0, \"Vermelho\": 0}\ngols = [\"Azul\", \"Vermelho\", \"Azul\", \"Azul\"]\n# conte os gols e mostre o placar\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Para cada gol, some 1 no time que marcou.",
+            "No fim mostre placar do Azul e do Vermelho, nessa ordem.",
+            "Fica assim: for time in gols: placar[time] += 1 print(\"Azul\", placar[\"Azul\"]) print(\"Vermelho\", placar[\"Vermelho\"])"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "for time in gols:\n    placar[time] += 1\nprint(\"Azul\", placar[\"Azul\"])\nprint(\"Vermelho\", placar[\"Vermelho\"])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                1
+              ],
+              "explicacao_erro": "Azul fez 3 e Vermelho fez 1.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-19",
+          "titulo": "O mais barato",
+          "enunciado": "Mostre o nome do produto mais barato.",
+          "tipo": "escrever",
+          "codigo_inicial": "precos = {\"bolo\": 25, \"chiclete\": 1, \"suco\": 6}\n# mostre o mais barato\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Guarde o nome e o preço do mais barato até agora.",
+            "Comece com um preço bem alto, ou com o primeiro produto.",
+            "Fica assim: barato = \"\" menor = None for nome in precos: if menor is None or precos[nome] < menor: menor = precos[nome] barato = nome print(barato)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "barato = \"\"\nmenor = None\nfor nome in precos:\n    if menor is None or precos[nome] < menor:\n        menor = precos[nome]\n        barato = nome\nprint(barato)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "chiclete",
+              "explicacao_erro": "O mais barato é o chiclete.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-py-20",
+          "titulo": "Agenda de telefones",
+          "enunciado": "O programa lê um nome. Se ele estiver na agenda, mostre o telefone; se não estiver, mostre \"Não encontrado\".",
+          "tipo": "escrever",
+          "codigo_inicial": "agenda = {\"Ana\": \"9999-1111\", \"Bia\": \"9999-2222\"}\n# leia o nome e mostre o telefone\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Leia o nome e confira se ele é uma chave da agenda.",
+            "Use if com in (Python e JavaScript) ou containsKey (Java).",
+            "Fica assim: nome = input(\"Nome: \") if nome in agenda: print(agenda[nome]) else: print(\"Não encontrado\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "nome = input(\"Nome: \")\nif nome in agenda:\n    print(agenda[nome])\nelse:\n    print(\"Não encontrado\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "2222",
+              "explicacao_erro": "O telefone da Bia termina em 2222.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Não encontrado",
+              "explicacao_erro": "Zé não está na agenda.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Zé"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-objetos-java",
+      "nome": "Mapas (HashMap)",
+      "subtitulo": "dados com nome e valor",
+      "ordem": 0.25,
+      "area": "treino",
+      "linguagem": "java",
+      "modulo": "objetos",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-objetos-java-1",
+          "titulo": "Agenda de idades",
+          "enunciado": "Crie `idades` guardando que Ana tem 20 anos e Bia tem 22. A última linha já mostra a idade da Bia.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        // crie idades aqui\n        System.out.println(idades.get(\"Bia\"));\n    }\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Cada chave é um nome e cada valor, uma idade.",
+            "Python: {\"Ana\": 20, \"Bia\": 22}. JavaScript: { Ana: 20, Bia: 22 }. Java: new HashMap e put.",
+            "Fica assim: HashMap<String, Integer> idades = new HashMap<>(); idades.put(\"Ana\", 20); idades.put(\"Bia\", 22);"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        HashMap<String, Integer> idades = new HashMap<>();\n        idades.put(\"Ana\", 20);\n        idades.put(\"Bia\", 22);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                22
+              ],
+              "explicacao_erro": "A idade da Bia é 22.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-2",
+          "titulo": "Quantas bananas?",
+          "enunciado": "Mostre quantas bananas tem no estoque, pegando o valor pela chave.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> estoque = new HashMap<>();\n        estoque.put(\"banana\", 12);\n        estoque.put(\"maçã\", 5);\n        estoque.put(\"leite\", 3);\n        // mostre as bananas\n    }\n}\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Pegue o valor pela chave \"banana\".",
+            "Python: estoque[\"banana\"]. JavaScript: estoque.banana. Java: estoque.get(\"banana\").",
+            "Fica assim: System.out.println(estoque.get(\"banana\"));"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        System.out.println(estoque.get(\"banana\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "Tem 12 bananas.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-3",
+          "titulo": "Vendeu três",
+          "enunciado": "Venderam 3 bananas. Atualize o estoque e mostre quantas bananas sobraram.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> estoque = new HashMap<>();\n        estoque.put(\"banana\", 12);\n        estoque.put(\"maçã\", 5);\n        estoque.put(\"leite\", 3);\n        // tire 3 bananas e mostre\n    }\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Guarde na mesma chave o valor antigo menos 3.",
+            "Java: estoque.put(\"banana\", estoque.get(\"banana\") - 3).",
+            "Fica assim: estoque.put(\"banana\", estoque.get(\"banana\") - 3); System.out.println(estoque.get(\"banana\"));"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        estoque.put(\"banana\", estoque.get(\"banana\") - 3);\n        System.out.println(estoque.get(\"banana\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "12 - 3 dá 9 bananas.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-4",
+          "titulo": "Mais uma capital",
+          "enunciado": "Adicione a capital de PE (Recife) em `capitais` e mostre ela.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, String> capitais = new HashMap<>();\n        capitais.put(\"SP\", \"São Paulo\");\n        capitais.put(\"BA\", \"Salvador\");\n        // adicione PE e mostre\n    }\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Para criar uma chave nova é só guardar um valor nela.",
+            "Python: capitais[\"PE\"] = \"Recife\". JavaScript: capitais.PE = \"Recife\". Java: put.",
+            "Fica assim: capitais.put(\"PE\", \"Recife\"); System.out.println(capitais.get(\"PE\"));"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "        capitais.put(\"PE\", \"Recife\");\n        System.out.println(capitais.get(\"PE\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recife",
+              "explicacao_erro": "A capital de PE é Recife.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-5",
+          "titulo": "Quantas chaves?",
+          "enunciado": "Mostre quantas capitais estão guardadas, pedindo o tamanho ao próprio dicionário.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, String> capitais = new HashMap<>();\n        capitais.put(\"SP\", \"São Paulo\");\n        capitais.put(\"BA\", \"Salvador\");\n        capitais.put(\"PE\", \"Recife\");\n        capitais.put(\"AM\", \"Manaus\");\n        // mostre quantas são\n    }\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Python: len(capitais).",
+            "JavaScript: Object.keys(capitais).length. Java: capitais.size().",
+            "Fica assim: System.out.println(capitais.size());"
+          ],
+          "linha_dica": 10,
+          "codigo_fantasma": "        System.out.println(capitais.size());",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4
+              ],
+              "explicacao_erro": "São 4 capitais.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-6",
+          "titulo": "Total da feira",
+          "enunciado": "Some os preços de todos os produtos e mostre o total, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> precos = new HashMap<>();\n        precos.put(\"pão\", 2);\n        precos.put(\"leite\", 5);\n        precos.put(\"café\", 12);\n        // mostre o total\n    }\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Percorra os valores do dicionário.",
+            "Python: for v in precos.values(). JavaScript: Object.values(precos). Java: precos.values().",
+            "Fica assim: int total = 0; for (int v : precos.values()) total += v; System.out.println(total);"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        int total = 0;\n        for (int v : precos.values()) total += v;\n        System.out.println(total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                19
+              ],
+              "explicacao_erro": "2 + 5 + 12 dá 19.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-7",
+          "titulo": "Tem ou não tem?",
+          "enunciado": "Confira se existe a chave \"leite\" e mostre \"Tem leite\". Depois confira \"chocolate\" e mostre \"Sem chocolate\" (porque ele não está lá). Use if nos dois.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> estoque = new HashMap<>();\n        estoque.put(\"banana\", 12);\n        estoque.put(\"maçã\", 5);\n        estoque.put(\"leite\", 3);\n        // confira leite e chocolate\n    }\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Dá pra perguntar se a chave existe.",
+            "Python: \"leite\" in estoque. JavaScript: \"leite\" in estoque. Java: estoque.containsKey(\"leite\").",
+            "Fica assim: if (estoque.containsKey(\"leite\")) System.out.println(\"Tem leite\"); if (!estoque.containsKey(\"chocolate\")) System.out.println(\"Sem chocolate\");"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        if (estoque.containsKey(\"leite\")) System.out.println(\"Tem leite\");\n        if (!estoque.containsKey(\"chocolate\")) System.out.println(\"Sem chocolate\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Tem leite",
+              "explicacao_erro": "Leite está no estoque.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Sem chocolate",
+              "explicacao_erro": "Chocolate não está no estoque.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-8",
+          "titulo": "Tirando do carrinho",
+          "enunciado": "Tire a uva do carrinho e mostre quantos produtos sobraram.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> carrinho = new HashMap<>();\n        carrinho.put(\"arroz\", 1);\n        carrinho.put(\"uva\", 2);\n        carrinho.put(\"suco\", 3);\n        // tire a uva e mostre quantos sobraram\n    }\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Toda estrutura de chave e valor tem um jeito de remover uma chave.",
+            "Python: del carrinho[\"uva\"]. JavaScript: delete carrinho.uva. Java: carrinho.remove(\"uva\").",
+            "Fica assim: carrinho.remove(\"uva\"); System.out.println(carrinho.size());"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        carrinho.remove(\"uva\");\n        System.out.println(carrinho.size());",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Sem a uva, sobram 2 produtos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-9",
+          "titulo": "Média das matérias",
+          "enunciado": "Mostre a média das notas guardadas em `notas`.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> notas = new HashMap<>();\n        notas.put(\"matemática\", 8);\n        notas.put(\"português\", 6);\n        notas.put(\"história\", 7);\n        // mostre a média\n    }\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Some os valores e divida pela quantidade de chaves.",
+            "Em Java use double no total.",
+            "Fica assim: double total = 0; for (int n : notas.values()) total += n; System.out.println(total / notas.size());"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        double total = 0;\n        for (int n : notas.values()) total += n;\n        System.out.println(total / notas.size());",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "A média de 8, 6 e 7 é 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-10",
+          "titulo": "Quem ganhou a eleição?",
+          "enunciado": "Mostre o nome de quem teve mais votos e quantos votos foram.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> votos = new HashMap<>();\n        votos.put(\"Ana\", 12);\n        votos.put(\"Bia\", 20);\n        votos.put(\"Caio\", 15);\n        // mostre o vencedor\n    }\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "Percorra as chaves guardando quem tem mais votos até agora.",
+            "Guarde duas coisas: o nome e os votos do vencedor.",
+            "Fica assim: String vencedor = \"\"; int mais = -1; for (String nome : votos.keySet()) { if (votos.get(nome) > mais) { mais = votos.get(nome); vencedor = nome; } } System.out.println(vencedor + \" \" + mais);"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        String vencedor = \"\";\n        int mais = -1;\n        for (String nome : votos.keySet()) {\n            if (votos.get(nome) > mais) {\n                mais = votos.get(nome);\n                vencedor = nome;\n            }\n        }\n        System.out.println(vencedor + \" \" + mais);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Bia",
+              "explicacao_erro": "Bia ganhou.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "Bia teve 20 votos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-11",
+          "titulo": "A chave com maiúscula",
+          "enunciado": "O programa tenta pegar o preço com a chave escrita diferente e não acha. Conserte a última linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> produto = new HashMap<>();\n        produto.put(\"preco\", 35);\n        int preco = produto.get(\"Preco\");\n        System.out.println(preco);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Chaves diferenciam maiúsculas de minúsculas.",
+            "A chave é \"preco\", tudo minúsculo.",
+            "Fica assim: int preco = produto.get(\"preco\");"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int preco = produto.get(\"preco\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                35
+              ],
+              "explicacao_erro": "O preço é 35.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-12",
+          "titulo": "Contando palavras repetidas",
+          "enunciado": "Conte quantas vezes cada palavra aparece na lista, guardando num dicionário, e mostre quantas vezes \"sol\" apareceu.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        String[] palavras = {\"sol\", \"mar\", \"sol\", \"lua\", \"sol\"};\n        // conte as palavras e mostre a do sol\n    }\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Para cada palavra: se ainda não é chave, comece em 1; se já é, some 1.",
+            "Java: getOrDefault(palavra, 0) + 1 resolve os dois casos.",
+            "Fica assim: HashMap<String, Integer> contagem = new HashMap<>(); for (String p : palavras) { contagem.put(p, contagem.getOrDefault(p, 0) + 1); } System.out.println(contagem.get(\"sol\"));"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        HashMap<String, Integer> contagem = new HashMap<>();\n        for (String p : palavras) {\n            contagem.put(p, contagem.getOrDefault(p, 0) + 1);\n        }\n        System.out.println(contagem.get(\"sol\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "\"sol\" aparece 3 vezes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-13",
+          "titulo": "Tradutor com plano B",
+          "enunciado": "Traduza a palavra \"bird\" usando o dicionário. Como ela não está lá, mostre \"não sei\" em vez de dar erro.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, String> traducao = new HashMap<>();\n        traducao.put(\"cat\", \"gato\");\n        traducao.put(\"dog\", \"cachorro\");\n        // traduza bird\n    }\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Peça a chave com um valor padrão para quando ela não existe.",
+            "Python: traducao.get(\"bird\", \"não sei\"). JavaScript: traducao.bird ?? \"não sei\". Java: getOrDefault.",
+            "Fica assim: System.out.println(traducao.getOrDefault(\"bird\", \"não sei\"));"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "        System.out.println(traducao.getOrDefault(\"bird\", \"não sei\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "nao sei",
+              "explicacao_erro": "bird não está no dicionário: mostre \"não sei\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-14",
+          "titulo": "Lista de aprovados",
+          "enunciado": "Mostre o nome de cada aluno com nota 7 ou mais.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> notas = new HashMap<>();\n        notas.put(\"Ana\", 8);\n        notas.put(\"Bia\", 5);\n        notas.put(\"Caio\", 9);\n        // mostre os aprovados\n    }\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Percorra as chaves e olhe o valor de cada uma.",
+            "Um if dentro do laço escolhe quem aparece.",
+            "Fica assim: for (String nome : notas.keySet()) { if (notas.get(nome) >= 7) System.out.println(nome); }"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        for (String nome : notas.keySet()) {\n            if (notas.get(nome) >= 7) System.out.println(nome);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana",
+              "explicacao_erro": "Ana tirou 8: aprovada.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Caio",
+              "explicacao_erro": "Caio tirou 9: aprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-15",
+          "titulo": "Tudo 10% mais caro",
+          "enunciado": "Aumente em 10% o preço de todos os produtos e mostre o novo preço do café.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Double> precos = new HashMap<>();\n        precos.put(\"pão\", 2.0);\n        precos.put(\"café\", 10.0);\n        // aumente os preços e mostre o café\n    }\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Percorra as chaves e guarde o valor novo em cada uma.",
+            "Valor novo = valor * 1.1.",
+            "Fica assim: for (String k : precos.keySet()) { precos.put(k, precos.get(k) * 1.1); } System.out.println(Math.round(precos.get(\"café\") * 100) / 100.0);"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "        for (String k : precos.keySet()) {\n            precos.put(k, precos.get(k) * 1.1);\n        }\n        System.out.println(Math.round(precos.get(\"café\") * 100) / 100.0);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                11
+              ],
+              "explicacao_erro": "O café custava 10 e passou para 11.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-16",
+          "titulo": "Faltaram as aspas",
+          "enunciado": "O programa dá erro porque a chave está sem aspas. Conserte a última linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> estoque = new HashMap<>();\n        estoque.put(\"banana\", 12);\n        estoque.put(\"maçã\", 5);\n        estoque.put(\"leite\", 3);\n        System.out.println(estoque.get(banana));\n    }\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Sem aspas, o programa acha que banana é uma variável.",
+            "A chave é o texto \"banana\".",
+            "Fica assim: System.out.println(estoque.get(\"banana\"));"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        System.out.println(estoque.get(\"banana\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "Tem 12 bananas.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-17",
+          "titulo": "Conta do carrinho",
+          "enunciado": "Calcule o total da compra: para cada produto do carrinho, multiplique a quantidade pelo preço dele em `precos`. Mostre o total.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> carrinho = new HashMap<>();\n        carrinho.put(\"pão\", 3);\n        carrinho.put(\"leite\", 2);\n        HashMap<String, Double> precos = new HashMap<>();\n        precos.put(\"pão\", 0.5);\n        precos.put(\"leite\", 4.0);\n        precos.put(\"café\", 12.0);\n        // calcule e mostre o total\n    }\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Percorra o carrinho e busque o preço com a mesma chave.",
+            "total += quantidade * precos[produto].",
+            "Fica assim: double total = 0; for (String produto : carrinho.keySet()) { total += carrinho.get(produto) * precos.get(produto); } System.out.println(total);"
+          ],
+          "linha_dica": 12,
+          "codigo_fantasma": "        double total = 0;\n        for (String produto : carrinho.keySet()) {\n            total += carrinho.get(produto) * precos.get(produto);\n        }\n        System.out.println(total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9.5
+              ],
+              "explicacao_erro": "3 pães a 0.5 e 2 leites a 4 dão 9.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-18",
+          "titulo": "Placar do jogo",
+          "enunciado": "Cada item de `gols` é o time que marcou. Atualize o `placar` com todos os gols e mostre os gols do Azul e depois os do Vermelho.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> placar = new HashMap<>();\n        placar.put(\"Azul\", 0);\n        placar.put(\"Vermelho\", 0);\n        String[] gols = {\"Azul\", \"Vermelho\", \"Azul\", \"Azul\"};\n        // conte os gols e mostre o placar\n    }\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Para cada gol, some 1 no time que marcou.",
+            "No fim mostre placar do Azul e do Vermelho, nessa ordem.",
+            "Fica assim: for (String time : gols) placar.put(time, placar.get(time) + 1); System.out.println(\"Azul \" + placar.get(\"Azul\")); System.out.println(\"Vermelho \" + placar.get(\"Vermelho\"));"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        for (String time : gols) placar.put(time, placar.get(time) + 1);\n        System.out.println(\"Azul \" + placar.get(\"Azul\"));\n        System.out.println(\"Vermelho \" + placar.get(\"Vermelho\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                1
+              ],
+              "explicacao_erro": "Azul fez 3 e Vermelho fez 1.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-19",
+          "titulo": "O mais barato",
+          "enunciado": "Mostre o nome do produto mais barato.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> precos = new HashMap<>();\n        precos.put(\"bolo\", 25);\n        precos.put(\"chiclete\", 1);\n        precos.put(\"suco\", 6);\n        // mostre o mais barato\n    }\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Guarde o nome e o preço do mais barato até agora.",
+            "Comece com um preço bem alto, ou com o primeiro produto.",
+            "Fica assim: String barato = \"\"; int menor = Integer.MAX_VALUE; for (String nome : precos.keySet()) { if (precos.get(nome) < menor) { menor = precos.get(nome); barato = nome; } } System.out.println(barato);"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        String barato = \"\";\n        int menor = Integer.MAX_VALUE;\n        for (String nome : precos.keySet()) {\n            if (precos.get(nome) < menor) {\n                menor = precos.get(nome);\n                barato = nome;\n            }\n        }\n        System.out.println(barato);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "chiclete",
+              "explicacao_erro": "O mais barato é o chiclete.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-objetos-java-20",
+          "titulo": "Agenda de telefones",
+          "enunciado": "O programa lê um nome. Se ele estiver na agenda, mostre o telefone; se não estiver, mostre \"Não encontrado\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, String> agenda = new HashMap<>();\n        agenda.put(\"Ana\", \"9999-1111\");\n        agenda.put(\"Bia\", \"9999-2222\");\n        Scanner sc = new Scanner(System.in);\n        // leia o nome e mostre o telefone\n    }\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Leia o nome e confira se ele é uma chave da agenda.",
+            "Use if com in (Python e JavaScript) ou containsKey (Java).",
+            "Fica assim: String nome = sc.nextLine(); if (agenda.containsKey(nome)) { System.out.println(agenda.get(nome)); } else { System.out.println(\"Não encontrado\"); }"
+          ],
+          "linha_dica": 10,
+          "codigo_fantasma": "        String nome = sc.nextLine();\n        if (agenda.containsKey(nome)) {\n            System.out.println(agenda.get(nome));\n        } else {\n            System.out.println(\"Não encontrado\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "2222",
+              "explicacao_erro": "O telefone da Bia termina em 2222.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Não encontrado",
+              "explicacao_erro": "Zé não está na agenda.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Zé"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-objetos-js",
+      "nome": "Objetos e dicionários",
+      "subtitulo": "dados com nome e valor",
+      "ordem": 0.25,
+      "area": "prova",
+      "linguagem": "js",
+      "modulo": "objetos",
+      "desafios": [
+        {
+          "id": "pv-objetos-js-1",
+          "titulo": "Ficha do livro",
+          "nivel": "fácil",
+          "enunciado": "Guarde os dados do livro numa estrutura de chave e valor chamada `livro`: título \"Dom Casmurro\", autor \"Machado de Assis\" e ano 1899. Depois mostre os três, pegando cada um pela chave.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie o livro e mostre os dados\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "const livro = { titulo: \"Dom Casmurro\", autor: \"Machado de Assis\", ano: 1899 };\nconsole.log(livro.titulo, livro.autor, livro.ano);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dom Casmurro",
+              "explicacao_erro": "Mostre o título.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Machado de Assis",
+              "explicacao_erro": "Mostre o autor.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1899
+              ],
+              "explicacao_erro": "Mostre o ano.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "pv-objetos-js-2",
+          "titulo": "Estoque da papelaria",
+          "nivel": "média",
+          "enunciado": "Cada item de `vendas` é um produto vendido. Tire 1 do estoque a cada venda. No fim, para cada produto que zerou, mostre \"Repor:\" e o nome dele.",
+          "tipo": "escrever",
+          "codigo_inicial": "const estoque = { caneta: 2, lapis: 1, borracha: 3 };\nconst vendas = [\"caneta\", \"lapis\", \"caneta\", \"borracha\"];\n// atualize o estoque e mostre o que repor\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 3,
+          "codigo_fantasma": "for (const v of vendas) estoque[v]--;\nfor (const produto in estoque) {\n  if (estoque[produto] === 0) console.log(\"Repor:\", produto);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Repor: caneta",
+              "explicacao_erro": "A caneta zerou.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Repor: lapis",
+              "explicacao_erro": "O lápis zerou.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "pv-objetos-js-3",
+          "titulo": "A palavra campeã",
+          "nivel": "difícil",
+          "enunciado": "Descubra qual palavra aparece mais vezes na `frase` e mostre a palavra e quantas vezes ela aparece. Dica de caminho: separe as palavras e conte num dicionário.",
+          "tipo": "escrever",
+          "codigo_inicial": "const frase = \"bola azul bola verde bola azul\";\n// conte as palavras e mostre a campeã\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const contagem = {};\nfor (const p of frase.split(\" \")) contagem[p] = (contagem[p] || 0) + 1;\nlet campea = \"\";\nfor (const p in contagem) {\n  if (campea === \"\" || contagem[p] > contagem[campea]) campea = p;\n}\nconsole.log(campea, contagem[campea]);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "bola",
+              "explicacao_erro": "A palavra que mais aparece é bola.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "bola aparece 3 vezes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-objetos-py",
+      "nome": "Objetos e dicionários",
+      "subtitulo": "dados com nome e valor",
+      "ordem": 0.25,
+      "area": "prova",
+      "linguagem": "py",
+      "modulo": "objetos",
+      "desafios": [
+        {
+          "id": "pv-objetos-py-1",
+          "titulo": "Ficha do livro",
+          "nivel": "fácil",
+          "enunciado": "Guarde os dados do livro numa estrutura de chave e valor chamada `livro`: título \"Dom Casmurro\", autor \"Machado de Assis\" e ano 1899. Depois mostre os três, pegando cada um pela chave.",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie o livro e mostre os dados\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "livro = {\"titulo\": \"Dom Casmurro\", \"autor\": \"Machado de Assis\", \"ano\": 1899}\nprint(livro[\"titulo\"], livro[\"autor\"], livro[\"ano\"])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dom Casmurro",
+              "explicacao_erro": "Mostre o título.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Machado de Assis",
+              "explicacao_erro": "Mostre o autor.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1899
+              ],
+              "explicacao_erro": "Mostre o ano.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "pv-objetos-py-2",
+          "titulo": "Estoque da papelaria",
+          "nivel": "média",
+          "enunciado": "Cada item de `vendas` é um produto vendido. Tire 1 do estoque a cada venda. No fim, para cada produto que zerou, mostre \"Repor:\" e o nome dele.",
+          "tipo": "escrever",
+          "codigo_inicial": "estoque = {\"caneta\": 2, \"lapis\": 1, \"borracha\": 3}\nvendas = [\"caneta\", \"lapis\", \"caneta\", \"borracha\"]\n# atualize o estoque e mostre o que repor\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 3,
+          "codigo_fantasma": "for v in vendas:\n    estoque[v] -= 1\nfor produto in estoque:\n    if estoque[produto] == 0:\n        print(\"Repor:\", produto)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Repor: caneta",
+              "explicacao_erro": "A caneta zerou.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Repor: lapis",
+              "explicacao_erro": "O lápis zerou.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "pv-objetos-py-3",
+          "titulo": "A palavra campeã",
+          "nivel": "difícil",
+          "enunciado": "Descubra qual palavra aparece mais vezes na `frase` e mostre a palavra e quantas vezes ela aparece. Dica de caminho: separe as palavras e conte num dicionário.",
+          "tipo": "escrever",
+          "codigo_inicial": "frase = \"bola azul bola verde bola azul\"\n# conte as palavras e mostre a campeã\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "contagem = {}\nfor p in frase.split():\n    contagem[p] = contagem.get(p, 0) + 1\ncampea = \"\"\nfor p in contagem:\n    if campea == \"\" or contagem[p] > contagem[campea]:\n        campea = p\nprint(campea, contagem[campea])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "bola",
+              "explicacao_erro": "A palavra que mais aparece é bola.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "bola aparece 3 vezes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-objetos-java",
+      "nome": "Mapas (HashMap)",
+      "subtitulo": "dados com nome e valor",
+      "ordem": 0.25,
+      "area": "prova",
+      "linguagem": "java",
+      "modulo": "objetos",
+      "desafios": [
+        {
+          "id": "pv-objetos-java-1",
+          "titulo": "Ficha do livro",
+          "nivel": "fácil",
+          "enunciado": "Guarde os dados do livro numa estrutura de chave e valor chamada `livro`: título \"Dom Casmurro\", autor \"Machado de Assis\" e ano 1899. Depois mostre os três, pegando cada um pela chave.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        // crie o livro e mostre os dados\n    }\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 5,
+          "codigo_fantasma": "        HashMap<String, String> livro = new HashMap<>();\n        livro.put(\"titulo\", \"Dom Casmurro\");\n        livro.put(\"autor\", \"Machado de Assis\");\n        livro.put(\"ano\", \"1899\");\n        System.out.println(livro.get(\"titulo\") + \", \" + livro.get(\"autor\") + \", \" + livro.get(\"ano\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dom Casmurro",
+              "explicacao_erro": "Mostre o título.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Machado de Assis",
+              "explicacao_erro": "Mostre o autor.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1899
+              ],
+              "explicacao_erro": "Mostre o ano.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "pv-objetos-java-2",
+          "titulo": "Estoque da papelaria",
+          "nivel": "média",
+          "enunciado": "Cada item de `vendas` é um produto vendido. Tire 1 do estoque a cada venda. No fim, para cada produto que zerou, mostre \"Repor:\" e o nome dele.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        HashMap<String, Integer> estoque = new HashMap<>();\n        estoque.put(\"caneta\", 2);\n        estoque.put(\"lapis\", 1);\n        estoque.put(\"borracha\", 3);\n        String[] vendas = {\"caneta\", \"lapis\", \"caneta\", \"borracha\"};\n        // atualize o estoque e mostre o que repor\n    }\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 10,
+          "codigo_fantasma": "        for (String v : vendas) estoque.put(v, estoque.get(v) - 1);\n        for (String produto : estoque.keySet()) {\n            if (estoque.get(produto) == 0) System.out.println(\"Repor: \" + produto);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Repor: caneta",
+              "explicacao_erro": "A caneta zerou.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Repor: lapis",
+              "explicacao_erro": "O lápis zerou.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "pv-objetos-java-3",
+          "titulo": "A palavra campeã",
+          "nivel": "difícil",
+          "enunciado": "Descubra qual palavra aparece mais vezes na `frase` e mostre a palavra e quantas vezes ela aparece. Dica de caminho: separe as palavras e conte num dicionário.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.HashMap;\n\npublic class Main {\n    public static void main(String[] args) {\n        String frase = \"bola azul bola verde bola azul\";\n        // conte as palavras e mostre a campeã\n    }\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 6,
+          "codigo_fantasma": "        HashMap<String, Integer> contagem = new HashMap<>();\n        for (String p : frase.split(\" \")) contagem.put(p, contagem.getOrDefault(p, 0) + 1);\n        String campea = \"\";\n        for (String p : contagem.keySet()) {\n            if (campea.equals(\"\") || contagem.get(p) > contagem.get(campea)) campea = p;\n        }\n        System.out.println(campea + \" \" + contagem.get(campea));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "bola",
+              "explicacao_erro": "A palavra que mais aparece é bola.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "bola aparece 3 vezes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
