@@ -3,6 +3,9 @@
 export const LIMITE_JS_MS = 2000;
 export const MENSAGEM_TEMPO = "Seu código demorou demais. Tem um loop que nunca termina?";
 
+/** O que cada teste leva para o worker: a verificação, o esperado, o modo de comparar e as entradas digitadas. */
+const paraOWorker = (c) => ({ entrada_ou_verificacao: c.entrada_ou_verificacao, esperado: c.esperado, comparar: c.comparar, entradas: c.entradas });
+
 /**
  * JavaScript: roda num Web Worker com tempo limite.
  * Passou do limite, o worker é encerrado e a aba continua respondendo.
@@ -29,7 +32,7 @@ export function executarJS(codigo, casos, limiteMs = LIMITE_JS_MS) {
 
     worker.postMessage({
       codigo,
-      casos: casos.map((c) => ({ entrada_ou_verificacao: c.entrada_ou_verificacao, esperado: c.esperado })),
+      casos: casos.map(paraOWorker),
     });
   });
 }
@@ -226,7 +229,7 @@ export async function executarPython(codigo, casos, limiteMs = LIMITE_PY_MS) {
     );
     worker.postMessage({
       codigo,
-      casos: casos.map((c) => ({ entrada_ou_verificacao: c.entrada_ou_verificacao, esperado: c.esperado })),
+      casos: casos.map(paraOWorker),
     });
   });
 }
@@ -306,7 +309,7 @@ export async function executarJava(codigo, casos, limiteMs = LIMITE_JAVA_MS) {
     worker.addEventListener("message", ouvir);
     worker.postMessage({
       codigo,
-      casos: casos.map((c) => ({ entrada_ou_verificacao: c.entrada_ou_verificacao, esperado: c.esperado, comparar: c.comparar })),
+      casos: casos.map(paraOWorker),
     });
   });
 }

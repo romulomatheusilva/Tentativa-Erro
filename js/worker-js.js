@@ -27,7 +27,31 @@ function normalizarTexto(texto) {
     .trim();
 }
 
-function comparar(obtido, esperado) {
+// Números que aparecem num texto ("Total: 2,5 reais" → [2.5]). Aceita vírgula ou ponto como decimal.
+function numerosDoTexto(texto) {
+  return (String(texto).match(/-?\d+(?:[.,]\d+)?/g) || []).map((n) => ({ valor: Number(n.replace(",", ".")), casas: (n.split(/[.,]/)[1] || "").length }));
+}
+
+// O número impresso bate com o esperado? Vale arredondado (3.33 para 3.3333...), mas não cortado (3 para 3.5).
+function mesmoNumero(impresso, esperado) {
+  if (Math.abs(impresso.valor - esperado) < 1e-6) return true;
+  if (impresso.casas === 0) return false;
+  const fator = 10 ** impresso.casas;
+  return Math.abs(Math.round(esperado * fator) / fator - impresso.valor) < 1e-9;
+}
+
+// Modo "numeros": a saída precisa mostrar esses números, nessa ordem. O texto em volta é livre.
+function temOsNumeros(texto, esperados) {
+  const achados = numerosDoTexto(texto);
+  let i = 0;
+  for (const n of achados) if (i < esperados.length && mesmoNumero(n, esperados[i])) i++;
+  return i === esperados.length;
+}
+
+function comparar(obtido, esperado, modo) {
+  if (modo === "preenchida") return String(obtido ?? "").trim() !== "";
+  if (modo === "contem") return normalizarTexto(obtido).includes(normalizarTexto(esperado));
+  if (modo === "numeros") return temOsNumeros(obtido, esperado);
   if (typeof obtido === "string" && typeof esperado === "string") return normalizarTexto(obtido) === normalizarTexto(esperado);
   return iguais(obtido, esperado);
 }
@@ -75,8 +99,11 @@ function explicarErro(erro) {
 self.onmessage = (evento) => {
   const { codigo, casos } = evento.data;
   const logs = [];
+  let saidaDoCaso = [];
   const registrar = (...partes) => {
-    if (logs.length < MAX_LOGS) logs.push(partes.map((p) => (typeof p === "string" ? p : formatar(p))).join(" "));
+    const linha = partes.map((p) => (typeof p === "string" ? p : formatar(p))).join(" ");
+    saidaDoCaso.push(linha);
+    if (logs.length < MAX_LOGS) logs.push(linha);
   };
   self.console = { log: registrar, info: registrar, warn: registrar, error: registrar };
 
@@ -89,11 +116,20 @@ self.onmessage = (evento) => {
   }
 
   const resultados = casos.map((caso) => {
+    saidaDoCaso = [];
+    // prompt() de mentira: devolve as respostas que o teste "digita", uma por vez (null quando acabam, como no Cancelar)
+    const entradas = (caso.entradas || []).map(String);
+    const prompt = () => (entradas.length ? entradas.shift() : null);
+    const naSaida = caso.entrada_ou_verificacao === "@saida";
     try {
       // Cada teste roda num escopo novo: o que um teste muda não vaza para o próximo.
-      const executar = new Function(`${codigo}\n;return (${caso.entrada_ou_verificacao});`);
-      const obtido = executar();
-      return { passou: comparar(obtido, caso.esperado), obtido: formatar(obtido), devolveuUndefined: obtido === undefined };
+      const executar = new Function("prompt", naSaida ? `${codigo}\n;return undefined;` : `${codigo}\n;return (${caso.entrada_ou_verificacao});`);
+      const valor = executar(prompt);
+      if (naSaida) {
+        const texto = saidaDoCaso.join("\n");
+        return { passou: comparar(texto, caso.esperado, caso.comparar), obtido: texto === "" ? "(nada)" : texto };
+      }
+      return { passou: comparar(valor, caso.esperado, caso.comparar), obtido: formatar(valor), devolveuUndefined: valor === undefined };
     } catch (erro) {
       return { passou: false, obtido: "erro", erro: explicarErro(erro) };
     }

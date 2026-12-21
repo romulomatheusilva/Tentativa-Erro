@@ -77,14 +77,76 @@ const AUXILIAR = `
   static void inicio(int i) { System.out.print("\\n\\u0001" + i + "\\n"); }
 `;
 
+// O Java no navegador não tem java.util.Scanner, então o código do aluno usa este aqui, que lê as
+// respostas que o teste "digita" (ScannerEntradas.definir). O import do aluno vira uma linha em branco.
+const SCANNER = `class ScannerEntradas {
+  static java.util.ArrayList<String> linhas = new java.util.ArrayList<>();
+  static void definir(String... novas) { linhas = new java.util.ArrayList<>(java.util.Arrays.asList(novas)); }
+}
+class Scanner {
+  private String resto = null;
+  Scanner(java.io.InputStream origem) { }
+  private static String proximaLinha() {
+    if (ScannerEntradas.linhas.isEmpty()) throw new java.util.NoSuchElementException("acabaram as entradas");
+    return ScannerEntradas.linhas.remove(0);
+  }
+  private void encherSeVazio() {
+    while (resto == null || resto.trim().isEmpty()) {
+      if (resto != null && ScannerEntradas.linhas.isEmpty()) throw new java.util.NoSuchElementException("acabaram as entradas");
+      resto = proximaLinha();
+    }
+  }
+  String nextLine() {
+    if (resto != null) { String r = resto; resto = null; return r; }
+    return proximaLinha();
+  }
+  String next() {
+    encherSeVazio();
+    String t = resto.trim();
+    int fim = 0;
+    while (fim < t.length() && !Character.isWhitespace(t.charAt(fim))) fim++;
+    String token = t.substring(0, fim);
+    resto = t.substring(fim);
+    return token;
+  }
+  int nextInt() { return Integer.parseInt(next()); }
+  long nextLong() { return Long.parseLong(next()); }
+  double nextDouble() { return Double.parseDouble(next().replace(',', '.')); }
+  float nextFloat() { return (float) nextDouble(); }
+  boolean nextBoolean() { return Boolean.parseBoolean(next()); }
+  boolean hasNextLine() { return resto != null || !ScannerEntradas.linhas.isEmpty(); }
+  boolean hasNext() {
+    if (resto != null && !resto.trim().isEmpty()) return true;
+    for (String l : ScannerEntradas.linhas) if (!l.trim().isEmpty()) return true;
+    return false;
+  }
+  boolean hasNextInt() {
+    if (!hasNext()) return false;
+    encherSeVazio();
+    String t = resto.trim().split("\\\\s+")[0];
+    try { Integer.parseInt(t); return true; } catch (NumberFormatException e) { return false; }
+  }
+  void close() { }
+}
+`;
+
+function prepararCodigo(codigo) {
+  return codigo.replace(/^[ \t]*import\s+java\.util\.Scanner\s*;[ \t]*$/gm, "").replace(/\bjava\.util\.Scanner\b/g, "Scanner");
+}
+
+function textoJava(valor) {
+  return JSON.stringify(String(valor));
+}
+
 function linhaDoCaso(caso, i) {
   const v = caso.entrada_ou_verificacao;
+  const entradas = `ScannerEntradas.definir(${(caso.entradas || []).map(textoJava).join(", ")}); `;
   if (v === "@saida") {
-    return `inicio(${i}); try { Main.main(new String[0]); ok(${i}, ""); } catch (Throwable e) { erro(${i}, e); }`;
+    return `inicio(${i}); try { ${entradas}Main.main(new String[0]); ok(${i}, ""); } catch (Throwable e) { erro(${i}, e); }`;
   }
   // Com ponto e vírgula, o teste é um bloco de instruções que termina com return (ex.: criar um objeto e chamar métodos)
   const valor = v.trim().endsWith(";") ? `((java.util.function.Supplier<Object>) () -> { ${v} }).get()` : `(${v})`;
-  return `inicio(${i}); try { Object v = ${valor}; ok(${i}, v); } catch (Throwable e) { erro(${i}, e); }`;
+  return `inicio(${i}); try { ${entradas}Object v = ${valor}; ok(${i}, v); } catch (Throwable e) { erro(${i}, e); }`;
 }
 
 /** Monta a classe de teste. Devolve o código e, para cada linha, o índice do caso. */
@@ -146,6 +208,8 @@ function explicarExcecao(tipo, msg) {
       return "Tentou pegar uma posição que não existe. Lembre que a primeira posição é 0 e a última é o tamanho menos 1.";
     case "NullPointerException":
       return "Usou algo que ainda está vazio (null). Confira se o objeto foi criado com new antes de usar.";
+    case "NoSuchElementException":
+      return "O programa pediu mais respostas ao Scanner do que o teste digitou. Confira quantas vezes você lê a entrada.";
     case "NumberFormatException":
       return "Tentou transformar em número um texto que não é número.";
     case "ClassCastException":
@@ -194,8 +258,30 @@ function itensDaLista(texto) {
   return itens;
 }
 
+// Números que aparecem num texto ("Total: 2,5 reais" → [2.5]). Aceita vírgula ou ponto como decimal.
+function numerosDoTexto(texto) {
+  return (String(texto).match(/-?\d+(?:[.,]\d+)?/g) || []).map((n) => ({ valor: Number(n.replace(",", ".")), casas: (n.split(/[.,]/)[1] || "").length }));
+}
+
+// O número impresso bate com o esperado? Vale arredondado (3.33 para 3.3333...), mas não cortado (3 para 3.5).
+function mesmoNumero(impresso, esperado) {
+  if (Math.abs(impresso.valor - esperado) < 1e-6) return true;
+  if (impresso.casas === 0) return false;
+  const fator = 10 ** impresso.casas;
+  return Math.abs(Math.round(esperado * fator) / fator - impresso.valor) < 1e-9;
+}
+
+// Modo "numeros": a saída precisa mostrar esses números, nessa ordem. O texto em volta é livre.
+function temOsNumeros(texto, esperados) {
+  const achados = numerosDoTexto(texto);
+  let i = 0;
+  for (const n of achados) if (i < esperados.length && mesmoNumero(n, esperados[i])) i++;
+  return i === esperados.length;
+}
+
 function comparar(obtido, esperado, modo) {
   if (modo === "preenchida") return obtido.trim() !== "";
+  if (modo === "numeros") return temOsNumeros(obtido, esperado);
   if (modo === "contem") return normalizarTexto(obtido).includes(normalizarTexto(esperado));
   if (typeof esperado === "number") {
     const n = Number(obtido.trim());
@@ -268,7 +354,11 @@ self.onmessage = async (evento) => {
   let teste;
   for (;;) {
     teste = montarTeste(casos, rodar);
-    const { ok, erros } = await compilar(compilador, { "Main.java": codigo, [`${CLASSE_TESTE}.java`]: teste.codigo });
+    const { ok, erros } = await compilar(compilador, {
+      "Main.java": prepararCodigo(codigo),
+      "Scanner.java": SCANNER,
+      [`${CLASSE_TESTE}.java`]: teste.codigo,
+    });
     if (ok) break;
     const doAluno = erros.find((e) => e.arquivo !== `${CLASSE_TESTE}.java`);
     if (doAluno || erros.length === 0) {

@@ -417,14 +417,18 @@ if (!achado) {
 
       let detalhe = "";
       if (!caso.oculto) {
-        const entrada =
-          lang === "java"
-            ? descreverJava(caso)
-            : typeof caso.entrada_ou_verificacao === "string"
-              ? caso.entrada_ou_verificacao
-              : descreverVerificacao(caso.entrada_ou_verificacao);
+        const base =
+          caso.entrada_ou_verificacao === "@saida"
+            ? `o que o programa mostra na tela (${ROTULO_SAIDA[lang] || "saída"})`
+            : lang === "java"
+              ? descreverJava(caso)
+              : typeof caso.entrada_ou_verificacao === "string"
+                ? caso.entrada_ou_verificacao
+                : descreverVerificacao(caso.entrada_ou_verificacao);
+        const entrada = caso.entradas?.length ? `${base}, digitando: ${caso.entradas.join(" ⏎ ")}` : base;
         const esperado =
           r.esperadoLegivel ??
+          esperadoPorModo(caso) ??
           (lang === "py"
             ? comoPython(caso.esperado)
             : lang === "java"
@@ -514,6 +518,16 @@ function salvarRascunho(id, codigo) {
   } catch {
     // sem storage: o rascunho só não sobrevive ao recarregar
   }
+}
+
+const ROTULO_SAIDA = { js: "console.log", py: "print", java: "System.out" };
+
+/** Modos de comparar que valem para qualquer linguagem, em palavras. */
+function esperadoPorModo(caso) {
+  if (caso.comparar === "numeros") return `os números ${caso.esperado.join(", ")} aparecendo nessa ordem (o texto em volta é livre)`;
+  if (caso.comparar === "contem") return `um texto com “${caso.esperado}”`;
+  if (caso.comparar === "preenchida") return "qualquer texto (só não pode ficar vazio)";
+  return null;
 }
 
 /** O que um teste de Java confere, em palavras. */

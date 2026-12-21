@@ -41,14 +41,24 @@ def _tee_compilar(codigo):
     except SyntaxError as e:
         return {"tipo": type(e).__name__, "msg": str(e.msg), "linha": e.lineno}
 
-def _tee_rodar(codigo, expressao):
+class _TeeSemEntrada(EOFError):
+    pass
+
+def _tee_rodar(codigo, expressao, entradas_json="[]"):
     saida = io.StringIO()
     antigo = sys.stdout
     sys.stdout = saida
+    # input() de mentira: mostra a pergunta e devolve as respostas que o teste "digita", uma por vez
+    entradas = [str(e) for e in json.loads(entradas_json)]
+    def _input(pergunta=""):
+        print(pergunta, end="")
+        if not entradas:
+            raise _TeeSemEntrada("acabaram as entradas")
+        return entradas.pop(0)
     try:
-        espaco = {"__name__": "__main__"}
+        espaco = {"__name__": "__main__", "input": _input}
         exec(compile(codigo, "main.py", "exec"), espaco)
-        valor = eval(expressao, espaco)
+        valor = saida.getvalue() if expressao == "@saida" else eval(expressao, espaco)
         try:
             texto = json.dumps(valor, ensure_ascii=False)
         except TypeError:
@@ -98,6 +108,10 @@ function explicarErro({ tipo, msg, linha }) {
   if (tipo === "ZeroDivisionError") return `Divisão por zero${onde}. Nenhum número pode ser dividido por 0.`;
   if (tipo === "IndexError") return `Tentou pegar uma posição que não existe na lista${onde}. Lembre que a primeira posição é 0.`;
   if (tipo === "RecursionError") return "A função chamou a si mesma sem parar (recursão infinita).";
+  if (tipo === "_TeeSemEntrada") return `O programa pediu mais respostas com input() do que o teste digitou${onde}. Confira quantas vezes você chama o input().`;
+  if (tipo === "ValueError" && /invalid literal for int|could not convert string to float/.test(msg)) {
+    return `Tentou transformar em número um texto que não é número${onde}.`;
+  }
   return `${tipo}${onde}: ${msg}`;
 }
 
@@ -114,7 +128,31 @@ function normalizarTexto(texto) {
     .trim();
 }
 
-function comparar(obtido, esperado) {
+// Números que aparecem num texto ("Total: 2,5 reais" → [2.5]). Aceita vírgula ou ponto como decimal.
+function numerosDoTexto(texto) {
+  return (String(texto).match(/-?\d+(?:[.,]\d+)?/g) || []).map((n) => ({ valor: Number(n.replace(",", ".")), casas: (n.split(/[.,]/)[1] || "").length }));
+}
+
+// O número impresso bate com o esperado? Vale arredondado (3.33 para 3.3333...), mas não cortado (3 para 3.5).
+function mesmoNumero(impresso, esperado) {
+  if (Math.abs(impresso.valor - esperado) < 1e-6) return true;
+  if (impresso.casas === 0) return false;
+  const fator = 10 ** impresso.casas;
+  return Math.abs(Math.round(esperado * fator) / fator - impresso.valor) < 1e-9;
+}
+
+// Modo "numeros": a saída precisa mostrar esses números, nessa ordem. O texto em volta é livre.
+function temOsNumeros(texto, esperados) {
+  const achados = numerosDoTexto(texto);
+  let i = 0;
+  for (const n of achados) if (i < esperados.length && mesmoNumero(n, esperados[i])) i++;
+  return i === esperados.length;
+}
+
+function comparar(obtido, esperado, modo) {
+  if (modo === "preenchida") return String(obtido ?? "").trim() !== "";
+  if (modo === "contem") return normalizarTexto(obtido).includes(normalizarTexto(esperado));
+  if (modo === "numeros") return temOsNumeros(obtido, esperado);
   if (typeof obtido === "string" && typeof esperado === "string") return normalizarTexto(obtido) === normalizarTexto(esperado);
   return iguais(obtido, esperado);
 }
@@ -146,11 +184,16 @@ self.onmessage = async (evento) => {
 
   const logs = [];
   const resultados = casos.map((caso) => {
-    const r = JSON.parse(rodar(codigo, caso.entrada_ou_verificacao));
+    const naSaida = caso.entrada_ou_verificacao === "@saida";
+    const r = JSON.parse(rodar(codigo, caso.entrada_ou_verificacao, JSON.stringify(caso.entradas || [])));
     if (r.logs) logs.push(...r.logs.trimEnd().split("\n").slice(0, 20));
     if (!r.ok) return { passou: false, obtido: "erro", erro: explicarErro(r) };
     const valor = JSON.parse(r.valor);
-    return { passou: comparar(valor, caso.esperado), obtido: r.repr, devolveuUndefined: r.repr === "None" };
+    if (naSaida) {
+      const texto = valor.replace(/\n+$/, "");
+      return { passou: comparar(texto, caso.esperado, caso.comparar), obtido: texto === "" ? "(nada)" : texto };
+    }
+    return { passou: comparar(valor, caso.esperado, caso.comparar), obtido: r.repr, devolveuUndefined: r.repr === "None" };
   });
 
   self.postMessage({ resultados, logs: logs.slice(0, 50) });
