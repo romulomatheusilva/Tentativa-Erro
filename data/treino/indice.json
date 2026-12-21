@@ -2,6 +2,7 @@
   "modulos": [
     "variaveis",
     "entrada",
-    "decisoes"
+    "decisoes",
+    "lacos"
   ]
 }

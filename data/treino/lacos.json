@@ -1,0 +1,3659 @@
+{
+  "modulo": "lacos",
+  "trilhas": [
+    {
+      "id": "treino-lacos-js",
+      "nome": "Repetindo tarefas",
+      "subtitulo": "for, while e do-while",
+      "ordem": 0.1,
+      "area": "treino",
+      "linguagem": "js",
+      "modulo": "lacos",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-lacos-js-1",
+          "titulo": "De 1 a 10",
+          "enunciado": "Escreva um programa que mostra os números de 1 a 10, um por linha, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "// mostre os números de 1 a 10\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Um for que começa em 1 e vai até 10.",
+            "Python: range(1, 11) para no 10. JavaScript e Java: i <= 10.",
+            "Fica assim: for (let i = 1; i <= 10; i++) { console.log(i); }"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "for (let i = 1; i <= 10; i++) {\n  console.log(i);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "explicacao_erro": "Mostre 1, 2, 3 até 10, nessa ordem.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-2",
+          "titulo": "Contagem regressiva",
+          "enunciado": "Escreva um programa que mostra 10, 9, 8 até 1 e, no fim, \"Fogo!\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// mostre a contagem e o Fogo!\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Agora o laço anda para trás: começa em 10 e diminui.",
+            "Python: range(10, 0, -1). JavaScript e Java: i-- e i >= 1.",
+            "Fica assim: for (let i = 10; i >= 1; i--) { console.log(i); } console.log(\"Fogo!\");"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "for (let i = 10; i >= 1; i--) {\n  console.log(i);\n}\nconsole.log(\"Fogo!\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "Mostre de 10 até 1, descendo.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fogo",
+              "explicacao_erro": "No fim, mostre \"Fogo!\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-3",
+          "titulo": "Até onde você quiser",
+          "enunciado": "Escreva um programa que lê um número N e mostra os números de 1 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o N com prompt()\n\n// mostre os números de 1 até N com console.log()\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "O fim do laço é o número lido.",
+            "Python: range(1, n + 1), porque o range para antes do último.",
+            "Fica assim: const n = Number(prompt(\"N:\")); for (let i = 1; i <= n; i++) { console.log(i); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"N:\"));\nfor (let i = 1; i <= n; i++) {\n  console.log(i);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "Para 5, mostre 1, 2, 3, 4 e 5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3
+              ],
+              "explicacao_erro": "Para 3, mostre 1, 2 e 3.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-4",
+          "titulo": "Soma de 1 até N",
+          "enunciado": "Escreva um programa que lê N e mostra a soma de todos os números de 1 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o N com prompt()\n\n// mostre a soma com console.log()\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Crie um total começando em 0, antes do laço.",
+            "Dentro do laço, some i ao total. Mostre só no fim.",
+            "Fica assim: const n = Number(prompt(\"N:\")); let total = 0; for (let i = 1; i <= n; i++) { total += i; } console.log(\"Soma:\", total);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"N:\"));\nlet total = 0;\nfor (let i = 1; i <= n; i++) {\n  total += i;\n}\nconsole.log(\"Soma:\", total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                55
+              ],
+              "explicacao_erro": "De 1 a 10 a soma é 55.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5050
+              ],
+              "explicacao_erro": "De 1 a 100 a soma é 5050.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-5",
+          "titulo": "Tabuada",
+          "enunciado": "Escreva um programa que lê um número e mostra a tabuada dele de 1 a 10 (o número vezes 1, vezes 2, até vezes 10).",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número com prompt()\n\n// mostre a tabuada com console.log()\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Um laço de 1 a 10, e em cada volta uma multiplicação.",
+            "Mostre n * i em cada volta.",
+            "Fica assim: const n = Number(prompt(\"Número:\")); for (let i = 1; i <= 10; i++) { console.log(n + \" x \" + i + \" = \" + n * i); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"Número:\"));\nfor (let i = 1; i <= 10; i++) {\n  console.log(n + \" x \" + i + \" = \" + n * i);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7,
+                14,
+                21,
+                28,
+                35,
+                42,
+                49,
+                56,
+                63,
+                70
+              ],
+              "explicacao_erro": "A tabuada do 7 vai de 7 até 70.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9,
+                12,
+                15,
+                18,
+                21,
+                24,
+                27,
+                30
+              ],
+              "explicacao_erro": "A tabuada do 3 vai de 3 até 30.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-6",
+          "titulo": "Só os pares",
+          "enunciado": "Escreva um programa que lê N e mostra os números pares de 2 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o N com prompt()\n\n// mostre os pares com console.log()\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Dá pra pular de 2 em 2, ou testar se cada número é par com %.",
+            "Python: range(2, n + 1, 2). JavaScript e Java: i += 2.",
+            "Fica assim: const n = Number(prompt(\"N:\")); for (let i = 2; i <= n; i += 2) { console.log(i); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"N:\"));\nfor (let i = 2; i <= n; i += 2) {\n  console.log(i);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                4,
+                6,
+                8,
+                10
+              ],
+              "explicacao_erro": "Até 10: 2, 4, 6, 8 e 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                4,
+                6
+              ],
+              "explicacao_erro": "Até 7: 2, 4 e 6.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-7",
+          "titulo": "Fatorial",
+          "enunciado": "O fatorial de N é 1 x 2 x 3 x ... x N (o fatorial de 5 é 120). Escreva um programa que lê N e mostra o fatorial.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o N com prompt()\n\n// mostre o fatorial com console.log()\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Parecido com a soma, mas multiplicando.",
+            "O acumulador começa em 1 (começar em 0 zera tudo).",
+            "Fica assim: const n = Number(prompt(\"N:\")); let fat = 1; for (let i = 1; i <= n; i++) { fat *= i; } console.log(\"Fatorial:\", fat);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"N:\"));\nlet fat = 1;\nfor (let i = 1; i <= n; i++) {\n  fat *= i;\n}\nconsole.log(\"Fatorial:\", fat);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                120
+              ],
+              "explicacao_erro": "O fatorial de 5 é 120.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "O fatorial de 1 é 1.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                720
+              ],
+              "explicacao_erro": "O fatorial de 6 é 720.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-8",
+          "titulo": "O laço que não para",
+          "enunciado": "Este programa deveria mostrar de 1 a 5, mas fica preso para sempre. Falta uma linha dentro do laço. Escreva ela no lugar certo.",
+          "tipo": "consertar",
+          "codigo_inicial": "let i = 1;\nwhile (i <= 5) {\n  console.log(i);\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Se o i nunca muda, a condição nunca fica falsa.",
+            "Aumente o i em 1 a cada volta.",
+            "Fica assim: i++; }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "  i++;\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "Mostre de 1 a 5 e pare.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-9",
+          "titulo": "Some até o zero",
+          "enunciado": "Escreva um programa que lê números, um de cada vez, até a pessoa digitar 0. No fim, mostre a soma de todos.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os números até vir 0 com prompt()\n\n// mostre a soma com console.log()\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Você não sabe quantos números vêm: use while.",
+            "Leia o primeiro antes do laço e o próximo no fim de cada volta.",
+            "Fica assim: let total = 0; let n = Number(prompt(\"Número:\")); while (n !== 0) { total += n; n = Number(prompt(\"Número:\")); } console.log(\"Soma:\", total);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let total = 0;\nlet n = Number(prompt(\"Número:\"));\nwhile (n !== 0) {\n  total += n;\n  n = Number(prompt(\"Número:\"));\n}\nconsole.log(\"Soma:\", total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "5 + 3 + 2 dá 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "3",
+                "2",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0
+              ],
+              "explicacao_erro": "Se o primeiro já é 0, a soma é 0.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                6
+              ],
+              "explicacao_erro": "10 - 4 dá 6.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "-4",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-10",
+          "titulo": "Média da turma",
+          "enunciado": "Escreva um programa que lê quantos alunos são e depois a nota de cada um, e mostra a média.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a quantidade e as notas com prompt()\n\n// mostre a média com console.log()\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "Leia a quantidade primeiro: ela diz quantas voltas o laço dá.",
+            "Some as notas no laço e divida pela quantidade no fim.",
+            "Fica assim: const qtd = Number(prompt(\"Alunos:\")); let total = 0; for (let i = 0; i < qtd; i++) { total += Number(prompt(\"Nota:\")); } console.log(\"Média:\", total / qtd);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const qtd = Number(prompt(\"Alunos:\"));\nlet total = 0;\nfor (let i = 0; i < qtd; i++) {\n  total += Number(prompt(\"Nota:\"));\n}\nconsole.log(\"Média:\", total / qtd);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "A média de 6, 7 e 8 é 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "6",
+                "7",
+                "8"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "A média de 10 e 5 é 7.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "2",
+                "10",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2.5
+              ],
+              "explicacao_erro": "A média de 1, 2, 3 e 4 é 2.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-11",
+          "titulo": "O maior de cinco",
+          "enunciado": "Escreva um programa que lê 5 números inteiros e mostra o maior deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os 5 números com prompt()\n\n// mostre o maior com console.log()\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Guarde o primeiro como maior e compare os outros 4 com ele.",
+            "Começar o maior em 0 dá errado com números negativos.",
+            "Fica assim: let maior = Number(prompt(\"Número:\")); for (let i = 0; i < 4; i++) { const n = Number(prompt(\"Número:\")); if (n > maior) maior = n; } console.log(\"Maior:\", maior);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let maior = Number(prompt(\"Número:\"));\nfor (let i = 0; i < 4; i++) {\n  const n = Number(prompt(\"Número:\"));\n  if (n > maior) maior = n;\n}\nconsole.log(\"Maior:\", maior);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "O maior é 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "9",
+                "2",
+                "7",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -2
+              ],
+              "explicacao_erro": "Com negativos, o maior é -2.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "-3",
+                "-9",
+                "-2",
+                "-7",
+                "-5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                50
+              ],
+              "explicacao_erro": "O maior é o último: 50.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "50"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-12",
+          "titulo": "Senha até acertar",
+          "enunciado": "Escreva um programa que pede a senha até a pessoa digitar 1234. Aí mostre \"Acesso liberado\" e em quantas tentativas ela acertou. Em JavaScript e Java, use do-while; no Python, while True com break.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a senha, repetindo até acertar com prompt()\n\n// mostre o acesso e as tentativas com console.log()\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Pergunte pelo menos uma vez e repita enquanto estiver errada.",
+            "Conte cada tentativa numa variável que começa em 0.",
+            "Fica assim: let tentativas = 0; let senha; do { senha = prompt(\"Senha:\"); tentativas++; } while (senha !== \"1234\"); console.log(\"Acesso liberado em\", tentativas, \"tentativas\");"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let tentativas = 0;\nlet senha;\ndo {\n  senha = prompt(\"Senha:\");\n  tentativas++;\n} while (senha !== \"1234\");\nconsole.log(\"Acesso liberado em\", tentativas, \"tentativas\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acesso liberado",
+              "explicacao_erro": "Quando a senha for 1234, mostre \"Acesso liberado\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "111",
+                "1234"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "Ela errou 2 vezes e acertou na 3ª.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "111",
+                "222",
+                "1234"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "Acertou de primeira: 1 tentativa.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1234"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-13",
+          "titulo": "Faltou o 10",
+          "enunciado": "O programa deveria mostrar de 1 a 10, mas para no 9. Conserte a primeira linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "for (let i = 1; i < 10; i++) {\n  console.log(i);\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "O último número precisa entrar.",
+            "Python: o range para antes do segundo número. JavaScript e Java: troque < por <=.",
+            "Fica assim: for (let i = 1; i <= 10; i++) {"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "for (let i = 1; i <= 10; i++) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "explicacao_erro": "Mostre de 1 até 10, incluindo o 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-14",
+          "titulo": "Quantos dígitos?",
+          "enunciado": "Escreva um programa que lê um número inteiro positivo e mostra quantos dígitos ele tem, sem transformar em texto: divida por 10 até acabar.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número com prompt()\n\n// mostre quantos dígitos ele tem com console.log()\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Cada divisão inteira por 10 tira o último dígito.",
+            "Conte quantas vezes dá pra dividir até o número virar 0.",
+            "Fica assim: let n = Number(prompt(\"Número:\")); let digitos = 0; while (n > 0) { n = Math.floor(n / 10); digitos++; } console.log(\"Dígitos:\", digitos);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let n = Number(prompt(\"Número:\"));\nlet digitos = 0;\nwhile (n > 0) {\n  n = Math.floor(n / 10);\n  digitos++;\n}\nconsole.log(\"Dígitos:\", digitos);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "12345 tem 5 dígitos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "12345"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "7 tem 1 dígito.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4
+              ],
+              "explicacao_erro": "1000 tem 4 dígitos.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1000"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-15",
+          "titulo": "Potência na mão",
+          "enunciado": "Escreva um programa que lê uma base e um expoente (inteiros) e mostra a base elevada ao expoente, usando um laço (sem ** nem Math.pow).",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a base e o expoente com prompt()\n\n// mostre o resultado com console.log()\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Potência é multiplicar a base por ela mesma várias vezes.",
+            "Comece o resultado em 1 e multiplique pela base, expoente vezes.",
+            "Fica assim: const base = Number(prompt(\"Base:\")); const exp = Number(prompt(\"Expoente:\")); let r = 1; for (let i = 0; i < exp; i++) { r *= base; } console.log(\"Resultado:\", r);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const base = Number(prompt(\"Base:\"));\nconst exp = Number(prompt(\"Expoente:\"));\nlet r = 1;\nfor (let i = 0; i < exp; i++) {\n  r *= base;\n}\nconsole.log(\"Resultado:\", r);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1024
+              ],
+              "explicacao_erro": "2 elevado a 10 é 1024.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "2",
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                81
+              ],
+              "explicacao_erro": "3 elevado a 4 é 81.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "Qualquer número elevado a 0 é 1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-16",
+          "titulo": "Ímpares no intervalo",
+          "enunciado": "Escreva um programa que lê dois números inteiros, o começo e o fim, e mostra todos os ímpares entre eles (incluindo as pontas).",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o começo e o fim com prompt()\n\n// mostre os ímpares com console.log()\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Passe por todos os números do começo ao fim.",
+            "Dentro do laço, um if escolhe só os ímpares (resto da divisão por 2 diferente de 0).",
+            "Fica assim: const a = Number(prompt(\"Começo:\")); const b = Number(prompt(\"Fim:\")); for (let i = a; i <= b; i++) { if (i % 2 !== 0) console.log(i); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const a = Number(prompt(\"Começo:\"));\nconst b = Number(prompt(\"Fim:\"));\nfor (let i = a; i <= b; i++) {\n  if (i % 2 !== 0) console.log(i);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                5,
+                7,
+                9
+              ],
+              "explicacao_erro": "Entre 3 e 9: 3, 5, 7 e 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5,
+                7,
+                9
+              ],
+              "explicacao_erro": "Entre 4 e 10: 5, 7 e 9.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-17",
+          "titulo": "Soma dos pares",
+          "enunciado": "Escreva um programa que lê N e mostra a soma dos números pares de 1 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o N com prompt()\n\n// mostre a soma dos pares com console.log()\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Junte o acumulador com o teste de par.",
+            "Só some ao total quando i % 2 for 0.",
+            "Fica assim: const n = Number(prompt(\"N:\")); let total = 0; for (let i = 1; i <= n; i++) { if (i % 2 === 0) total += i; } console.log(\"Soma:\", total);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"N:\"));\nlet total = 0;\nfor (let i = 1; i <= n; i++) {\n  if (i % 2 === 0) total += i;\n}\nconsole.log(\"Soma:\", total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30
+              ],
+              "explicacao_erro": "2 + 4 + 6 + 8 + 10 dá 30.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "2 + 4 + 6 dá 12.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-18",
+          "titulo": "Quantos positivos?",
+          "enunciado": "Escreva um programa que lê 5 números inteiros e mostra quantos deles são positivos (maiores que zero).",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os 5 números com prompt()\n\n// mostre quantos são positivos com console.log()\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Um contador que começa em 0.",
+            "A cada número lido, se ele for maior que 0, some 1 no contador.",
+            "Fica assim: let positivos = 0; for (let i = 0; i < 5; i++) { const n = Number(prompt(\"Número:\")); if (n > 0) positivos++; } console.log(\"Positivos:\", positivos);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let positivos = 0;\nfor (let i = 0; i < 5; i++) {\n  const n = Number(prompt(\"Número:\"));\n  if (n > 0) positivos++;\n}\nconsole.log(\"Positivos:\", positivos);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Só 3 e 8 são positivos (0 não conta).",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "-1",
+                "0",
+                "8",
+                "-5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "Os 5 são positivos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0
+              ],
+              "explicacao_erro": "Nenhum é positivo.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "-1",
+                "-2",
+                "-3",
+                "-4",
+                "-5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-19",
+          "titulo": "O total que não acumula",
+          "enunciado": "O programa deveria mostrar a soma de 1 a 5 (15), mas mostra 5. Conserte a linha de dentro do laço.",
+          "tipo": "consertar",
+          "codigo_inicial": "let total = 0;\nfor (let i = 1; i <= 5; i++) {\n  total = i;\n}\nconsole.log(total);\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "O total precisa guardar o que já tinha mais o número da vez.",
+            "Fica total = total + i.",
+            "Fica assim: total = total + i;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "  total = total + i;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15
+              ],
+              "explicacao_erro": "1 + 2 + 3 + 4 + 5 dá 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-js-20",
+          "titulo": "Fibonacci",
+          "enunciado": "Na sequência de Fibonacci cada número é a soma dos dois anteriores: 0, 1, 1, 2, 3, 5, 8... Escreva um programa que lê N e mostra os N primeiros números.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o N com prompt()\n\n// mostre os N primeiros números com console.log()\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Guarde os dois últimos números em duas variáveis.",
+            "Em cada volta: mostre o primeiro, calcule o próximo e ande uma casa.",
+            "Fica assim: const n = Number(prompt(\"N:\")); let a = 0; let b = 1; for (let i = 0; i < n; i++) { console.log(a); const proximo = a + b; a = b; b = proximo; }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"N:\"));\nlet a = 0;\nlet b = 1;\nfor (let i = 0; i < n; i++) {\n  console.log(a);\n  const proximo = a + b;\n  a = b;\n  b = proximo;\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                1,
+                1,
+                2,
+                3,
+                5,
+                8
+              ],
+              "explicacao_erro": "Os 7 primeiros são 0, 1, 1, 2, 3, 5 e 8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                1,
+                1,
+                2,
+                3,
+                5,
+                8,
+                13,
+                21,
+                34
+              ],
+              "explicacao_erro": "Os 10 primeiros vão até 34.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-lacos-py",
+      "nome": "Repetindo tarefas",
+      "subtitulo": "for, while e do-while",
+      "ordem": 0.1,
+      "area": "treino",
+      "linguagem": "py",
+      "modulo": "lacos",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-lacos-py-1",
+          "titulo": "De 1 a 10",
+          "enunciado": "Escreva um programa que mostra os números de 1 a 10, um por linha, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "# mostre os números de 1 a 10\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Um for que começa em 1 e vai até 10.",
+            "Python: range(1, 11) para no 10. JavaScript e Java: i <= 10.",
+            "Fica assim: for i in range(1, 11): print(i)"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "for i in range(1, 11):\n    print(i)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "explicacao_erro": "Mostre 1, 2, 3 até 10, nessa ordem.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-2",
+          "titulo": "Contagem regressiva",
+          "enunciado": "Escreva um programa que mostra 10, 9, 8 até 1 e, no fim, \"Fogo!\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# mostre a contagem e o Fogo!\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Agora o laço anda para trás: começa em 10 e diminui.",
+            "Python: range(10, 0, -1). JavaScript e Java: i-- e i >= 1.",
+            "Fica assim: for i in range(10, 0, -1): print(i) print(\"Fogo!\")"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "for i in range(10, 0, -1):\n    print(i)\nprint(\"Fogo!\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "Mostre de 10 até 1, descendo.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fogo",
+              "explicacao_erro": "No fim, mostre \"Fogo!\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-3",
+          "titulo": "Até onde você quiser",
+          "enunciado": "Escreva um programa que lê um número N e mostra os números de 1 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o N com input()\n\n# mostre os números de 1 até N com print()\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "O fim do laço é o número lido.",
+            "Python: range(1, n + 1), porque o range para antes do último.",
+            "Fica assim: n = int(input(\"N: \")) for i in range(1, n + 1): print(i)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"N: \"))\nfor i in range(1, n + 1):\n    print(i)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "Para 5, mostre 1, 2, 3, 4 e 5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3
+              ],
+              "explicacao_erro": "Para 3, mostre 1, 2 e 3.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-4",
+          "titulo": "Soma de 1 até N",
+          "enunciado": "Escreva um programa que lê N e mostra a soma de todos os números de 1 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o N com input()\n\n# mostre a soma com print()\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Crie um total começando em 0, antes do laço.",
+            "Dentro do laço, some i ao total. Mostre só no fim.",
+            "Fica assim: n = int(input(\"N: \")) total = 0 for i in range(1, n + 1): total += i print(\"Soma:\", total)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"N: \"))\ntotal = 0\nfor i in range(1, n + 1):\n    total += i\nprint(\"Soma:\", total)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                55
+              ],
+              "explicacao_erro": "De 1 a 10 a soma é 55.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5050
+              ],
+              "explicacao_erro": "De 1 a 100 a soma é 5050.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-5",
+          "titulo": "Tabuada",
+          "enunciado": "Escreva um programa que lê um número e mostra a tabuada dele de 1 a 10 (o número vezes 1, vezes 2, até vezes 10).",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número com input()\n\n# mostre a tabuada com print()\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Um laço de 1 a 10, e em cada volta uma multiplicação.",
+            "Mostre n * i em cada volta.",
+            "Fica assim: n = int(input(\"Número: \")) for i in range(1, 11): print(n, \"x\", i, \"=\", n * i)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"Número: \"))\nfor i in range(1, 11):\n    print(n, \"x\", i, \"=\", n * i)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7,
+                14,
+                21,
+                28,
+                35,
+                42,
+                49,
+                56,
+                63,
+                70
+              ],
+              "explicacao_erro": "A tabuada do 7 vai de 7 até 70.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9,
+                12,
+                15,
+                18,
+                21,
+                24,
+                27,
+                30
+              ],
+              "explicacao_erro": "A tabuada do 3 vai de 3 até 30.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-6",
+          "titulo": "Só os pares",
+          "enunciado": "Escreva um programa que lê N e mostra os números pares de 2 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o N com input()\n\n# mostre os pares com print()\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Dá pra pular de 2 em 2, ou testar se cada número é par com %.",
+            "Python: range(2, n + 1, 2). JavaScript e Java: i += 2.",
+            "Fica assim: n = int(input(\"N: \")) for i in range(2, n + 1, 2): print(i)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"N: \"))\nfor i in range(2, n + 1, 2):\n    print(i)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                4,
+                6,
+                8,
+                10
+              ],
+              "explicacao_erro": "Até 10: 2, 4, 6, 8 e 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                4,
+                6
+              ],
+              "explicacao_erro": "Até 7: 2, 4 e 6.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-7",
+          "titulo": "Fatorial",
+          "enunciado": "O fatorial de N é 1 x 2 x 3 x ... x N (o fatorial de 5 é 120). Escreva um programa que lê N e mostra o fatorial.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o N com input()\n\n# mostre o fatorial com print()\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Parecido com a soma, mas multiplicando.",
+            "O acumulador começa em 1 (começar em 0 zera tudo).",
+            "Fica assim: n = int(input(\"N: \")) fat = 1 for i in range(1, n + 1): fat *= i print(\"Fatorial:\", fat)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"N: \"))\nfat = 1\nfor i in range(1, n + 1):\n    fat *= i\nprint(\"Fatorial:\", fat)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                120
+              ],
+              "explicacao_erro": "O fatorial de 5 é 120.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "O fatorial de 1 é 1.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                720
+              ],
+              "explicacao_erro": "O fatorial de 6 é 720.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-8",
+          "titulo": "O laço que não para",
+          "enunciado": "Este programa deveria mostrar de 1 a 5, mas fica preso para sempre. Falta uma linha dentro do laço. Escreva ela no lugar certo.",
+          "tipo": "consertar",
+          "codigo_inicial": "i = 1\nwhile i <= 5:\n    print(i)\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Se o i nunca muda, a condição nunca fica falsa.",
+            "Aumente o i em 1 a cada volta.",
+            "Fica assim: i += 1"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "    i += 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "Mostre de 1 a 5 e pare.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-9",
+          "titulo": "Some até o zero",
+          "enunciado": "Escreva um programa que lê números, um de cada vez, até a pessoa digitar 0. No fim, mostre a soma de todos.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os números até vir 0 com input()\n\n# mostre a soma com print()\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Você não sabe quantos números vêm: use while.",
+            "Leia o primeiro antes do laço e o próximo no fim de cada volta.",
+            "Fica assim: total = 0 n = int(input(\"Número: \")) while n != 0: total += n n = int(input(\"Número: \")) print(\"Soma:\", total)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "total = 0\nn = int(input(\"Número: \"))\nwhile n != 0:\n    total += n\n    n = int(input(\"Número: \"))\nprint(\"Soma:\", total)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "5 + 3 + 2 dá 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "3",
+                "2",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0
+              ],
+              "explicacao_erro": "Se o primeiro já é 0, a soma é 0.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                6
+              ],
+              "explicacao_erro": "10 - 4 dá 6.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "-4",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-10",
+          "titulo": "Média da turma",
+          "enunciado": "Escreva um programa que lê quantos alunos são e depois a nota de cada um, e mostra a média.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a quantidade e as notas com input()\n\n# mostre a média com print()\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "Leia a quantidade primeiro: ela diz quantas voltas o laço dá.",
+            "Some as notas no laço e divida pela quantidade no fim.",
+            "Fica assim: qtd = int(input(\"Alunos: \")) total = 0 for i in range(qtd): total += float(input(\"Nota: \")) print(\"Média:\", total / qtd)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "qtd = int(input(\"Alunos: \"))\ntotal = 0\nfor i in range(qtd):\n    total += float(input(\"Nota: \"))\nprint(\"Média:\", total / qtd)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "A média de 6, 7 e 8 é 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "6",
+                "7",
+                "8"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "A média de 10 e 5 é 7.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "2",
+                "10",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2.5
+              ],
+              "explicacao_erro": "A média de 1, 2, 3 e 4 é 2.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-11",
+          "titulo": "O maior de cinco",
+          "enunciado": "Escreva um programa que lê 5 números inteiros e mostra o maior deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os 5 números com input()\n\n# mostre o maior com print()\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Guarde o primeiro como maior e compare os outros 4 com ele.",
+            "Começar o maior em 0 dá errado com números negativos.",
+            "Fica assim: maior = int(input(\"Número: \")) for i in range(4): n = int(input(\"Número: \")) if n > maior: maior = n print(\"Maior:\", maior)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "maior = int(input(\"Número: \"))\nfor i in range(4):\n    n = int(input(\"Número: \"))\n    if n > maior:\n        maior = n\nprint(\"Maior:\", maior)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "O maior é 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "9",
+                "2",
+                "7",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -2
+              ],
+              "explicacao_erro": "Com negativos, o maior é -2.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "-3",
+                "-9",
+                "-2",
+                "-7",
+                "-5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                50
+              ],
+              "explicacao_erro": "O maior é o último: 50.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "50"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-12",
+          "titulo": "Senha até acertar",
+          "enunciado": "Escreva um programa que pede a senha até a pessoa digitar 1234. Aí mostre \"Acesso liberado\" e em quantas tentativas ela acertou. Em JavaScript e Java, use do-while; no Python, while True com break.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a senha, repetindo até acertar com input()\n\n# mostre o acesso e as tentativas com print()\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Pergunte pelo menos uma vez e repita enquanto estiver errada.",
+            "Conte cada tentativa numa variável que começa em 0.",
+            "Fica assim: tentativas = 0 while True: senha = input(\"Senha: \") tentativas += 1 if senha == \"1234\": break print(\"Acesso liberado em\", tentativas, \"tentativas\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "tentativas = 0\nwhile True:\n    senha = input(\"Senha: \")\n    tentativas += 1\n    if senha == \"1234\":\n        break\nprint(\"Acesso liberado em\", tentativas, \"tentativas\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acesso liberado",
+              "explicacao_erro": "Quando a senha for 1234, mostre \"Acesso liberado\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "111",
+                "1234"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "Ela errou 2 vezes e acertou na 3ª.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "111",
+                "222",
+                "1234"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "Acertou de primeira: 1 tentativa.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1234"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-13",
+          "titulo": "Faltou o 10",
+          "enunciado": "O programa deveria mostrar de 1 a 10, mas para no 9. Conserte a primeira linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "for i in range(1, 10):\n    print(i)\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "O último número precisa entrar.",
+            "Python: o range para antes do segundo número. JavaScript e Java: troque < por <=.",
+            "Fica assim: for i in range(1, 11):"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "for i in range(1, 11):",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "explicacao_erro": "Mostre de 1 até 10, incluindo o 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-14",
+          "titulo": "Quantos dígitos?",
+          "enunciado": "Escreva um programa que lê um número inteiro positivo e mostra quantos dígitos ele tem, sem transformar em texto: divida por 10 até acabar.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número com input()\n\n# mostre quantos dígitos ele tem com print()\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Cada divisão inteira por 10 tira o último dígito.",
+            "Conte quantas vezes dá pra dividir até o número virar 0.",
+            "Fica assim: n = int(input(\"Número: \")) digitos = 0 while n > 0: n = n // 10 digitos += 1 print(\"Dígitos:\", digitos)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"Número: \"))\ndigitos = 0\nwhile n > 0:\n    n = n // 10\n    digitos += 1\nprint(\"Dígitos:\", digitos)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "12345 tem 5 dígitos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "12345"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "7 tem 1 dígito.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4
+              ],
+              "explicacao_erro": "1000 tem 4 dígitos.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1000"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-15",
+          "titulo": "Potência na mão",
+          "enunciado": "Escreva um programa que lê uma base e um expoente (inteiros) e mostra a base elevada ao expoente, usando um laço (sem ** nem Math.pow).",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a base e o expoente com input()\n\n# mostre o resultado com print()\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Potência é multiplicar a base por ela mesma várias vezes.",
+            "Comece o resultado em 1 e multiplique pela base, expoente vezes.",
+            "Fica assim: base = int(input(\"Base: \")) exp = int(input(\"Expoente: \")) r = 1 for i in range(exp): r *= base print(\"Resultado:\", r)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "base = int(input(\"Base: \"))\nexp = int(input(\"Expoente: \"))\nr = 1\nfor i in range(exp):\n    r *= base\nprint(\"Resultado:\", r)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1024
+              ],
+              "explicacao_erro": "2 elevado a 10 é 1024.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "2",
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                81
+              ],
+              "explicacao_erro": "3 elevado a 4 é 81.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "Qualquer número elevado a 0 é 1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-16",
+          "titulo": "Ímpares no intervalo",
+          "enunciado": "Escreva um programa que lê dois números inteiros, o começo e o fim, e mostra todos os ímpares entre eles (incluindo as pontas).",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o começo e o fim com input()\n\n# mostre os ímpares com print()\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Passe por todos os números do começo ao fim.",
+            "Dentro do laço, um if escolhe só os ímpares (resto da divisão por 2 diferente de 0).",
+            "Fica assim: a = int(input(\"Começo: \")) b = int(input(\"Fim: \")) for i in range(a, b + 1): if i % 2 != 0: print(i)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "a = int(input(\"Começo: \"))\nb = int(input(\"Fim: \"))\nfor i in range(a, b + 1):\n    if i % 2 != 0:\n        print(i)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                5,
+                7,
+                9
+              ],
+              "explicacao_erro": "Entre 3 e 9: 3, 5, 7 e 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5,
+                7,
+                9
+              ],
+              "explicacao_erro": "Entre 4 e 10: 5, 7 e 9.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-17",
+          "titulo": "Soma dos pares",
+          "enunciado": "Escreva um programa que lê N e mostra a soma dos números pares de 1 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o N com input()\n\n# mostre a soma dos pares com print()\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Junte o acumulador com o teste de par.",
+            "Só some ao total quando i % 2 for 0.",
+            "Fica assim: n = int(input(\"N: \")) total = 0 for i in range(1, n + 1): if i % 2 == 0: total += i print(\"Soma:\", total)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"N: \"))\ntotal = 0\nfor i in range(1, n + 1):\n    if i % 2 == 0:\n        total += i\nprint(\"Soma:\", total)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30
+              ],
+              "explicacao_erro": "2 + 4 + 6 + 8 + 10 dá 30.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "2 + 4 + 6 dá 12.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-18",
+          "titulo": "Quantos positivos?",
+          "enunciado": "Escreva um programa que lê 5 números inteiros e mostra quantos deles são positivos (maiores que zero).",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os 5 números com input()\n\n# mostre quantos são positivos com print()\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Um contador que começa em 0.",
+            "A cada número lido, se ele for maior que 0, some 1 no contador.",
+            "Fica assim: positivos = 0 for i in range(5): n = int(input(\"Número: \")) if n > 0: positivos += 1 print(\"Positivos:\", positivos)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "positivos = 0\nfor i in range(5):\n    n = int(input(\"Número: \"))\n    if n > 0:\n        positivos += 1\nprint(\"Positivos:\", positivos)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Só 3 e 8 são positivos (0 não conta).",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "-1",
+                "0",
+                "8",
+                "-5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "Os 5 são positivos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0
+              ],
+              "explicacao_erro": "Nenhum é positivo.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "-1",
+                "-2",
+                "-3",
+                "-4",
+                "-5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-19",
+          "titulo": "O total que não acumula",
+          "enunciado": "O programa deveria mostrar a soma de 1 a 5 (15), mas mostra 5. Conserte a linha de dentro do laço.",
+          "tipo": "consertar",
+          "codigo_inicial": "total = 0\nfor i in range(1, 6):\n    total = i\nprint(total)\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "O total precisa guardar o que já tinha mais o número da vez.",
+            "Fica total = total + i.",
+            "Fica assim: total = total + i"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    total = total + i",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15
+              ],
+              "explicacao_erro": "1 + 2 + 3 + 4 + 5 dá 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-py-20",
+          "titulo": "Fibonacci",
+          "enunciado": "Na sequência de Fibonacci cada número é a soma dos dois anteriores: 0, 1, 1, 2, 3, 5, 8... Escreva um programa que lê N e mostra os N primeiros números.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o N com input()\n\n# mostre os N primeiros números com print()\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Guarde os dois últimos números em duas variáveis.",
+            "Em cada volta: mostre o primeiro, calcule o próximo e ande uma casa.",
+            "Fica assim: n = int(input(\"N: \")) a = 0 b = 1 for i in range(n): print(a) proximo = a + b a = b b = proximo"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"N: \"))\na = 0\nb = 1\nfor i in range(n):\n    print(a)\n    proximo = a + b\n    a = b\n    b = proximo",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                1,
+                1,
+                2,
+                3,
+                5,
+                8
+              ],
+              "explicacao_erro": "Os 7 primeiros são 0, 1, 1, 2, 3, 5 e 8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                1,
+                1,
+                2,
+                3,
+                5,
+                8,
+                13,
+                21,
+                34
+              ],
+              "explicacao_erro": "Os 10 primeiros vão até 34.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-lacos-java",
+      "nome": "Repetindo tarefas",
+      "subtitulo": "for, while e do-while",
+      "ordem": 0.1,
+      "area": "treino",
+      "linguagem": "java",
+      "modulo": "lacos",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-lacos-java-1",
+          "titulo": "De 1 a 10",
+          "enunciado": "Escreva um programa que mostra os números de 1 a 10, um por linha, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // mostre os números de 1 a 10\n    }\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Um for que começa em 1 e vai até 10.",
+            "Python: range(1, 11) para no 10. JavaScript e Java: i <= 10.",
+            "Fica assim: for (int i = 1; i <= 10; i++) { System.out.println(i); }"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        for (int i = 1; i <= 10; i++) {\n            System.out.println(i);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "explicacao_erro": "Mostre 1, 2, 3 até 10, nessa ordem.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-2",
+          "titulo": "Contagem regressiva",
+          "enunciado": "Escreva um programa que mostra 10, 9, 8 até 1 e, no fim, \"Fogo!\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // mostre a contagem e o Fogo!\n    }\n}\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Agora o laço anda para trás: começa em 10 e diminui.",
+            "Python: range(10, 0, -1). JavaScript e Java: i-- e i >= 1.",
+            "Fica assim: for (int i = 10; i >= 1; i--) { System.out.println(i); } System.out.println(\"Fogo!\");"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        for (int i = 10; i >= 1; i--) {\n            System.out.println(i);\n        }\n        System.out.println(\"Fogo!\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10,
+                9,
+                8,
+                7,
+                6,
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "Mostre de 10 até 1, descendo.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fogo",
+              "explicacao_erro": "No fim, mostre \"Fogo!\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-3",
+          "titulo": "Até onde você quiser",
+          "enunciado": "Escreva um programa que lê um número N e mostra os números de 1 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o N com o Scanner\n\n        // mostre os números de 1 até N com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "O fim do laço é o número lido.",
+            "Python: range(1, n + 1), porque o range para antes do último.",
+            "Fica assim: int n = sc.nextInt(); for (int i = 1; i <= n; i++) { System.out.println(i); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        for (int i = 1; i <= n; i++) {\n            System.out.println(i);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "Para 5, mostre 1, 2, 3, 4 e 5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3
+              ],
+              "explicacao_erro": "Para 3, mostre 1, 2 e 3.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-4",
+          "titulo": "Soma de 1 até N",
+          "enunciado": "Escreva um programa que lê N e mostra a soma de todos os números de 1 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o N com o Scanner\n\n        // mostre a soma com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Crie um total começando em 0, antes do laço.",
+            "Dentro do laço, some i ao total. Mostre só no fim.",
+            "Fica assim: int n = sc.nextInt(); int total = 0; for (int i = 1; i <= n; i++) { total += i; } System.out.println(\"Soma: \" + total);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        int total = 0;\n        for (int i = 1; i <= n; i++) {\n            total += i;\n        }\n        System.out.println(\"Soma: \" + total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                55
+              ],
+              "explicacao_erro": "De 1 a 10 a soma é 55.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5050
+              ],
+              "explicacao_erro": "De 1 a 100 a soma é 5050.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-5",
+          "titulo": "Tabuada",
+          "enunciado": "Escreva um programa que lê um número e mostra a tabuada dele de 1 a 10 (o número vezes 1, vezes 2, até vezes 10).",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número com o Scanner\n\n        // mostre a tabuada com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Um laço de 1 a 10, e em cada volta uma multiplicação.",
+            "Mostre n * i em cada volta.",
+            "Fica assim: int n = sc.nextInt(); for (int i = 1; i <= 10; i++) { System.out.println(n + \" x \" + i + \" = \" + (n * i)); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        for (int i = 1; i <= 10; i++) {\n            System.out.println(n + \" x \" + i + \" = \" + (n * i));\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7,
+                14,
+                21,
+                28,
+                35,
+                42,
+                49,
+                56,
+                63,
+                70
+              ],
+              "explicacao_erro": "A tabuada do 7 vai de 7 até 70.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9,
+                12,
+                15,
+                18,
+                21,
+                24,
+                27,
+                30
+              ],
+              "explicacao_erro": "A tabuada do 3 vai de 3 até 30.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-6",
+          "titulo": "Só os pares",
+          "enunciado": "Escreva um programa que lê N e mostra os números pares de 2 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o N com o Scanner\n\n        // mostre os pares com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Dá pra pular de 2 em 2, ou testar se cada número é par com %.",
+            "Python: range(2, n + 1, 2). JavaScript e Java: i += 2.",
+            "Fica assim: int n = sc.nextInt(); for (int i = 2; i <= n; i += 2) { System.out.println(i); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        for (int i = 2; i <= n; i += 2) {\n            System.out.println(i);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                4,
+                6,
+                8,
+                10
+              ],
+              "explicacao_erro": "Até 10: 2, 4, 6, 8 e 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                4,
+                6
+              ],
+              "explicacao_erro": "Até 7: 2, 4 e 6.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-7",
+          "titulo": "Fatorial",
+          "enunciado": "O fatorial de N é 1 x 2 x 3 x ... x N (o fatorial de 5 é 120). Escreva um programa que lê N e mostra o fatorial.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o N com o Scanner\n\n        // mostre o fatorial com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Parecido com a soma, mas multiplicando.",
+            "O acumulador começa em 1 (começar em 0 zera tudo).",
+            "Fica assim: int n = sc.nextInt(); long fat = 1; for (int i = 1; i <= n; i++) { fat *= i; } System.out.println(\"Fatorial: \" + fat);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        long fat = 1;\n        for (int i = 1; i <= n; i++) {\n            fat *= i;\n        }\n        System.out.println(\"Fatorial: \" + fat);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                120
+              ],
+              "explicacao_erro": "O fatorial de 5 é 120.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "O fatorial de 1 é 1.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                720
+              ],
+              "explicacao_erro": "O fatorial de 6 é 720.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-8",
+          "titulo": "O laço que não para",
+          "enunciado": "Este programa deveria mostrar de 1 a 5, mas fica preso para sempre. Falta uma linha dentro do laço. Escreva ela no lugar certo.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int i = 1;\n        while (i <= 5) {\n            System.out.println(i);\n        }\n    }\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Se o i nunca muda, a condição nunca fica falsa.",
+            "Aumente o i em 1 a cada volta.",
+            "Fica assim: i++; }"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "            i++;\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "Mostre de 1 a 5 e pare.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-9",
+          "titulo": "Some até o zero",
+          "enunciado": "Escreva um programa que lê números, um de cada vez, até a pessoa digitar 0. No fim, mostre a soma de todos.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os números até vir 0 com o Scanner\n\n        // mostre a soma com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Você não sabe quantos números vêm: use while.",
+            "Leia o primeiro antes do laço e o próximo no fim de cada volta.",
+            "Fica assim: int total = 0; int n = sc.nextInt(); while (n != 0) { total += n; n = sc.nextInt(); } System.out.println(\"Soma: \" + total);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int total = 0;\n        int n = sc.nextInt();\n        while (n != 0) {\n            total += n;\n            n = sc.nextInt();\n        }\n        System.out.println(\"Soma: \" + total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "5 + 3 + 2 dá 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "3",
+                "2",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0
+              ],
+              "explicacao_erro": "Se o primeiro já é 0, a soma é 0.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                6
+              ],
+              "explicacao_erro": "10 - 4 dá 6.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "-4",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-10",
+          "titulo": "Média da turma",
+          "enunciado": "Escreva um programa que lê quantos alunos são e depois a nota de cada um, e mostra a média.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a quantidade e as notas com o Scanner\n\n        // mostre a média com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "Leia a quantidade primeiro: ela diz quantas voltas o laço dá.",
+            "Some as notas no laço e divida pela quantidade no fim.",
+            "Fica assim: int qtd = sc.nextInt(); double total = 0; for (int i = 0; i < qtd; i++) { total += sc.nextDouble(); } System.out.println(\"Média: \" + total / qtd);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int qtd = sc.nextInt();\n        double total = 0;\n        for (int i = 0; i < qtd; i++) {\n            total += sc.nextDouble();\n        }\n        System.out.println(\"Média: \" + total / qtd);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "A média de 6, 7 e 8 é 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "6",
+                "7",
+                "8"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "A média de 10 e 5 é 7.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "2",
+                "10",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2.5
+              ],
+              "explicacao_erro": "A média de 1, 2, 3 e 4 é 2.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-11",
+          "titulo": "O maior de cinco",
+          "enunciado": "Escreva um programa que lê 5 números inteiros e mostra o maior deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os 5 números com o Scanner\n\n        // mostre o maior com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Guarde o primeiro como maior e compare os outros 4 com ele.",
+            "Começar o maior em 0 dá errado com números negativos.",
+            "Fica assim: int maior = sc.nextInt(); for (int i = 0; i < 4; i++) { int n = sc.nextInt(); if (n > maior) maior = n; } System.out.println(\"Maior: \" + maior);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int maior = sc.nextInt();\n        for (int i = 0; i < 4; i++) {\n            int n = sc.nextInt();\n            if (n > maior) maior = n;\n        }\n        System.out.println(\"Maior: \" + maior);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "O maior é 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "9",
+                "2",
+                "7",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -2
+              ],
+              "explicacao_erro": "Com negativos, o maior é -2.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "-3",
+                "-9",
+                "-2",
+                "-7",
+                "-5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                50
+              ],
+              "explicacao_erro": "O maior é o último: 50.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "2",
+                "3",
+                "4",
+                "50"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-12",
+          "titulo": "Senha até acertar",
+          "enunciado": "Escreva um programa que pede a senha até a pessoa digitar 1234. Aí mostre \"Acesso liberado\" e em quantas tentativas ela acertou. Em JavaScript e Java, use do-while; no Python, while True com break.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a senha, repetindo até acertar com o Scanner\n\n        // mostre o acesso e as tentativas com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Pergunte pelo menos uma vez e repita enquanto estiver errada.",
+            "Conte cada tentativa numa variável que começa em 0.",
+            "Fica assim: int tentativas = 0; String senha; do { senha = sc.nextLine(); tentativas++; } while (!senha.equals(\"1234\")); System.out.println(\"Acesso liberado em \" + tentativas + \" tentativas\");"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int tentativas = 0;\n        String senha;\n        do {\n            senha = sc.nextLine();\n            tentativas++;\n        } while (!senha.equals(\"1234\"));\n        System.out.println(\"Acesso liberado em \" + tentativas + \" tentativas\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acesso liberado",
+              "explicacao_erro": "Quando a senha for 1234, mostre \"Acesso liberado\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "111",
+                "1234"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "Ela errou 2 vezes e acertou na 3ª.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "111",
+                "222",
+                "1234"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "Acertou de primeira: 1 tentativa.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1234"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-13",
+          "titulo": "Faltou o 10",
+          "enunciado": "O programa deveria mostrar de 1 a 10, mas para no 9. Conserte a primeira linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        for (int i = 1; i < 10; i++) {\n            System.out.println(i);\n        }\n    }\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "O último número precisa entrar.",
+            "Python: o range para antes do segundo número. JavaScript e Java: troque < por <=.",
+            "Fica assim: for (int i = 1; i <= 10; i++) {"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        for (int i = 1; i <= 10; i++) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              "explicacao_erro": "Mostre de 1 até 10, incluindo o 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-14",
+          "titulo": "Quantos dígitos?",
+          "enunciado": "Escreva um programa que lê um número inteiro positivo e mostra quantos dígitos ele tem, sem transformar em texto: divida por 10 até acabar.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número com o Scanner\n\n        // mostre quantos dígitos ele tem com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Cada divisão inteira por 10 tira o último dígito.",
+            "Conte quantas vezes dá pra dividir até o número virar 0.",
+            "Fica assim: int n = sc.nextInt(); int digitos = 0; while (n > 0) { n = n / 10; digitos++; } System.out.println(\"Dígitos: \" + digitos);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        int digitos = 0;\n        while (n > 0) {\n            n = n / 10;\n            digitos++;\n        }\n        System.out.println(\"Dígitos: \" + digitos);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "12345 tem 5 dígitos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "12345"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "7 tem 1 dígito.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4
+              ],
+              "explicacao_erro": "1000 tem 4 dígitos.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1000"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-15",
+          "titulo": "Potência na mão",
+          "enunciado": "Escreva um programa que lê uma base e um expoente (inteiros) e mostra a base elevada ao expoente, usando um laço (sem ** nem Math.pow).",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a base e o expoente com o Scanner\n\n        // mostre o resultado com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Potência é multiplicar a base por ela mesma várias vezes.",
+            "Comece o resultado em 1 e multiplique pela base, expoente vezes.",
+            "Fica assim: int base = sc.nextInt(); int exp = sc.nextInt(); long r = 1; for (int i = 0; i < exp; i++) { r *= base; } System.out.println(\"Resultado: \" + r);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int base = sc.nextInt();\n        int exp = sc.nextInt();\n        long r = 1;\n        for (int i = 0; i < exp; i++) {\n            r *= base;\n        }\n        System.out.println(\"Resultado: \" + r);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1024
+              ],
+              "explicacao_erro": "2 elevado a 10 é 1024.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "2",
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                81
+              ],
+              "explicacao_erro": "3 elevado a 4 é 81.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "Qualquer número elevado a 0 é 1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-16",
+          "titulo": "Ímpares no intervalo",
+          "enunciado": "Escreva um programa que lê dois números inteiros, o começo e o fim, e mostra todos os ímpares entre eles (incluindo as pontas).",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o começo e o fim com o Scanner\n\n        // mostre os ímpares com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Passe por todos os números do começo ao fim.",
+            "Dentro do laço, um if escolhe só os ímpares (resto da divisão por 2 diferente de 0).",
+            "Fica assim: int a = sc.nextInt(); int b = sc.nextInt(); for (int i = a; i <= b; i++) { if (i % 2 != 0) System.out.println(i); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int a = sc.nextInt();\n        int b = sc.nextInt();\n        for (int i = a; i <= b; i++) {\n            if (i % 2 != 0) System.out.println(i);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                5,
+                7,
+                9
+              ],
+              "explicacao_erro": "Entre 3 e 9: 3, 5, 7 e 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5,
+                7,
+                9
+              ],
+              "explicacao_erro": "Entre 4 e 10: 5, 7 e 9.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-17",
+          "titulo": "Soma dos pares",
+          "enunciado": "Escreva um programa que lê N e mostra a soma dos números pares de 1 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o N com o Scanner\n\n        // mostre a soma dos pares com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Junte o acumulador com o teste de par.",
+            "Só some ao total quando i % 2 for 0.",
+            "Fica assim: int n = sc.nextInt(); int total = 0; for (int i = 1; i <= n; i++) { if (i % 2 == 0) total += i; } System.out.println(\"Soma: \" + total);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        int total = 0;\n        for (int i = 1; i <= n; i++) {\n            if (i % 2 == 0) total += i;\n        }\n        System.out.println(\"Soma: \" + total);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30
+              ],
+              "explicacao_erro": "2 + 4 + 6 + 8 + 10 dá 30.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "2 + 4 + 6 dá 12.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-18",
+          "titulo": "Quantos positivos?",
+          "enunciado": "Escreva um programa que lê 5 números inteiros e mostra quantos deles são positivos (maiores que zero).",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os 5 números com o Scanner\n\n        // mostre quantos são positivos com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Um contador que começa em 0.",
+            "A cada número lido, se ele for maior que 0, some 1 no contador.",
+            "Fica assim: int positivos = 0; for (int i = 0; i < 5; i++) { int n = sc.nextInt(); if (n > 0) positivos++; } System.out.println(\"Positivos: \" + positivos);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int positivos = 0;\n        for (int i = 0; i < 5; i++) {\n            int n = sc.nextInt();\n            if (n > 0) positivos++;\n        }\n        System.out.println(\"Positivos: \" + positivos);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Só 3 e 8 são positivos (0 não conta).",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "-1",
+                "0",
+                "8",
+                "-5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "Os 5 são positivos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "1",
+                "1",
+                "1",
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0
+              ],
+              "explicacao_erro": "Nenhum é positivo.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "-1",
+                "-2",
+                "-3",
+                "-4",
+                "-5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-19",
+          "titulo": "O total que não acumula",
+          "enunciado": "O programa deveria mostrar a soma de 1 a 5 (15), mas mostra 5. Conserte a linha de dentro do laço.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int total = 0;\n        for (int i = 1; i <= 5; i++) {\n            total = i;\n        }\n        System.out.println(total);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "O total precisa guardar o que já tinha mais o número da vez.",
+            "Fica total = total + i.",
+            "Fica assim: total = total + i;"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "            total = total + i;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15
+              ],
+              "explicacao_erro": "1 + 2 + 3 + 4 + 5 dá 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-lacos-java-20",
+          "titulo": "Fibonacci",
+          "enunciado": "Na sequência de Fibonacci cada número é a soma dos dois anteriores: 0, 1, 1, 2, 3, 5, 8... Escreva um programa que lê N e mostra os N primeiros números.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o N com o Scanner\n\n        // mostre os N primeiros números com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Guarde os dois últimos números em duas variáveis.",
+            "Em cada volta: mostre o primeiro, calcule o próximo e ande uma casa.",
+            "Fica assim: int n = sc.nextInt(); int a = 0; int b = 1; for (int i = 0; i < n; i++) { System.out.println(a); int proximo = a + b; a = b; b = proximo; }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        int a = 0;\n        int b = 1;\n        for (int i = 0; i < n; i++) {\n            System.out.println(a);\n            int proximo = a + b;\n            a = b;\n            b = proximo;\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                1,
+                1,
+                2,
+                3,
+                5,
+                8
+              ],
+              "explicacao_erro": "Os 7 primeiros são 0, 1, 1, 2, 3, 5 e 8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                1,
+                1,
+                2,
+                3,
+                5,
+                8,
+                13,
+                21,
+                34
+              ],
+              "explicacao_erro": "Os 10 primeiros vão até 34.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-lacos-js",
+      "nome": "Repetindo tarefas",
+      "subtitulo": "for, while e do-while",
+      "ordem": 0.1,
+      "area": "prova",
+      "linguagem": "js",
+      "modulo": "lacos",
+      "desafios": [
+        {
+          "id": "pv-lacos-js-1",
+          "titulo": "Múltiplos de 3",
+          "nivel": "fácil",
+          "enunciado": "Escreva um programa que lê N e mostra todos os múltiplos de 3 de 3 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o N com prompt()\n\n// mostre os múltiplos de 3 com console.log()\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"N:\"));\nfor (let i = 3; i <= n; i += 3) {\n  console.log(i);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9,
+                12,
+                15
+              ],
+              "explicacao_erro": "Até 15: 3, 6, 9, 12 e 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9
+              ],
+              "explicacao_erro": "Até 10: 3, 6 e 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9,
+                12,
+                15,
+                18
+              ],
+              "explicacao_erro": "Até 20: de 3 até 18.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "20"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-lacos-js-2",
+          "titulo": "Caixa do mercado",
+          "nivel": "média",
+          "enunciado": "Escreva um programa que lê o preço de cada produto até a pessoa digitar 0. No fim, mostre o total da compra e depois quantos produtos foram passados.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os preços até vir 0 com prompt()\n\n// mostre o total e a quantidade de produtos com console.log()\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "let total = 0;\nlet itens = 0;\nlet preco = Number(prompt(\"Preço:\"));\nwhile (preco !== 0) {\n  total += preco;\n  itens++;\n  preco = Number(prompt(\"Preço:\"));\n}\nconsole.log(\"Total:\", total);\nconsole.log(\"Produtos:\", itens);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20,
+                3
+              ],
+              "explicacao_erro": "3 produtos que somam 20.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "5.5",
+                "4.5",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                0
+              ],
+              "explicacao_erro": "Sem produtos: total 0 e 0 produtos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4.5,
+                2
+              ],
+              "explicacao_erro": "2 produtos que somam 4.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "2.25",
+                "2.25",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-lacos-js-3",
+          "titulo": "Adivinhe o número",
+          "nivel": "difícil",
+          "enunciado": "Faça um jogo: o número secreto é 42. O programa lê palpites até a pessoa acertar. A cada erro, mostre \"Tente um número menor\" ou \"Tente um número maior\". Quando acertar, mostre \"Acertou\" e em quantas tentativas.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os palpites até acertar com prompt()\n\n// mostre as dicas e o resultado com console.log()\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const secreto = 42;\nlet tentativas = 0;\nlet palpite;\ndo {\n  palpite = Number(prompt(\"Palpite:\"));\n  tentativas++;\n  if (palpite > secreto) console.log(\"Tente um número menor\");\n  if (palpite < secreto) console.log(\"Tente um número maior\");\n} while (palpite !== secreto);\nconsole.log(\"Acertou em\", tentativas, \"tentativas\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "menor",
+              "explicacao_erro": "50 é mais que 42: mostre \"Tente um número menor\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "maior",
+              "explicacao_erro": "10 é menos que 42: mostre \"Tente um número maior\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "10",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acertou",
+              "explicacao_erro": "Quando acertar, mostre \"Acertou\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "30",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "Foram 3 palpites até acertar.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "50",
+                "30",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "Acertou de primeira: 1 tentativa.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "42"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-lacos-py",
+      "nome": "Repetindo tarefas",
+      "subtitulo": "for, while e do-while",
+      "ordem": 0.1,
+      "area": "prova",
+      "linguagem": "py",
+      "modulo": "lacos",
+      "desafios": [
+        {
+          "id": "pv-lacos-py-1",
+          "titulo": "Múltiplos de 3",
+          "nivel": "fácil",
+          "enunciado": "Escreva um programa que lê N e mostra todos os múltiplos de 3 de 3 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o N com input()\n\n# mostre os múltiplos de 3 com print()\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"N: \"))\nfor i in range(3, n + 1, 3):\n    print(i)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9,
+                12,
+                15
+              ],
+              "explicacao_erro": "Até 15: 3, 6, 9, 12 e 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9
+              ],
+              "explicacao_erro": "Até 10: 3, 6 e 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9,
+                12,
+                15,
+                18
+              ],
+              "explicacao_erro": "Até 20: de 3 até 18.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "20"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-lacos-py-2",
+          "titulo": "Caixa do mercado",
+          "nivel": "média",
+          "enunciado": "Escreva um programa que lê o preço de cada produto até a pessoa digitar 0. No fim, mostre o total da compra e depois quantos produtos foram passados.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os preços até vir 0 com input()\n\n# mostre o total e a quantidade de produtos com print()\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "total = 0\nitens = 0\npreco = float(input(\"Preço: \"))\nwhile preco != 0:\n    total += preco\n    itens += 1\n    preco = float(input(\"Preço: \"))\nprint(\"Total:\", total)\nprint(\"Produtos:\", itens)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20,
+                3
+              ],
+              "explicacao_erro": "3 produtos que somam 20.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "5.5",
+                "4.5",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                0
+              ],
+              "explicacao_erro": "Sem produtos: total 0 e 0 produtos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4.5,
+                2
+              ],
+              "explicacao_erro": "2 produtos que somam 4.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "2.25",
+                "2.25",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-lacos-py-3",
+          "titulo": "Adivinhe o número",
+          "nivel": "difícil",
+          "enunciado": "Faça um jogo: o número secreto é 42. O programa lê palpites até a pessoa acertar. A cada erro, mostre \"Tente um número menor\" ou \"Tente um número maior\". Quando acertar, mostre \"Acertou\" e em quantas tentativas.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os palpites até acertar com input()\n\n# mostre as dicas e o resultado com print()\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "secreto = 42\ntentativas = 0\nwhile True:\n    palpite = int(input(\"Palpite: \"))\n    tentativas += 1\n    if palpite == secreto:\n        break\n    if palpite > secreto:\n        print(\"Tente um número menor\")\n    else:\n        print(\"Tente um número maior\")\nprint(\"Acertou em\", tentativas, \"tentativas\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "menor",
+              "explicacao_erro": "50 é mais que 42: mostre \"Tente um número menor\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "maior",
+              "explicacao_erro": "10 é menos que 42: mostre \"Tente um número maior\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "10",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acertou",
+              "explicacao_erro": "Quando acertar, mostre \"Acertou\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "30",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "Foram 3 palpites até acertar.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "50",
+                "30",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "Acertou de primeira: 1 tentativa.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "42"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-lacos-java",
+      "nome": "Repetindo tarefas",
+      "subtitulo": "for, while e do-while",
+      "ordem": 0.1,
+      "area": "prova",
+      "linguagem": "java",
+      "modulo": "lacos",
+      "desafios": [
+        {
+          "id": "pv-lacos-java-1",
+          "titulo": "Múltiplos de 3",
+          "nivel": "fácil",
+          "enunciado": "Escreva um programa que lê N e mostra todos os múltiplos de 3 de 3 até N.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o N com o Scanner\n\n        // mostre os múltiplos de 3 com System.out.println()\n    }\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        for (int i = 3; i <= n; i += 3) {\n            System.out.println(i);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9,
+                12,
+                15
+              ],
+              "explicacao_erro": "Até 15: 3, 6, 9, 12 e 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9
+              ],
+              "explicacao_erro": "Até 10: 3, 6 e 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                6,
+                9,
+                12,
+                15,
+                18
+              ],
+              "explicacao_erro": "Até 20: de 3 até 18.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "20"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-lacos-java-2",
+          "titulo": "Caixa do mercado",
+          "nivel": "média",
+          "enunciado": "Escreva um programa que lê o preço de cada produto até a pessoa digitar 0. No fim, mostre o total da compra e depois quantos produtos foram passados.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os preços até vir 0 com o Scanner\n\n        // mostre o total e a quantidade de produtos com System.out.println()\n    }\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double total = 0;\n        int itens = 0;\n        double preco = sc.nextDouble();\n        while (preco != 0) {\n            total += preco;\n            itens++;\n            preco = sc.nextDouble();\n        }\n        System.out.println(\"Total: \" + total);\n        System.out.println(\"Produtos: \" + itens);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20,
+                3
+              ],
+              "explicacao_erro": "3 produtos que somam 20.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "5.5",
+                "4.5",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                0
+              ],
+              "explicacao_erro": "Sem produtos: total 0 e 0 produtos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4.5,
+                2
+              ],
+              "explicacao_erro": "2 produtos que somam 4.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "2.25",
+                "2.25",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-lacos-java-3",
+          "titulo": "Adivinhe o número",
+          "nivel": "difícil",
+          "enunciado": "Faça um jogo: o número secreto é 42. O programa lê palpites até a pessoa acertar. A cada erro, mostre \"Tente um número menor\" ou \"Tente um número maior\". Quando acertar, mostre \"Acertou\" e em quantas tentativas.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os palpites até acertar com o Scanner\n\n        // mostre as dicas e o resultado com System.out.println()\n    }\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int secreto = 42;\n        int tentativas = 0;\n        int palpite;\n        do {\n            palpite = sc.nextInt();\n            tentativas++;\n            if (palpite > secreto) System.out.println(\"Tente um número menor\");\n            if (palpite < secreto) System.out.println(\"Tente um número maior\");\n        } while (palpite != secreto);\n        System.out.println(\"Acertou em \" + tentativas + \" tentativas\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "menor",
+              "explicacao_erro": "50 é mais que 42: mostre \"Tente um número menor\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "maior",
+              "explicacao_erro": "10 é menos que 42: mostre \"Tente um número maior\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "10",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acertou",
+              "explicacao_erro": "Quando acertar, mostre \"Acertou\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "30",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "Foram 3 palpites até acertar.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "50",
+                "30",
+                "42"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1
+              ],
+              "explicacao_erro": "Acertou de primeira: 1 tentativa.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "42"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
