@@ -24,14 +24,7 @@
         "Repetir e organizar",
         "Estruturar o código"
       ],
-      "modulos_em_breve": [
-        {
-          "nome": "Classes",
-          "subtitulo": "seus próprios tipos",
-          "descricao": "Criar seus próprios tipos, com construtor e métodos.",
-          "ordem": 0.27
-        }
-      ]
+      "modulos_em_breve": []
     },
     {
       "id": "web",
@@ -2861,6 +2854,206 @@
       ]
     },
     {
+      "id": "zero-classes-js",
+      "nome": "Classes",
+      "subtitulo": "seus próprios tipos",
+      "descricao": "Criar seus próprios tipos, com construtor e métodos.",
+      "ordem": 0.27,
+      "area": "zero",
+      "linguagem": "js",
+      "modulo": "classes",
+      "requer": "zero-objetos-js",
+      "aula": {
+        "titulo": "Classes: o molde dos seus objetos",
+        "partes": [
+          {
+            "texto": "Uma classe é um molde. A partir dela você cria objetos com `new`, cada um com seus próprios dados. O `constructor` roda quando o objeto nasce, e o `this` é o próprio objeto.",
+            "codigo": "class Cachorro {\n  constructor(nome) {\n    this.nome = nome;\n  }\n}\n\nconst rex = new Cachorro(\"Rex\");\nconsole.log(rex.nome);",
+            "saida": "Rex"
+          },
+          {
+            "titulo": "Métodos: as ações do objeto",
+            "texto": "Um método é uma função dentro da classe (sem a palavra function). Use `this` para mexer nos dados do próprio objeto.",
+            "codigo": "class Contador {\n  constructor() {\n    this.valor = 0;\n  }\n  somar() {\n    this.valor++;\n  }\n}\n\nconst c = new Contador();\nc.somar();\nc.somar();\nconsole.log(c.valor);",
+            "saida": "2"
+          },
+          {
+            "titulo": "Cada objeto é um",
+            "texto": "Dois objetos da mesma classe não se misturam: mudar um não muda o outro.",
+            "codigo": "const a = new Contador();\nconst b = new Contador();\na.somar();\nconsole.log(a.valor, b.valor);",
+            "saida": "1 0"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Criar um molde (a classe) e fazer quantos objetos quiser a partir dele, cada um com seus dados e suas ações.",
+        "topicos": "class, constructor, this, new e métodos",
+        "codigo": "class Cachorro {\n  constructor(nome) {\n    this.nome = nome;\n  }\n}"
+      },
+      "desafios": [
+        {
+          "id": "zcj-1",
+          "titulo": "Molde de cachorro",
+          "enunciado": "Complete o construtor para que cada cachorro guarde o próprio nome.",
+          "tipo": "completar",
+          "codigo_inicial": "class Cachorro {\n  constructor(nome) {\n    ___\n  }\n}\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Os dados do objeto ficam guardados no this.",
+            "Guarde o parâmetro nome em this.nome.",
+            "Fica assim: this.nome = nome;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "    this.nome = nome;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Cachorro(\"Rex\").nome",
+              "esperado": "Rex",
+              "explicacao_erro": "O cachorro criado com \"Rex\" precisa ter nome Rex.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Cachorro(\"Bolt\").nome",
+              "esperado": "Bolt",
+              "explicacao_erro": "Cada cachorro guarda o próprio nome.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zcj-2",
+          "titulo": "Au au",
+          "enunciado": "Crie o método `latir`, que devolve um texto como \"Rex diz au au\", usando o nome do cachorro.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Cachorro {\n  constructor(nome) {\n    this.nome = nome;\n  }\n  // crie o método latir aqui\n}\n",
+          "xp": 15,
+          "ordem": 2,
+          "dicas": [
+            "Método é nome() { ... } dentro da classe, sem a palavra function.",
+            "Use this.nome para pegar o nome do cachorro.",
+            "latir() { return `${this.nome} diz au au`; }"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "  latir() {\n    return `${this.nome} diz au au`;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Cachorro(\"Rex\").latir()",
+              "esperado": "Rex diz au au",
+              "explicacao_erro": "Rex precisa dizer: Rex diz au au.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Cachorro(\"Bolt\").latir()",
+              "esperado": "Bolt diz au au",
+              "explicacao_erro": "Use o nome do próprio cachorro.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zcj-3",
+          "titulo": "Conta sem saldo negativo",
+          "enunciado": "A conta já sabe depositar. Complete o método `sacar`: ele só tira o dinheiro se o saldo der; se não der, o saldo fica igual.",
+          "tipo": "completar",
+          "codigo_inicial": "class Conta {\n  constructor() {\n    this.saldo = 0;\n  }\n  depositar(valor) {\n    this.saldo += valor;\n  }\n  sacar(valor) {\n    // tire o valor só se o saldo der\n  }\n}\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Antes de tirar, confira se o saldo é suficiente.",
+            "Use um if com valor <= this.saldo.",
+            "if (valor <= this.saldo) { this.saldo -= valor; }"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "    if (valor <= this.saldo) {\n      this.saldo -= valor;\n    }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const c = new Conta(); c.depositar(100); c.sacar(30); return c.saldo; })()",
+              "esperado": 70,
+              "explicacao_erro": "Depositou 100 e sacou 30: sobram 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const c = new Conta(); c.depositar(50); c.sacar(80); return c.saldo; })()",
+              "esperado": 50,
+              "explicacao_erro": "Não dá pra sacar 80 com 50 de saldo: o saldo continua 50.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(() => { const c = new Conta(); c.depositar(40); c.sacar(40); return c.saldo; })()",
+              "esperado": 0,
+              "explicacao_erro": "Sacar tudo pode: sobra 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zcj-4",
+          "titulo": "Faltou o this",
+          "enunciado": "O aniversário deveria aumentar a idade da pessoa, mas dá erro. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Pessoa {\n  constructor(nome, idade) {\n    this.nome = nome;\n    this.idade = idade;\n  }\n  aniversario() {\n    idade++;\n  }\n}\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Dentro do método, idade sozinha é uma variável que não existe.",
+            "A idade do objeto é this.idade.",
+            "Troque a linha 7 por: this.idade++;"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "    this.idade++;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(() => { const p = new Pessoa(\"Ana\", 15); p.aniversario(); return p.idade; })()",
+              "esperado": 16,
+              "explicacao_erro": "A Ana tinha 15 e depois do aniversário tem 16.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zcj-5",
+          "titulo": "Carrinho de compras",
+          "enunciado": "Escreva `total(produtos)`, que recebe uma lista de produtos e devolve a soma dos preços.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Produto {\n  constructor(nome, preco) {\n    this.nome = nome;\n    this.preco = preco;\n  }\n}\n\nfunction total(produtos) {\n  let soma = 0;\n  // some o preço de cada produto\n  return soma;\n}\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Passe pelos produtos com um for...of.",
+            "Cada produto tem o preço em produto.preco.",
+            "for (const produto of produtos) { soma += produto.preco; }"
+          ],
+          "linha_dica": 10,
+          "codigo_fantasma": "  for (const produto of produtos) {\n    soma += produto.preco;\n  }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "total([new Produto(\"café\", 2), new Produto(\"pão\", 3.5)])",
+              "esperado": 5.5,
+              "explicacao_erro": "2 + 3.5 dá 5.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total([])",
+              "esperado": 0,
+              "explicacao_erro": "Carrinho vazio custa 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total([new Produto(\"a\", 1), new Produto(\"b\", 1), new Produto(\"c\", 1)])",
+              "esperado": 3,
+              "explicacao_erro": "Três produtos de 1 dão 3.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "zero-funcoes",
       "nome": "Funções",
       "subtitulo": "blocos que você reaproveita",
@@ -3271,6 +3464,206 @@
                 "caio": 4
               },
               "explicacao_erro": "Caio teve 4 votos.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-classes",
+      "nome": "Classes",
+      "subtitulo": "seus próprios tipos",
+      "descricao": "Criar seus próprios tipos, com construtor e métodos.",
+      "ordem": 0.27,
+      "area": "zero",
+      "linguagem": "py",
+      "modulo": "classes",
+      "requer": "zero-objetos",
+      "aula": {
+        "titulo": "Classes: o molde dos seus objetos",
+        "partes": [
+          {
+            "texto": "Uma classe é um molde. A partir dela você cria objetos, cada um com seus próprios dados. O `__init__` é o construtor: roda quando o objeto nasce. O `self` é o próprio objeto.",
+            "codigo": "class Cachorro:\n    def __init__(self, nome):\n        self.nome = nome\n\nrex = Cachorro(\"Rex\")\nprint(rex.nome)",
+            "saida": "Rex"
+          },
+          {
+            "titulo": "Métodos: as ações do objeto",
+            "texto": "Um método é uma função dentro da classe. O primeiro parâmetro é sempre `self`, para mexer nos dados do próprio objeto.",
+            "codigo": "class Contador:\n    def __init__(self):\n        self.valor = 0\n\n    def somar(self):\n        self.valor = self.valor + 1\n\nc = Contador()\nc.somar()\nc.somar()\nprint(c.valor)",
+            "saida": "2"
+          },
+          {
+            "titulo": "Cada objeto é um",
+            "texto": "Dois objetos da mesma classe não se misturam: mudar um não muda o outro.",
+            "codigo": "a = Contador()\nb = Contador()\na.somar()\nprint(a.valor, b.valor)",
+            "saida": "1 0"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Criar um molde (a classe) e fazer quantos objetos quiser a partir dele, cada um com seus dados e suas ações.",
+        "topicos": "class, __init__, self e métodos",
+        "codigo": "class Cachorro:\n    def __init__(self, nome):\n        self.nome = nome"
+      },
+      "desafios": [
+        {
+          "id": "zc-1",
+          "titulo": "Molde de cachorro",
+          "enunciado": "Complete o construtor para que cada cachorro guarde o próprio nome.",
+          "tipo": "completar",
+          "codigo_inicial": "class Cachorro:\n    def __init__(self, nome):\n        ___\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Os dados do objeto ficam guardados no self.",
+            "Guarde o parâmetro nome em self.nome.",
+            "Fica assim: self.nome = nome"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        self.nome = nome",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Cachorro(\"Rex\").nome",
+              "esperado": "Rex",
+              "explicacao_erro": "O cachorro criado com \"Rex\" precisa ter nome Rex.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Cachorro(\"Bolt\").nome",
+              "esperado": "Bolt",
+              "explicacao_erro": "Cada cachorro guarda o próprio nome.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zc-2",
+          "titulo": "Au au",
+          "enunciado": "Crie o método `latir`, que devolve um texto como \"Rex diz au au\", usando o nome do cachorro.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Cachorro:\n    def __init__(self, nome):\n        self.nome = nome\n\n    # crie o método latir aqui\n",
+          "xp": 15,
+          "ordem": 2,
+          "dicas": [
+            "Método é um def dentro da classe, com self como primeiro parâmetro.",
+            "Use self.nome para pegar o nome do cachorro.",
+            "def latir(self): return f\"{self.nome} diz au au\""
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "    def latir(self):\n        return f\"{self.nome} diz au au\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Cachorro(\"Rex\").latir()",
+              "esperado": "Rex diz au au",
+              "explicacao_erro": "Rex precisa dizer: Rex diz au au.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Cachorro(\"Bolt\").latir()",
+              "esperado": "Bolt diz au au",
+              "explicacao_erro": "Use o nome do próprio cachorro.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zc-3",
+          "titulo": "Conta sem saldo negativo",
+          "enunciado": "A conta já sabe depositar. Complete o método `sacar`: ele só tira o dinheiro se o saldo der; se não der, o saldo fica igual.",
+          "tipo": "completar",
+          "codigo_inicial": "class Conta:\n    def __init__(self):\n        self.saldo = 0\n\n    def depositar(self, valor):\n        self.saldo = self.saldo + valor\n\n    def sacar(self, valor):\n        pass\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Antes de tirar, confira se o saldo é suficiente.",
+            "Use um if com valor <= self.saldo.",
+            "if valor <= self.saldo: self.saldo = self.saldo - valor"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        if valor <= self.saldo:\n            self.saldo = self.saldo - valor",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda c: (c.depositar(100), c.sacar(30), c.saldo)[-1])(Conta())",
+              "esperado": 70,
+              "explicacao_erro": "Depositou 100 e sacou 30: sobram 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda c: (c.depositar(50), c.sacar(80), c.saldo)[-1])(Conta())",
+              "esperado": 50,
+              "explicacao_erro": "Não dá pra sacar 80 com 50 de saldo: o saldo continua 50.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "(lambda c: (c.depositar(40), c.sacar(40), c.saldo)[-1])(Conta())",
+              "esperado": 0,
+              "explicacao_erro": "Sacar tudo pode: sobra 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zc-4",
+          "titulo": "Faltou o self",
+          "enunciado": "O aniversário deveria aumentar a idade da pessoa, mas dá erro. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Pessoa:\n    def __init__(self, nome, idade):\n        self.nome = nome\n        self.idade = idade\n\n    def aniversario(self):\n        idade = idade + 1\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Dentro do método, idade sozinha é uma variável nova, que não existe.",
+            "A idade do objeto é self.idade.",
+            "Troque a linha 7 por: self.idade = self.idade + 1"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        self.idade = self.idade + 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "(lambda p: (p.aniversario(), p.idade)[-1])(Pessoa(\"Ana\", 15))",
+              "esperado": 16,
+              "explicacao_erro": "A Ana tinha 15 e depois do aniversário tem 16.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zc-5",
+          "titulo": "Carrinho de compras",
+          "enunciado": "Escreva `total(produtos)`, que recebe uma lista de produtos e devolve a soma dos preços.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Produto:\n    def __init__(self, nome, preco):\n        self.nome = nome\n        self.preco = preco\n\ndef total(produtos):\n    soma = 0\n    # some o preço de cada produto\n    return soma\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Passe pelos produtos com um for.",
+            "Cada produto tem o preço em produto.preco.",
+            "for produto in produtos: soma = soma + produto.preco"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "    for produto in produtos:\n        soma = soma + produto.preco",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "total([Produto(\"café\", 2), Produto(\"pão\", 3.5)])",
+              "esperado": 5.5,
+              "explicacao_erro": "2 + 3.5 dá 5.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total([])",
+              "esperado": 0,
+              "explicacao_erro": "Carrinho vazio custa 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total([Produto(\"a\", 1), Produto(\"b\", 1), Produto(\"c\", 1)])",
+              "esperado": 3,
+              "explicacao_erro": "Três produtos de 1 dão 3.",
               "oculto": true
             }
           ]
@@ -6606,6 +6999,211 @@
               "entrada_ou_verificacao": "Main.contar(new String[]{\"caio\", \"caio\", \"caio\"}).get(\"caio\")",
               "esperado": 3,
               "explicacao_erro": "Caio teve 3 votos.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-classes-java",
+      "nome": "Classes",
+      "subtitulo": "seus próprios tipos",
+      "descricao": "Criar seus próprios tipos, com construtor e métodos.",
+      "ordem": 0.27,
+      "area": "zero",
+      "linguagem": "java",
+      "modulo": "classes",
+      "requer": "zero-objetos-java",
+      "aula": {
+        "titulo": "Classes: o molde dos seus objetos",
+        "partes": [
+          {
+            "texto": "Você já usa uma classe, a `Main`. Agora vai criar as suas. Uma classe é um molde: tem campos (os dados) e um construtor, que roda quando o objeto nasce com `new`. O `this` é o próprio objeto.",
+            "codigo": "class Cachorro {\n    String nome;\n\n    Cachorro(String nome) {\n        this.nome = nome;\n    }\n}\n\n// no main:\nCachorro rex = new Cachorro(\"Rex\");\nSystem.out.println(rex.nome);",
+            "saida": "Rex"
+          },
+          {
+            "titulo": "Métodos: as ações do objeto",
+            "texto": "Métodos sem `static` pertencem a cada objeto e mexem nos campos dele.",
+            "codigo": "class Contador {\n    int valor = 0;\n\n    void somar() {\n        valor++;\n    }\n}\n\n// no main:\nContador c = new Contador();\nc.somar();\nc.somar();\nSystem.out.println(c.valor);",
+            "saida": "2"
+          },
+          {
+            "titulo": "O this desfaz a confusão",
+            "texto": "Quando o parâmetro tem o mesmo nome do campo, `nome = nome` só mexe no parâmetro. Use `this.nome = nome` para guardar no campo do objeto.",
+            "codigo": "Pessoa(String nome) {\n    this.nome = nome; // campo = parâmetro\n}"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Criar um molde (a classe) e fazer quantos objetos quiser a partir dele, cada um com seus dados e suas ações.",
+        "topicos": "class, campos, construtor, this, new e métodos",
+        "codigo": "class Cachorro {\n    String nome;\n    Cachorro(String nome) {\n        this.nome = nome;\n    }\n}"
+      },
+      "desafios": [
+        {
+          "id": "zcjv-1",
+          "titulo": "Molde de cachorro",
+          "enunciado": "Complete o construtor para que cada cachorro guarde o próprio nome.",
+          "tipo": "completar",
+          "codigo_inicial": "class Cachorro {\n    String nome;\n\n    Cachorro(String nome) {\n        ___\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "Os dados ficam no campo nome do objeto.",
+            "O this diferencia o campo do parâmetro.",
+            "Fica assim: this.nome = nome;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        this.nome = nome;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Cachorro(\"Rex\").nome",
+              "esperado": "Rex",
+              "explicacao_erro": "O cachorro criado com \"Rex\" precisa ter nome Rex.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Cachorro(\"Bolt\").nome",
+              "esperado": "Bolt",
+              "explicacao_erro": "Cada cachorro guarda o próprio nome.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zcjv-2",
+          "titulo": "Au au",
+          "enunciado": "Crie o método `latir`, que devolve um texto como \"Rex diz au au\", usando o nome do cachorro.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Cachorro {\n    String nome;\n\n    Cachorro(String nome) {\n        this.nome = nome;\n    }\n\n    // crie o método latir aqui\n}\n\npublic class Main {\n}\n",
+          "xp": 15,
+          "ordem": 2,
+          "dicas": [
+            "O método devolve um texto: String latir().",
+            "Junte o nome com o resto do texto usando +.",
+            "String latir() { return nome + \" diz au au\"; }"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "    String latir() {\n        return nome + \" diz au au\";\n    }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Cachorro(\"Rex\").latir()",
+              "esperado": "Rex diz au au",
+              "explicacao_erro": "Rex precisa dizer: Rex diz au au.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Cachorro(\"Bolt\").latir()",
+              "esperado": "Bolt diz au au",
+              "explicacao_erro": "Use o nome do próprio cachorro.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zcjv-3",
+          "titulo": "Conta sem saldo negativo",
+          "enunciado": "A conta já sabe depositar. Complete o método `sacar`: ele só tira o dinheiro se o saldo der; se não der, o saldo fica igual.",
+          "tipo": "completar",
+          "codigo_inicial": "class Conta {\n    double saldo = 0;\n\n    void depositar(double valor) {\n        saldo += valor;\n    }\n\n    void sacar(double valor) {\n        // tire o valor só se o saldo der\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Antes de tirar, confira se o saldo é suficiente.",
+            "Use um if com valor <= saldo.",
+            "if (valor <= saldo) { saldo -= valor; }"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        if (valor <= saldo) {\n            saldo -= valor;\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Conta c = new Conta(); c.depositar(100); c.sacar(30); return c.saldo;",
+              "esperado": 70,
+              "explicacao_erro": "Depositou 100 e sacou 30: sobram 70.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta c = new Conta(); c.depositar(50); c.sacar(80); return c.saldo;",
+              "esperado": 50,
+              "explicacao_erro": "Não dá pra sacar 80 com 50 de saldo: o saldo continua 50.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Conta c = new Conta(); c.depositar(40); c.sacar(40); return c.saldo;",
+              "esperado": 0,
+              "explicacao_erro": "Sacar tudo pode: sobra 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zcjv-4",
+          "titulo": "Faltou o this",
+          "enunciado": "A pessoa é criada com nome e idade, mas os campos ficam vazios. Conserte o construtor.",
+          "tipo": "consertar",
+          "codigo_inicial": "class Pessoa {\n    String nome;\n    int idade;\n\n    Pessoa(String nome, int idade) {\n        nome = nome;\n        idade = idade;\n    }\n}\n\npublic class Main {\n}\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Dentro do construtor, nome e idade são os parâmetros, não os campos.",
+            "Para falar do campo do objeto, use this.",
+            "Troque por: this.nome = nome; e this.idade = idade;"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "        this.nome = nome;\n        this.idade = idade;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "new Pessoa(\"Ana\", 15).nome",
+              "esperado": "Ana",
+              "explicacao_erro": "O campo nome precisa guardar Ana.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "new Pessoa(\"Ana\", 15).idade",
+              "esperado": 15,
+              "explicacao_erro": "O campo idade precisa guardar 15.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "zcjv-5",
+          "titulo": "Carrinho de compras",
+          "enunciado": "Escreva `total(produtos)`, que recebe uma vetor de produtos e devolve a soma dos preços.",
+          "tipo": "escrever",
+          "codigo_inicial": "class Produto {\n    String nome;\n    double preco;\n\n    Produto(String nome, double preco) {\n        this.nome = nome;\n        this.preco = preco;\n    }\n}\n\npublic class Main {\n    static double total(Produto[] produtos) {\n        double soma = 0;\n        // some o preço de cada produto\n        return soma;\n    }\n}\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Passe pelos produtos com um for-each.",
+            "Cada produto tem o preço em produto.preco.",
+            "for (Produto produto : produtos) { soma += produto.preco; }"
+          ],
+          "linha_dica": 14,
+          "codigo_fantasma": "        for (Produto produto : produtos) {\n            soma += produto.preco;\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.total(new Produto[]{new Produto(\"café\", 2), new Produto(\"pão\", 3.5)})",
+              "esperado": 5.5,
+              "explicacao_erro": "2 + 3.5 dá 5.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.total(new Produto[]{})",
+              "esperado": 0,
+              "explicacao_erro": "Carrinho vazio custa 0.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.total(new Produto[]{new Produto(\"a\", 1), new Produto(\"b\", 1), new Produto(\"c\", 1)})",
+              "esperado": 3,
+              "explicacao_erro": "Três produtos de 1 dão 3.",
               "oculto": true
             }
           ]

@@ -31,19 +31,25 @@ try {
     comecar.textContent = "Continuar de onde parei";
   }
 
-  const cartao = (trilha) => {
+  // travaSessao: texto de quando a sessão do módulo ainda está trancada (Comece do zero)
+  const cartao = (trilha, travaSessao = null) => {
     const feitos = trilha.desafios.filter((d) => estaConcluido(progresso, d.id)).length;
     const total = trilha.desafios.length;
     const pct = Math.round((feitos / total) * 100);
     const completa = trilhaCompleta(progresso, trilha);
-    const aberta = trilhaAberta(progresso, trilha);
+    const comecou = trilha.desafios.some((d) => estaConcluido(progresso, d.id) || estaDominado(progresso, d.id));
+    // Quem já começou um módulo continua com ele aberto, mesmo que a sessão dele esteja trancada
+    const trancadaPelaSessao = Boolean(travaSessao) && !comecou;
+    const aberta = !trancadaPelaSessao && trilhaAberta(progresso, trilha);
     const nome = trilha.rotulo || trilha.nome;
     const anterior = trilhaRequerida(trilha);
     const classe = completa ? " concluida" : !aberta ? " trancada" : "";
     const legenda = completa
       ? "Trilha concluída!"
       : !aberta
-        ? trilha.area === "zero"
+        ? trancadaPelaSessao
+          ? travaSessao
+          : trilha.area === "zero"
           ? `Abre quando você terminar o módulo ${escaparHtml(anterior.nome)}.`
           : `Abre quando você terminar o ${escaparHtml((anterior.rotulo || anterior.nome).toLowerCase())}.`
         : `${feitos} de ${total} concluídos`;
@@ -86,8 +92,8 @@ try {
   const sessaoEscolhida = {}; // área -> índice da aba aberta (enquanto a página estiver aberta)
 
   // Comece do zero: card compacto, com o número do módulo, para as 3 sessões caberem numa tela
-  const cartaoModulo = (trilha, n) => {
-    const html = cartao(trilha);
+  const cartaoModulo = (trilha, n, travaSessao) => {
+    const html = cartao(trilha, travaSessao);
     return html
       .replace('class="adesivo trilha', 'class="adesivo trilha modulo')
       .replace('<div class="trilha-cabeca">', `<div class="trilha-cabeca"><span class="modulo-num">Módulo ${String(n).padStart(2, "0")}</span>`)
@@ -122,7 +128,9 @@ try {
           : `<p class="aviso-sessao">Termine os módulos da sessão ${k} para liberar esta sessão. Dá pra espiar o que vem por aí.</p>`;
         return `<div role="tabpanel" class="painel-sessao" id="painel-${area.id}-${k}" aria-labelledby="aba-${area.id}-${k}"${k === aberta ? "" : " hidden"}>
           ${aviso}
-          <div class="trilhas trilhas-3" data-carrossel="${escaparHtml(`${NOMES_LINGUA[lingua] || area.nome}, sessão ${k + 1}`)}" data-rotulo="os módulos da sessão ${k + 1}">${s.map((item) => item.html()).join("")}</div>
+          <div class="trilhas trilhas-3" data-carrossel="${escaparHtml(`${NOMES_LINGUA[lingua] || area.nome}, sessão ${k + 1}`)}" data-rotulo="os módulos da sessão ${k + 1}">${s
+            .map((item) => item.html(sessaoAberta(sessoes, k) ? null : `Abre quando você terminar a sessão ${k}.`))
+            .join("")}</div>
         </div>`;
       })
       .join("");
@@ -144,7 +152,7 @@ try {
     ].sort((a, b) => a.ordem - b.ordem);
     if (area.sessoes) {
       itens.forEach((item, i) => {
-        item.html = item.trilha ? () => cartaoModulo(item.trilha, i + 1) : () => emBreveModulo(item.modulo, item.chave, i + 1);
+        item.html = item.trilha ? (trava) => cartaoModulo(item.trilha, i + 1, trava) : () => emBreveModulo(item.modulo, item.chave, i + 1);
       });
     }
     const cartoes = area.em_breve
