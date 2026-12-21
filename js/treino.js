@@ -82,11 +82,15 @@ try {
     const comProva = modulos.map((m) => ({ m, prova: provaDe(m.modulo) })).filter((x) => x.prova);
     const aprovadas = comProva.filter((x) => estadoProva(x.prova).aprovada).length;
     const proxima = comProva.find((x) => !estadoProva(x.prova).aprovada);
+    // Uma bolinha por módulo: ✓ aprovada, meia cheia se começou, número se ainda não fez
     const itens = comProva
       .map(({ m, prova }) => {
         const e = estadoProva(prova);
-        const situacao = e.aprovada ? '<span class="ok">✓ aprovada</span>' : e.feitas ? `${e.feitas} de 3` : "a fazer";
-        return `<li><a href="${linkDesafio((e.aprovada ? prova.desafios[0] : e.proxima).id)}">${escaparHtml(m.nome)}</a><span>${situacao}</span></li>`;
+        const n = modulos.indexOf(m) + 1;
+        const classe = e.aprovada ? " ok" : e.feitas ? " meio" : "";
+        const situacao = e.aprovada ? "aprovada" : e.feitas ? `${e.feitas} de 3 questões` : "a fazer";
+        const alvo = (e.aprovada ? prova.desafios[0] : e.proxima).id;
+        return `<li><a class="prova-chip${classe}" href="${linkDesafio(alvo)}" title="${escaparHtml(m.nome)}: ${situacao}" aria-label="Prova de ${escaparHtml(m.nome)}: ${situacao}">${e.aprovada ? "✓" : String(n).padStart(2, "0")}</a></li>`;
       })
       .join("");
     return `
@@ -95,13 +99,13 @@ try {
             <h4 id="treino-prova">Prova final</h4>
           </div>
           <p class="trilha-sub">3 questões por módulo, sem dicas</p>
-          <p class="barra-legenda">Fácil, média e difícil, com 3 envios por questão. Parou no meio? Continua de onde parou.</p>
+          <p class="barra-legenda">Fácil, média e difícil, 3 envios por questão. Parou no meio? Continua de onde parou.</p>
           <div>
             <div class="barra" role="progressbar" aria-label="Provas aprovadas" aria-valuemin="0" aria-valuemax="${comProva.length}" aria-valuenow="${aprovadas}"><span style="width:${comProva.length ? Math.round((aprovadas / comProva.length) * 100) : 0}%"></span></div>
             <span class="barra-legenda">${aprovadas} de ${comProva.length} ${comProva.length === 1 ? "prova aprovada" : "provas aprovadas"}</span>
           </div>
-          <ul class="prova-lista">${itens}</ul>
-          ${proxima ? `<div class="treino-acoes"><a class="botao botao-principal botao-pequeno" href="${linkDesafio(estadoProva(proxima.prova).proxima.id)}">Fazer a próxima prova</a></div>` : ""}
+          <ul class="prova-chips" aria-label="Provas por módulo">${itens}</ul>
+          ${proxima ? `<div class="treino-acoes"><a class="botao botao-principal botao-pequeno" href="${linkDesafio(estadoProva(proxima.prova).proxima.id)}">Prova de ${escaparHtml(proxima.m.nome)}</a></div>` : ""}
         </article>`;
   };
 

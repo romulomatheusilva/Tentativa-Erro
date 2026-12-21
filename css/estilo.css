@@ -1122,3 +1122,13 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .fim-modulo { margin: 4px 0 14px; padding: 16px 18px; border-radius: 16px; background: var(--rosa-claro); border: 2px dashed var(--ameixa); }
 .fim-modulo p { margin: 0 0 10px; }
 .fim-modulo .treino-acoes { margin: 0; }
+.prova-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.prova-chip {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  border: 2px solid var(--ameixa); font: 700 12px var(--fonte-codigo); color: var(--ameixa); text-decoration: none; background: var(--branco);
+}
+.prova-chip:hover { background: var(--rosa-claro); }
+.prova-chip.meio { background: linear-gradient(90deg, var(--rosa) 50%, var(--branco) 50%); }
+.prova-chip.ok { background: var(--verde); border-color: var(--verde); color: var(--branco); }
+.treino-acoes .botao-secundario, .fim-modulo .botao-secundario { border-color: var(--ameixa); }
+.prova-chips { gap: 5px; }
