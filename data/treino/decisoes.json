@@ -1,0 +1,4007 @@
+{
+  "modulo": "decisoes",
+  "trilhas": [
+    {
+      "id": "treino-decisoes-js",
+      "nome": "Tomando decisões",
+      "subtitulo": "if, else e switch",
+      "ordem": 0.07,
+      "area": "treino",
+      "linguagem": "js",
+      "modulo": "decisoes",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-decisoes-js-1",
+          "titulo": "Maior ou menor de idade",
+          "enunciado": "Escreva um programa que lê a idade e mostra \"Maior de idade\" se ela for 18 ou mais, ou \"Menor de idade\" se não for.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a idade com prompt()\n\n// mostre a mensagem certa com console.log()\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Use if para a condição e else para o caso contrário.",
+            "A condição é idade >= 18.",
+            "Fica assim: const idade = Number(prompt(\"Idade:\")); if (idade >= 18) { console.log(\"Maior de idade\"); } else { console.log(\"Menor de idade\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const idade = Number(prompt(\"Idade:\"));\nif (idade >= 18) {\n  console.log(\"Maior de idade\");\n} else {\n  console.log(\"Menor de idade\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Maior de idade",
+              "explicacao_erro": "Com 20 anos, mostre \"Maior de idade\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "20"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Menor de idade",
+              "explicacao_erro": "Com 15 anos, mostre \"Menor de idade\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Maior de idade",
+              "explicacao_erro": "Quem tem exatamente 18 já é maior de idade: use >=.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "18"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-2",
+          "titulo": "Positivo, negativo ou zero",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra \"Positivo\", \"Negativo\" ou \"Zero\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número com prompt()\n\n// mostre se ele é positivo, negativo ou zero com console.log()\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "São três caminhos: use if, um senão-se e else.",
+            "Python usa elif; JavaScript e Java usam else if.",
+            "Fica assim: const n = Number(prompt(\"Número:\")); if (n > 0) { console.log(\"Positivo\"); } else if (n < 0) { console.log(\"Negativo\"); } else { console.log(\"Zero\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"Número:\"));\nif (n > 0) {\n  console.log(\"Positivo\");\n} else if (n < 0) {\n  console.log(\"Negativo\");\n} else {\n  console.log(\"Zero\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Positivo",
+              "explicacao_erro": "5 é positivo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Negativo",
+              "explicacao_erro": "-3 é negativo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "-3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Zero",
+              "explicacao_erro": "0 não é positivo nem negativo: mostre \"Zero\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-3",
+          "titulo": "Par ou ímpar",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra \"É par\" ou \"É ímpar\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número com prompt()\n\n// mostre se ele é par ou ímpar com console.log()\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Número par é o que dividido por 2 não deixa resto.",
+            "Teste se n % 2 é igual a 0.",
+            "Fica assim: const n = Number(prompt(\"Número:\")); if (n % 2 === 0) { console.log(\"É par\"); } else { console.log(\"É ímpar\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"Número:\"));\nif (n % 2 === 0) {\n  console.log(\"É par\");\n} else {\n  console.log(\"É ímpar\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "É par",
+              "explicacao_erro": "4 é par.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "É ímpar",
+              "explicacao_erro": "7 é ímpar.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "É par",
+              "explicacao_erro": "0 também é par.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-4",
+          "titulo": "O maior de dois",
+          "enunciado": "Escreva um programa que lê dois números inteiros e mostra o maior deles. Se forem iguais, mostre qualquer um.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os dois números com prompt()\n\n// mostre o maior com console.log()\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Compare um com o outro com >.",
+            "Se a > b, mostre a; senão, mostre b.",
+            "Fica assim: const a = Number(prompt(\"Primeiro:\")); const b = Number(prompt(\"Segundo:\")); if (a > b) { console.log(\"Maior:\", a); } else { console.log(\"Maior:\", b); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const a = Number(prompt(\"Primeiro:\"));\nconst b = Number(prompt(\"Segundo:\"));\nif (a > b) {\n  console.log(\"Maior:\", a);\n} else {\n  console.log(\"Maior:\", b);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "Entre 3 e 7, o maior é 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "Entre 9 e 2, o maior é 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "9",
+                "2"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "Se forem iguais, mostre o número.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-5",
+          "titulo": "Passou de ano?",
+          "enunciado": "Escreva um programa que lê a nota (pode ter decimal) e mostra \"Aprovado\" se for 7 ou mais, ou \"Reprovado\" se for menos.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a nota com prompt()\n\n// mostre o resultado com console.log()\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Nota pode ter vírgula: leia como número decimal.",
+            "A condição é nota >= 7.",
+            "Fica assim: const nota = Number(prompt(\"Nota:\")); if (nota >= 7) { console.log(\"Aprovado\"); } else { console.log(\"Reprovado\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const nota = Number(prompt(\"Nota:\"));\nif (nota >= 7) {\n  console.log(\"Aprovado\");\n} else {\n  console.log(\"Reprovado\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "8.5 passa.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "8.5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Reprovado",
+              "explicacao_erro": "5 não passa.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "7 já passa: use >=.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-6",
+          "titulo": "Habilitação",
+          "enunciado": "Quem tem 18 anos ou mais pode tirar a carteira de motorista, mas o programa diz \"Ainda não\" pra quem tem exatamente 18. Conserte a condição.",
+          "tipo": "consertar",
+          "codigo_inicial": "const idade = Number(prompt(\"Idade:\"));\nif (idade > 18) {\n  console.log(\"Pode dirigir\");\n} else {\n  console.log(\"Ainda não\");\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Olhe o sinal de comparação.",
+            "> deixa o próprio 18 de fora; >= inclui ele.",
+            "Fica assim: if (idade >= 18) {"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if (idade >= 18) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Pode dirigir",
+              "explicacao_erro": "Com 18 anos já pode.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "18"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ainda não",
+              "explicacao_erro": "Com 17 ainda não pode.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "17"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Pode dirigir",
+              "explicacao_erro": "Com 30 pode.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-7",
+          "titulo": "Boletim com recuperação",
+          "enunciado": "Escreva um programa que lê a nota e mostra \"Aprovado\" (7 ou mais), \"Recuperação\" (de 5 até menos de 7) ou \"Reprovado\" (menos de 5).",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a nota com prompt()\n\n// mostre a situação com console.log()\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Comece pela faixa mais alta.",
+            "Se não for >= 7, teste >= 5; se nada der certo, é reprovado.",
+            "Fica assim: const nota = Number(prompt(\"Nota:\")); if (nota >= 7) { console.log(\"Aprovado\"); } else if (nota >= 5) { console.log(\"Recuperação\"); } else { console.log(\"Reprovado\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const nota = Number(prompt(\"Nota:\"));\nif (nota >= 7) {\n  console.log(\"Aprovado\");\n} else if (nota >= 5) {\n  console.log(\"Recuperação\");\n} else {\n  console.log(\"Reprovado\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "9 é aprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recuperação",
+              "explicacao_erro": "6 fica de recuperação.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "6"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Reprovado",
+              "explicacao_erro": "3 é reprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recuperação",
+              "explicacao_erro": "5 já é recuperação.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-8",
+          "titulo": "Desconto de compra grande",
+          "enunciado": "Compras acima de 100 reais ganham 10% de desconto. Escreva um programa que lê o valor da compra e mostra o valor a pagar.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o valor da compra com prompt()\n\n// mostre o valor a pagar com console.log()\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Só aplica o desconto quando a condição for verdadeira.",
+            "Um if sem else já resolve: se valor > 100, tire 10%.",
+            "Fica assim: let valor = Number(prompt(\"Valor:\")); if (valor > 100) { valor = valor - valor * 10 / 100; } console.log(\"A pagar:\", valor);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let valor = Number(prompt(\"Valor:\"));\nif (valor > 100) {\n  valor = valor - valor * 10 / 100;\n}\nconsole.log(\"A pagar:\", valor);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                180
+              ],
+              "explicacao_erro": "200 com 10% de desconto dá 180.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "200"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                50
+              ],
+              "explicacao_erro": "50 não ganha desconto.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "50"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                100
+              ],
+              "explicacao_erro": "Exatamente 100 não é acima de 100.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-9",
+          "titulo": "Senha que sempre entra",
+          "enunciado": "O programa deveria liberar o acesso só para a senha 1234, mas tem um erro na comparação. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "const senha = prompt(\"Senha:\");\nif (senha = \"1234\") {\n  console.log(\"Acesso liberado\");\n} else {\n  console.log(\"Senha errada\");\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Um = guarda valor; para comparar é outro sinal.",
+            "Comparar é == (no JavaScript, ===). Em Java, texto se compara com .equals().",
+            "Fica assim: if (senha === \"1234\") {"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if (senha === \"1234\") {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acesso liberado",
+              "explicacao_erro": "A senha 1234 libera.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "1234"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Senha errada",
+              "explicacao_erro": "Outra senha não pode entrar.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "0000"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-10",
+          "titulo": "Dentro ou fora",
+          "enunciado": "Escreva um programa que lê um número e mostra \"Dentro\" se ele estiver entre 1 e 10 (incluindo o 1 e o 10), ou \"Fora\" se não estiver.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número com prompt()\n\n// mostre dentro ou fora com console.log()\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "São duas condições ao mesmo tempo: maior ou igual a 1 E menor ou igual a 10.",
+            "Python usa and; JavaScript e Java usam &&.",
+            "Fica assim: const n = Number(prompt(\"Número:\")); if (n >= 1 && n <= 10) { console.log(\"Dentro\"); } else { console.log(\"Fora\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"Número:\"));\nif (n >= 1 && n <= 10) {\n  console.log(\"Dentro\");\n} else {\n  console.log(\"Fora\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dentro",
+              "explicacao_erro": "5 está entre 1 e 10.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fora",
+              "explicacao_erro": "15 passou de 10.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fora",
+              "explicacao_erro": "0 é menor que 1.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dentro",
+              "explicacao_erro": "O 10 também conta.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-11",
+          "titulo": "Fim de semana?",
+          "enunciado": "Os dias são numerados de 1 (domingo) a 7 (sábado). Escreva um programa que lê o número do dia e mostra \"Fim de semana\" para 1 ou 7, e \"Dia útil\" para os outros.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número do dia com prompt()\n\n// mostre se é fim de semana ou dia útil com console.log()\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Basta uma das duas condições ser verdadeira.",
+            "Python usa or; JavaScript e Java usam ||.",
+            "Fica assim: const dia = Number(prompt(\"Dia:\")); if (dia === 1 || dia === 7) { console.log(\"Fim de semana\"); } else { console.log(\"Dia útil\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const dia = Number(prompt(\"Dia:\"));\nif (dia === 1 || dia === 7) {\n  console.log(\"Fim de semana\");\n} else {\n  console.log(\"Dia útil\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fim de semana",
+              "explicacao_erro": "1 é domingo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fim de semana",
+              "explicacao_erro": "7 é sábado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dia útil",
+              "explicacao_erro": "3 é terça.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-12",
+          "titulo": "Nome do dia",
+          "enunciado": "Escreva um programa que lê um número de 1 a 7 e mostra o nome do dia: 1 Domingo, 2 Segunda, 3 Terça, 4 Quarta, 5 Quinta, 6 Sexta, 7 Sábado. Para outro número, mostre \"Dia inválido\". Em JavaScript e Java, experimente o switch.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número com prompt()\n\n// mostre o nome do dia com console.log()\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Um caminho para cada número, e um último para o resto.",
+            "No switch, não esqueça o break em cada case e o default no fim. No Python, use elif.",
+            "Fica assim: const dia = Number(prompt(\"Dia:\")); switch (dia) { case 1: console.log(\"Domingo\"); break; case 2: console.log(\"Segunda\"); break; case 3: console.log(\"Terça\"); break; case 4: console.log(\"Quarta\"); break; case 5: console.log(\"Quinta\"); break; case 6: console.log(\"Sexta\"); break; case 7: console.log(\"Sábado\"); break; default: console.log(\"Dia inválido\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const dia = Number(prompt(\"Dia:\"));\nswitch (dia) {\n  case 1: console.log(\"Domingo\"); break;\n  case 2: console.log(\"Segunda\"); break;\n  case 3: console.log(\"Terça\"); break;\n  case 4: console.log(\"Quarta\"); break;\n  case 5: console.log(\"Quinta\"); break;\n  case 6: console.log(\"Sexta\"); break;\n  case 7: console.log(\"Sábado\"); break;\n  default: console.log(\"Dia inválido\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Domingo",
+              "explicacao_erro": "1 é Domingo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Quarta",
+              "explicacao_erro": "4 é Quarta.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Sábado",
+              "explicacao_erro": "7 é Sábado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dia inválido",
+              "explicacao_erro": "Números fora de 1 a 7 mostram \"Dia inválido\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Sexta",
+              "explicacao_erro": "6 é Sexta.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-13",
+          "titulo": "O maior de três",
+          "enunciado": "Escreva um programa que lê três números inteiros e mostra o maior deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os três números com prompt()\n\n// mostre o maior com console.log()\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Uma ideia: guarde o primeiro como maior e compare os outros com ele.",
+            "Se b for maior que o maior até agora, troque; depois faça o mesmo com c.",
+            "Fica assim: const a = Number(prompt(\"Primeiro:\")); const b = Number(prompt(\"Segundo:\")); const c = Number(prompt(\"Terceiro:\")); let maior = a; if (b > maior) maior = b; if (c > maior) maior = c; console.log(\"Maior:\", maior);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const a = Number(prompt(\"Primeiro:\"));\nconst b = Number(prompt(\"Segundo:\"));\nconst c = Number(prompt(\"Terceiro:\"));\nlet maior = a;\nif (b > maior) maior = b;\nif (c > maior) maior = c;\nconsole.log(\"Maior:\", maior);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "O maior de 3, 9 e 5 é 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "9",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "O maior é 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "2",
+                "8"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "O maior é 3.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -2
+              ],
+              "explicacao_erro": "Com negativos, o maior é -2.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "-5",
+                "-2",
+                "-9"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-14",
+          "titulo": "Ano bissexto",
+          "enunciado": "Um ano é bissexto se for divisível por 4, mas não por 100, a não ser que seja divisível por 400. Escreva um programa que lê o ano e mostra \"Bissexto\" ou \"Comum\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o ano com prompt()\n\n// mostre se ele é bissexto ou comum com console.log()\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Divisível por 4 quer dizer resto 0 na divisão por 4.",
+            "Junte: (divisível por 4 E não por 100) OU divisível por 400.",
+            "Fica assim: const ano = Number(prompt(\"Ano:\")); if ((ano % 4 === 0 && ano % 100 !== 0) || ano % 400 === 0) { console.log(\"Bissexto\"); } else { console.log(\"Comum\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const ano = Number(prompt(\"Ano:\"));\nif ((ano % 4 === 0 && ano % 100 !== 0) || ano % 400 === 0) {\n  console.log(\"Bissexto\");\n} else {\n  console.log(\"Comum\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Bissexto",
+              "explicacao_erro": "2024 é bissexto.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2024"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Comum",
+              "explicacao_erro": "2023 é comum.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2023"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Bissexto",
+              "explicacao_erro": "2000 é divisível por 400: bissexto.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2000"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Comum",
+              "explicacao_erro": "1900 é divisível por 100 e não por 400: comum.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "1900"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-15",
+          "titulo": "Conta de luz",
+          "enunciado": "A energia custa 0.5 por kWh para quem gasta até 100 kWh, e 0.8 por kWh (em todo o consumo) para quem gasta mais que isso. Escreva um programa que lê o consumo e mostra o valor da conta.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o consumo com prompt()\n\n// mostre o valor da conta com console.log()\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Escolha o preço com if e depois faça a conta.",
+            "Até 100 inclui o 100: use <=.",
+            "Fica assim: const consumo = Number(prompt(\"Consumo:\")); if (consumo <= 100) { console.log(\"Conta:\", consumo * 0.5); } else { console.log(\"Conta:\", consumo * 0.8); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const consumo = Number(prompt(\"Consumo:\"));\nif (consumo <= 100) {\n  console.log(\"Conta:\", consumo * 0.5);\n} else {\n  console.log(\"Conta:\", consumo * 0.8);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                40
+              ],
+              "explicacao_erro": "80 kWh a 0.5 dão 40.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                160
+              ],
+              "explicacao_erro": "200 kWh a 0.8 dão 160.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "200"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                50
+              ],
+              "explicacao_erro": "Exatamente 100 ainda paga 0.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-16",
+          "titulo": "Recuperação que nunca aparece",
+          "enunciado": "Quem tira de 5 até menos de 7 deveria ficar de \"Recuperação\", mas o programa nunca mostra isso. Conserte a segunda condição.",
+          "tipo": "consertar",
+          "codigo_inicial": "const nota = Number(prompt(\"Nota:\"));\nif (nota >= 7) {\n  console.log(\"Aprovado\");\n} else if (nota >= 7) {\n  console.log(\"Recuperação\");\n} else {\n  console.log(\"Reprovado\");\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "A segunda condição repete a primeira, então nunca é ela que vale.",
+            "A recuperação começa no 5.",
+            "Fica assim: } else if (nota >= 5) {"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "} else if (nota >= 5) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "9 é aprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recuperação",
+              "explicacao_erro": "6 é recuperação.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "6"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Reprovado",
+              "explicacao_erro": "2 é reprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-17",
+          "titulo": "Meia-entrada",
+          "enunciado": "O ingresso custa 20 reais. Crianças com menos de 12 anos e pessoas com 60 ou mais pagam meia (10). Escreva um programa que lê a idade e mostra o preço.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a idade com prompt()\n\n// mostre o preço com console.log()\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Quem paga meia: menor de 12 OU 60 ou mais.",
+            "Use or (Python) ou || (JavaScript e Java).",
+            "Fica assim: const idade = Number(prompt(\"Idade:\")); if (idade < 12 || idade >= 60) { console.log(\"Preço:\", 10); } else { console.log(\"Preço:\", 20); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const idade = Number(prompt(\"Idade:\"));\nif (idade < 12 || idade >= 60) {\n  console.log(\"Preço:\", 10);\n} else {\n  console.log(\"Preço:\", 20);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "Com 8 anos paga meia: 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "8"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "Com 30 paga inteira: 20.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "Com 65 paga meia: 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "65"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "Com 12 já paga inteira.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-18",
+          "titulo": "Como está o tempo",
+          "enunciado": "Escreva um programa que lê a temperatura e mostra \"Frio\" (abaixo de 15), \"Agradável\" (de 15 até 25) ou \"Calor\" (acima de 25).",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a temperatura com prompt()\n\n// mostre como está o tempo com console.log()\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Três faixas: if, senão-se e else.",
+            "Comece pelo frio (t < 15), depois t <= 25, e o resto é calor.",
+            "Fica assim: const t = Number(prompt(\"Temperatura:\")); if (t < 15) { console.log(\"Frio\"); } else if (t <= 25) { console.log(\"Agradável\"); } else { console.log(\"Calor\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const t = Number(prompt(\"Temperatura:\"));\nif (t < 15) {\n  console.log(\"Frio\");\n} else if (t <= 25) {\n  console.log(\"Agradável\");\n} else {\n  console.log(\"Calor\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Frio",
+              "explicacao_erro": "10 graus é frio.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Agradável",
+              "explicacao_erro": "20 graus é agradável.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "20"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Calor",
+              "explicacao_erro": "30 graus é calor.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Agradável",
+              "explicacao_erro": "25 ainda é agradável.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-19",
+          "titulo": "Ganhou e perdeu ao mesmo tempo",
+          "enunciado": "Quem faz 10 pontos ou mais ganha. Mas o programa mostra \"Perdeu\" até pra quem ganhou, porque a última linha roda sempre. Conserte para mostrar só uma das mensagens.",
+          "tipo": "consertar",
+          "codigo_inicial": "const pontos = Number(prompt());\nif (pontos >= 10) {\n  console.log(\"Ganhou\");\n}\nconsole.log(\"Perdeu\");\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "O que vem depois do if, fora dele, sempre roda.",
+            "Falta um else antes do Perdeu.",
+            "Fica assim: else console.log(\"Perdeu\");"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "else console.log(\"Perdeu\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ganhou",
+              "explicacao_erro": "Com 12 pontos o programa deve mostrar só \"Ganhou\".",
+              "oculto": false,
+              "entradas": [
+                "12"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Perdeu",
+              "explicacao_erro": "Com 3 pontos, só \"Perdeu\".",
+              "oculto": false,
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-js-20",
+          "titulo": "Calculadora de IMC",
+          "enunciado": "O IMC é o peso dividido pela altura ao quadrado. Escreva um programa que lê o peso e a altura e mostra \"Abaixo do peso\" (IMC menor que 18.5), \"Peso normal\" (de 18.5 até menos de 25) ou \"Acima do peso\" (25 ou mais).",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o peso e a altura com prompt()\n\n// mostre a classificação com console.log()\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Calcule o IMC numa variável antes de comparar.",
+            "Altura ao quadrado é altura * altura. Depois são três faixas.",
+            "Fica assim: const peso = Number(prompt(\"Peso:\")); const altura = Number(prompt(\"Altura:\")); const imc = peso / (altura * altura); if (imc < 18.5) { console.log(\"Abaixo do peso\"); } else if (imc < 25) { console.log(\"Peso normal\"); } else { console.log(\"Acima do peso\"); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const peso = Number(prompt(\"Peso:\"));\nconst altura = Number(prompt(\"Altura:\"));\nconst imc = peso / (altura * altura);\nif (imc < 18.5) {\n  console.log(\"Abaixo do peso\");\n} else if (imc < 25) {\n  console.log(\"Peso normal\");\n} else {\n  console.log(\"Acima do peso\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Abaixo do peso",
+              "explicacao_erro": "50 kg com 1.80 m dá IMC de 15.4.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "1.80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Peso normal",
+              "explicacao_erro": "70 kg com 1.75 m dá IMC de 22.9.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "70",
+                "1.75"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acima do peso",
+              "explicacao_erro": "90 kg com 1.70 m dá IMC de 31.1.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "90",
+                "1.70"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-decisoes-py",
+      "nome": "Tomando decisões",
+      "subtitulo": "if, else e switch",
+      "ordem": 0.07,
+      "area": "treino",
+      "linguagem": "py",
+      "modulo": "decisoes",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-decisoes-py-1",
+          "titulo": "Maior ou menor de idade",
+          "enunciado": "Escreva um programa que lê a idade e mostra \"Maior de idade\" se ela for 18 ou mais, ou \"Menor de idade\" se não for.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a idade com input()\n\n# mostre a mensagem certa com print()\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Use if para a condição e else para o caso contrário.",
+            "A condição é idade >= 18.",
+            "Fica assim: idade = int(input(\"Idade: \")) if idade >= 18: print(\"Maior de idade\") else: print(\"Menor de idade\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "idade = int(input(\"Idade: \"))\nif idade >= 18:\n    print(\"Maior de idade\")\nelse:\n    print(\"Menor de idade\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Maior de idade",
+              "explicacao_erro": "Com 20 anos, mostre \"Maior de idade\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "20"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Menor de idade",
+              "explicacao_erro": "Com 15 anos, mostre \"Menor de idade\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Maior de idade",
+              "explicacao_erro": "Quem tem exatamente 18 já é maior de idade: use >=.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "18"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-2",
+          "titulo": "Positivo, negativo ou zero",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra \"Positivo\", \"Negativo\" ou \"Zero\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número com input()\n\n# mostre se ele é positivo, negativo ou zero com print()\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "São três caminhos: use if, um senão-se e else.",
+            "Python usa elif; JavaScript e Java usam else if.",
+            "Fica assim: n = int(input(\"Número: \")) if n > 0: print(\"Positivo\") elif n < 0: print(\"Negativo\") else: print(\"Zero\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"Número: \"))\nif n > 0:\n    print(\"Positivo\")\nelif n < 0:\n    print(\"Negativo\")\nelse:\n    print(\"Zero\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Positivo",
+              "explicacao_erro": "5 é positivo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Negativo",
+              "explicacao_erro": "-3 é negativo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "-3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Zero",
+              "explicacao_erro": "0 não é positivo nem negativo: mostre \"Zero\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-3",
+          "titulo": "Par ou ímpar",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra \"É par\" ou \"É ímpar\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número com input()\n\n# mostre se ele é par ou ímpar com print()\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Número par é o que dividido por 2 não deixa resto.",
+            "Teste se n % 2 é igual a 0.",
+            "Fica assim: n = int(input(\"Número: \")) if n % 2 == 0: print(\"É par\") else: print(\"É ímpar\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"Número: \"))\nif n % 2 == 0:\n    print(\"É par\")\nelse:\n    print(\"É ímpar\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "É par",
+              "explicacao_erro": "4 é par.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "É ímpar",
+              "explicacao_erro": "7 é ímpar.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "É par",
+              "explicacao_erro": "0 também é par.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-4",
+          "titulo": "O maior de dois",
+          "enunciado": "Escreva um programa que lê dois números inteiros e mostra o maior deles. Se forem iguais, mostre qualquer um.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os dois números com input()\n\n# mostre o maior com print()\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Compare um com o outro com >.",
+            "Se a > b, mostre a; senão, mostre b.",
+            "Fica assim: a = int(input(\"Primeiro: \")) b = int(input(\"Segundo: \")) if a > b: print(\"Maior:\", a) else: print(\"Maior:\", b)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "a = int(input(\"Primeiro: \"))\nb = int(input(\"Segundo: \"))\nif a > b:\n    print(\"Maior:\", a)\nelse:\n    print(\"Maior:\", b)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "Entre 3 e 7, o maior é 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "Entre 9 e 2, o maior é 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "9",
+                "2"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "Se forem iguais, mostre o número.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-5",
+          "titulo": "Passou de ano?",
+          "enunciado": "Escreva um programa que lê a nota (pode ter decimal) e mostra \"Aprovado\" se for 7 ou mais, ou \"Reprovado\" se for menos.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a nota com input()\n\n# mostre o resultado com print()\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Nota pode ter vírgula: leia como número decimal.",
+            "A condição é nota >= 7.",
+            "Fica assim: nota = float(input(\"Nota: \")) if nota >= 7: print(\"Aprovado\") else: print(\"Reprovado\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "nota = float(input(\"Nota: \"))\nif nota >= 7:\n    print(\"Aprovado\")\nelse:\n    print(\"Reprovado\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "8.5 passa.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "8.5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Reprovado",
+              "explicacao_erro": "5 não passa.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "7 já passa: use >=.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-6",
+          "titulo": "Habilitação",
+          "enunciado": "Quem tem 18 anos ou mais pode tirar a carteira de motorista, mas o programa diz \"Ainda não\" pra quem tem exatamente 18. Conserte a condição.",
+          "tipo": "consertar",
+          "codigo_inicial": "idade = int(input(\"Idade: \"))\nif idade > 18:\n    print(\"Pode dirigir\")\nelse:\n    print(\"Ainda não\")\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Olhe o sinal de comparação.",
+            "> deixa o próprio 18 de fora; >= inclui ele.",
+            "Fica assim: if idade >= 18:"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if idade >= 18:",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Pode dirigir",
+              "explicacao_erro": "Com 18 anos já pode.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "18"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ainda não",
+              "explicacao_erro": "Com 17 ainda não pode.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "17"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Pode dirigir",
+              "explicacao_erro": "Com 30 pode.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-7",
+          "titulo": "Boletim com recuperação",
+          "enunciado": "Escreva um programa que lê a nota e mostra \"Aprovado\" (7 ou mais), \"Recuperação\" (de 5 até menos de 7) ou \"Reprovado\" (menos de 5).",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a nota com input()\n\n# mostre a situação com print()\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Comece pela faixa mais alta.",
+            "Se não for >= 7, teste >= 5; se nada der certo, é reprovado.",
+            "Fica assim: nota = float(input(\"Nota: \")) if nota >= 7: print(\"Aprovado\") elif nota >= 5: print(\"Recuperação\") else: print(\"Reprovado\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "nota = float(input(\"Nota: \"))\nif nota >= 7:\n    print(\"Aprovado\")\nelif nota >= 5:\n    print(\"Recuperação\")\nelse:\n    print(\"Reprovado\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "9 é aprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recuperação",
+              "explicacao_erro": "6 fica de recuperação.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "6"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Reprovado",
+              "explicacao_erro": "3 é reprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recuperação",
+              "explicacao_erro": "5 já é recuperação.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-8",
+          "titulo": "Desconto de compra grande",
+          "enunciado": "Compras acima de 100 reais ganham 10% de desconto. Escreva um programa que lê o valor da compra e mostra o valor a pagar.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o valor da compra com input()\n\n# mostre o valor a pagar com print()\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Só aplica o desconto quando a condição for verdadeira.",
+            "Um if sem else já resolve: se valor > 100, tire 10%.",
+            "Fica assim: valor = float(input(\"Valor: \")) if valor > 100: valor = valor - valor * 10 / 100 print(\"A pagar:\", valor)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "valor = float(input(\"Valor: \"))\nif valor > 100:\n    valor = valor - valor * 10 / 100\nprint(\"A pagar:\", valor)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                180
+              ],
+              "explicacao_erro": "200 com 10% de desconto dá 180.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "200"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                50
+              ],
+              "explicacao_erro": "50 não ganha desconto.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "50"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                100
+              ],
+              "explicacao_erro": "Exatamente 100 não é acima de 100.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-9",
+          "titulo": "Senha que sempre entra",
+          "enunciado": "O programa deveria liberar o acesso só para a senha 1234, mas tem um erro na comparação. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "senha = input(\"Senha: \")\nif senha = \"1234\":\n    print(\"Acesso liberado\")\nelse:\n    print(\"Senha errada\")\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Um = guarda valor; para comparar é outro sinal.",
+            "Comparar é == (no JavaScript, ===). Em Java, texto se compara com .equals().",
+            "Fica assim: if senha == \"1234\":"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if senha == \"1234\":",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acesso liberado",
+              "explicacao_erro": "A senha 1234 libera.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "1234"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Senha errada",
+              "explicacao_erro": "Outra senha não pode entrar.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "0000"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-10",
+          "titulo": "Dentro ou fora",
+          "enunciado": "Escreva um programa que lê um número e mostra \"Dentro\" se ele estiver entre 1 e 10 (incluindo o 1 e o 10), ou \"Fora\" se não estiver.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número com input()\n\n# mostre dentro ou fora com print()\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "São duas condições ao mesmo tempo: maior ou igual a 1 E menor ou igual a 10.",
+            "Python usa and; JavaScript e Java usam &&.",
+            "Fica assim: n = int(input(\"Número: \")) if n >= 1 and n <= 10: print(\"Dentro\") else: print(\"Fora\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"Número: \"))\nif n >= 1 and n <= 10:\n    print(\"Dentro\")\nelse:\n    print(\"Fora\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dentro",
+              "explicacao_erro": "5 está entre 1 e 10.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fora",
+              "explicacao_erro": "15 passou de 10.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fora",
+              "explicacao_erro": "0 é menor que 1.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dentro",
+              "explicacao_erro": "O 10 também conta.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-11",
+          "titulo": "Fim de semana?",
+          "enunciado": "Os dias são numerados de 1 (domingo) a 7 (sábado). Escreva um programa que lê o número do dia e mostra \"Fim de semana\" para 1 ou 7, e \"Dia útil\" para os outros.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número do dia com input()\n\n# mostre se é fim de semana ou dia útil com print()\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Basta uma das duas condições ser verdadeira.",
+            "Python usa or; JavaScript e Java usam ||.",
+            "Fica assim: dia = int(input(\"Dia: \")) if dia == 1 or dia == 7: print(\"Fim de semana\") else: print(\"Dia útil\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "dia = int(input(\"Dia: \"))\nif dia == 1 or dia == 7:\n    print(\"Fim de semana\")\nelse:\n    print(\"Dia útil\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fim de semana",
+              "explicacao_erro": "1 é domingo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fim de semana",
+              "explicacao_erro": "7 é sábado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dia útil",
+              "explicacao_erro": "3 é terça.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-12",
+          "titulo": "Nome do dia",
+          "enunciado": "Escreva um programa que lê um número de 1 a 7 e mostra o nome do dia: 1 Domingo, 2 Segunda, 3 Terça, 4 Quarta, 5 Quinta, 6 Sexta, 7 Sábado. Para outro número, mostre \"Dia inválido\". Em JavaScript e Java, experimente o switch.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número com input()\n\n# mostre o nome do dia com print()\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Um caminho para cada número, e um último para o resto.",
+            "No switch, não esqueça o break em cada case e o default no fim. No Python, use elif.",
+            "Fica assim: dia = int(input(\"Dia: \")) if dia == 1: print(\"Domingo\") elif dia == 2: print(\"Segunda\") elif dia == 3: print(\"Terça\") elif dia == 4: print(\"Quarta\") elif dia == 5: print(\"Quinta\") elif dia == 6: print(\"Sexta\") elif dia == 7: print(\"Sábado\") else: print(\"Dia inválido\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "dia = int(input(\"Dia: \"))\nif dia == 1:\n    print(\"Domingo\")\nelif dia == 2:\n    print(\"Segunda\")\nelif dia == 3:\n    print(\"Terça\")\nelif dia == 4:\n    print(\"Quarta\")\nelif dia == 5:\n    print(\"Quinta\")\nelif dia == 6:\n    print(\"Sexta\")\nelif dia == 7:\n    print(\"Sábado\")\nelse:\n    print(\"Dia inválido\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Domingo",
+              "explicacao_erro": "1 é Domingo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Quarta",
+              "explicacao_erro": "4 é Quarta.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Sábado",
+              "explicacao_erro": "7 é Sábado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dia inválido",
+              "explicacao_erro": "Números fora de 1 a 7 mostram \"Dia inválido\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Sexta",
+              "explicacao_erro": "6 é Sexta.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-13",
+          "titulo": "O maior de três",
+          "enunciado": "Escreva um programa que lê três números inteiros e mostra o maior deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os três números com input()\n\n# mostre o maior com print()\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Uma ideia: guarde o primeiro como maior e compare os outros com ele.",
+            "Se b for maior que o maior até agora, troque; depois faça o mesmo com c.",
+            "Fica assim: a = int(input(\"Primeiro: \")) b = int(input(\"Segundo: \")) c = int(input(\"Terceiro: \")) maior = a if b > maior: maior = b if c > maior: maior = c print(\"Maior:\", maior)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "a = int(input(\"Primeiro: \"))\nb = int(input(\"Segundo: \"))\nc = int(input(\"Terceiro: \"))\nmaior = a\nif b > maior:\n    maior = b\nif c > maior:\n    maior = c\nprint(\"Maior:\", maior)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "O maior de 3, 9 e 5 é 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "9",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "O maior é 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "2",
+                "8"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "O maior é 3.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -2
+              ],
+              "explicacao_erro": "Com negativos, o maior é -2.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "-5",
+                "-2",
+                "-9"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-14",
+          "titulo": "Ano bissexto",
+          "enunciado": "Um ano é bissexto se for divisível por 4, mas não por 100, a não ser que seja divisível por 400. Escreva um programa que lê o ano e mostra \"Bissexto\" ou \"Comum\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o ano com input()\n\n# mostre se ele é bissexto ou comum com print()\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Divisível por 4 quer dizer resto 0 na divisão por 4.",
+            "Junte: (divisível por 4 E não por 100) OU divisível por 400.",
+            "Fica assim: ano = int(input(\"Ano: \")) if (ano % 4 == 0 and ano % 100 != 0) or ano % 400 == 0: print(\"Bissexto\") else: print(\"Comum\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "ano = int(input(\"Ano: \"))\nif (ano % 4 == 0 and ano % 100 != 0) or ano % 400 == 0:\n    print(\"Bissexto\")\nelse:\n    print(\"Comum\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Bissexto",
+              "explicacao_erro": "2024 é bissexto.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2024"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Comum",
+              "explicacao_erro": "2023 é comum.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2023"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Bissexto",
+              "explicacao_erro": "2000 é divisível por 400: bissexto.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2000"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Comum",
+              "explicacao_erro": "1900 é divisível por 100 e não por 400: comum.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "1900"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-15",
+          "titulo": "Conta de luz",
+          "enunciado": "A energia custa 0.5 por kWh para quem gasta até 100 kWh, e 0.8 por kWh (em todo o consumo) para quem gasta mais que isso. Escreva um programa que lê o consumo e mostra o valor da conta.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o consumo com input()\n\n# mostre o valor da conta com print()\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Escolha o preço com if e depois faça a conta.",
+            "Até 100 inclui o 100: use <=.",
+            "Fica assim: consumo = int(input(\"Consumo: \")) if consumo <= 100: print(\"Conta:\", consumo * 0.5) else: print(\"Conta:\", consumo * 0.8)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "consumo = int(input(\"Consumo: \"))\nif consumo <= 100:\n    print(\"Conta:\", consumo * 0.5)\nelse:\n    print(\"Conta:\", consumo * 0.8)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                40
+              ],
+              "explicacao_erro": "80 kWh a 0.5 dão 40.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                160
+              ],
+              "explicacao_erro": "200 kWh a 0.8 dão 160.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "200"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                50
+              ],
+              "explicacao_erro": "Exatamente 100 ainda paga 0.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-16",
+          "titulo": "Recuperação que nunca aparece",
+          "enunciado": "Quem tira de 5 até menos de 7 deveria ficar de \"Recuperação\", mas o programa nunca mostra isso. Conserte a segunda condição.",
+          "tipo": "consertar",
+          "codigo_inicial": "nota = float(input(\"Nota: \"))\nif nota >= 7:\n    print(\"Aprovado\")\nelif nota >= 7:\n    print(\"Recuperação\")\nelse:\n    print(\"Reprovado\")\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "A segunda condição repete a primeira, então nunca é ela que vale.",
+            "A recuperação começa no 5.",
+            "Fica assim: elif nota >= 5:"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "elif nota >= 5:",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "9 é aprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recuperação",
+              "explicacao_erro": "6 é recuperação.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "6"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Reprovado",
+              "explicacao_erro": "2 é reprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-17",
+          "titulo": "Meia-entrada",
+          "enunciado": "O ingresso custa 20 reais. Crianças com menos de 12 anos e pessoas com 60 ou mais pagam meia (10). Escreva um programa que lê a idade e mostra o preço.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a idade com input()\n\n# mostre o preço com print()\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Quem paga meia: menor de 12 OU 60 ou mais.",
+            "Use or (Python) ou || (JavaScript e Java).",
+            "Fica assim: idade = int(input(\"Idade: \")) if idade < 12 or idade >= 60: print(\"Preço:\", 10) else: print(\"Preço:\", 20)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "idade = int(input(\"Idade: \"))\nif idade < 12 or idade >= 60:\n    print(\"Preço:\", 10)\nelse:\n    print(\"Preço:\", 20)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "Com 8 anos paga meia: 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "8"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "Com 30 paga inteira: 20.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "Com 65 paga meia: 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "65"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "Com 12 já paga inteira.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-18",
+          "titulo": "Como está o tempo",
+          "enunciado": "Escreva um programa que lê a temperatura e mostra \"Frio\" (abaixo de 15), \"Agradável\" (de 15 até 25) ou \"Calor\" (acima de 25).",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a temperatura com input()\n\n# mostre como está o tempo com print()\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Três faixas: if, senão-se e else.",
+            "Comece pelo frio (t < 15), depois t <= 25, e o resto é calor.",
+            "Fica assim: t = float(input(\"Temperatura: \")) if t < 15: print(\"Frio\") elif t <= 25: print(\"Agradável\") else: print(\"Calor\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "t = float(input(\"Temperatura: \"))\nif t < 15:\n    print(\"Frio\")\nelif t <= 25:\n    print(\"Agradável\")\nelse:\n    print(\"Calor\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Frio",
+              "explicacao_erro": "10 graus é frio.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Agradável",
+              "explicacao_erro": "20 graus é agradável.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "20"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Calor",
+              "explicacao_erro": "30 graus é calor.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Agradável",
+              "explicacao_erro": "25 ainda é agradável.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-19",
+          "titulo": "Ganhou e perdeu ao mesmo tempo",
+          "enunciado": "Quem faz 10 pontos ou mais ganha. Mas o programa mostra \"Perdeu\" até pra quem ganhou, porque a última linha roda sempre. Conserte para mostrar só uma das mensagens.",
+          "tipo": "consertar",
+          "codigo_inicial": "pontos = int(input())\nif pontos >= 10:\n    print(\"Ganhou\")\nprint(\"Perdeu\")\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "O que vem depois do if, fora dele, sempre roda.",
+            "Falta um else antes do Perdeu.",
+            "Fica assim: else: print(\"Perdeu\")"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "else:\n    print(\"Perdeu\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ganhou",
+              "explicacao_erro": "Com 12 pontos o programa deve mostrar só \"Ganhou\".",
+              "oculto": false,
+              "entradas": [
+                "12"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Perdeu",
+              "explicacao_erro": "Com 3 pontos, só \"Perdeu\".",
+              "oculto": false,
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-py-20",
+          "titulo": "Calculadora de IMC",
+          "enunciado": "O IMC é o peso dividido pela altura ao quadrado. Escreva um programa que lê o peso e a altura e mostra \"Abaixo do peso\" (IMC menor que 18.5), \"Peso normal\" (de 18.5 até menos de 25) ou \"Acima do peso\" (25 ou mais).",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o peso e a altura com input()\n\n# mostre a classificação com print()\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Calcule o IMC numa variável antes de comparar.",
+            "Altura ao quadrado é altura * altura. Depois são três faixas.",
+            "Fica assim: peso = float(input(\"Peso: \")) altura = float(input(\"Altura: \")) imc = peso / (altura * altura) if imc < 18.5: print(\"Abaixo do peso\") elif imc < 25: print(\"Peso normal\") else: print(\"Acima do peso\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "peso = float(input(\"Peso: \"))\naltura = float(input(\"Altura: \"))\nimc = peso / (altura * altura)\nif imc < 18.5:\n    print(\"Abaixo do peso\")\nelif imc < 25:\n    print(\"Peso normal\")\nelse:\n    print(\"Acima do peso\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Abaixo do peso",
+              "explicacao_erro": "50 kg com 1.80 m dá IMC de 15.4.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "1.80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Peso normal",
+              "explicacao_erro": "70 kg com 1.75 m dá IMC de 22.9.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "70",
+                "1.75"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acima do peso",
+              "explicacao_erro": "90 kg com 1.70 m dá IMC de 31.1.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "90",
+                "1.70"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-decisoes-java",
+      "nome": "Tomando decisões",
+      "subtitulo": "if, else e switch",
+      "ordem": 0.07,
+      "area": "treino",
+      "linguagem": "java",
+      "modulo": "decisoes",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-decisoes-java-1",
+          "titulo": "Maior ou menor de idade",
+          "enunciado": "Escreva um programa que lê a idade e mostra \"Maior de idade\" se ela for 18 ou mais, ou \"Menor de idade\" se não for.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a idade com o Scanner\n\n        // mostre a mensagem certa com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Use if para a condição e else para o caso contrário.",
+            "A condição é idade >= 18.",
+            "Fica assim: int idade = sc.nextInt(); if (idade >= 18) { System.out.println(\"Maior de idade\"); } else { System.out.println(\"Menor de idade\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int idade = sc.nextInt();\n        if (idade >= 18) {\n            System.out.println(\"Maior de idade\");\n        } else {\n            System.out.println(\"Menor de idade\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Maior de idade",
+              "explicacao_erro": "Com 20 anos, mostre \"Maior de idade\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "20"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Menor de idade",
+              "explicacao_erro": "Com 15 anos, mostre \"Menor de idade\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Maior de idade",
+              "explicacao_erro": "Quem tem exatamente 18 já é maior de idade: use >=.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "18"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-2",
+          "titulo": "Positivo, negativo ou zero",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra \"Positivo\", \"Negativo\" ou \"Zero\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número com o Scanner\n\n        // mostre se ele é positivo, negativo ou zero com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "São três caminhos: use if, um senão-se e else.",
+            "Python usa elif; JavaScript e Java usam else if.",
+            "Fica assim: int n = sc.nextInt(); if (n > 0) { System.out.println(\"Positivo\"); } else if (n < 0) { System.out.println(\"Negativo\"); } else { System.out.println(\"Zero\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        if (n > 0) {\n            System.out.println(\"Positivo\");\n        } else if (n < 0) {\n            System.out.println(\"Negativo\");\n        } else {\n            System.out.println(\"Zero\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Positivo",
+              "explicacao_erro": "5 é positivo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Negativo",
+              "explicacao_erro": "-3 é negativo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "-3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Zero",
+              "explicacao_erro": "0 não é positivo nem negativo: mostre \"Zero\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-3",
+          "titulo": "Par ou ímpar",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra \"É par\" ou \"É ímpar\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número com o Scanner\n\n        // mostre se ele é par ou ímpar com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Número par é o que dividido por 2 não deixa resto.",
+            "Teste se n % 2 é igual a 0.",
+            "Fica assim: int n = sc.nextInt(); if (n % 2 == 0) { System.out.println(\"É par\"); } else { System.out.println(\"É ímpar\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        if (n % 2 == 0) {\n            System.out.println(\"É par\");\n        } else {\n            System.out.println(\"É ímpar\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "É par",
+              "explicacao_erro": "4 é par.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "É ímpar",
+              "explicacao_erro": "7 é ímpar.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "É par",
+              "explicacao_erro": "0 também é par.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-4",
+          "titulo": "O maior de dois",
+          "enunciado": "Escreva um programa que lê dois números inteiros e mostra o maior deles. Se forem iguais, mostre qualquer um.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os dois números com o Scanner\n\n        // mostre o maior com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Compare um com o outro com >.",
+            "Se a > b, mostre a; senão, mostre b.",
+            "Fica assim: int a = sc.nextInt(); int b = sc.nextInt(); if (a > b) { System.out.println(\"Maior: \" + a); } else { System.out.println(\"Maior: \" + b); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int a = sc.nextInt();\n        int b = sc.nextInt();\n        if (a > b) {\n            System.out.println(\"Maior: \" + a);\n        } else {\n            System.out.println(\"Maior: \" + b);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "Entre 3 e 7, o maior é 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "Entre 9 e 2, o maior é 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "9",
+                "2"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "Se forem iguais, mostre o número.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-5",
+          "titulo": "Passou de ano?",
+          "enunciado": "Escreva um programa que lê a nota (pode ter decimal) e mostra \"Aprovado\" se for 7 ou mais, ou \"Reprovado\" se for menos.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a nota com o Scanner\n\n        // mostre o resultado com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Nota pode ter vírgula: leia como número decimal.",
+            "A condição é nota >= 7.",
+            "Fica assim: double nota = sc.nextDouble(); if (nota >= 7) { System.out.println(\"Aprovado\"); } else { System.out.println(\"Reprovado\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double nota = sc.nextDouble();\n        if (nota >= 7) {\n            System.out.println(\"Aprovado\");\n        } else {\n            System.out.println(\"Reprovado\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "8.5 passa.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "8.5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Reprovado",
+              "explicacao_erro": "5 não passa.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "7 já passa: use >=.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-6",
+          "titulo": "Habilitação",
+          "enunciado": "Quem tem 18 anos ou mais pode tirar a carteira de motorista, mas o programa diz \"Ainda não\" pra quem tem exatamente 18. Conserte a condição.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int idade = sc.nextInt();\n        if (idade > 18) {\n            System.out.println(\"Pode dirigir\");\n        } else {\n            System.out.println(\"Ainda não\");\n        }\n    }\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Olhe o sinal de comparação.",
+            "> deixa o próprio 18 de fora; >= inclui ele.",
+            "Fica assim: if (idade >= 18) {"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        if (idade >= 18) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Pode dirigir",
+              "explicacao_erro": "Com 18 anos já pode.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "18"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ainda não",
+              "explicacao_erro": "Com 17 ainda não pode.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "17"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Pode dirigir",
+              "explicacao_erro": "Com 30 pode.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-7",
+          "titulo": "Boletim com recuperação",
+          "enunciado": "Escreva um programa que lê a nota e mostra \"Aprovado\" (7 ou mais), \"Recuperação\" (de 5 até menos de 7) ou \"Reprovado\" (menos de 5).",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a nota com o Scanner\n\n        // mostre a situação com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Comece pela faixa mais alta.",
+            "Se não for >= 7, teste >= 5; se nada der certo, é reprovado.",
+            "Fica assim: double nota = sc.nextDouble(); if (nota >= 7) { System.out.println(\"Aprovado\"); } else if (nota >= 5) { System.out.println(\"Recuperação\"); } else { System.out.println(\"Reprovado\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double nota = sc.nextDouble();\n        if (nota >= 7) {\n            System.out.println(\"Aprovado\");\n        } else if (nota >= 5) {\n            System.out.println(\"Recuperação\");\n        } else {\n            System.out.println(\"Reprovado\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "9 é aprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recuperação",
+              "explicacao_erro": "6 fica de recuperação.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "6"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Reprovado",
+              "explicacao_erro": "3 é reprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recuperação",
+              "explicacao_erro": "5 já é recuperação.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-8",
+          "titulo": "Desconto de compra grande",
+          "enunciado": "Compras acima de 100 reais ganham 10% de desconto. Escreva um programa que lê o valor da compra e mostra o valor a pagar.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o valor da compra com o Scanner\n\n        // mostre o valor a pagar com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Só aplica o desconto quando a condição for verdadeira.",
+            "Um if sem else já resolve: se valor > 100, tire 10%.",
+            "Fica assim: double valor = sc.nextDouble(); if (valor > 100) { valor = valor - valor * 10 / 100; } System.out.println(\"A pagar: \" + valor);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double valor = sc.nextDouble();\n        if (valor > 100) {\n            valor = valor - valor * 10 / 100;\n        }\n        System.out.println(\"A pagar: \" + valor);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                180
+              ],
+              "explicacao_erro": "200 com 10% de desconto dá 180.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "200"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                50
+              ],
+              "explicacao_erro": "50 não ganha desconto.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "50"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                100
+              ],
+              "explicacao_erro": "Exatamente 100 não é acima de 100.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-9",
+          "titulo": "Senha que sempre entra",
+          "enunciado": "O programa deveria liberar o acesso só para a senha 1234, mas tem um erro na comparação. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String senha = sc.nextLine();\n        if (senha = \"1234\") {\n            System.out.println(\"Acesso liberado\");\n        } else {\n            System.out.println(\"Senha errada\");\n        }\n    }\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Um = guarda valor; para comparar é outro sinal.",
+            "Comparar é == (no JavaScript, ===). Em Java, texto se compara com .equals().",
+            "Fica assim: if (senha.equals(\"1234\")) {"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        if (senha.equals(\"1234\")) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acesso liberado",
+              "explicacao_erro": "A senha 1234 libera.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "1234"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Senha errada",
+              "explicacao_erro": "Outra senha não pode entrar.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "0000"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-10",
+          "titulo": "Dentro ou fora",
+          "enunciado": "Escreva um programa que lê um número e mostra \"Dentro\" se ele estiver entre 1 e 10 (incluindo o 1 e o 10), ou \"Fora\" se não estiver.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número com o Scanner\n\n        // mostre dentro ou fora com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "São duas condições ao mesmo tempo: maior ou igual a 1 E menor ou igual a 10.",
+            "Python usa and; JavaScript e Java usam &&.",
+            "Fica assim: int n = sc.nextInt(); if (n >= 1 && n <= 10) { System.out.println(\"Dentro\"); } else { System.out.println(\"Fora\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        if (n >= 1 && n <= 10) {\n            System.out.println(\"Dentro\");\n        } else {\n            System.out.println(\"Fora\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dentro",
+              "explicacao_erro": "5 está entre 1 e 10.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fora",
+              "explicacao_erro": "15 passou de 10.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fora",
+              "explicacao_erro": "0 é menor que 1.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dentro",
+              "explicacao_erro": "O 10 também conta.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-11",
+          "titulo": "Fim de semana?",
+          "enunciado": "Os dias são numerados de 1 (domingo) a 7 (sábado). Escreva um programa que lê o número do dia e mostra \"Fim de semana\" para 1 ou 7, e \"Dia útil\" para os outros.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número do dia com o Scanner\n\n        // mostre se é fim de semana ou dia útil com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Basta uma das duas condições ser verdadeira.",
+            "Python usa or; JavaScript e Java usam ||.",
+            "Fica assim: int dia = sc.nextInt(); if (dia == 1 || dia == 7) { System.out.println(\"Fim de semana\"); } else { System.out.println(\"Dia útil\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int dia = sc.nextInt();\n        if (dia == 1 || dia == 7) {\n            System.out.println(\"Fim de semana\");\n        } else {\n            System.out.println(\"Dia útil\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fim de semana",
+              "explicacao_erro": "1 é domingo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Fim de semana",
+              "explicacao_erro": "7 é sábado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dia útil",
+              "explicacao_erro": "3 é terça.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-12",
+          "titulo": "Nome do dia",
+          "enunciado": "Escreva um programa que lê um número de 1 a 7 e mostra o nome do dia: 1 Domingo, 2 Segunda, 3 Terça, 4 Quarta, 5 Quinta, 6 Sexta, 7 Sábado. Para outro número, mostre \"Dia inválido\". Em JavaScript e Java, experimente o switch.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número com o Scanner\n\n        // mostre o nome do dia com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Um caminho para cada número, e um último para o resto.",
+            "No switch, não esqueça o break em cada case e o default no fim. No Python, use elif.",
+            "Fica assim: int dia = sc.nextInt(); switch (dia) { case 1: System.out.println(\"Domingo\"); break; case 2: System.out.println(\"Segunda\"); break; case 3: System.out.println(\"Terça\"); break; case 4: System.out.println(\"Quarta\"); break; case 5: System.out.println(\"Quinta\"); break; case 6: System.out.println(\"Sexta\"); break; case 7: System.out.println(\"Sábado\"); break; default: System.out.println(\"Dia inválido\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int dia = sc.nextInt();\n        switch (dia) {\n            case 1: System.out.println(\"Domingo\"); break;\n            case 2: System.out.println(\"Segunda\"); break;\n            case 3: System.out.println(\"Terça\"); break;\n            case 4: System.out.println(\"Quarta\"); break;\n            case 5: System.out.println(\"Quinta\"); break;\n            case 6: System.out.println(\"Sexta\"); break;\n            case 7: System.out.println(\"Sábado\"); break;\n            default: System.out.println(\"Dia inválido\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Domingo",
+              "explicacao_erro": "1 é Domingo.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Quarta",
+              "explicacao_erro": "4 é Quarta.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Sábado",
+              "explicacao_erro": "7 é Sábado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Dia inválido",
+              "explicacao_erro": "Números fora de 1 a 7 mostram \"Dia inválido\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Sexta",
+              "explicacao_erro": "6 é Sexta.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-13",
+          "titulo": "O maior de três",
+          "enunciado": "Escreva um programa que lê três números inteiros e mostra o maior deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os três números com o Scanner\n\n        // mostre o maior com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Uma ideia: guarde o primeiro como maior e compare os outros com ele.",
+            "Se b for maior que o maior até agora, troque; depois faça o mesmo com c.",
+            "Fica assim: int a = sc.nextInt(); int b = sc.nextInt(); int c = sc.nextInt(); int maior = a; if (b > maior) maior = b; if (c > maior) maior = c; System.out.println(\"Maior: \" + maior);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int c = sc.nextInt();\n        int maior = a;\n        if (b > maior) maior = b;\n        if (c > maior) maior = c;\n        System.out.println(\"Maior: \" + maior);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "O maior de 3, 9 e 5 é 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "9",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "O maior é 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "2",
+                "8"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "O maior é 3.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -2
+              ],
+              "explicacao_erro": "Com negativos, o maior é -2.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "-5",
+                "-2",
+                "-9"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-14",
+          "titulo": "Ano bissexto",
+          "enunciado": "Um ano é bissexto se for divisível por 4, mas não por 100, a não ser que seja divisível por 400. Escreva um programa que lê o ano e mostra \"Bissexto\" ou \"Comum\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o ano com o Scanner\n\n        // mostre se ele é bissexto ou comum com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Divisível por 4 quer dizer resto 0 na divisão por 4.",
+            "Junte: (divisível por 4 E não por 100) OU divisível por 400.",
+            "Fica assim: int ano = sc.nextInt(); if ((ano % 4 == 0 && ano % 100 != 0) || ano % 400 == 0) { System.out.println(\"Bissexto\"); } else { System.out.println(\"Comum\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int ano = sc.nextInt();\n        if ((ano % 4 == 0 && ano % 100 != 0) || ano % 400 == 0) {\n            System.out.println(\"Bissexto\");\n        } else {\n            System.out.println(\"Comum\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Bissexto",
+              "explicacao_erro": "2024 é bissexto.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2024"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Comum",
+              "explicacao_erro": "2023 é comum.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2023"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Bissexto",
+              "explicacao_erro": "2000 é divisível por 400: bissexto.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2000"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Comum",
+              "explicacao_erro": "1900 é divisível por 100 e não por 400: comum.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "1900"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-15",
+          "titulo": "Conta de luz",
+          "enunciado": "A energia custa 0.5 por kWh para quem gasta até 100 kWh, e 0.8 por kWh (em todo o consumo) para quem gasta mais que isso. Escreva um programa que lê o consumo e mostra o valor da conta.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o consumo com o Scanner\n\n        // mostre o valor da conta com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Escolha o preço com if e depois faça a conta.",
+            "Até 100 inclui o 100: use <=.",
+            "Fica assim: int consumo = sc.nextInt(); if (consumo <= 100) { System.out.println(\"Conta: \" + consumo * 0.5); } else { System.out.println(\"Conta: \" + consumo * 0.8); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int consumo = sc.nextInt();\n        if (consumo <= 100) {\n            System.out.println(\"Conta: \" + consumo * 0.5);\n        } else {\n            System.out.println(\"Conta: \" + consumo * 0.8);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                40
+              ],
+              "explicacao_erro": "80 kWh a 0.5 dão 40.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                160
+              ],
+              "explicacao_erro": "200 kWh a 0.8 dão 160.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "200"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                50
+              ],
+              "explicacao_erro": "Exatamente 100 ainda paga 0.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-16",
+          "titulo": "Recuperação que nunca aparece",
+          "enunciado": "Quem tira de 5 até menos de 7 deveria ficar de \"Recuperação\", mas o programa nunca mostra isso. Conserte a segunda condição.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double nota = sc.nextDouble();\n        if (nota >= 7) {\n            System.out.println(\"Aprovado\");\n        } else if (nota >= 7) {\n            System.out.println(\"Recuperação\");\n        } else {\n            System.out.println(\"Reprovado\");\n        }\n    }\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "A segunda condição repete a primeira, então nunca é ela que vale.",
+            "A recuperação começa no 5.",
+            "Fica assim: } else if (nota >= 5) {"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        } else if (nota >= 5) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Aprovado",
+              "explicacao_erro": "9 é aprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Recuperação",
+              "explicacao_erro": "6 é recuperação.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "6"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Reprovado",
+              "explicacao_erro": "2 é reprovado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-17",
+          "titulo": "Meia-entrada",
+          "enunciado": "O ingresso custa 20 reais. Crianças com menos de 12 anos e pessoas com 60 ou mais pagam meia (10). Escreva um programa que lê a idade e mostra o preço.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a idade com o Scanner\n\n        // mostre o preço com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Quem paga meia: menor de 12 OU 60 ou mais.",
+            "Use or (Python) ou || (JavaScript e Java).",
+            "Fica assim: int idade = sc.nextInt(); if (idade < 12 || idade >= 60) { System.out.println(\"Preço: 10\"); } else { System.out.println(\"Preço: 20\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int idade = sc.nextInt();\n        if (idade < 12 || idade >= 60) {\n            System.out.println(\"Preço: 10\");\n        } else {\n            System.out.println(\"Preço: 20\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "Com 8 anos paga meia: 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "8"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "Com 30 paga inteira: 20.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "Com 65 paga meia: 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "65"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "Com 12 já paga inteira.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-18",
+          "titulo": "Como está o tempo",
+          "enunciado": "Escreva um programa que lê a temperatura e mostra \"Frio\" (abaixo de 15), \"Agradável\" (de 15 até 25) ou \"Calor\" (acima de 25).",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a temperatura com o Scanner\n\n        // mostre como está o tempo com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Três faixas: if, senão-se e else.",
+            "Comece pelo frio (t < 15), depois t <= 25, e o resto é calor.",
+            "Fica assim: double t = sc.nextDouble(); if (t < 15) { System.out.println(\"Frio\"); } else if (t <= 25) { System.out.println(\"Agradável\"); } else { System.out.println(\"Calor\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double t = sc.nextDouble();\n        if (t < 15) {\n            System.out.println(\"Frio\");\n        } else if (t <= 25) {\n            System.out.println(\"Agradável\");\n        } else {\n            System.out.println(\"Calor\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Frio",
+              "explicacao_erro": "10 graus é frio.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Agradável",
+              "explicacao_erro": "20 graus é agradável.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "20"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Calor",
+              "explicacao_erro": "30 graus é calor.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Agradável",
+              "explicacao_erro": "25 ainda é agradável.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "25"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-19",
+          "titulo": "Ganhou e perdeu ao mesmo tempo",
+          "enunciado": "Quem faz 10 pontos ou mais ganha. Mas o programa mostra \"Perdeu\" até pra quem ganhou, porque a última linha roda sempre. Conserte para mostrar só uma das mensagens.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int pontos = sc.nextInt();\n        if (pontos >= 10) {\n            System.out.println(\"Ganhou\");\n        }\n        System.out.println(\"Perdeu\");\n    }\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "O que vem depois do if, fora dele, sempre roda.",
+            "Falta um else antes do Perdeu.",
+            "Fica assim: else System.out.println(\"Perdeu\");"
+          ],
+          "linha_dica": 10,
+          "codigo_fantasma": "        else System.out.println(\"Perdeu\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ganhou",
+              "explicacao_erro": "Com 12 pontos o programa deve mostrar só \"Ganhou\".",
+              "oculto": false,
+              "entradas": [
+                "12"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Perdeu",
+              "explicacao_erro": "Com 3 pontos, só \"Perdeu\".",
+              "oculto": false,
+              "entradas": [
+                "3"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-decisoes-java-20",
+          "titulo": "Calculadora de IMC",
+          "enunciado": "O IMC é o peso dividido pela altura ao quadrado. Escreva um programa que lê o peso e a altura e mostra \"Abaixo do peso\" (IMC menor que 18.5), \"Peso normal\" (de 18.5 até menos de 25) ou \"Acima do peso\" (25 ou mais).",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o peso e a altura com o Scanner\n\n        // mostre a classificação com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Calcule o IMC numa variável antes de comparar.",
+            "Altura ao quadrado é altura * altura. Depois são três faixas.",
+            "Fica assim: double peso = sc.nextDouble(); double altura = sc.nextDouble(); double imc = peso / (altura * altura); if (imc < 18.5) { System.out.println(\"Abaixo do peso\"); } else if (imc < 25) { System.out.println(\"Peso normal\"); } else { System.out.println(\"Acima do peso\"); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double peso = sc.nextDouble();\n        double altura = sc.nextDouble();\n        double imc = peso / (altura * altura);\n        if (imc < 18.5) {\n            System.out.println(\"Abaixo do peso\");\n        } else if (imc < 25) {\n            System.out.println(\"Peso normal\");\n        } else {\n            System.out.println(\"Acima do peso\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Abaixo do peso",
+              "explicacao_erro": "50 kg com 1.80 m dá IMC de 15.4.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "1.80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Peso normal",
+              "explicacao_erro": "70 kg com 1.75 m dá IMC de 22.9.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "70",
+                "1.75"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Acima do peso",
+              "explicacao_erro": "90 kg com 1.70 m dá IMC de 31.1.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "90",
+                "1.70"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-decisoes-js",
+      "nome": "Tomando decisões",
+      "subtitulo": "if, else e switch",
+      "ordem": 0.07,
+      "area": "prova",
+      "linguagem": "js",
+      "modulo": "decisoes",
+      "desafios": [
+        {
+          "id": "pv-decisoes-js-1",
+          "titulo": "Caixa eletrônico",
+          "nivel": "fácil",
+          "enunciado": "Escreva um programa que lê o saldo da conta e o valor do saque. Se der pra sacar, mostre \"Saque liberado\" e o saldo que sobra. Se não der, mostre \"Saldo insuficiente\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o saldo e o saque com prompt()\n\n// mostre o resultado com console.log()\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const saldo = Number(prompt(\"Saldo:\"));\nconst saque = Number(prompt(\"Saque:\"));\nif (saque <= saldo) {\n  console.log(\"Saque liberado\");\n  console.log(\"Saldo:\", saldo - saque);\n} else {\n  console.log(\"Saldo insuficiente\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Saque liberado",
+              "explicacao_erro": "Com 100 de saldo, dá pra sacar 30.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "100",
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                70
+              ],
+              "explicacao_erro": "Depois do saque de 30, sobram 70.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "100",
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Saldo insuficiente",
+              "explicacao_erro": "Com 50 não dá pra sacar 80.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Saque liberado",
+              "explicacao_erro": "Sacar tudo também pode.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "40",
+                "40"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-decisoes-js-2",
+          "titulo": "Quem vota?",
+          "nivel": "média",
+          "enunciado": "No Brasil, menores de 16 não votam, quem tem 16 ou 17 anos ou 70 ou mais tem voto opcional, e de 18 a 69 o voto é obrigatório. Escreva um programa que lê a idade e mostra \"Não vota\", \"Voto opcional\" ou \"Voto obrigatório\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a idade com prompt()\n\n// mostre a situação do voto com console.log()\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const idade = Number(prompt(\"Idade:\"));\nif (idade < 16) {\n  console.log(\"Não vota\");\n} else if (idade < 18 || idade >= 70) {\n  console.log(\"Voto opcional\");\n} else {\n  console.log(\"Voto obrigatório\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Não vota",
+              "explicacao_erro": "Com 15 não vota.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 17 o voto é opcional.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "17"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto obrigatório",
+              "explicacao_erro": "Com 30 o voto é obrigatório.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 75 o voto é opcional.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "75"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 16 já pode votar.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "16"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 70 passa a ser opcional.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-decisoes-js-3",
+          "titulo": "Calculadora com escolha",
+          "nivel": "difícil",
+          "enunciado": "Escreva uma calculadora que lê um número, depois a operação (+, -, * ou /) e depois outro número, e mostra o resultado. Se tentar dividir por zero, mostre \"Não dá pra dividir por zero\". Se a operação não for uma dessas quatro, mostre \"Operação inválida\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número, a operação e o outro número com prompt()\n\n// mostre o resultado com console.log()\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const a = Number(prompt(\"Número:\"));\nconst op = prompt(\"Operação:\");\nconst b = Number(prompt(\"Número:\"));\nif (op === \"+\") {\n  console.log(a + b);\n} else if (op === \"-\") {\n  console.log(a - b);\n} else if (op === \"*\") {\n  console.log(a * b);\n} else if (op === \"/\") {\n  if (b === 0) {\n    console.log(\"Não dá pra dividir por zero\");\n  } else {\n    console.log(a / b);\n  }\n} else {\n  console.log(\"Operação inválida\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "8 + 2 dá 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "8",
+                "+",
+                "2"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2.25
+              ],
+              "explicacao_erro": "9 / 4 dá 2.25.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "9",
+                "/",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                42
+              ],
+              "explicacao_erro": "6 * 7 dá 42.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "6",
+                "*",
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -7
+              ],
+              "explicacao_erro": "3 - 10 dá -7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "-",
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "dividir por zero",
+              "explicacao_erro": "Dividir por zero precisa mostrar o aviso.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5",
+                "/",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Operação inválida",
+              "explicacao_erro": "% não é uma das quatro operações.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "3",
+                "%",
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -21
+              ],
+              "explicacao_erro": "7 * -3 dá -21.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7",
+                "*",
+                "-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-decisoes-py",
+      "nome": "Tomando decisões",
+      "subtitulo": "if, else e switch",
+      "ordem": 0.07,
+      "area": "prova",
+      "linguagem": "py",
+      "modulo": "decisoes",
+      "desafios": [
+        {
+          "id": "pv-decisoes-py-1",
+          "titulo": "Caixa eletrônico",
+          "nivel": "fácil",
+          "enunciado": "Escreva um programa que lê o saldo da conta e o valor do saque. Se der pra sacar, mostre \"Saque liberado\" e o saldo que sobra. Se não der, mostre \"Saldo insuficiente\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o saldo e o saque com input()\n\n# mostre o resultado com print()\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "saldo = float(input(\"Saldo: \"))\nsaque = float(input(\"Saque: \"))\nif saque <= saldo:\n    print(\"Saque liberado\")\n    print(\"Saldo:\", saldo - saque)\nelse:\n    print(\"Saldo insuficiente\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Saque liberado",
+              "explicacao_erro": "Com 100 de saldo, dá pra sacar 30.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "100",
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                70
+              ],
+              "explicacao_erro": "Depois do saque de 30, sobram 70.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "100",
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Saldo insuficiente",
+              "explicacao_erro": "Com 50 não dá pra sacar 80.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Saque liberado",
+              "explicacao_erro": "Sacar tudo também pode.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "40",
+                "40"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-decisoes-py-2",
+          "titulo": "Quem vota?",
+          "nivel": "média",
+          "enunciado": "No Brasil, menores de 16 não votam, quem tem 16 ou 17 anos ou 70 ou mais tem voto opcional, e de 18 a 69 o voto é obrigatório. Escreva um programa que lê a idade e mostra \"Não vota\", \"Voto opcional\" ou \"Voto obrigatório\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a idade com input()\n\n# mostre a situação do voto com print()\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "idade = int(input(\"Idade: \"))\nif idade < 16:\n    print(\"Não vota\")\nelif idade < 18 or idade >= 70:\n    print(\"Voto opcional\")\nelse:\n    print(\"Voto obrigatório\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Não vota",
+              "explicacao_erro": "Com 15 não vota.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 17 o voto é opcional.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "17"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto obrigatório",
+              "explicacao_erro": "Com 30 o voto é obrigatório.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 75 o voto é opcional.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "75"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 16 já pode votar.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "16"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 70 passa a ser opcional.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-decisoes-py-3",
+          "titulo": "Calculadora com escolha",
+          "nivel": "difícil",
+          "enunciado": "Escreva uma calculadora que lê um número, depois a operação (+, -, * ou /) e depois outro número, e mostra o resultado. Se tentar dividir por zero, mostre \"Não dá pra dividir por zero\". Se a operação não for uma dessas quatro, mostre \"Operação inválida\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número, a operação e o outro número com input()\n\n# mostre o resultado com print()\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "a = float(input(\"Número: \"))\nop = input(\"Operação: \")\nb = float(input(\"Número: \"))\nif op == \"+\":\n    print(a + b)\nelif op == \"-\":\n    print(a - b)\nelif op == \"*\":\n    print(a * b)\nelif op == \"/\":\n    if b == 0:\n        print(\"Não dá pra dividir por zero\")\n    else:\n        print(a / b)\nelse:\n    print(\"Operação inválida\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "8 + 2 dá 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "8",
+                "+",
+                "2"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2.25
+              ],
+              "explicacao_erro": "9 / 4 dá 2.25.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "9",
+                "/",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                42
+              ],
+              "explicacao_erro": "6 * 7 dá 42.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "6",
+                "*",
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -7
+              ],
+              "explicacao_erro": "3 - 10 dá -7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "-",
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "dividir por zero",
+              "explicacao_erro": "Dividir por zero precisa mostrar o aviso.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5",
+                "/",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Operação inválida",
+              "explicacao_erro": "% não é uma das quatro operações.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "3",
+                "%",
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -21
+              ],
+              "explicacao_erro": "7 * -3 dá -21.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7",
+                "*",
+                "-3"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-decisoes-java",
+      "nome": "Tomando decisões",
+      "subtitulo": "if, else e switch",
+      "ordem": 0.07,
+      "area": "prova",
+      "linguagem": "java",
+      "modulo": "decisoes",
+      "desafios": [
+        {
+          "id": "pv-decisoes-java-1",
+          "titulo": "Caixa eletrônico",
+          "nivel": "fácil",
+          "enunciado": "Escreva um programa que lê o saldo da conta e o valor do saque. Se der pra sacar, mostre \"Saque liberado\" e o saldo que sobra. Se não der, mostre \"Saldo insuficiente\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o saldo e o saque com o Scanner\n\n        // mostre o resultado com System.out.println()\n    }\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double saldo = sc.nextDouble();\n        double saque = sc.nextDouble();\n        if (saque <= saldo) {\n            System.out.println(\"Saque liberado\");\n            System.out.println(\"Saldo: \" + (saldo - saque));\n        } else {\n            System.out.println(\"Saldo insuficiente\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Saque liberado",
+              "explicacao_erro": "Com 100 de saldo, dá pra sacar 30.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "100",
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                70
+              ],
+              "explicacao_erro": "Depois do saque de 30, sobram 70.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "100",
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Saldo insuficiente",
+              "explicacao_erro": "Com 50 não dá pra sacar 80.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "50",
+                "80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Saque liberado",
+              "explicacao_erro": "Sacar tudo também pode.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "40",
+                "40"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-decisoes-java-2",
+          "titulo": "Quem vota?",
+          "nivel": "média",
+          "enunciado": "No Brasil, menores de 16 não votam, quem tem 16 ou 17 anos ou 70 ou mais tem voto opcional, e de 18 a 69 o voto é obrigatório. Escreva um programa que lê a idade e mostra \"Não vota\", \"Voto opcional\" ou \"Voto obrigatório\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a idade com o Scanner\n\n        // mostre a situação do voto com System.out.println()\n    }\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int idade = sc.nextInt();\n        if (idade < 16) {\n            System.out.println(\"Não vota\");\n        } else if (idade < 18 || idade >= 70) {\n            System.out.println(\"Voto opcional\");\n        } else {\n            System.out.println(\"Voto obrigatório\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Não vota",
+              "explicacao_erro": "Com 15 não vota.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 17 o voto é opcional.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "17"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto obrigatório",
+              "explicacao_erro": "Com 30 o voto é obrigatório.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 75 o voto é opcional.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "75"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 16 já pode votar.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "16"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Voto opcional",
+              "explicacao_erro": "Com 70 passa a ser opcional.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "70"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-decisoes-java-3",
+          "titulo": "Calculadora com escolha",
+          "nivel": "difícil",
+          "enunciado": "Escreva uma calculadora que lê um número, depois a operação (+, -, * ou /) e depois outro número, e mostra o resultado. Se tentar dividir por zero, mostre \"Não dá pra dividir por zero\". Se a operação não for uma dessas quatro, mostre \"Operação inválida\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número, a operação e o outro número com o Scanner\n\n        // mostre o resultado com System.out.println()\n    }\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double a = sc.nextDouble();\n        String op = sc.next();\n        double b = sc.nextDouble();\n        if (op.equals(\"+\")) {\n            System.out.println(a + b);\n        } else if (op.equals(\"-\")) {\n            System.out.println(a - b);\n        } else if (op.equals(\"*\")) {\n            System.out.println(a * b);\n        } else if (op.equals(\"/\")) {\n            if (b == 0) {\n                System.out.println(\"Não dá pra dividir por zero\");\n            } else {\n                System.out.println(a / b);\n            }\n        } else {\n            System.out.println(\"Operação inválida\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "8 + 2 dá 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "8",
+                "+",
+                "2"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2.25
+              ],
+              "explicacao_erro": "9 / 4 dá 2.25.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "9",
+                "/",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                42
+              ],
+              "explicacao_erro": "6 * 7 dá 42.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "6",
+                "*",
+                "7"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -7
+              ],
+              "explicacao_erro": "3 - 10 dá -7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "-",
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "dividir por zero",
+              "explicacao_erro": "Dividir por zero precisa mostrar o aviso.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "5",
+                "/",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Operação inválida",
+              "explicacao_erro": "% não é uma das quatro operações.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "3",
+                "%",
+                "1"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -21
+              ],
+              "explicacao_erro": "7 * -3 dá -21.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7",
+                "*",
+                "-3"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

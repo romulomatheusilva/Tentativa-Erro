@@ -1,6 +1,7 @@
 {
   "modulos": [
     "variaveis",
-    "entrada"
+    "entrada",
+    "decisoes"
   ]
 }
