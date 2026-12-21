@@ -1,0 +1,2567 @@
+{
+  "modulo": "funcoes",
+  "trilhas": [
+    {
+      "id": "treino-funcoes-js",
+      "nome": "Funções",
+      "subtitulo": "blocos que você reaproveita",
+      "ordem": 0.2,
+      "area": "treino",
+      "linguagem": "js",
+      "modulo": "funcoes",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-funcoes-js-1",
+          "titulo": "O dobro",
+          "enunciado": "Complete a função para ela **devolver** (return) o dobro do número que recebe.",
+          "tipo": "escrever",
+          "codigo_inicial": "function dobro(n) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Devolver é usar return, não mostrar na tela.",
+            "return n * 2",
+            "Fica assim: return n * 2;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return n * 2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "dobro(4)",
+              "esperado": 8,
+              "explicacao_erro": "O dobro de 4 é 8.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "dobro(-3)",
+              "esperado": -6,
+              "explicacao_erro": "O dobro de -3 é -6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "dobro(0)",
+              "esperado": 0,
+              "explicacao_erro": "O dobro de 0 é 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-2",
+          "titulo": "Saudação",
+          "enunciado": "Complete a função para devolver a saudação \"Olá, \" + o nome + \"!\". Para Ana, \"Olá, Ana!\".",
+          "tipo": "escrever",
+          "codigo_inicial": "function saudacao(nome) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Monte o texto juntando partes.",
+            "Devolva com return, não mostre com print.",
+            "Fica assim: return \"Olá, \" + nome + \"!\";"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return \"Olá, \" + nome + \"!\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "saudacao(\"Ana\")",
+              "esperado": "Olá, Ana!",
+              "explicacao_erro": "Para Ana, devolva \"Olá, Ana!\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "saudacao(\"Leo\")",
+              "esperado": "Olá, Leo!",
+              "explicacao_erro": "Use o nome recebido.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-3",
+          "titulo": "Área do retângulo",
+          "enunciado": "Complete a função para devolver a área do retângulo (base vezes altura).",
+          "tipo": "escrever",
+          "codigo_inicial": "function areaRetangulo(base, altura) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Os dois valores chegam como parâmetros.",
+            "return base * altura",
+            "Fica assim: return base * altura;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return base * altura;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "areaRetangulo(3, 4)",
+              "esperado": 12,
+              "explicacao_erro": "3 por 4 dá 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "areaRetangulo(10, 2)",
+              "esperado": 20,
+              "explicacao_erro": "10 por 2 dá 20.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "areaRetangulo(7, 7)",
+              "esperado": 49,
+              "explicacao_erro": "7 por 7 dá 49.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-4",
+          "titulo": "É par?",
+          "enunciado": "Complete a função para devolver verdadeiro se o número for par e falso se for ímpar.",
+          "tipo": "escrever",
+          "codigo_inicial": "function ehPar(n) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "A comparação n % 2 == 0 já é verdadeira ou falsa.",
+            "Dá pra devolver a comparação direto: return n % 2 == 0",
+            "Fica assim: return n % 2 === 0;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return n % 2 === 0;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "ehPar(4)",
+              "esperado": true,
+              "explicacao_erro": "4 é par: devolva verdadeiro.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPar(7)",
+              "esperado": false,
+              "explicacao_erro": "7 é ímpar: devolva falso.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPar(0)",
+              "esperado": true,
+              "explicacao_erro": "0 é par.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-5",
+          "titulo": "O maior de dois",
+          "enunciado": "Complete a função para devolver o maior dos dois números (sem usar max).",
+          "tipo": "escrever",
+          "codigo_inicial": "function maior(a, b) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Use um if para comparar.",
+            "Se a > b, devolva a; senão, devolva b.",
+            "Fica assim: if (a > b) return a; return b;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  if (a > b) return a;\n  return b;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "maior(3, 9)",
+              "esperado": 9,
+              "explicacao_erro": "Entre 3 e 9, o maior é 9.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior(8, 2)",
+              "esperado": 8,
+              "explicacao_erro": "Entre 8 e 2, o maior é 8.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior(-1, -5)",
+              "esperado": -1,
+              "explicacao_erro": "Entre -1 e -5, o maior é -1.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-6",
+          "titulo": "Mostrou em vez de devolver",
+          "enunciado": "A função mostra a soma na tela, mas quem chamou não recebe nada de volta. Conserte para ela devolver a soma.",
+          "tipo": "consertar",
+          "codigo_inicial": "function somar(a, b) {\n  console.log(a + b);\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Mostrar na tela não é o mesmo que devolver.",
+            "Troque o print (console.log, System.out.println) por return.",
+            "Fica assim: return a + b;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return a + b;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "somar(2, 3)",
+              "esperado": 5,
+              "explicacao_erro": "somar(2, 3) precisa devolver 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar(10, -4)",
+              "esperado": 6,
+              "explicacao_erro": "somar(10, -4) precisa devolver 6.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-7",
+          "titulo": "Média de três",
+          "enunciado": "Complete a função para devolver a média dos três números.",
+          "tipo": "escrever",
+          "codigo_inicial": "function media(a, b, c) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Some os três e divida por 3.",
+            "Cuidado com os parênteses: (a + b + c) / 3. Em Java, divida por 3.0.",
+            "Fica assim: return (a + b + c) / 3;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return (a + b + c) / 3;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "media(6, 7, 8)",
+              "esperado": 7,
+              "explicacao_erro": "A média de 6, 7 e 8 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "media(10, 5, 6)",
+              "esperado": 7,
+              "explicacao_erro": "A média de 10, 5 e 6 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "media(1, 2, 3)",
+              "esperado": 2,
+              "explicacao_erro": "A média de 1, 2 e 3 é 2.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-8",
+          "titulo": "Celsius para Fahrenheit",
+          "enunciado": "Complete a função para converter graus Celsius em Fahrenheit: c vezes 9, dividido por 5, mais 32.",
+          "tipo": "escrever",
+          "codigo_inicial": "function paraFahrenheit(c) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "A fórmula entra no return.",
+            "return c * 9 / 5 + 32",
+            "Fica assim: return c * 9 / 5 + 32;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return c * 9 / 5 + 32;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "paraFahrenheit(25)",
+              "esperado": 77,
+              "explicacao_erro": "25 °C são 77 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "paraFahrenheit(100)",
+              "esperado": 212,
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "paraFahrenheit(0)",
+              "esperado": 32,
+              "explicacao_erro": "0 °C são 32 °F.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-9",
+          "titulo": "Valor absoluto",
+          "enunciado": "Complete a função para devolver o número sem o sinal de menos (o valor absoluto), sem usar abs.",
+          "tipo": "escrever",
+          "codigo_inicial": "function absoluto(n) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Se o número for negativo, troque o sinal.",
+            "Se n < 0, devolva -n; senão, devolva n.",
+            "Fica assim: if (n < 0) return -n; return n;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  if (n < 0) return -n;\n  return n;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "absoluto(-7)",
+              "esperado": 7,
+              "explicacao_erro": "O absoluto de -7 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "absoluto(5)",
+              "esperado": 5,
+              "explicacao_erro": "O absoluto de 5 é 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "absoluto(0)",
+              "esperado": 0,
+              "explicacao_erro": "O absoluto de 0 é 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-10",
+          "titulo": "Preço com desconto",
+          "enunciado": "Complete a função para devolver o preço depois de um desconto de `pct` por cento.",
+          "tipo": "escrever",
+          "codigo_inicial": "function comDesconto(preco, pct) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "O desconto em reais é preco * pct / 100.",
+            "Devolva o preço menos o desconto.",
+            "Fica assim: return preco - preco * pct / 100;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return preco - preco * pct / 100;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "comDesconto(100, 10)",
+              "esperado": 90,
+              "explicacao_erro": "100 com 10% de desconto dá 90.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "comDesconto(50, 20)",
+              "esperado": 40,
+              "explicacao_erro": "50 com 20% de desconto dá 40.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "comDesconto(80, 0)",
+              "esperado": 80,
+              "explicacao_erro": "Sem desconto, continua 80.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-11",
+          "titulo": "O parâmetro esquecido",
+          "enunciado": "A função deveria devolver o triplo do número recebido, mas usa uma variável que não existe. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "function triplo(n) {\n  return x * 3;\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "O número chega pelo parâmetro n.",
+            "Troque x por n.",
+            "Fica assim: return n * 3;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  return n * 3;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "triplo(4)",
+              "esperado": 12,
+              "explicacao_erro": "O triplo de 4 é 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "triplo(10)",
+              "esperado": 30,
+              "explicacao_erro": "O triplo de 10 é 30.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-12",
+          "titulo": "Soma de uma lista",
+          "enunciado": "Complete a função para devolver a soma dos números da lista que ela recebe.",
+          "tipo": "escrever",
+          "codigo_inicial": "function somaLista(lista) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Um acumulador e um laço, dentro da função.",
+            "Some cada número e devolva o total depois do laço.",
+            "Fica assim: let total = 0; for (const n of lista) total += n; return total;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  let total = 0;\n  for (const n of lista) total += n;\n  return total;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "somaLista([1, 2, 3])",
+              "esperado": 6,
+              "explicacao_erro": "1 + 2 + 3 dá 6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somaLista([10, -5, 5])",
+              "esperado": 10,
+              "explicacao_erro": "10 - 5 + 5 dá 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somaLista([])",
+              "esperado": 0,
+              "explicacao_erro": "Lista vazia soma 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-13",
+          "titulo": "Conta vogais",
+          "enunciado": "Complete a função para devolver quantas vogais (a, e, i, o, u) tem o texto. Maiúsculas também contam.",
+          "tipo": "escrever",
+          "codigo_inicial": "function contaVogais(texto) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Passe por cada letra do texto, em minúscula.",
+            "Conte quando a letra estiver em \"aeiou\".",
+            "Fica assim: let total = 0; for (const letra of texto.toLowerCase()) { if (\"aeiou\".includes(letra)) total++; } return total;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  let total = 0;\n  for (const letra of texto.toLowerCase()) {\n    if (\"aeiou\".includes(letra)) total++;\n  }\n  return total;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "contaVogais(\"programacao\")",
+              "esperado": 5,
+              "explicacao_erro": "programacao tem 5 vogais.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contaVogais(\"Ana\")",
+              "esperado": 2,
+              "explicacao_erro": "Ana tem 2 vogais (o A maiúsculo conta).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "contaVogais(\"xyz\")",
+              "esperado": 0,
+              "explicacao_erro": "xyz não tem vogais.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-14",
+          "titulo": "Fatorial",
+          "enunciado": "Complete a função para devolver o fatorial de n (1 x 2 x ... x n). O fatorial de 0 é 1.",
+          "tipo": "escrever",
+          "codigo_inicial": "function fatorial(n) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Um acumulador que começa em 1.",
+            "Multiplique por cada número de 1 até n e devolva.",
+            "Fica assim: let r = 1; for (let i = 1; i <= n; i++) r *= i; return r;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  let r = 1;\n  for (let i = 1; i <= n; i++) r *= i;\n  return r;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "fatorial(5)",
+              "esperado": 120,
+              "explicacao_erro": "O fatorial de 5 é 120.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fatorial(0)",
+              "esperado": 1,
+              "explicacao_erro": "O fatorial de 0 é 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fatorial(10)",
+              "esperado": 3628800,
+              "explicacao_erro": "O fatorial de 10 é 3628800.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-15",
+          "titulo": "É primo?",
+          "enunciado": "Complete a função para devolver verdadeiro se n for primo (só dá pra dividir por 1 e por ele mesmo) e falso se não for. 1 não é primo.",
+          "tipo": "escrever",
+          "codigo_inicial": "function ehPrimo(n) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Teste se algum número de 2 até n - 1 divide n sem resto.",
+            "Achou um divisor? Devolva falso na hora. Passou por todos? Verdadeiro. Não esqueça do caso n < 2.",
+            "Fica assim: if (n < 2) return false; for (let d = 2; d < n; d++) { if (n % d === 0) return false; } return true;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  if (n < 2) return false;\n  for (let d = 2; d < n; d++) {\n    if (n % d === 0) return false;\n  }\n  return true;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "ehPrimo(7)",
+              "esperado": true,
+              "explicacao_erro": "7 é primo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPrimo(8)",
+              "esperado": false,
+              "explicacao_erro": "8 dá pra dividir por 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPrimo(1)",
+              "esperado": false,
+              "explicacao_erro": "1 não é primo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPrimo(2)",
+              "esperado": true,
+              "explicacao_erro": "2 é primo.",
+              "oculto": true
+            },
+            {
+              "entrada_ou_verificacao": "ehPrimo(97)",
+              "esperado": true,
+              "explicacao_erro": "97 é primo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-16",
+          "titulo": "Devolveu a coisa errada",
+          "enunciado": "A função soma de 1 até n, mas devolve a variável errada no fim. Conserte a última linha da função.",
+          "tipo": "consertar",
+          "codigo_inicial": "function somaAte(n) {\n  let total = 0;\n  for (let i = 1; i <= n; i++) {\n    total += i;\n  }\n  return i;\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "O resultado está guardado no acumulador.",
+            "Devolva total.",
+            "Fica assim: return total;"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "  return total;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "somaAte(10)",
+              "esperado": 55,
+              "explicacao_erro": "De 1 a 10 a soma é 55.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somaAte(3)",
+              "esperado": 6,
+              "explicacao_erro": "De 1 a 3 a soma é 6.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-17",
+          "titulo": "O maior da lista",
+          "enunciado": "Complete a função para devolver o maior número da lista (sem usar max). A lista nunca vem vazia.",
+          "tipo": "escrever",
+          "codigo_inicial": "function maiorDaLista(lista) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Comece com o primeiro da lista.",
+            "Percorra e troque quando achar um maior; devolva no fim.",
+            "Fica assim: let m = lista[0]; for (const n of lista) { if (n > m) m = n; } return m;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  let m = lista[0];\n  for (const n of lista) {\n    if (n > m) m = n;\n  }\n  return m;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "maiorDaLista([4, 17, 9])",
+              "esperado": 17,
+              "explicacao_erro": "O maior é 17.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maiorDaLista([-3, -1, -7])",
+              "esperado": -1,
+              "explicacao_erro": "O maior é -1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maiorDaLista([5])",
+              "esperado": 5,
+              "explicacao_erro": "Com um só, ele é o maior.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-18",
+          "titulo": "Texto ao contrário",
+          "enunciado": "Complete a função para devolver o texto de trás pra frente. Para \"abc\", \"cba\".",
+          "tipo": "escrever",
+          "codigo_inicial": "function inverter(texto) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Dá pra montar um texto novo passando pelas letras do fim para o começo.",
+            "Ou junte cada letra na frente do resultado: resultado = letra + resultado.",
+            "Fica assim: let r = \"\"; for (const letra of texto) r = letra + r; return r;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  let r = \"\";\n  for (const letra of texto) r = letra + r;\n  return r;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "inverter(\"abc\")",
+              "esperado": "cba",
+              "explicacao_erro": "abc ao contrário é cba.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "inverter(\"roma\")",
+              "esperado": "amor",
+              "explicacao_erro": "roma ao contrário é amor.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "inverter(\"a\")",
+              "esperado": "a",
+              "explicacao_erro": "Uma letra só fica igual.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-19",
+          "titulo": "Classificar o IMC",
+          "enunciado": "Complete a função para calcular o IMC (peso dividido pela altura ao quadrado) e devolver \"Abaixo\" (menor que 18.5), \"Normal\" (até menos de 25) ou \"Acima\" (25 ou mais).",
+          "tipo": "escrever",
+          "codigo_inicial": "function classificarImc(peso, altura) {\n  // escreva aqui\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Calcule o IMC numa variável dentro da função.",
+            "Depois são três faixas, cada uma com seu return.",
+            "Fica assim: const imc = peso / (altura * altura); if (imc < 18.5) return \"Abaixo\"; if (imc < 25) return \"Normal\"; return \"Acima\";"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "  const imc = peso / (altura * altura);\n  if (imc < 18.5) return \"Abaixo\";\n  if (imc < 25) return \"Normal\";\n  return \"Acima\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "classificarImc(50, 1.8)",
+              "esperado": "Abaixo",
+              "explicacao_erro": "50 kg e 1.80 m: IMC 15.4, abaixo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "classificarImc(70, 1.75)",
+              "esperado": "Normal",
+              "explicacao_erro": "70 kg e 1.75 m: IMC 22.9, normal.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "classificarImc(90, 1.7)",
+              "esperado": "Acima",
+              "explicacao_erro": "90 kg e 1.70 m: IMC 31.1, acima.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-js-20",
+          "titulo": "Uma função chamando outra",
+          "enunciado": "A função `quadrado` já está pronta. Complete a outra para devolver a soma dos quadrados de a e b, usando `quadrado`.",
+          "tipo": "completar",
+          "codigo_inicial": "function quadrado(n) {\n  return n * n;\n}\n\nfunction somaQuadrados(a, b) {\n  return ___;\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Chame a função quadrado duas vezes.",
+            "Devolva quadrado(a) + quadrado(b).",
+            "Fica assim: return quadrado(a) + quadrado(b);"
+          ],
+          "linha_dica": 6,
+          "codigo_fantasma": "  return quadrado(a) + quadrado(b);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "somaQuadrados(3, 4)",
+              "esperado": 25,
+              "explicacao_erro": "9 + 16 dá 25.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somaQuadrados(1, 2)",
+              "esperado": 5,
+              "explicacao_erro": "1 + 4 dá 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somaQuadrados(0, 5)",
+              "esperado": 25,
+              "explicacao_erro": "0 + 25 dá 25.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-funcoes-py",
+      "nome": "Funções",
+      "subtitulo": "blocos que você reaproveita",
+      "ordem": 0.2,
+      "area": "treino",
+      "linguagem": "py",
+      "modulo": "funcoes",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-funcoes-py-1",
+          "titulo": "O dobro",
+          "enunciado": "Complete a função para ela **devolver** (return) o dobro do número que recebe.",
+          "tipo": "escrever",
+          "codigo_inicial": "def dobro(n):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Devolver é usar return, não mostrar na tela.",
+            "return n * 2",
+            "Fica assim: return n * 2"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return n * 2",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "dobro(4)",
+              "esperado": 8,
+              "explicacao_erro": "O dobro de 4 é 8.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "dobro(-3)",
+              "esperado": -6,
+              "explicacao_erro": "O dobro de -3 é -6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "dobro(0)",
+              "esperado": 0,
+              "explicacao_erro": "O dobro de 0 é 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-2",
+          "titulo": "Saudação",
+          "enunciado": "Complete a função para devolver a saudação \"Olá, \" + o nome + \"!\". Para Ana, \"Olá, Ana!\".",
+          "tipo": "escrever",
+          "codigo_inicial": "def saudacao(nome):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Monte o texto juntando partes.",
+            "Devolva com return, não mostre com print.",
+            "Fica assim: return \"Olá, \" + nome + \"!\""
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return \"Olá, \" + nome + \"!\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "saudacao(\"Ana\")",
+              "esperado": "Olá, Ana!",
+              "explicacao_erro": "Para Ana, devolva \"Olá, Ana!\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "saudacao(\"Leo\")",
+              "esperado": "Olá, Leo!",
+              "explicacao_erro": "Use o nome recebido.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-3",
+          "titulo": "Área do retângulo",
+          "enunciado": "Complete a função para devolver a área do retângulo (base vezes altura).",
+          "tipo": "escrever",
+          "codigo_inicial": "def area_retangulo(base, altura):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Os dois valores chegam como parâmetros.",
+            "return base * altura",
+            "Fica assim: return base * altura"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return base * altura",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "area_retangulo(3, 4)",
+              "esperado": 12,
+              "explicacao_erro": "3 por 4 dá 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "area_retangulo(10, 2)",
+              "esperado": 20,
+              "explicacao_erro": "10 por 2 dá 20.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "area_retangulo(7, 7)",
+              "esperado": 49,
+              "explicacao_erro": "7 por 7 dá 49.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-4",
+          "titulo": "É par?",
+          "enunciado": "Complete a função para devolver verdadeiro se o número for par e falso se for ímpar.",
+          "tipo": "escrever",
+          "codigo_inicial": "def eh_par(n):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "A comparação n % 2 == 0 já é verdadeira ou falsa.",
+            "Dá pra devolver a comparação direto: return n % 2 == 0",
+            "Fica assim: return n % 2 == 0"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return n % 2 == 0",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "eh_par(4)",
+              "esperado": true,
+              "explicacao_erro": "4 é par: devolva verdadeiro.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_par(7)",
+              "esperado": false,
+              "explicacao_erro": "7 é ímpar: devolva falso.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_par(0)",
+              "esperado": true,
+              "explicacao_erro": "0 é par.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-5",
+          "titulo": "O maior de dois",
+          "enunciado": "Complete a função para devolver o maior dos dois números (sem usar max).",
+          "tipo": "escrever",
+          "codigo_inicial": "def maior(a, b):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Use um if para comparar.",
+            "Se a > b, devolva a; senão, devolva b.",
+            "Fica assim: if a > b: return a return b"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    if a > b:\n        return a\n    return b",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "maior(3, 9)",
+              "esperado": 9,
+              "explicacao_erro": "Entre 3 e 9, o maior é 9.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior(8, 2)",
+              "esperado": 8,
+              "explicacao_erro": "Entre 8 e 2, o maior é 8.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior(-1, -5)",
+              "esperado": -1,
+              "explicacao_erro": "Entre -1 e -5, o maior é -1.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-6",
+          "titulo": "Mostrou em vez de devolver",
+          "enunciado": "A função mostra a soma na tela, mas quem chamou não recebe nada de volta. Conserte para ela devolver a soma.",
+          "tipo": "consertar",
+          "codigo_inicial": "def somar(a, b):\n    print(a + b)\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Mostrar na tela não é o mesmo que devolver.",
+            "Troque o print (console.log, System.out.println) por return.",
+            "Fica assim: return a + b"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return a + b",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "somar(2, 3)",
+              "esperado": 5,
+              "explicacao_erro": "somar(2, 3) precisa devolver 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "somar(10, -4)",
+              "esperado": 6,
+              "explicacao_erro": "somar(10, -4) precisa devolver 6.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-7",
+          "titulo": "Média de três",
+          "enunciado": "Complete a função para devolver a média dos três números.",
+          "tipo": "escrever",
+          "codigo_inicial": "def media(a, b, c):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Some os três e divida por 3.",
+            "Cuidado com os parênteses: (a + b + c) / 3. Em Java, divida por 3.0.",
+            "Fica assim: return (a + b + c) / 3"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return (a + b + c) / 3",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "media(6, 7, 8)",
+              "esperado": 7,
+              "explicacao_erro": "A média de 6, 7 e 8 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "media(10, 5, 6)",
+              "esperado": 7,
+              "explicacao_erro": "A média de 10, 5 e 6 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "media(1, 2, 3)",
+              "esperado": 2,
+              "explicacao_erro": "A média de 1, 2 e 3 é 2.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-8",
+          "titulo": "Celsius para Fahrenheit",
+          "enunciado": "Complete a função para converter graus Celsius em Fahrenheit: c vezes 9, dividido por 5, mais 32.",
+          "tipo": "escrever",
+          "codigo_inicial": "def para_fahrenheit(c):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "A fórmula entra no return.",
+            "return c * 9 / 5 + 32",
+            "Fica assim: return c * 9 / 5 + 32"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return c * 9 / 5 + 32",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "para_fahrenheit(25)",
+              "esperado": 77,
+              "explicacao_erro": "25 °C são 77 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "para_fahrenheit(100)",
+              "esperado": 212,
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "para_fahrenheit(0)",
+              "esperado": 32,
+              "explicacao_erro": "0 °C são 32 °F.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-9",
+          "titulo": "Valor absoluto",
+          "enunciado": "Complete a função para devolver o número sem o sinal de menos (o valor absoluto), sem usar abs.",
+          "tipo": "escrever",
+          "codigo_inicial": "def absoluto(n):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Se o número for negativo, troque o sinal.",
+            "Se n < 0, devolva -n; senão, devolva n.",
+            "Fica assim: if n < 0: return -n return n"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    if n < 0:\n        return -n\n    return n",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "absoluto(-7)",
+              "esperado": 7,
+              "explicacao_erro": "O absoluto de -7 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "absoluto(5)",
+              "esperado": 5,
+              "explicacao_erro": "O absoluto de 5 é 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "absoluto(0)",
+              "esperado": 0,
+              "explicacao_erro": "O absoluto de 0 é 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-10",
+          "titulo": "Preço com desconto",
+          "enunciado": "Complete a função para devolver o preço depois de um desconto de `pct` por cento.",
+          "tipo": "escrever",
+          "codigo_inicial": "def com_desconto(preco, pct):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "O desconto em reais é preco * pct / 100.",
+            "Devolva o preço menos o desconto.",
+            "Fica assim: return preco - preco * pct / 100"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return preco - preco * pct / 100",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "com_desconto(100, 10)",
+              "esperado": 90,
+              "explicacao_erro": "100 com 10% de desconto dá 90.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "com_desconto(50, 20)",
+              "esperado": 40,
+              "explicacao_erro": "50 com 20% de desconto dá 40.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "com_desconto(80, 0)",
+              "esperado": 80,
+              "explicacao_erro": "Sem desconto, continua 80.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-11",
+          "titulo": "O parâmetro esquecido",
+          "enunciado": "A função deveria devolver o triplo do número recebido, mas usa uma variável que não existe. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "def triplo(n):\n    return x * 3\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "O número chega pelo parâmetro n.",
+            "Troque x por n.",
+            "Fica assim: return n * 3"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    return n * 3",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "triplo(4)",
+              "esperado": 12,
+              "explicacao_erro": "O triplo de 4 é 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "triplo(10)",
+              "esperado": 30,
+              "explicacao_erro": "O triplo de 10 é 30.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-12",
+          "titulo": "Soma de uma lista",
+          "enunciado": "Complete a função para devolver a soma dos números da lista que ela recebe.",
+          "tipo": "escrever",
+          "codigo_inicial": "def soma_lista(lista):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Um acumulador e um laço, dentro da função.",
+            "Some cada número e devolva o total depois do laço.",
+            "Fica assim: total = 0 for n in lista: total += n return total"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    total = 0\n    for n in lista:\n        total += n\n    return total",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "soma_lista([1, 2, 3])",
+              "esperado": 6,
+              "explicacao_erro": "1 + 2 + 3 dá 6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "soma_lista([10, -5, 5])",
+              "esperado": 10,
+              "explicacao_erro": "10 - 5 + 5 dá 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "soma_lista([])",
+              "esperado": 0,
+              "explicacao_erro": "Lista vazia soma 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-13",
+          "titulo": "Conta vogais",
+          "enunciado": "Complete a função para devolver quantas vogais (a, e, i, o, u) tem o texto. Maiúsculas também contam.",
+          "tipo": "escrever",
+          "codigo_inicial": "def conta_vogais(texto):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Passe por cada letra do texto, em minúscula.",
+            "Conte quando a letra estiver em \"aeiou\".",
+            "Fica assim: total = 0 for letra in texto.lower(): if letra in \"aeiou\": total += 1 return total"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    total = 0\n    for letra in texto.lower():\n        if letra in \"aeiou\":\n            total += 1\n    return total",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "conta_vogais(\"programacao\")",
+              "esperado": 5,
+              "explicacao_erro": "programacao tem 5 vogais.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "conta_vogais(\"Ana\")",
+              "esperado": 2,
+              "explicacao_erro": "Ana tem 2 vogais (o A maiúsculo conta).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "conta_vogais(\"xyz\")",
+              "esperado": 0,
+              "explicacao_erro": "xyz não tem vogais.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-14",
+          "titulo": "Fatorial",
+          "enunciado": "Complete a função para devolver o fatorial de n (1 x 2 x ... x n). O fatorial de 0 é 1.",
+          "tipo": "escrever",
+          "codigo_inicial": "def fatorial(n):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Um acumulador que começa em 1.",
+            "Multiplique por cada número de 1 até n e devolva.",
+            "Fica assim: r = 1 for i in range(1, n + 1): r *= i return r"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    r = 1\n    for i in range(1, n + 1):\n        r *= i\n    return r",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "fatorial(5)",
+              "esperado": 120,
+              "explicacao_erro": "O fatorial de 5 é 120.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fatorial(0)",
+              "esperado": 1,
+              "explicacao_erro": "O fatorial de 0 é 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "fatorial(10)",
+              "esperado": 3628800,
+              "explicacao_erro": "O fatorial de 10 é 3628800.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-15",
+          "titulo": "É primo?",
+          "enunciado": "Complete a função para devolver verdadeiro se n for primo (só dá pra dividir por 1 e por ele mesmo) e falso se não for. 1 não é primo.",
+          "tipo": "escrever",
+          "codigo_inicial": "def eh_primo(n):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Teste se algum número de 2 até n - 1 divide n sem resto.",
+            "Achou um divisor? Devolva falso na hora. Passou por todos? Verdadeiro. Não esqueça do caso n < 2.",
+            "Fica assim: if n < 2: return False for d in range(2, n): if n % d == 0: return False return True"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    if n < 2:\n        return False\n    for d in range(2, n):\n        if n % d == 0:\n            return False\n    return True",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "eh_primo(7)",
+              "esperado": true,
+              "explicacao_erro": "7 é primo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_primo(8)",
+              "esperado": false,
+              "explicacao_erro": "8 dá pra dividir por 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_primo(1)",
+              "esperado": false,
+              "explicacao_erro": "1 não é primo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_primo(2)",
+              "esperado": true,
+              "explicacao_erro": "2 é primo.",
+              "oculto": true
+            },
+            {
+              "entrada_ou_verificacao": "eh_primo(97)",
+              "esperado": true,
+              "explicacao_erro": "97 é primo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-16",
+          "titulo": "Devolveu a coisa errada",
+          "enunciado": "A função soma de 1 até n, mas devolve a variável errada no fim. Conserte a última linha da função.",
+          "tipo": "consertar",
+          "codigo_inicial": "def soma_ate(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i\n    return i\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "O resultado está guardado no acumulador.",
+            "Devolva total.",
+            "Fica assim: return total"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "    return total",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "soma_ate(10)",
+              "esperado": 55,
+              "explicacao_erro": "De 1 a 10 a soma é 55.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "soma_ate(3)",
+              "esperado": 6,
+              "explicacao_erro": "De 1 a 3 a soma é 6.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-17",
+          "titulo": "O maior da lista",
+          "enunciado": "Complete a função para devolver o maior número da lista (sem usar max). A lista nunca vem vazia.",
+          "tipo": "escrever",
+          "codigo_inicial": "def maior_da_lista(lista):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Comece com o primeiro da lista.",
+            "Percorra e troque quando achar um maior; devolva no fim.",
+            "Fica assim: m = lista[0] for n in lista: if n > m: m = n return m"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    m = lista[0]\n    for n in lista:\n        if n > m:\n            m = n\n    return m",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "maior_da_lista([4, 17, 9])",
+              "esperado": 17,
+              "explicacao_erro": "O maior é 17.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior_da_lista([-3, -1, -7])",
+              "esperado": -1,
+              "explicacao_erro": "O maior é -1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "maior_da_lista([5])",
+              "esperado": 5,
+              "explicacao_erro": "Com um só, ele é o maior.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-18",
+          "titulo": "Texto ao contrário",
+          "enunciado": "Complete a função para devolver o texto de trás pra frente. Para \"abc\", \"cba\".",
+          "tipo": "escrever",
+          "codigo_inicial": "def inverter(texto):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Dá pra montar um texto novo passando pelas letras do fim para o começo.",
+            "Ou junte cada letra na frente do resultado: resultado = letra + resultado.",
+            "Fica assim: r = \"\" for letra in texto: r = letra + r return r"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    r = \"\"\n    for letra in texto:\n        r = letra + r\n    return r",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "inverter(\"abc\")",
+              "esperado": "cba",
+              "explicacao_erro": "abc ao contrário é cba.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "inverter(\"roma\")",
+              "esperado": "amor",
+              "explicacao_erro": "roma ao contrário é amor.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "inverter(\"a\")",
+              "esperado": "a",
+              "explicacao_erro": "Uma letra só fica igual.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-19",
+          "titulo": "Classificar o IMC",
+          "enunciado": "Complete a função para calcular o IMC (peso dividido pela altura ao quadrado) e devolver \"Abaixo\" (menor que 18.5), \"Normal\" (até menos de 25) ou \"Acima\" (25 ou mais).",
+          "tipo": "escrever",
+          "codigo_inicial": "def classificar_imc(peso, altura):\n    # escreva aqui\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Calcule o IMC numa variável dentro da função.",
+            "Depois são três faixas, cada uma com seu return.",
+            "Fica assim: imc = peso / (altura * altura) if imc < 18.5: return \"Abaixo\" if imc < 25: return \"Normal\" return \"Acima\""
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "    imc = peso / (altura * altura)\n    if imc < 18.5:\n        return \"Abaixo\"\n    if imc < 25:\n        return \"Normal\"\n    return \"Acima\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "classificar_imc(50, 1.8)",
+              "esperado": "Abaixo",
+              "explicacao_erro": "50 kg e 1.80 m: IMC 15.4, abaixo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "classificar_imc(70, 1.75)",
+              "esperado": "Normal",
+              "explicacao_erro": "70 kg e 1.75 m: IMC 22.9, normal.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "classificar_imc(90, 1.7)",
+              "esperado": "Acima",
+              "explicacao_erro": "90 kg e 1.70 m: IMC 31.1, acima.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-py-20",
+          "titulo": "Uma função chamando outra",
+          "enunciado": "A função `quadrado` já está pronta. Complete a outra para devolver a soma dos quadrados de a e b, usando `quadrado`.",
+          "tipo": "completar",
+          "codigo_inicial": "def quadrado(n):\n    return n * n\n\ndef soma_quadrados(a, b):\n    return ___\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Chame a função quadrado duas vezes.",
+            "Devolva quadrado(a) + quadrado(b).",
+            "Fica assim: return quadrado(a) + quadrado(b)"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "    return quadrado(a) + quadrado(b)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "soma_quadrados(3, 4)",
+              "esperado": 25,
+              "explicacao_erro": "9 + 16 dá 25.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "soma_quadrados(1, 2)",
+              "esperado": 5,
+              "explicacao_erro": "1 + 4 dá 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "soma_quadrados(0, 5)",
+              "esperado": 25,
+              "explicacao_erro": "0 + 25 dá 25.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-funcoes-java",
+      "nome": "Métodos",
+      "subtitulo": "blocos que você reaproveita",
+      "ordem": 0.2,
+      "area": "treino",
+      "linguagem": "java",
+      "modulo": "funcoes",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-funcoes-java-1",
+          "titulo": "O dobro",
+          "enunciado": "Complete a função para ela **devolver** (return) o dobro do número que recebe.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int dobro(int n) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Devolver é usar return, não mostrar na tela.",
+            "return n * 2",
+            "Fica assim: return n * 2;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return n * 2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.dobro(4)",
+              "esperado": 8,
+              "explicacao_erro": "O dobro de 4 é 8.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.dobro(-3)",
+              "esperado": -6,
+              "explicacao_erro": "O dobro de -3 é -6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.dobro(0)",
+              "esperado": 0,
+              "explicacao_erro": "O dobro de 0 é 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-2",
+          "titulo": "Saudação",
+          "enunciado": "Complete a função para devolver a saudação \"Olá, \" + o nome + \"!\". Para Ana, \"Olá, Ana!\".",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static String saudacao(String nome) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Monte o texto juntando partes.",
+            "Devolva com return, não mostre com print.",
+            "Fica assim: return \"Olá, \" + nome + \"!\";"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return \"Olá, \" + nome + \"!\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.saudacao(\"Ana\")",
+              "esperado": "Olá, Ana!",
+              "explicacao_erro": "Para Ana, devolva \"Olá, Ana!\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.saudacao(\"Leo\")",
+              "esperado": "Olá, Leo!",
+              "explicacao_erro": "Use o nome recebido.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-3",
+          "titulo": "Área do retângulo",
+          "enunciado": "Complete a função para devolver a área do retângulo (base vezes altura).",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int areaRetangulo(int base, int altura) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Os dois valores chegam como parâmetros.",
+            "return base * altura",
+            "Fica assim: return base * altura;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return base * altura;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.areaRetangulo(3, 4)",
+              "esperado": 12,
+              "explicacao_erro": "3 por 4 dá 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.areaRetangulo(10, 2)",
+              "esperado": 20,
+              "explicacao_erro": "10 por 2 dá 20.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.areaRetangulo(7, 7)",
+              "esperado": 49,
+              "explicacao_erro": "7 por 7 dá 49.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-4",
+          "titulo": "É par?",
+          "enunciado": "Complete a função para devolver verdadeiro se o número for par e falso se for ímpar.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static boolean ehPar(int n) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "A comparação n % 2 == 0 já é verdadeira ou falsa.",
+            "Dá pra devolver a comparação direto: return n % 2 == 0",
+            "Fica assim: return n % 2 == 0;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return n % 2 == 0;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.ehPar(4)",
+              "esperado": true,
+              "explicacao_erro": "4 é par: devolva verdadeiro.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPar(7)",
+              "esperado": false,
+              "explicacao_erro": "7 é ímpar: devolva falso.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPar(0)",
+              "esperado": true,
+              "explicacao_erro": "0 é par.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-5",
+          "titulo": "O maior de dois",
+          "enunciado": "Complete a função para devolver o maior dos dois números (sem usar max).",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int maior(int a, int b) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Use um if para comparar.",
+            "Se a > b, devolva a; senão, devolva b.",
+            "Fica assim: if (a > b) return a; return b;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        if (a > b) return a;\n        return b;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.maior(3, 9)",
+              "esperado": 9,
+              "explicacao_erro": "Entre 3 e 9, o maior é 9.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maior(8, 2)",
+              "esperado": 8,
+              "explicacao_erro": "Entre 8 e 2, o maior é 8.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maior(-1, -5)",
+              "esperado": -1,
+              "explicacao_erro": "Entre -1 e -5, o maior é -1.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-6",
+          "titulo": "Mostrou em vez de devolver",
+          "enunciado": "A função mostra a soma na tela, mas quem chamou não recebe nada de volta. Conserte para ela devolver a soma.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    static int somar(int a, int b) {\n        System.out.println(a + b);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Mostrar na tela não é o mesmo que devolver.",
+            "Troque o print (console.log, System.out.println) por return.",
+            "Fica assim: return a + b;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return a + b;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.somar(2, 3)",
+              "esperado": 5,
+              "explicacao_erro": "somar(2, 3) precisa devolver 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somar(10, -4)",
+              "esperado": 6,
+              "explicacao_erro": "somar(10, -4) precisa devolver 6.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-7",
+          "titulo": "Média de três",
+          "enunciado": "Complete a função para devolver a média dos três números.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static double media(double a, double b, double c) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Some os três e divida por 3.",
+            "Cuidado com os parênteses: (a + b + c) / 3. Em Java, divida por 3.0.",
+            "Fica assim: return (a + b + c) / 3;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return (a + b + c) / 3;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.media(6, 7, 8)",
+              "esperado": 7,
+              "explicacao_erro": "A média de 6, 7 e 8 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.media(10, 5, 6)",
+              "esperado": 7,
+              "explicacao_erro": "A média de 10, 5 e 6 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.media(1, 2, 3)",
+              "esperado": 2,
+              "explicacao_erro": "A média de 1, 2 e 3 é 2.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-8",
+          "titulo": "Celsius para Fahrenheit",
+          "enunciado": "Complete a função para converter graus Celsius em Fahrenheit: c vezes 9, dividido por 5, mais 32.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static double paraFahrenheit(double c) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "A fórmula entra no return.",
+            "return c * 9 / 5 + 32",
+            "Fica assim: return c * 9 / 5 + 32;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return c * 9 / 5 + 32;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.paraFahrenheit(25)",
+              "esperado": 77,
+              "explicacao_erro": "25 °C são 77 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.paraFahrenheit(100)",
+              "esperado": 212,
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.paraFahrenheit(0)",
+              "esperado": 32,
+              "explicacao_erro": "0 °C são 32 °F.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-9",
+          "titulo": "Valor absoluto",
+          "enunciado": "Complete a função para devolver o número sem o sinal de menos (o valor absoluto), sem usar abs.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int absoluto(int n) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Se o número for negativo, troque o sinal.",
+            "Se n < 0, devolva -n; senão, devolva n.",
+            "Fica assim: if (n < 0) return -n; return n;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        if (n < 0) return -n;\n        return n;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.absoluto(-7)",
+              "esperado": 7,
+              "explicacao_erro": "O absoluto de -7 é 7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.absoluto(5)",
+              "esperado": 5,
+              "explicacao_erro": "O absoluto de 5 é 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.absoluto(0)",
+              "esperado": 0,
+              "explicacao_erro": "O absoluto de 0 é 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-10",
+          "titulo": "Preço com desconto",
+          "enunciado": "Complete a função para devolver o preço depois de um desconto de `pct` por cento.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static double comDesconto(double preco, double pct) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "O desconto em reais é preco * pct / 100.",
+            "Devolva o preço menos o desconto.",
+            "Fica assim: return preco - preco * pct / 100;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return preco - preco * pct / 100;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.comDesconto(100, 10)",
+              "esperado": 90,
+              "explicacao_erro": "100 com 10% de desconto dá 90.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.comDesconto(50, 20)",
+              "esperado": 40,
+              "explicacao_erro": "50 com 20% de desconto dá 40.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.comDesconto(80, 0)",
+              "esperado": 80,
+              "explicacao_erro": "Sem desconto, continua 80.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-11",
+          "titulo": "O parâmetro esquecido",
+          "enunciado": "A função deveria devolver o triplo do número recebido, mas usa uma variável que não existe. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    static int triplo(int n) {\n        return x * 3;\n    }\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "O número chega pelo parâmetro n.",
+            "Troque x por n.",
+            "Fica assim: return n * 3;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        return n * 3;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.triplo(4)",
+              "esperado": 12,
+              "explicacao_erro": "O triplo de 4 é 12.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.triplo(10)",
+              "esperado": 30,
+              "explicacao_erro": "O triplo de 10 é 30.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-12",
+          "titulo": "Soma de uma lista",
+          "enunciado": "Complete a função para devolver a soma dos números da lista que ela recebe.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int somaLista(int[] lista) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Um acumulador e um laço, dentro da função.",
+            "Some cada número e devolva o total depois do laço.",
+            "Fica assim: int total = 0; for (int n : lista) total += n; return total;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        int total = 0;\n        for (int n : lista) total += n;\n        return total;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.somaLista(new int[]{1, 2, 3})",
+              "esperado": 6,
+              "explicacao_erro": "1 + 2 + 3 dá 6.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somaLista(new int[]{10, -5, 5})",
+              "esperado": 10,
+              "explicacao_erro": "10 - 5 + 5 dá 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somaLista(new int[]{})",
+              "esperado": 0,
+              "explicacao_erro": "Lista vazia soma 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-13",
+          "titulo": "Conta vogais",
+          "enunciado": "Complete a função para devolver quantas vogais (a, e, i, o, u) tem o texto. Maiúsculas também contam.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int contaVogais(String texto) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Passe por cada letra do texto, em minúscula.",
+            "Conte quando a letra estiver em \"aeiou\".",
+            "Fica assim: int total = 0; for (char letra : texto.toLowerCase().toCharArray()) { if (\"aeiou\".indexOf(letra) >= 0) total++; } return total;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        int total = 0;\n        for (char letra : texto.toLowerCase().toCharArray()) {\n            if (\"aeiou\".indexOf(letra) >= 0) total++;\n        }\n        return total;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.contaVogais(\"programacao\")",
+              "esperado": 5,
+              "explicacao_erro": "programacao tem 5 vogais.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contaVogais(\"Ana\")",
+              "esperado": 2,
+              "explicacao_erro": "Ana tem 2 vogais (o A maiúsculo conta).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.contaVogais(\"xyz\")",
+              "esperado": 0,
+              "explicacao_erro": "xyz não tem vogais.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-14",
+          "titulo": "Fatorial",
+          "enunciado": "Complete a função para devolver o fatorial de n (1 x 2 x ... x n). O fatorial de 0 é 1.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static long fatorial(int n) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Um acumulador que começa em 1.",
+            "Multiplique por cada número de 1 até n e devolva.",
+            "Fica assim: long r = 1; for (int i = 1; i <= n; i++) r *= i; return r;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        long r = 1;\n        for (int i = 1; i <= n; i++) r *= i;\n        return r;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.fatorial(5)",
+              "esperado": 120,
+              "explicacao_erro": "O fatorial de 5 é 120.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.fatorial(0)",
+              "esperado": 1,
+              "explicacao_erro": "O fatorial de 0 é 1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.fatorial(10)",
+              "esperado": 3628800,
+              "explicacao_erro": "O fatorial de 10 é 3628800.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-15",
+          "titulo": "É primo?",
+          "enunciado": "Complete a função para devolver verdadeiro se n for primo (só dá pra dividir por 1 e por ele mesmo) e falso se não for. 1 não é primo.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static boolean ehPrimo(int n) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Teste se algum número de 2 até n - 1 divide n sem resto.",
+            "Achou um divisor? Devolva falso na hora. Passou por todos? Verdadeiro. Não esqueça do caso n < 2.",
+            "Fica assim: if (n < 2) return false; for (int d = 2; d < n; d++) { if (n % d == 0) return false; } return true;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        if (n < 2) return false;\n        for (int d = 2; d < n; d++) {\n            if (n % d == 0) return false;\n        }\n        return true;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(7)",
+              "esperado": true,
+              "explicacao_erro": "7 é primo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(8)",
+              "esperado": false,
+              "explicacao_erro": "8 dá pra dividir por 2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(1)",
+              "esperado": false,
+              "explicacao_erro": "1 não é primo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(2)",
+              "esperado": true,
+              "explicacao_erro": "2 é primo.",
+              "oculto": true
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPrimo(97)",
+              "esperado": true,
+              "explicacao_erro": "97 é primo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-16",
+          "titulo": "Devolveu a coisa errada",
+          "enunciado": "A função soma de 1 até n, mas devolve a variável errada no fim. Conserte a última linha da função.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    static int somaAte(int n) {\n        int total = 0;\n        for (int i = 1; i <= n; i++) {\n            total += i;\n        }\n        return i;\n    }\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "O resultado está guardado no acumulador.",
+            "Devolva total.",
+            "Fica assim: return total;"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        return total;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.somaAte(10)",
+              "esperado": 55,
+              "explicacao_erro": "De 1 a 10 a soma é 55.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somaAte(3)",
+              "esperado": 6,
+              "explicacao_erro": "De 1 a 3 a soma é 6.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-17",
+          "titulo": "O maior da lista",
+          "enunciado": "Complete a função para devolver o maior número da lista (sem usar max). A lista nunca vem vazia.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static int maiorDaLista(int[] lista) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Comece com o primeiro da lista.",
+            "Percorra e troque quando achar um maior; devolva no fim.",
+            "Fica assim: int m = lista[0]; for (int n : lista) { if (n > m) m = n; } return m;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        int m = lista[0];\n        for (int n : lista) {\n            if (n > m) m = n;\n        }\n        return m;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.maiorDaLista(new int[]{4, 17, 9})",
+              "esperado": 17,
+              "explicacao_erro": "O maior é 17.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maiorDaLista(new int[]{-3, -1, -7})",
+              "esperado": -1,
+              "explicacao_erro": "O maior é -1.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.maiorDaLista(new int[]{5})",
+              "esperado": 5,
+              "explicacao_erro": "Com um só, ele é o maior.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-18",
+          "titulo": "Texto ao contrário",
+          "enunciado": "Complete a função para devolver o texto de trás pra frente. Para \"abc\", \"cba\".",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static String inverter(String texto) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Dá pra montar um texto novo passando pelas letras do fim para o começo.",
+            "Ou junte cada letra na frente do resultado: resultado = letra + resultado.",
+            "Fica assim: String r = \"\"; for (char letra : texto.toCharArray()) r = letra + r; return r;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        String r = \"\";\n        for (char letra : texto.toCharArray()) r = letra + r;\n        return r;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.inverter(\"abc\")",
+              "esperado": "cba",
+              "explicacao_erro": "abc ao contrário é cba.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.inverter(\"roma\")",
+              "esperado": "amor",
+              "explicacao_erro": "roma ao contrário é amor.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.inverter(\"a\")",
+              "esperado": "a",
+              "explicacao_erro": "Uma letra só fica igual.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-19",
+          "titulo": "Classificar o IMC",
+          "enunciado": "Complete a função para calcular o IMC (peso dividido pela altura ao quadrado) e devolver \"Abaixo\" (menor que 18.5), \"Normal\" (até menos de 25) ou \"Acima\" (25 ou mais).",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static String classificarImc(double peso, double altura) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Calcule o IMC numa variável dentro da função.",
+            "Depois são três faixas, cada uma com seu return.",
+            "Fica assim: double imc = peso / (altura * altura); if (imc < 18.5) return \"Abaixo\"; if (imc < 25) return \"Normal\"; return \"Acima\";"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        double imc = peso / (altura * altura);\n        if (imc < 18.5) return \"Abaixo\";\n        if (imc < 25) return \"Normal\";\n        return \"Acima\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.classificarImc(50, 1.8)",
+              "esperado": "Abaixo",
+              "explicacao_erro": "50 kg e 1.80 m: IMC 15.4, abaixo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.classificarImc(70, 1.75)",
+              "esperado": "Normal",
+              "explicacao_erro": "70 kg e 1.75 m: IMC 22.9, normal.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.classificarImc(90, 1.7)",
+              "esperado": "Acima",
+              "explicacao_erro": "90 kg e 1.70 m: IMC 31.1, acima.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-funcoes-java-20",
+          "titulo": "Uma função chamando outra",
+          "enunciado": "A função `quadrado` já está pronta. Complete a outra para devolver a soma dos quadrados de a e b, usando `quadrado`.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    static int quadrado(int n) {\n        return n * n;\n    }\n\n    static int somaQuadrados(int a, int b) {\n        return ___;\n    }\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Chame a função quadrado duas vezes.",
+            "Devolva quadrado(a) + quadrado(b).",
+            "Fica assim: return quadrado(a) + quadrado(b);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        return quadrado(a) + quadrado(b);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.somaQuadrados(3, 4)",
+              "esperado": 25,
+              "explicacao_erro": "9 + 16 dá 25.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somaQuadrados(1, 2)",
+              "esperado": 5,
+              "explicacao_erro": "1 + 4 dá 5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.somaQuadrados(0, 5)",
+              "esperado": 25,
+              "explicacao_erro": "0 + 25 dá 25.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-funcoes-js",
+      "nome": "Funções",
+      "subtitulo": "blocos que você reaproveita",
+      "ordem": 0.2,
+      "area": "prova",
+      "linguagem": "js",
+      "modulo": "funcoes",
+      "desafios": [
+        {
+          "id": "pv-funcoes-js-1",
+          "titulo": "Preço no atacado",
+          "nivel": "fácil",
+          "enunciado": "Complete a função `preco_final` (JavaScript e Java: `precoFinal`): ela recebe o preço de um produto e a quantidade, e devolve o total. Quem compra 10 unidades ou mais ganha 10% de desconto no total.",
+          "tipo": "escrever",
+          "codigo_inicial": "function precoFinal(preco, quantidade) {\n  // escreva aqui\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "  let total = preco * quantidade;\n  if (quantidade >= 10) total = total * 0.9;\n  return total;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "precoFinal(5, 2)",
+              "esperado": 10,
+              "explicacao_erro": "2 de 5 dão 10, sem desconto.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "precoFinal(5, 10)",
+              "esperado": 45,
+              "explicacao_erro": "10 de 5 dão 50, com 10% de desconto: 45.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "precoFinal(2, 20)",
+              "esperado": 36,
+              "explicacao_erro": "20 de 2 dão 40, com desconto: 36.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-funcoes-js-2",
+          "titulo": "Calculadora",
+          "nivel": "média",
+          "enunciado": "Complete a função `calcular(a, op, b)`: ela recebe dois números e uma operação (\"+\", \"-\", \"*\" ou \"/\") e devolve o resultado. A lógica dentro é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "function calcular(a, op, b) {\n  // escreva aqui\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "  if (op === \"+\") return a + b;\n  if (op === \"-\") return a - b;\n  if (op === \"*\") return a * b;\n  return a / b;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "calcular(8, \"+\", 2)",
+              "esperado": 10,
+              "explicacao_erro": "8 + 2 dá 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "calcular(3, \"-\", 10)",
+              "esperado": -7,
+              "explicacao_erro": "3 - 10 dá -7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "calcular(6, \"*\", 7)",
+              "esperado": 42,
+              "explicacao_erro": "6 * 7 dá 42.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "calcular(9, \"/\", 4)",
+              "esperado": 2.25,
+              "explicacao_erro": "9 / 4 dá 2.25.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "calcular(5, \"-\", 5)",
+              "esperado": 0,
+              "explicacao_erro": "5 - 5 dá 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-funcoes-js-3",
+          "titulo": "Palíndromo",
+          "nivel": "difícil",
+          "enunciado": "Complete a função `eh_palindromo` (JavaScript e Java: `ehPalindromo`): ela devolve verdadeiro se o texto for igual lido de trás pra frente, sem contar espaços nem maiúsculas. \"Ame a ema\" é palíndromo.",
+          "tipo": "escrever",
+          "codigo_inicial": "function ehPalindromo(texto) {\n  // escreva aqui\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "  const limpo = texto.replaceAll(\" \", \"\").toLowerCase();\n  return limpo === limpo.split(\"\").reverse().join(\"\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "ehPalindromo(\"arara\")",
+              "esperado": true,
+              "explicacao_erro": "arara é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPalindromo(\"programa\")",
+              "esperado": false,
+              "explicacao_erro": "programa não é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPalindromo(\"Ame a ema\")",
+              "esperado": true,
+              "explicacao_erro": "Sem espaços e em minúsculas, ameaema é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ehPalindromo(\"Socorram me subi no onibus em Marrocos\")",
+              "esperado": true,
+              "explicacao_erro": "Essa frase também é palíndromo.",
+              "oculto": true
+            },
+            {
+              "entrada_ou_verificacao": "ehPalindromo(\"ab\")",
+              "esperado": false,
+              "explicacao_erro": "ab não é palíndromo.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-funcoes-py",
+      "nome": "Funções",
+      "subtitulo": "blocos que você reaproveita",
+      "ordem": 0.2,
+      "area": "prova",
+      "linguagem": "py",
+      "modulo": "funcoes",
+      "desafios": [
+        {
+          "id": "pv-funcoes-py-1",
+          "titulo": "Preço no atacado",
+          "nivel": "fácil",
+          "enunciado": "Complete a função `preco_final` (JavaScript e Java: `precoFinal`): ela recebe o preço de um produto e a quantidade, e devolve o total. Quem compra 10 unidades ou mais ganha 10% de desconto no total.",
+          "tipo": "escrever",
+          "codigo_inicial": "def preco_final(preco, quantidade):\n    # escreva aqui\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "    total = preco * quantidade\n    if quantidade >= 10:\n        total = total * 0.9\n    return total",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "preco_final(5, 2)",
+              "esperado": 10,
+              "explicacao_erro": "2 de 5 dão 10, sem desconto.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "preco_final(5, 10)",
+              "esperado": 45,
+              "explicacao_erro": "10 de 5 dão 50, com 10% de desconto: 45.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "preco_final(2, 20)",
+              "esperado": 36,
+              "explicacao_erro": "20 de 2 dão 40, com desconto: 36.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-funcoes-py-2",
+          "titulo": "Calculadora",
+          "nivel": "média",
+          "enunciado": "Complete a função `calcular(a, op, b)`: ela recebe dois números e uma operação (\"+\", \"-\", \"*\" ou \"/\") e devolve o resultado. A lógica dentro é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "def calcular(a, op, b):\n    # escreva aqui\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "    if op == \"+\":\n        return a + b\n    if op == \"-\":\n        return a - b\n    if op == \"*\":\n        return a * b\n    return a / b",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "calcular(8, \"+\", 2)",
+              "esperado": 10,
+              "explicacao_erro": "8 + 2 dá 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "calcular(3, \"-\", 10)",
+              "esperado": -7,
+              "explicacao_erro": "3 - 10 dá -7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "calcular(6, \"*\", 7)",
+              "esperado": 42,
+              "explicacao_erro": "6 * 7 dá 42.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "calcular(9, \"/\", 4)",
+              "esperado": 2.25,
+              "explicacao_erro": "9 / 4 dá 2.25.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "calcular(5, \"-\", 5)",
+              "esperado": 0,
+              "explicacao_erro": "5 - 5 dá 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-funcoes-py-3",
+          "titulo": "Palíndromo",
+          "nivel": "difícil",
+          "enunciado": "Complete a função `eh_palindromo` (JavaScript e Java: `ehPalindromo`): ela devolve verdadeiro se o texto for igual lido de trás pra frente, sem contar espaços nem maiúsculas. \"Ame a ema\" é palíndromo.",
+          "tipo": "escrever",
+          "codigo_inicial": "def eh_palindromo(texto):\n    # escreva aqui\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "    limpo = texto.replace(\" \", \"\").lower()\n    return limpo == limpo[::-1]",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "eh_palindromo(\"arara\")",
+              "esperado": true,
+              "explicacao_erro": "arara é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_palindromo(\"programa\")",
+              "esperado": false,
+              "explicacao_erro": "programa não é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_palindromo(\"Ame a ema\")",
+              "esperado": true,
+              "explicacao_erro": "Sem espaços e em minúsculas, ameaema é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "eh_palindromo(\"Socorram me subi no onibus em Marrocos\")",
+              "esperado": true,
+              "explicacao_erro": "Essa frase também é palíndromo.",
+              "oculto": true
+            },
+            {
+              "entrada_ou_verificacao": "eh_palindromo(\"ab\")",
+              "esperado": false,
+              "explicacao_erro": "ab não é palíndromo.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-funcoes-java",
+      "nome": "Métodos",
+      "subtitulo": "blocos que você reaproveita",
+      "ordem": 0.2,
+      "area": "prova",
+      "linguagem": "java",
+      "modulo": "funcoes",
+      "desafios": [
+        {
+          "id": "pv-funcoes-java-1",
+          "titulo": "Preço no atacado",
+          "nivel": "fácil",
+          "enunciado": "Complete a função `preco_final` (JavaScript e Java: `precoFinal`): ela recebe o preço de um produto e a quantidade, e devolve o total. Quem compra 10 unidades ou mais ganha 10% de desconto no total.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static double precoFinal(double preco, int quantidade) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 3,
+          "codigo_fantasma": "        double total = preco * quantidade;\n        if (quantidade >= 10) total = total * 0.9;\n        return total;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.precoFinal(5, 2)",
+              "esperado": 10,
+              "explicacao_erro": "2 de 5 dão 10, sem desconto.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.precoFinal(5, 10)",
+              "esperado": 45,
+              "explicacao_erro": "10 de 5 dão 50, com 10% de desconto: 45.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.precoFinal(2, 20)",
+              "esperado": 36,
+              "explicacao_erro": "20 de 2 dão 40, com desconto: 36.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-funcoes-java-2",
+          "titulo": "Calculadora",
+          "nivel": "média",
+          "enunciado": "Complete a função `calcular(a, op, b)`: ela recebe dois números e uma operação (\"+\", \"-\", \"*\" ou \"/\") e devolve o resultado. A lógica dentro é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static double calcular(double a, String op, double b) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 3,
+          "codigo_fantasma": "        if (op.equals(\"+\")) return a + b;\n        if (op.equals(\"-\")) return a - b;\n        if (op.equals(\"*\")) return a * b;\n        return a / b;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.calcular(8, \"+\", 2)",
+              "esperado": 10,
+              "explicacao_erro": "8 + 2 dá 10.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.calcular(3, \"-\", 10)",
+              "esperado": -7,
+              "explicacao_erro": "3 - 10 dá -7.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.calcular(6, \"*\", 7)",
+              "esperado": 42,
+              "explicacao_erro": "6 * 7 dá 42.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.calcular(9, \"/\", 4)",
+              "esperado": 2.25,
+              "explicacao_erro": "9 / 4 dá 2.25.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.calcular(5, \"-\", 5)",
+              "esperado": 0,
+              "explicacao_erro": "5 - 5 dá 0.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "pv-funcoes-java-3",
+          "titulo": "Palíndromo",
+          "nivel": "difícil",
+          "enunciado": "Complete a função `eh_palindromo` (JavaScript e Java: `ehPalindromo`): ela devolve verdadeiro se o texto for igual lido de trás pra frente, sem contar espaços nem maiúsculas. \"Ame a ema\" é palíndromo.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    static boolean ehPalindromo(String texto) {\n        // escreva aqui\n    }\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 3,
+          "codigo_fantasma": "        String limpo = texto.replace(\" \", \"\").toLowerCase();\n        for (int i = 0; i < limpo.length() / 2; i++) {\n            if (limpo.charAt(i) != limpo.charAt(limpo.length() - 1 - i)) return false;\n        }\n        return true;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "Main.ehPalindromo(\"arara\")",
+              "esperado": true,
+              "explicacao_erro": "arara é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPalindromo(\"programa\")",
+              "esperado": false,
+              "explicacao_erro": "programa não é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPalindromo(\"Ame a ema\")",
+              "esperado": true,
+              "explicacao_erro": "Sem espaços e em minúsculas, ameaema é palíndromo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPalindromo(\"Socorram me subi no onibus em Marrocos\")",
+              "esperado": true,
+              "explicacao_erro": "Essa frase também é palíndromo.",
+              "oculto": true
+            },
+            {
+              "entrada_ou_verificacao": "Main.ehPalindromo(\"ab\")",
+              "esperado": false,
+              "explicacao_erro": "ab não é palíndromo.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
