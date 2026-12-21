@@ -26,12 +26,6 @@
       ],
       "modulos_em_breve": [
         {
-          "nome": "Tomando decisões",
-          "subtitulo": "if, else e switch",
-          "descricao": "Fazer o programa escolher um caminho conforme a situação.",
-          "ordem": 0.07
-        },
-        {
           "nome": "Listas e vetores",
           "subtitulo": "vários valores numa variável só",
           "descricao": "Guardar uma coleção de valores e passar por cada um deles.",
@@ -531,6 +525,347 @@
       ]
     },
     {
+      "id": "zero-decisoes-js",
+      "nome": "Tomando decisões",
+      "subtitulo": "if, else e switch",
+      "descricao": "Fazer o programa escolher um caminho conforme a situação.",
+      "ordem": 0.07,
+      "area": "zero",
+      "linguagem": "js",
+      "modulo": "decisoes",
+      "requer": "zero-entrada-js",
+      "aula": {
+        "titulo": "Decisões: o programa escolhe",
+        "partes": [
+          {
+            "texto": "Com `if` o programa só roda um trecho quando uma condição é verdadeira. O `else` é o caminho contrário. A condição vai entre parênteses e o trecho entre chaves.",
+            "codigo": "const idade = 20;\nif (idade >= 18) {\n  console.log(\"Pode dirigir\");\n} else {\n  console.log(\"Ainda não\");\n}",
+            "saida": "Pode dirigir"
+          },
+          {
+            "titulo": "Comparando",
+            "texto": "`===` é igual (três sinais!), `!==` é diferente, e ainda tem `>`, `<`, `>=` e `<=`. Um `=` só guarda valor.",
+            "codigo": "const senha = \"1234\";\nconsole.log(senha === \"1234\");\nconsole.log(10 !== 10);",
+            "saida": "true\nfalse"
+          },
+          {
+            "titulo": "Mais de dois caminhos",
+            "texto": "O `else if` testa outra condição quando a de cima foi falsa. Quando são vários valores fixos, o `switch` deixa mais organizado (não esqueça o `break`).",
+            "codigo": "const op = \"*\";\nswitch (op) {\n  case \"+\": console.log(\"soma\"); break;\n  case \"*\": console.log(\"multiplicação\"); break;\n  default: console.log(\"não sei\");\n}",
+            "saida": "multiplicação"
+          },
+          {
+            "titulo": "E, ou, não",
+            "texto": "`&&` exige as duas condições, `||` aceita qualquer uma e `!` inverte.",
+            "codigo": "const idade = 16;\nconst comResponsavel = true;\nif (idade >= 18 || comResponsavel) {\n  console.log(\"Pode entrar\");\n}",
+            "saida": "Pode entrar"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Fazer o programa escolher o que fazer, conforme o que a pessoa digitou ou o valor de uma variável.",
+        "topicos": "if, else, else if, switch, && e ||",
+        "codigo": "if (nota >= 7) {\n  console.log(\"Aprovado\");\n} else {\n  console.log(\"Recuperação\");\n}"
+      },
+      "desafios": [
+        {
+          "id": "zdj-1",
+          "titulo": "Pode entrar?",
+          "enunciado": "O programa lê a idade. Complete a condição para mostrar \"Pode entrar\" para quem tem 18 anos ou mais e \"Ainda não\" para os outros.",
+          "tipo": "completar",
+          "codigo_inicial": "const idade = Number(prompt(\"Idade:\"));\nif (___) {\n  console.log(\"Pode entrar\");\n} else {\n  console.log(\"Ainda não\");\n}\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "A condição compara a idade com 18.",
+            "\"18 ou mais\" se escreve com >=.",
+            "Fica assim: if (idade >= 18) {"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if (idade >= 18) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "20"
+              ],
+              "esperado": "Pode entrar",
+              "comparar": "contem",
+              "explicacao_erro": "Com 20 anos a pessoa pode entrar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "18"
+              ],
+              "esperado": "Pode entrar",
+              "comparar": "contem",
+              "explicacao_erro": "Quem tem exatamente 18 também pode entrar: use >= em vez de >.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "15"
+              ],
+              "esperado": "Ainda não",
+              "comparar": "contem",
+              "explicacao_erro": "Com 15 anos a resposta é Ainda não.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zdj-2",
+          "titulo": "Par ou ímpar trocado",
+          "enunciado": "O programa diz se um número é par ou ímpar, mas está trocando as respostas. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "const n = Number(prompt(\"Número:\"));\nif (n % 2 === 1) {\n  console.log(\"É par\");\n} else {\n  console.log(\"É ímpar\");\n}\n",
+          "xp": 15,
+          "ordem": 2,
+          "dicas": [
+            "O % dá o resto da divisão. Número par dividido por 2 sobra 0.",
+            "A condição de cima está pegando os ímpares (resto 1).",
+            "Troque a linha 2 por: if (n % 2 === 0) {"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if (n % 2 === 0) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "4"
+              ],
+              "esperado": "É par",
+              "comparar": "contem",
+              "explicacao_erro": "4 dividido por 2 sobra 0, então 4 é par.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "7"
+              ],
+              "esperado": "É ímpar",
+              "comparar": "contem",
+              "explicacao_erro": "7 dividido por 2 sobra 1, então 7 é ímpar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "0"
+              ],
+              "esperado": "É par",
+              "comparar": "contem",
+              "explicacao_erro": "0 também é par.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zdj-3",
+          "titulo": "Boletim",
+          "enunciado": "Leia uma nota e mostre \"Aprovado\" se for 7 ou mais, \"Recuperação\" se for 5 ou mais, e \"Reprovado\" se for menos que 5.",
+          "tipo": "escrever",
+          "codigo_inicial": "const nota = Number(prompt(\"Nota:\"));\n// mostre Aprovado, Recuperação ou Reprovado\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "São três caminhos: if, else if e else.",
+            "Comece pelo maior: nota >= 7, depois nota >= 5.",
+            "if (nota >= 7) console.log(\"Aprovado\"); else if (nota >= 5) console.log(\"Recuperação\"); else console.log(\"Reprovado\");"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if (nota >= 7) {\n  console.log(\"Aprovado\");\n} else if (nota >= 5) {\n  console.log(\"Recuperação\");\n} else {\n  console.log(\"Reprovado\");\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "8"
+              ],
+              "esperado": "Aprovado",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 8 é Aprovado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "7"
+              ],
+              "esperado": "Aprovado",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 7 também é Aprovado: a partir de 7 (>= 7).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "5"
+              ],
+              "esperado": "Recuperação",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 5 é Recuperação.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "3"
+              ],
+              "esperado": "Reprovado",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 3 é Reprovado.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zdj-4",
+          "titulo": "Login",
+          "enunciado": "O login só pode deixar entrar se o usuário for \"admin\" e a senha for \"1234\". Complete a condição.",
+          "tipo": "completar",
+          "codigo_inicial": "const usuario = prompt(\"Usuário:\");\nconst senha = prompt(\"Senha:\");\nif (___) {\n  console.log(\"Bem-vindo\");\n} else {\n  console.log(\"Acesso negado\");\n}\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "As duas coisas precisam estar certas ao mesmo tempo.",
+            "Para exigir as duas condições, use &&. Compare textos com ===.",
+            "Fica assim: if (usuario === \"admin\" && senha === \"1234\") {"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "if (usuario === \"admin\" && senha === \"1234\") {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "admin",
+                "1234"
+              ],
+              "esperado": "Bem-vindo",
+              "comparar": "contem",
+              "explicacao_erro": "Usuário e senha certos: Bem-vindo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "admin",
+                "0000"
+              ],
+              "esperado": "Acesso negado",
+              "comparar": "contem",
+              "explicacao_erro": "A senha está errada, então o acesso tem que ser negado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "ana",
+                "1234"
+              ],
+              "esperado": "Acesso negado",
+              "comparar": "contem",
+              "explicacao_erro": "O usuário está errado, então o acesso tem que ser negado.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zdj-5",
+          "titulo": "Calculadora",
+          "enunciado": "Faça uma calculadora: leia um número, uma operação (+, -, * ou /) e outro número, e mostre o resultado. Se for divisão por zero, mostre uma mensagem avisando. O jeito de mostrar é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "const a = Number(prompt(\"Primeiro número:\"));\nconst op = prompt(\"Operação:\");\nconst b = Number(prompt(\"Segundo número:\"));\n// mostre o resultado\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Um switch (op) com um case para cada operação fica bem organizado.",
+            "Antes de dividir, confira se b === 0.",
+            "switch (op) { case \"+\": console.log(a + b); break; ... case \"/\": if (b === 0) console.log(\"Não dá pra dividir por zero\"); else console.log(a / b); }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "switch (op) {\n  case \"+\": console.log(a + b); break;\n  case \"-\": console.log(a - b); break;\n  case \"*\": console.log(a * b); break;\n  case \"/\":\n    if (b === 0) console.log(\"Não dá pra dividir por zero\");\n    else console.log(a / b);\n    break;\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "10",
+                "+",
+                "5"
+              ],
+              "esperado": [
+                15
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "10 + 5 dá 15.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "7",
+                "*",
+                "3"
+              ],
+              "esperado": [
+                21
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "7 * 3 dá 21.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "8",
+                "-",
+                "10"
+              ],
+              "esperado": [
+                -2
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "8 - 10 dá -2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "9",
+                "/",
+                "2"
+              ],
+              "esperado": [
+                4.5
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "9 / 2 dá 4.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "5",
+                "/",
+                "0"
+              ],
+              "esperado": "zero",
+              "comparar": "contem",
+              "explicacao_erro": "Dividir por zero não dá: mostre uma mensagem falando de zero.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "zero-variaveis",
       "nome": "Guardando valores",
       "subtitulo": "variáveis e tipos",
@@ -983,6 +1318,347 @@
               ],
               "comparar": "numeros",
               "explicacao_erro": "Quem tem 20 anos vai ter 21 no ano que vem.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-decisoes",
+      "nome": "Tomando decisões",
+      "subtitulo": "if, else e switch",
+      "descricao": "Fazer o programa escolher um caminho conforme a situação.",
+      "ordem": 0.07,
+      "area": "zero",
+      "linguagem": "py",
+      "modulo": "decisoes",
+      "requer": "zero-entrada",
+      "aula": {
+        "titulo": "Decisões: o programa escolhe",
+        "partes": [
+          {
+            "texto": "Com `if` o programa só roda um trecho quando uma condição é verdadeira. O `else` é o caminho contrário. Repare nos dois-pontos e no recuo de 4 espaços.",
+            "codigo": "idade = 20\nif idade >= 18:\n    print(\"Pode dirigir\")\nelse:\n    print(\"Ainda não\")",
+            "saida": "Pode dirigir"
+          },
+          {
+            "titulo": "Comparando",
+            "texto": "`==` é igual (dois sinais!), `!=` é diferente, e ainda tem `>`, `<`, `>=` e `<=`. Um `=` só guarda valor; dois comparam.",
+            "codigo": "senha = \"1234\"\nprint(senha == \"1234\")\nprint(10 != 10)",
+            "saida": "True\nFalse"
+          },
+          {
+            "titulo": "Mais de dois caminhos",
+            "texto": "O `elif` testa outra condição quando a de cima foi falsa. O Python confere de cima pra baixo e para no primeiro caminho verdadeiro.",
+            "codigo": "temperatura = 25\nif temperatura >= 30:\n    print(\"Calor\")\nelif temperatura >= 18:\n    print(\"Agradável\")\nelse:\n    print(\"Frio\")",
+            "saida": "Agradável"
+          },
+          {
+            "titulo": "E, ou, não",
+            "texto": "`and` exige as duas condições, `or` aceita qualquer uma e `not` inverte.",
+            "codigo": "idade = 16\ncom_responsavel = True\nif idade >= 18 or com_responsavel:\n    print(\"Pode entrar\")",
+            "saida": "Pode entrar"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Fazer o programa escolher o que fazer, conforme o que a pessoa digitou ou o valor de uma variável.",
+        "topicos": "if, else, elif, comparações, and e or",
+        "codigo": "if nota >= 7:\n    print(\"Aprovado\")\nelse:\n    print(\"Recuperação\")"
+      },
+      "desafios": [
+        {
+          "id": "zd-1",
+          "titulo": "Pode entrar?",
+          "enunciado": "O programa lê a idade. Complete a condição para mostrar \"Pode entrar\" para quem tem 18 anos ou mais e \"Ainda não\" para os outros.",
+          "tipo": "completar",
+          "codigo_inicial": "idade = int(input(\"Idade: \"))\nif ___:\n    print(\"Pode entrar\")\nelse:\n    print(\"Ainda não\")\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "A condição compara a idade com 18.",
+            "\"18 ou mais\" se escreve com >=.",
+            "Fica assim: if idade >= 18:"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if idade >= 18:",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "20"
+              ],
+              "esperado": "Pode entrar",
+              "comparar": "contem",
+              "explicacao_erro": "Com 20 anos a pessoa pode entrar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "18"
+              ],
+              "esperado": "Pode entrar",
+              "comparar": "contem",
+              "explicacao_erro": "Quem tem exatamente 18 também pode entrar: use >= em vez de >.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "15"
+              ],
+              "esperado": "Ainda não",
+              "comparar": "contem",
+              "explicacao_erro": "Com 15 anos a resposta é Ainda não.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zd-2",
+          "titulo": "Par ou ímpar trocado",
+          "enunciado": "O programa diz se um número é par ou ímpar, mas está trocando as respostas. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "n = int(input(\"Número: \"))\nif n % 2 == 1:\n    print(\"É par\")\nelse:\n    print(\"É ímpar\")\n",
+          "xp": 15,
+          "ordem": 2,
+          "dicas": [
+            "O % dá o resto da divisão. Número par dividido por 2 sobra 0.",
+            "A condição de cima está pegando os ímpares (resto 1).",
+            "Troque a linha 2 por: if n % 2 == 0:"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if n % 2 == 0:",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "4"
+              ],
+              "esperado": "É par",
+              "comparar": "contem",
+              "explicacao_erro": "4 dividido por 2 sobra 0, então 4 é par.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "7"
+              ],
+              "esperado": "É ímpar",
+              "comparar": "contem",
+              "explicacao_erro": "7 dividido por 2 sobra 1, então 7 é ímpar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "0"
+              ],
+              "esperado": "É par",
+              "comparar": "contem",
+              "explicacao_erro": "0 também é par.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zd-3",
+          "titulo": "Boletim",
+          "enunciado": "Leia uma nota e mostre \"Aprovado\" se for 7 ou mais, \"Recuperação\" se for 5 ou mais, e \"Reprovado\" se for menos que 5.",
+          "tipo": "escrever",
+          "codigo_inicial": "nota = float(input(\"Nota: \"))\n# mostre Aprovado, Recuperação ou Reprovado\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "São três caminhos: if, elif e else.",
+            "Comece pelo maior: nota >= 7, depois nota >= 5.",
+            "if nota >= 7: print(\"Aprovado\") / elif nota >= 5: print(\"Recuperação\") / else: print(\"Reprovado\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "if nota >= 7:\n    print(\"Aprovado\")\nelif nota >= 5:\n    print(\"Recuperação\")\nelse:\n    print(\"Reprovado\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "8"
+              ],
+              "esperado": "Aprovado",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 8 é Aprovado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "7"
+              ],
+              "esperado": "Aprovado",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 7 também é Aprovado: a partir de 7 (>= 7).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "5"
+              ],
+              "esperado": "Recuperação",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 5 é Recuperação.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "3"
+              ],
+              "esperado": "Reprovado",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 3 é Reprovado.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zd-4",
+          "titulo": "Login",
+          "enunciado": "O login só pode deixar entrar se o usuário for \"admin\" e a senha for \"1234\". Complete a condição.",
+          "tipo": "completar",
+          "codigo_inicial": "usuario = input(\"Usuário: \")\nsenha = input(\"Senha: \")\nif ___:\n    print(\"Bem-vindo\")\nelse:\n    print(\"Acesso negado\")\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "As duas coisas precisam estar certas ao mesmo tempo.",
+            "Para exigir as duas condições, use and. Compare textos com ==.",
+            "Fica assim: if usuario == \"admin\" and senha == \"1234\":"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "if usuario == \"admin\" and senha == \"1234\":",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "admin",
+                "1234"
+              ],
+              "esperado": "Bem-vindo",
+              "comparar": "contem",
+              "explicacao_erro": "Usuário e senha certos: Bem-vindo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "admin",
+                "0000"
+              ],
+              "esperado": "Acesso negado",
+              "comparar": "contem",
+              "explicacao_erro": "A senha está errada, então o acesso tem que ser negado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "ana",
+                "1234"
+              ],
+              "esperado": "Acesso negado",
+              "comparar": "contem",
+              "explicacao_erro": "O usuário está errado, então o acesso tem que ser negado.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zd-5",
+          "titulo": "Calculadora",
+          "enunciado": "Faça uma calculadora: leia um número, uma operação (+, -, * ou /) e outro número, e mostre o resultado. Se for divisão por zero, mostre uma mensagem avisando. O jeito de mostrar é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "a = float(input(\"Primeiro número: \"))\nop = input(\"Operação: \")\nb = float(input(\"Segundo número: \"))\n# mostre o resultado\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Use um if para cada operação, comparando op com \"+\", \"-\", \"*\" e \"/\".",
+            "Antes de dividir, confira se b == 0.",
+            "if op == \"+\": print(a + b) / elif op == \"-\": ... / elif b == 0: print(\"Não dá pra dividir por zero\") / else: print(a / b)"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "if op == \"+\":\n    print(a + b)\nelif op == \"-\":\n    print(a - b)\nelif op == \"*\":\n    print(a * b)\nelif b == 0:\n    print(\"Não dá pra dividir por zero\")\nelse:\n    print(a / b)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "10",
+                "+",
+                "5"
+              ],
+              "esperado": [
+                15
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "10 + 5 dá 15.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "7",
+                "*",
+                "3"
+              ],
+              "esperado": [
+                21
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "7 * 3 dá 21.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "8",
+                "-",
+                "10"
+              ],
+              "esperado": [
+                -2
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "8 - 10 dá -2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "9",
+                "/",
+                "2"
+              ],
+              "esperado": [
+                4.5
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "9 / 2 dá 4.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "5",
+                "/",
+                "0"
+              ],
+              "esperado": "zero",
+              "comparar": "contem",
+              "explicacao_erro": "Dividir por zero não dá: mostre uma mensagem falando de zero.",
               "oculto": true
             }
           ]
@@ -3945,6 +4621,347 @@
               ],
               "comparar": "numeros",
               "explicacao_erro": "Quem tem 20 anos vai ter 21 no ano que vem.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-decisoes-java",
+      "nome": "Tomando decisões",
+      "subtitulo": "if, else e switch",
+      "descricao": "Fazer o programa escolher um caminho conforme a situação.",
+      "ordem": 0.07,
+      "area": "zero",
+      "linguagem": "java",
+      "modulo": "decisoes",
+      "requer": "zero-entrada-java",
+      "aula": {
+        "titulo": "Decisões: o programa escolhe",
+        "partes": [
+          {
+            "texto": "Com `if` o programa só roda um trecho quando uma condição é verdadeira. O `else` é o caminho contrário. A condição vai entre parênteses e o trecho entre chaves.",
+            "codigo": "int idade = 20;\nif (idade >= 18) {\n    System.out.println(\"Pode dirigir\");\n} else {\n    System.out.println(\"Ainda não\");\n}",
+            "saida": "Pode dirigir"
+          },
+          {
+            "titulo": "Comparando",
+            "texto": "Para números: `==` (igual), `!=` (diferente), `>`, `<`, `>=` e `<=`. Para textos (`String`), use `.equals()`: o `==` confere se é o mesmo objeto, não se o texto é igual.",
+            "codigo": "String senha = \"1234\";\nSystem.out.println(senha.equals(\"1234\"));\nSystem.out.println(10 != 10);",
+            "saida": "true\nfalse"
+          },
+          {
+            "titulo": "Mais de dois caminhos",
+            "texto": "O `else if` testa outra condição quando a de cima foi falsa. Quando são vários valores fixos, o `switch` deixa mais organizado (não esqueça o `break`).",
+            "codigo": "String op = \"*\";\nswitch (op) {\n    case \"+\": System.out.println(\"soma\"); break;\n    case \"*\": System.out.println(\"multiplicação\"); break;\n    default: System.out.println(\"não sei\");\n}",
+            "saida": "multiplicação"
+          },
+          {
+            "titulo": "E, ou, não",
+            "texto": "`&&` exige as duas condições, `||` aceita qualquer uma e `!` inverte.",
+            "codigo": "int idade = 16;\nboolean comResponsavel = true;\nif (idade >= 18 || comResponsavel) {\n    System.out.println(\"Pode entrar\");\n}",
+            "saida": "Pode entrar"
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Fazer o programa escolher o que fazer, conforme o que a pessoa digitou ou o valor de uma variável.",
+        "topicos": "if, else, else if, switch, equals, && e ||",
+        "codigo": "if (nota >= 7) {\n    System.out.println(\"Aprovado\");\n} else {\n    System.out.println(\"Recuperação\");\n}"
+      },
+      "desafios": [
+        {
+          "id": "zdjv-1",
+          "titulo": "Pode entrar?",
+          "enunciado": "O programa lê a idade. Complete a condição para mostrar \"Pode entrar\" para quem tem 18 anos ou mais e \"Ainda não\" para os outros.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int idade = sc.nextInt();\n        if (___) {\n            System.out.println(\"Pode entrar\");\n        } else {\n            System.out.println(\"Ainda não\");\n        }\n    }\n}\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "A condição compara a idade com 18.",
+            "\"18 ou mais\" se escreve com >=.",
+            "Fica assim: if (idade >= 18) {"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        if (idade >= 18) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "20"
+              ],
+              "esperado": "Pode entrar",
+              "comparar": "contem",
+              "explicacao_erro": "Com 20 anos a pessoa pode entrar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "18"
+              ],
+              "esperado": "Pode entrar",
+              "comparar": "contem",
+              "explicacao_erro": "Quem tem exatamente 18 também pode entrar: use >= em vez de >.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "15"
+              ],
+              "esperado": "Ainda não",
+              "comparar": "contem",
+              "explicacao_erro": "Com 15 anos a resposta é Ainda não.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zdjv-2",
+          "titulo": "Par ou ímpar trocado",
+          "enunciado": "O programa diz se um número é par ou ímpar, mas está trocando as respostas. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int n = sc.nextInt();\n        if (n % 2 == 1) {\n            System.out.println(\"É par\");\n        } else {\n            System.out.println(\"É ímpar\");\n        }\n    }\n}\n",
+          "xp": 15,
+          "ordem": 2,
+          "dicas": [
+            "O % dá o resto da divisão. Número par dividido por 2 sobra 0.",
+            "A condição de cima está pegando os ímpares (resto 1).",
+            "Troque por: if (n % 2 == 0) {"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        if (n % 2 == 0) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "4"
+              ],
+              "esperado": "É par",
+              "comparar": "contem",
+              "explicacao_erro": "4 dividido por 2 sobra 0, então 4 é par.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "7"
+              ],
+              "esperado": "É ímpar",
+              "comparar": "contem",
+              "explicacao_erro": "7 dividido por 2 sobra 1, então 7 é ímpar.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "0"
+              ],
+              "esperado": "É par",
+              "comparar": "contem",
+              "explicacao_erro": "0 também é par.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zdjv-3",
+          "titulo": "Boletim",
+          "enunciado": "Leia uma nota e mostre \"Aprovado\" se for 7 ou mais, \"Recuperação\" se for 5 ou mais, e \"Reprovado\" se for menos que 5.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double nota = sc.nextDouble();\n        // mostre Aprovado, Recuperação ou Reprovado\n    }\n}\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "São três caminhos: if, else if e else.",
+            "Comece pelo maior: nota >= 7, depois nota >= 5.",
+            "if (nota >= 7) System.out.println(\"Aprovado\"); else if (nota >= 5) System.out.println(\"Recuperação\"); else System.out.println(\"Reprovado\");"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        if (nota >= 7) {\n            System.out.println(\"Aprovado\");\n        } else if (nota >= 5) {\n            System.out.println(\"Recuperação\");\n        } else {\n            System.out.println(\"Reprovado\");\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "8"
+              ],
+              "esperado": "Aprovado",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 8 é Aprovado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "7"
+              ],
+              "esperado": "Aprovado",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 7 também é Aprovado: a partir de 7 (>= 7).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "5"
+              ],
+              "esperado": "Recuperação",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 5 é Recuperação.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "3"
+              ],
+              "esperado": "Reprovado",
+              "comparar": "contem",
+              "explicacao_erro": "Nota 3 é Reprovado.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zdjv-4",
+          "titulo": "Login",
+          "enunciado": "O login só pode deixar entrar se o usuário for \"admin\" e a senha for \"1234\". Complete a condição.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String usuario = sc.nextLine();\n        String senha = sc.nextLine();\n        if (___) {\n            System.out.println(\"Bem-vindo\");\n        } else {\n            System.out.println(\"Acesso negado\");\n        }\n    }\n}\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "As duas coisas precisam estar certas ao mesmo tempo.",
+            "Para exigir as duas condições, use &&. Compare String com .equals().",
+            "Fica assim: if (usuario.equals(\"admin\") && senha.equals(\"1234\")) {"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "        if (usuario.equals(\"admin\") && senha.equals(\"1234\")) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "admin",
+                "1234"
+              ],
+              "esperado": "Bem-vindo",
+              "comparar": "contem",
+              "explicacao_erro": "Usuário e senha certos: Bem-vindo.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "admin",
+                "0000"
+              ],
+              "esperado": "Acesso negado",
+              "comparar": "contem",
+              "explicacao_erro": "A senha está errada, então o acesso tem que ser negado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "ana",
+                "1234"
+              ],
+              "esperado": "Acesso negado",
+              "comparar": "contem",
+              "explicacao_erro": "O usuário está errado, então o acesso tem que ser negado.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zdjv-5",
+          "titulo": "Calculadora",
+          "enunciado": "Faça uma calculadora: leia um número, uma operação (+, -, * ou /) e outro número, e mostre o resultado. Se for divisão por zero, mostre uma mensagem avisando. O jeito de mostrar é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        double a = sc.nextDouble();\n        String op = sc.next();\n        double b = sc.nextDouble();\n        // mostre o resultado\n    }\n}\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Um switch (op) com um case para cada operação fica bem organizado.",
+            "Antes de dividir, confira se b == 0.",
+            "switch (op) { case \"+\": System.out.println(a + b); break; ... case \"/\": if (b == 0) System.out.println(\"Não dá pra dividir por zero\"); else System.out.println(a / b); }"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        switch (op) {\n            case \"+\": System.out.println(a + b); break;\n            case \"-\": System.out.println(a - b); break;\n            case \"*\": System.out.println(a * b); break;\n            case \"/\":\n                if (b == 0) System.out.println(\"Não dá pra dividir por zero\");\n                else System.out.println(a / b);\n                break;\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "10",
+                "+",
+                "5"
+              ],
+              "esperado": [
+                15
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "10 + 5 dá 15.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "7",
+                "*",
+                "3"
+              ],
+              "esperado": [
+                21
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "7 * 3 dá 21.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "8",
+                "-",
+                "10"
+              ],
+              "esperado": [
+                -2
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "8 - 10 dá -2.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "9",
+                "/",
+                "2"
+              ],
+              "esperado": [
+                4.5
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "9 / 2 dá 4.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "5",
+                "/",
+                "0"
+              ],
+              "esperado": "zero",
+              "comparar": "contem",
+              "explicacao_erro": "Dividir por zero não dá: mostre uma mensagem falando de zero.",
               "oculto": true
             }
           ]
