@@ -1,0 +1,2351 @@
+{
+  "modulo": "listas",
+  "trilhas": [
+    {
+      "id": "treino-listas-js",
+      "nome": "Listas e vetores",
+      "subtitulo": "vários valores numa variável só",
+      "ordem": 0.15,
+      "area": "treino",
+      "linguagem": "js",
+      "modulo": "listas",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-listas-js-1",
+          "titulo": "Primeiro e último",
+          "enunciado": "A lista `notas` já existe. Mostre a primeira nota e depois a última.",
+          "tipo": "escrever",
+          "codigo_inicial": "const notas = [7, 5, 9, 6, 8];\n// mostre a primeira e a última nota\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "A primeira posição é a 0.",
+            "A última: Python aceita [-1]; JavaScript e Java usam o tamanho menos 1.",
+            "Fica assim: console.log(notas[0]); console.log(notas[notas.length - 1]);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "console.log(notas[0]);\nconsole.log(notas[notas.length - 1]);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7,
+                8
+              ],
+              "explicacao_erro": "A primeira é 7 e a última é 8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-2",
+          "titulo": "Quantos nomes?",
+          "enunciado": "Mostre quantos nomes tem a lista `nomes`, pedindo o tamanho para a própria lista (sem contar na mão).",
+          "tipo": "escrever",
+          "codigo_inicial": "const nomes = [\"Ana\", \"Bia\", \"Caio\", \"Duda\", \"Edu\"];\n// mostre quantos nomes a lista tem\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Toda lista sabe o próprio tamanho.",
+            "Python: len(nomes). JavaScript e Java: nomes.length.",
+            "Fica assim: console.log(nomes.length);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "console.log(nomes.length);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "A lista tem 5 nomes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-3",
+          "titulo": "Mais um na lista",
+          "enunciado": "Adicione \"café\" no fim da lista `compras` e depois mostre a lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "const compras = [\"arroz\", \"feijão\"];\n// adicione café e mostre a lista\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Listas podem crescer.",
+            "Python: append. JavaScript: push. Java (ArrayList): add.",
+            "Fica assim: compras.push(\"café\"); console.log(compras);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "compras.push(\"café\");\nconsole.log(compras);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "cafe",
+              "explicacao_erro": "A lista precisa terminar com café.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-4",
+          "titulo": "Troca de fruta",
+          "enunciado": "Troque a segunda fruta da lista por \"kiwi\" e mostre a lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "const frutas = [\"maçã\", \"banana\", \"uva\"];\n// troque a segunda fruta e mostre a lista\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "A segunda posição é a 1.",
+            "Para trocar, guarde o novo valor na posição: frutas[1] = ...",
+            "Fica assim: frutas[1] = \"kiwi\"; console.log(frutas);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "frutas[1] = \"kiwi\";\nconsole.log(frutas);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "kiwi",
+              "explicacao_erro": "A segunda fruta precisa virar kiwi.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-5",
+          "titulo": "Um por linha",
+          "enunciado": "Mostre cada número da lista, um por linha, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "const numeros = [4, 8, 15, 16, 23, 42];\n// mostre cada número\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Use um for que passa por toda a lista.",
+            "Python: for n in numeros. JavaScript: for (const n of numeros). Java: for (int n : numeros).",
+            "Fica assim: for (const n of numeros) { console.log(n); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (const n of numeros) {\n  console.log(n);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4,
+                8,
+                15,
+                16,
+                23,
+                42
+              ],
+              "explicacao_erro": "Mostre os 6 números, na ordem.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-6",
+          "titulo": "Soma da lista",
+          "enunciado": "Mostre a soma de todos os números da lista, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "const valores = [3, 7, 2, 8];\n// mostre a soma\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Um acumulador começando em 0.",
+            "Some cada número ao acumulador dentro do laço.",
+            "Fica assim: let soma = 0; for (const v of valores) { soma += v; } console.log(soma);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let soma = 0;\nfor (const v of valores) {\n  soma += v;\n}\nconsole.log(soma);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "3 + 7 + 2 + 8 dá 20.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-7",
+          "titulo": "Média das notas",
+          "enunciado": "Mostre a média das notas da lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "const notas = [6, 7, 8, 9];\n// mostre a média\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Média é a soma dividida pela quantidade.",
+            "A quantidade é o tamanho da lista. Em Java, divida usando double.",
+            "Fica assim: let soma = 0; for (const n of notas) { soma += n; } console.log(soma / notas.length);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let soma = 0;\nfor (const n of notas) {\n  soma += n;\n}\nconsole.log(soma / notas.length);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "A média de 6, 7, 8 e 9 é 7.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-8",
+          "titulo": "O maior da lista",
+          "enunciado": "Mostre o maior número da lista sem usar max: percorra a lista guardando o maior até agora.",
+          "tipo": "escrever",
+          "codigo_inicial": "const valores = [4, 17, 9, 23, 11];\n// mostre o maior\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Comece achando que o maior é o primeiro.",
+            "Passe pela lista e troque quando achar um número maior.",
+            "Fica assim: let maior = valores[0]; for (const v of valores) { if (v > maior) maior = v; } console.log(maior);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let maior = valores[0];\nfor (const v of valores) {\n  if (v > maior) maior = v;\n}\nconsole.log(maior);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                23
+              ],
+              "explicacao_erro": "O maior é 23.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-9",
+          "titulo": "Quantos pares?",
+          "enunciado": "Mostre quantos números pares tem a lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "const valores = [1, 2, 3, 4, 5, 6, 7, 8, 9];\n// mostre quantos são pares\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Um contador começando em 0.",
+            "Some 1 no contador quando o número for par (resto 0 na divisão por 2).",
+            "Fica assim: let pares = 0; for (const v of valores) { if (v % 2 === 0) pares++; } console.log(pares);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let pares = 0;\nfor (const v of valores) {\n  if (v % 2 === 0) pares++;\n}\nconsole.log(pares);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4
+              ],
+              "explicacao_erro": "Os pares são 2, 4, 6 e 8: 4 números.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-10",
+          "titulo": "Uma posição a mais",
+          "enunciado": "O laço tenta ler uma posição que não existe e dá erro (ou mostra um valor vazio). Conserte a linha do laço.",
+          "tipo": "consertar",
+          "codigo_inicial": "const lista = [10, 20, 30];\nfor (let i = 0; i <= lista.length; i++) {\n  console.log(lista[i]);\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "As posições vão de 0 até o tamanho menos 1.",
+            "Python: range(len(lista)). JavaScript e Java: i < lista.length.",
+            "Fica assim: for (let i = 0; i < lista.length; i++) {"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (let i = 0; i < lista.length; i++) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "10 20 30",
+              "explicacao_erro": "Mostre 10, 20 e 30 e mais nada (nem erro, nem undefined).",
+              "oculto": false,
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-11",
+          "titulo": "De trás pra frente",
+          "enunciado": "Mostre os números da lista do último para o primeiro, um por linha, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "const valores = [1, 2, 3, 4, 5];\n// mostre de trás pra frente\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Comece pela última posição e vá diminuindo.",
+            "Última posição: tamanho menos 1. Pare na posição 0.",
+            "Fica assim: for (let i = valores.length - 1; i >= 0; i--) { console.log(valores[i]); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (let i = valores.length - 1; i >= 0; i--) {\n  console.log(valores[i]);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "Mostre 5, 4, 3, 2 e 1.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-12",
+          "titulo": "Tudo em dobro",
+          "enunciado": "Crie uma lista nova, `dobros`, com o dobro de cada número de `valores`, e mostre os dobros.",
+          "tipo": "escrever",
+          "codigo_inicial": "const valores = [1, 2, 3, 4];\n// crie dobros e mostre\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Comece com uma lista vazia (em Java, um vetor do mesmo tamanho).",
+            "Para cada número, guarde número * 2 na lista nova.",
+            "Fica assim: const dobros = []; for (const v of valores) { dobros.push(v * 2); } console.log(dobros.join(\", \"));"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const dobros = [];\nfor (const v of valores) {\n  dobros.push(v * 2);\n}\nconsole.log(dobros.join(\", \"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                4,
+                6,
+                8
+              ],
+              "explicacao_erro": "Os dobros são 2, 4, 6 e 8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-13",
+          "titulo": "Onde está o Caio?",
+          "enunciado": "Procure \"Caio\" na lista e mostre em que posição ele está (contando do 0).",
+          "tipo": "escrever",
+          "codigo_inicial": "const nomes = [\"Ana\", \"Bia\", \"Caio\", \"Duda\"];\n// procure o Caio\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Passe pelas posições comparando cada nome.",
+            "Quando achar, mostre a posição i. Em Java, compare textos com .equals().",
+            "Fica assim: for (let i = 0; i < nomes.length; i++) { if (nomes[i] === \"Caio\") console.log(\"Posição\", i); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (let i = 0; i < nomes.length; i++) {\n  if (nomes[i] === \"Caio\") console.log(\"Posição\", i);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Caio está na posição 2 (Ana é a 0).",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-14",
+          "titulo": "Guardar e devolver ao contrário",
+          "enunciado": "Escreva um programa que lê quantos números vêm, guarda todos numa lista e depois mostra a lista ao contrário.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a quantidade e os números com prompt()\n\n// mostre os números ao contrário com console.log()\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Primeiro guarde tudo, depois mostre.",
+            "Em Java, crie o vetor com o tamanho lido: new int[qtd].",
+            "Fica assim: const qtd = Number(prompt(\"Quantos:\")); const lista = []; for (let i = 0; i < qtd; i++) { lista.push(Number(prompt(\"Número:\"))); } for (let i = qtd - 1; i >= 0; i--) { console.log(lista[i]); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const qtd = Number(prompt(\"Quantos:\"));\nconst lista = [];\nfor (let i = 0; i < qtd; i++) {\n  lista.push(Number(prompt(\"Número:\")));\n}\nfor (let i = qtd - 1; i >= 0; i--) {\n  console.log(lista[i]);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30,
+                20,
+                10
+              ],
+              "explicacao_erro": "Lidos 10, 20 e 30: mostre 30, 20 e 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "10",
+                "20",
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "Mostre 4, 3, 2 e 1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-15",
+          "titulo": "Só os maiores que 10",
+          "enunciado": "Mostre só os números da lista que forem maiores que 10, na ordem em que aparecem.",
+          "tipo": "escrever",
+          "codigo_inicial": "const valores = [5, 12, 8, 20, 15, 3];\n// mostre os maiores que 10\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Passe pela lista com um laço.",
+            "Dentro do laço, um if escolhe quem aparece.",
+            "Fica assim: for (const v of valores) { if (v > 10) console.log(v); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for (const v of valores) {\n  if (v > 10) console.log(v);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12,
+                20,
+                15
+              ],
+              "explicacao_erro": "Os maiores que 10 são 12, 20 e 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-16",
+          "titulo": "O primeiro não é o 1",
+          "enunciado": "O programa deveria mostrar o primeiro da fila, mas mostra o segundo. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "const fila = [\"Ana\", \"Bia\", \"Caio\"];\nconsole.log(\"Primeiro:\", fila[1]);\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Em programação, a contagem das posições começa no 0.",
+            "O primeiro é fila[0].",
+            "Fica assim: console.log(\"Primeiro:\", fila[0]);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "console.log(\"Primeiro:\", fila[0]);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana",
+              "explicacao_erro": "A primeira da fila é Ana.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-17",
+          "titulo": "Contando votos",
+          "enunciado": "Conte quantos votos \"sim\" tem a lista e mostre o resultado.",
+          "tipo": "escrever",
+          "codigo_inicial": "const votos = [\"sim\", \"não\", \"sim\", \"sim\", \"não\"];\n// conte os votos sim\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Um contador e um laço.",
+            "Some 1 quando o voto for igual a \"sim\". Em Java use .equals().",
+            "Fica assim: let sim = 0; for (const v of votos) { if (v === \"sim\") sim++; } console.log(sim);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let sim = 0;\nfor (const v of votos) {\n  if (v === \"sim\") sim++;\n}\nconsole.log(sim);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "São 3 votos sim.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-18",
+          "titulo": "Dia mais frio",
+          "enunciado": "Mostre a menor temperatura da lista e depois a posição dela (contando do 0).",
+          "tipo": "escrever",
+          "codigo_inicial": "const temps = [22, 18, 25, 15, 20];\n// mostre a menor e a posição\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Guarde a menor temperatura e a posição dela.",
+            "Use um laço com índice para saber a posição.",
+            "Fica assim: let pos = 0; for (let i = 0; i < temps.length; i++) { if (temps[i] < temps[pos]) pos = i; } console.log(temps[pos], pos);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let pos = 0;\nfor (let i = 0; i < temps.length; i++) {\n  if (temps[i] < temps[pos]) pos = i;\n}\nconsole.log(temps[pos], pos);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15,
+                3
+              ],
+              "explicacao_erro": "A menor é 15, na posição 3.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-19",
+          "titulo": "Somando duas listas",
+          "enunciado": "Mostre a soma de `a` e `b` posição por posição: o primeiro com o primeiro, o segundo com o segundo...",
+          "tipo": "escrever",
+          "codigo_inicial": "const a = [1, 2, 3];\nconst b = [10, 20, 30];\n// mostre a soma posição por posição\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "As duas listas têm o mesmo tamanho: um laço só, com índice.",
+            "Em cada volta mostre a[i] + b[i].",
+            "Fica assim: for (let i = 0; i < a.length; i++) { console.log(a[i] + b[i]); }"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "for (let i = 0; i < a.length; i++) {\n  console.log(a[i] + b[i]);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                11,
+                22,
+                33
+              ],
+              "explicacao_erro": "1 + 10, 2 + 20 e 3 + 30 dão 11, 22 e 33.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-js-20",
+          "titulo": "Acima da média",
+          "enunciado": "Mostre só as notas que ficaram acima da média da turma. Primeiro calcule a média, depois percorra a lista de novo.",
+          "tipo": "escrever",
+          "codigo_inicial": "const notas = [5, 8, 6, 9, 7];\n// mostre as notas acima da média\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "São dois laços: um para somar, outro para escolher.",
+            "A média dessa turma é 7.",
+            "Fica assim: let soma = 0; for (const n of notas) soma += n; const media = soma / notas.length; for (const n of notas) { if (n > media) console.log(n); }"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "let soma = 0;\nfor (const n of notas) soma += n;\nconst media = soma / notas.length;\nfor (const n of notas) {\n  if (n > media) console.log(n);\n}",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                8,
+                9
+              ],
+              "explicacao_erro": "A média é 7: ficaram acima o 8 e o 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-listas-py",
+      "nome": "Listas e vetores",
+      "subtitulo": "vários valores numa variável só",
+      "ordem": 0.15,
+      "area": "treino",
+      "linguagem": "py",
+      "modulo": "listas",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-listas-py-1",
+          "titulo": "Primeiro e último",
+          "enunciado": "A lista `notas` já existe. Mostre a primeira nota e depois a última.",
+          "tipo": "escrever",
+          "codigo_inicial": "notas = [7, 5, 9, 6, 8]\n# mostre a primeira e a última nota\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "A primeira posição é a 0.",
+            "A última: Python aceita [-1]; JavaScript e Java usam o tamanho menos 1.",
+            "Fica assim: print(notas[0]) print(notas[-1])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "print(notas[0])\nprint(notas[-1])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7,
+                8
+              ],
+              "explicacao_erro": "A primeira é 7 e a última é 8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-2",
+          "titulo": "Quantos nomes?",
+          "enunciado": "Mostre quantos nomes tem a lista `nomes`, pedindo o tamanho para a própria lista (sem contar na mão).",
+          "tipo": "escrever",
+          "codigo_inicial": "nomes = [\"Ana\", \"Bia\", \"Caio\", \"Duda\", \"Edu\"]\n# mostre quantos nomes a lista tem\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Toda lista sabe o próprio tamanho.",
+            "Python: len(nomes). JavaScript e Java: nomes.length.",
+            "Fica assim: print(len(nomes))"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "print(len(nomes))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "A lista tem 5 nomes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-3",
+          "titulo": "Mais um na lista",
+          "enunciado": "Adicione \"café\" no fim da lista `compras` e depois mostre a lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "compras = [\"arroz\", \"feijão\"]\n# adicione café e mostre a lista\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Listas podem crescer.",
+            "Python: append. JavaScript: push. Java (ArrayList): add.",
+            "Fica assim: compras.append(\"café\") print(compras)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "compras.append(\"café\")\nprint(compras)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "cafe",
+              "explicacao_erro": "A lista precisa terminar com café.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-4",
+          "titulo": "Troca de fruta",
+          "enunciado": "Troque a segunda fruta da lista por \"kiwi\" e mostre a lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "frutas = [\"maçã\", \"banana\", \"uva\"]\n# troque a segunda fruta e mostre a lista\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "A segunda posição é a 1.",
+            "Para trocar, guarde o novo valor na posição: frutas[1] = ...",
+            "Fica assim: frutas[1] = \"kiwi\" print(frutas)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "frutas[1] = \"kiwi\"\nprint(frutas)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "kiwi",
+              "explicacao_erro": "A segunda fruta precisa virar kiwi.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-5",
+          "titulo": "Um por linha",
+          "enunciado": "Mostre cada número da lista, um por linha, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "numeros = [4, 8, 15, 16, 23, 42]\n# mostre cada número\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Use um for que passa por toda a lista.",
+            "Python: for n in numeros. JavaScript: for (const n of numeros). Java: for (int n : numeros).",
+            "Fica assim: for n in numeros: print(n)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for n in numeros:\n    print(n)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4,
+                8,
+                15,
+                16,
+                23,
+                42
+              ],
+              "explicacao_erro": "Mostre os 6 números, na ordem.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-6",
+          "titulo": "Soma da lista",
+          "enunciado": "Mostre a soma de todos os números da lista, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "valores = [3, 7, 2, 8]\n# mostre a soma\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Um acumulador começando em 0.",
+            "Some cada número ao acumulador dentro do laço.",
+            "Fica assim: soma = 0 for v in valores: soma += v print(soma)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "soma = 0\nfor v in valores:\n    soma += v\nprint(soma)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "3 + 7 + 2 + 8 dá 20.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-7",
+          "titulo": "Média das notas",
+          "enunciado": "Mostre a média das notas da lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "notas = [6, 7, 8, 9]\n# mostre a média\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Média é a soma dividida pela quantidade.",
+            "A quantidade é o tamanho da lista. Em Java, divida usando double.",
+            "Fica assim: soma = 0 for n in notas: soma += n print(soma / len(notas))"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "soma = 0\nfor n in notas:\n    soma += n\nprint(soma / len(notas))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "A média de 6, 7, 8 e 9 é 7.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-8",
+          "titulo": "O maior da lista",
+          "enunciado": "Mostre o maior número da lista sem usar max: percorra a lista guardando o maior até agora.",
+          "tipo": "escrever",
+          "codigo_inicial": "valores = [4, 17, 9, 23, 11]\n# mostre o maior\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Comece achando que o maior é o primeiro.",
+            "Passe pela lista e troque quando achar um número maior.",
+            "Fica assim: maior = valores[0] for v in valores: if v > maior: maior = v print(maior)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "maior = valores[0]\nfor v in valores:\n    if v > maior:\n        maior = v\nprint(maior)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                23
+              ],
+              "explicacao_erro": "O maior é 23.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-9",
+          "titulo": "Quantos pares?",
+          "enunciado": "Mostre quantos números pares tem a lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "valores = [1, 2, 3, 4, 5, 6, 7, 8, 9]\n# mostre quantos são pares\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Um contador começando em 0.",
+            "Some 1 no contador quando o número for par (resto 0 na divisão por 2).",
+            "Fica assim: pares = 0 for v in valores: if v % 2 == 0: pares += 1 print(pares)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "pares = 0\nfor v in valores:\n    if v % 2 == 0:\n        pares += 1\nprint(pares)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4
+              ],
+              "explicacao_erro": "Os pares são 2, 4, 6 e 8: 4 números.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-10",
+          "titulo": "Uma posição a mais",
+          "enunciado": "O laço tenta ler uma posição que não existe e dá erro (ou mostra um valor vazio). Conserte a linha do laço.",
+          "tipo": "consertar",
+          "codigo_inicial": "lista = [10, 20, 30]\nfor i in range(len(lista) + 1):\n    print(lista[i])\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "As posições vão de 0 até o tamanho menos 1.",
+            "Python: range(len(lista)). JavaScript e Java: i < lista.length.",
+            "Fica assim: for i in range(len(lista)):"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for i in range(len(lista)):",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "10 20 30",
+              "explicacao_erro": "Mostre 10, 20 e 30 e mais nada (nem erro, nem undefined).",
+              "oculto": false,
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-11",
+          "titulo": "De trás pra frente",
+          "enunciado": "Mostre os números da lista do último para o primeiro, um por linha, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "valores = [1, 2, 3, 4, 5]\n# mostre de trás pra frente\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Comece pela última posição e vá diminuindo.",
+            "Última posição: tamanho menos 1. Pare na posição 0.",
+            "Fica assim: for i in range(len(valores) - 1, -1, -1): print(valores[i])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for i in range(len(valores) - 1, -1, -1):\n    print(valores[i])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "Mostre 5, 4, 3, 2 e 1.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-12",
+          "titulo": "Tudo em dobro",
+          "enunciado": "Crie uma lista nova, `dobros`, com o dobro de cada número de `valores`, e mostre os dobros.",
+          "tipo": "escrever",
+          "codigo_inicial": "valores = [1, 2, 3, 4]\n# crie dobros e mostre\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Comece com uma lista vazia (em Java, um vetor do mesmo tamanho).",
+            "Para cada número, guarde número * 2 na lista nova.",
+            "Fica assim: dobros = [] for v in valores: dobros.append(v * 2) print(dobros)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "dobros = []\nfor v in valores:\n    dobros.append(v * 2)\nprint(dobros)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                4,
+                6,
+                8
+              ],
+              "explicacao_erro": "Os dobros são 2, 4, 6 e 8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-13",
+          "titulo": "Onde está o Caio?",
+          "enunciado": "Procure \"Caio\" na lista e mostre em que posição ele está (contando do 0).",
+          "tipo": "escrever",
+          "codigo_inicial": "nomes = [\"Ana\", \"Bia\", \"Caio\", \"Duda\"]\n# procure o Caio\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Passe pelas posições comparando cada nome.",
+            "Quando achar, mostre a posição i. Em Java, compare textos com .equals().",
+            "Fica assim: for i in range(len(nomes)): if nomes[i] == \"Caio\": print(\"Posição\", i)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for i in range(len(nomes)):\n    if nomes[i] == \"Caio\":\n        print(\"Posição\", i)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Caio está na posição 2 (Ana é a 0).",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-14",
+          "titulo": "Guardar e devolver ao contrário",
+          "enunciado": "Escreva um programa que lê quantos números vêm, guarda todos numa lista e depois mostra a lista ao contrário.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a quantidade e os números com input()\n\n# mostre os números ao contrário com print()\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Primeiro guarde tudo, depois mostre.",
+            "Em Java, crie o vetor com o tamanho lido: new int[qtd].",
+            "Fica assim: qtd = int(input(\"Quantos: \")) lista = [] for i in range(qtd): lista.append(int(input(\"Número: \"))) for i in range(qtd - 1, -1, -1): print(lista[i])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "qtd = int(input(\"Quantos: \"))\nlista = []\nfor i in range(qtd):\n    lista.append(int(input(\"Número: \")))\nfor i in range(qtd - 1, -1, -1):\n    print(lista[i])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30,
+                20,
+                10
+              ],
+              "explicacao_erro": "Lidos 10, 20 e 30: mostre 30, 20 e 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "10",
+                "20",
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "Mostre 4, 3, 2 e 1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-15",
+          "titulo": "Só os maiores que 10",
+          "enunciado": "Mostre só os números da lista que forem maiores que 10, na ordem em que aparecem.",
+          "tipo": "escrever",
+          "codigo_inicial": "valores = [5, 12, 8, 20, 15, 3]\n# mostre os maiores que 10\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Passe pela lista com um laço.",
+            "Dentro do laço, um if escolhe quem aparece.",
+            "Fica assim: for v in valores: if v > 10: print(v)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "for v in valores:\n    if v > 10:\n        print(v)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12,
+                20,
+                15
+              ],
+              "explicacao_erro": "Os maiores que 10 são 12, 20 e 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-16",
+          "titulo": "O primeiro não é o 1",
+          "enunciado": "O programa deveria mostrar o primeiro da fila, mas mostra o segundo. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "fila = [\"Ana\", \"Bia\", \"Caio\"]\nprint(\"Primeiro:\", fila[1])\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Em programação, a contagem das posições começa no 0.",
+            "O primeiro é fila[0].",
+            "Fica assim: print(\"Primeiro:\", fila[0])"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "print(\"Primeiro:\", fila[0])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana",
+              "explicacao_erro": "A primeira da fila é Ana.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-17",
+          "titulo": "Contando votos",
+          "enunciado": "Conte quantos votos \"sim\" tem a lista e mostre o resultado.",
+          "tipo": "escrever",
+          "codigo_inicial": "votos = [\"sim\", \"não\", \"sim\", \"sim\", \"não\"]\n# conte os votos sim\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Um contador e um laço.",
+            "Some 1 quando o voto for igual a \"sim\". Em Java use .equals().",
+            "Fica assim: sim = 0 for v in votos: if v == \"sim\": sim += 1 print(sim)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "sim = 0\nfor v in votos:\n    if v == \"sim\":\n        sim += 1\nprint(sim)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "São 3 votos sim.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-18",
+          "titulo": "Dia mais frio",
+          "enunciado": "Mostre a menor temperatura da lista e depois a posição dela (contando do 0).",
+          "tipo": "escrever",
+          "codigo_inicial": "temps = [22, 18, 25, 15, 20]\n# mostre a menor e a posição\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Guarde a menor temperatura e a posição dela.",
+            "Use um laço com índice para saber a posição.",
+            "Fica assim: pos = 0 for i in range(len(temps)): if temps[i] < temps[pos]: pos = i print(temps[pos], pos)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "pos = 0\nfor i in range(len(temps)):\n    if temps[i] < temps[pos]:\n        pos = i\nprint(temps[pos], pos)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15,
+                3
+              ],
+              "explicacao_erro": "A menor é 15, na posição 3.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-19",
+          "titulo": "Somando duas listas",
+          "enunciado": "Mostre a soma de `a` e `b` posição por posição: o primeiro com o primeiro, o segundo com o segundo...",
+          "tipo": "escrever",
+          "codigo_inicial": "a = [1, 2, 3]\nb = [10, 20, 30]\n# mostre a soma posição por posição\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "As duas listas têm o mesmo tamanho: um laço só, com índice.",
+            "Em cada volta mostre a[i] + b[i].",
+            "Fica assim: for i in range(len(a)): print(a[i] + b[i])"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "for i in range(len(a)):\n    print(a[i] + b[i])",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                11,
+                22,
+                33
+              ],
+              "explicacao_erro": "1 + 10, 2 + 20 e 3 + 30 dão 11, 22 e 33.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-py-20",
+          "titulo": "Acima da média",
+          "enunciado": "Mostre só as notas que ficaram acima da média da turma. Primeiro calcule a média, depois percorra a lista de novo.",
+          "tipo": "escrever",
+          "codigo_inicial": "notas = [5, 8, 6, 9, 7]\n# mostre as notas acima da média\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "São dois laços: um para somar, outro para escolher.",
+            "A média dessa turma é 7.",
+            "Fica assim: soma = 0 for n in notas: soma += n media = soma / len(notas) for n in notas: if n > media: print(n)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "soma = 0\nfor n in notas:\n    soma += n\nmedia = soma / len(notas)\nfor n in notas:\n    if n > media:\n        print(n)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                8,
+                9
+              ],
+              "explicacao_erro": "A média é 7: ficaram acima o 8 e o 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-listas-java",
+      "nome": "Listas e vetores",
+      "subtitulo": "vários valores numa variável só",
+      "ordem": 0.15,
+      "area": "treino",
+      "linguagem": "java",
+      "modulo": "listas",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-listas-java-1",
+          "titulo": "Primeiro e último",
+          "enunciado": "A lista `notas` já existe. Mostre a primeira nota e depois a última.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] notas = {7, 5, 9, 6, 8};\n        // mostre a primeira e a última nota\n    }\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "A primeira posição é a 0.",
+            "A última: Python aceita [-1]; JavaScript e Java usam o tamanho menos 1.",
+            "Fica assim: System.out.println(notas[0]); System.out.println(notas[notas.length - 1]);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        System.out.println(notas[0]);\n        System.out.println(notas[notas.length - 1]);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7,
+                8
+              ],
+              "explicacao_erro": "A primeira é 7 e a última é 8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-2",
+          "titulo": "Quantos nomes?",
+          "enunciado": "Mostre quantos nomes tem a lista `nomes`, pedindo o tamanho para a própria lista (sem contar na mão).",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String[] nomes = {\"Ana\", \"Bia\", \"Caio\", \"Duda\", \"Edu\"};\n        // mostre quantos nomes a lista tem\n    }\n}\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Toda lista sabe o próprio tamanho.",
+            "Python: len(nomes). JavaScript e Java: nomes.length.",
+            "Fica assim: System.out.println(nomes.length);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        System.out.println(nomes.length);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "A lista tem 5 nomes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-3",
+          "titulo": "Mais um na lista",
+          "enunciado": "Adicione \"café\" no fim da lista `compras` e depois mostre a lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> compras = new ArrayList<>();\n        compras.add(\"arroz\");\n        compras.add(\"feijão\");\n        // adicione café e mostre a lista\n    }\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Listas podem crescer.",
+            "Python: append. JavaScript: push. Java (ArrayList): add.",
+            "Fica assim: compras.add(\"café\"); System.out.println(compras);"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "        compras.add(\"café\");\n        System.out.println(compras);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "cafe",
+              "explicacao_erro": "A lista precisa terminar com café.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-4",
+          "titulo": "Troca de fruta",
+          "enunciado": "Troque a segunda fruta da lista por \"kiwi\" e mostre a lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String[] frutas = {\"maçã\", \"banana\", \"uva\"};\n        // troque a segunda fruta e mostre a lista\n    }\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "A segunda posição é a 1.",
+            "Para trocar, guarde o novo valor na posição: frutas[1] = ...",
+            "Fica assim: frutas[1] = \"kiwi\"; System.out.println(String.join(\", \", frutas));"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        frutas[1] = \"kiwi\";\n        System.out.println(String.join(\", \", frutas));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "kiwi",
+              "explicacao_erro": "A segunda fruta precisa virar kiwi.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-5",
+          "titulo": "Um por linha",
+          "enunciado": "Mostre cada número da lista, um por linha, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] numeros = {4, 8, 15, 16, 23, 42};\n        // mostre cada número\n    }\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Use um for que passa por toda a lista.",
+            "Python: for n in numeros. JavaScript: for (const n of numeros). Java: for (int n : numeros).",
+            "Fica assim: for (int n : numeros) { System.out.println(n); }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        for (int n : numeros) {\n            System.out.println(n);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4,
+                8,
+                15,
+                16,
+                23,
+                42
+              ],
+              "explicacao_erro": "Mostre os 6 números, na ordem.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-6",
+          "titulo": "Soma da lista",
+          "enunciado": "Mostre a soma de todos os números da lista, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] valores = {3, 7, 2, 8};\n        // mostre a soma\n    }\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Um acumulador começando em 0.",
+            "Some cada número ao acumulador dentro do laço.",
+            "Fica assim: int soma = 0; for (int v : valores) { soma += v; } System.out.println(soma);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int soma = 0;\n        for (int v : valores) {\n            soma += v;\n        }\n        System.out.println(soma);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "3 + 7 + 2 + 8 dá 20.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-7",
+          "titulo": "Média das notas",
+          "enunciado": "Mostre a média das notas da lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] notas = {6, 7, 8, 9};\n        // mostre a média\n    }\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Média é a soma dividida pela quantidade.",
+            "A quantidade é o tamanho da lista. Em Java, divida usando double.",
+            "Fica assim: double soma = 0; for (int n : notas) { soma += n; } System.out.println(soma / notas.length);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        double soma = 0;\n        for (int n : notas) {\n            soma += n;\n        }\n        System.out.println(soma / notas.length);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "A média de 6, 7, 8 e 9 é 7.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-8",
+          "titulo": "O maior da lista",
+          "enunciado": "Mostre o maior número da lista sem usar max: percorra a lista guardando o maior até agora.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] valores = {4, 17, 9, 23, 11};\n        // mostre o maior\n    }\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Comece achando que o maior é o primeiro.",
+            "Passe pela lista e troque quando achar um número maior.",
+            "Fica assim: int maior = valores[0]; for (int v : valores) { if (v > maior) maior = v; } System.out.println(maior);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int maior = valores[0];\n        for (int v : valores) {\n            if (v > maior) maior = v;\n        }\n        System.out.println(maior);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                23
+              ],
+              "explicacao_erro": "O maior é 23.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-9",
+          "titulo": "Quantos pares?",
+          "enunciado": "Mostre quantos números pares tem a lista.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] valores = {1, 2, 3, 4, 5, 6, 7, 8, 9};\n        // mostre quantos são pares\n    }\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Um contador começando em 0.",
+            "Some 1 no contador quando o número for par (resto 0 na divisão por 2).",
+            "Fica assim: int pares = 0; for (int v : valores) { if (v % 2 == 0) pares++; } System.out.println(pares);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int pares = 0;\n        for (int v : valores) {\n            if (v % 2 == 0) pares++;\n        }\n        System.out.println(pares);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4
+              ],
+              "explicacao_erro": "Os pares são 2, 4, 6 e 8: 4 números.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-10",
+          "titulo": "Uma posição a mais",
+          "enunciado": "O laço tenta ler uma posição que não existe e dá erro (ou mostra um valor vazio). Conserte a linha do laço.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] lista = {10, 20, 30};\n        for (int i = 0; i <= lista.length; i++) {\n            System.out.println(lista[i]);\n        }\n    }\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "As posições vão de 0 até o tamanho menos 1.",
+            "Python: range(len(lista)). JavaScript e Java: i < lista.length.",
+            "Fica assim: for (int i = 0; i < lista.length; i++) {"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        for (int i = 0; i < lista.length; i++) {",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "10 20 30",
+              "explicacao_erro": "Mostre 10, 20 e 30 e mais nada (nem erro, nem undefined).",
+              "oculto": false,
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-11",
+          "titulo": "De trás pra frente",
+          "enunciado": "Mostre os números da lista do último para o primeiro, um por linha, usando um laço.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] valores = {1, 2, 3, 4, 5};\n        // mostre de trás pra frente\n    }\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Comece pela última posição e vá diminuindo.",
+            "Última posição: tamanho menos 1. Pare na posição 0.",
+            "Fica assim: for (int i = valores.length - 1; i >= 0; i--) { System.out.println(valores[i]); }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        for (int i = valores.length - 1; i >= 0; i--) {\n            System.out.println(valores[i]);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5,
+                4,
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "Mostre 5, 4, 3, 2 e 1.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-12",
+          "titulo": "Tudo em dobro",
+          "enunciado": "Crie uma lista nova, `dobros`, com o dobro de cada número de `valores`, e mostre os dobros.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] valores = {1, 2, 3, 4};\n        // crie dobros e mostre\n    }\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Comece com uma lista vazia (em Java, um vetor do mesmo tamanho).",
+            "Para cada número, guarde número * 2 na lista nova.",
+            "Fica assim: int[] dobros = new int[valores.length]; for (int i = 0; i < valores.length; i++) { dobros[i] = valores[i] * 2; } for (int d : dobros) { System.out.println(d); }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int[] dobros = new int[valores.length];\n        for (int i = 0; i < valores.length; i++) {\n            dobros[i] = valores[i] * 2;\n        }\n        for (int d : dobros) {\n            System.out.println(d);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                4,
+                6,
+                8
+              ],
+              "explicacao_erro": "Os dobros são 2, 4, 6 e 8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-13",
+          "titulo": "Onde está o Caio?",
+          "enunciado": "Procure \"Caio\" na lista e mostre em que posição ele está (contando do 0).",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String[] nomes = {\"Ana\", \"Bia\", \"Caio\", \"Duda\"};\n        // procure o Caio\n    }\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Passe pelas posições comparando cada nome.",
+            "Quando achar, mostre a posição i. Em Java, compare textos com .equals().",
+            "Fica assim: for (int i = 0; i < nomes.length; i++) { if (nomes[i].equals(\"Caio\")) System.out.println(\"Posição \" + i); }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        for (int i = 0; i < nomes.length; i++) {\n            if (nomes[i].equals(\"Caio\")) System.out.println(\"Posição \" + i);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "Caio está na posição 2 (Ana é a 0).",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-14",
+          "titulo": "Guardar e devolver ao contrário",
+          "enunciado": "Escreva um programa que lê quantos números vêm, guarda todos numa lista e depois mostra a lista ao contrário.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a quantidade e os números com o Scanner\n\n        // mostre os números ao contrário com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Primeiro guarde tudo, depois mostre.",
+            "Em Java, crie o vetor com o tamanho lido: new int[qtd].",
+            "Fica assim: int qtd = sc.nextInt(); int[] lista = new int[qtd]; for (int i = 0; i < qtd; i++) { lista[i] = sc.nextInt(); } for (int i = qtd - 1; i >= 0; i--) { System.out.println(lista[i]); }"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int qtd = sc.nextInt();\n        int[] lista = new int[qtd];\n        for (int i = 0; i < qtd; i++) {\n            lista[i] = sc.nextInt();\n        }\n        for (int i = qtd - 1; i >= 0; i--) {\n            System.out.println(lista[i]);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30,
+                20,
+                10
+              ],
+              "explicacao_erro": "Lidos 10, 20 e 30: mostre 30, 20 e 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "10",
+                "20",
+                "30"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4,
+                3,
+                2,
+                1
+              ],
+              "explicacao_erro": "Mostre 4, 3, 2 e 1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-15",
+          "titulo": "Só os maiores que 10",
+          "enunciado": "Mostre só os números da lista que forem maiores que 10, na ordem em que aparecem.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] valores = {5, 12, 8, 20, 15, 3};\n        // mostre os maiores que 10\n    }\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Passe pela lista com um laço.",
+            "Dentro do laço, um if escolhe quem aparece.",
+            "Fica assim: for (int v : valores) { if (v > 10) System.out.println(v); }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        for (int v : valores) {\n            if (v > 10) System.out.println(v);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12,
+                20,
+                15
+              ],
+              "explicacao_erro": "Os maiores que 10 são 12, 20 e 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-16",
+          "titulo": "O primeiro não é o 1",
+          "enunciado": "O programa deveria mostrar o primeiro da fila, mas mostra o segundo. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String[] fila = {\"Ana\", \"Bia\", \"Caio\"};\n        System.out.println(\"Primeiro: \" + fila[1]);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Em programação, a contagem das posições começa no 0.",
+            "O primeiro é fila[0].",
+            "Fica assim: System.out.println(\"Primeiro: \" + fila[0]);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        System.out.println(\"Primeiro: \" + fila[0]);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana",
+              "explicacao_erro": "A primeira da fila é Ana.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-17",
+          "titulo": "Contando votos",
+          "enunciado": "Conte quantos votos \"sim\" tem a lista e mostre o resultado.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String[] votos = {\"sim\", \"não\", \"sim\", \"sim\", \"não\"};\n        // conte os votos sim\n    }\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "Um contador e um laço.",
+            "Some 1 quando o voto for igual a \"sim\". Em Java use .equals().",
+            "Fica assim: int sim = 0; for (String v : votos) { if (v.equals(\"sim\")) sim++; } System.out.println(sim);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int sim = 0;\n        for (String v : votos) {\n            if (v.equals(\"sim\")) sim++;\n        }\n        System.out.println(sim);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3
+              ],
+              "explicacao_erro": "São 3 votos sim.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-18",
+          "titulo": "Dia mais frio",
+          "enunciado": "Mostre a menor temperatura da lista e depois a posição dela (contando do 0).",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] temps = {22, 18, 25, 15, 20};\n        // mostre a menor e a posição\n    }\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Guarde a menor temperatura e a posição dela.",
+            "Use um laço com índice para saber a posição.",
+            "Fica assim: int pos = 0; for (int i = 0; i < temps.length; i++) { if (temps[i] < temps[pos]) pos = i; } System.out.println(temps[pos] + \" \" + pos);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int pos = 0;\n        for (int i = 0; i < temps.length; i++) {\n            if (temps[i] < temps[pos]) pos = i;\n        }\n        System.out.println(temps[pos] + \" \" + pos);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15,
+                3
+              ],
+              "explicacao_erro": "A menor é 15, na posição 3.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-19",
+          "titulo": "Somando duas listas",
+          "enunciado": "Mostre a soma de `a` e `b` posição por posição: o primeiro com o primeiro, o segundo com o segundo...",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2, 3};\n        int[] b = {10, 20, 30};\n        // mostre a soma posição por posição\n    }\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "As duas listas têm o mesmo tamanho: um laço só, com índice.",
+            "Em cada volta mostre a[i] + b[i].",
+            "Fica assim: for (int i = 0; i < a.length; i++) { System.out.println(a[i] + b[i]); }"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        for (int i = 0; i < a.length; i++) {\n            System.out.println(a[i] + b[i]);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                11,
+                22,
+                33
+              ],
+              "explicacao_erro": "1 + 10, 2 + 20 e 3 + 30 dão 11, 22 e 33.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "tr-listas-java-20",
+          "titulo": "Acima da média",
+          "enunciado": "Mostre só as notas que ficaram acima da média da turma. Primeiro calcule a média, depois percorra a lista de novo.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int[] notas = {5, 8, 6, 9, 7};\n        // mostre as notas acima da média\n    }\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "São dois laços: um para somar, outro para escolher.",
+            "A média dessa turma é 7.",
+            "Fica assim: double soma = 0; for (int n : notas) soma += n; double media = soma / notas.length; for (int n : notas) { if (n > media) System.out.println(n); }"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        double soma = 0;\n        for (int n : notas) soma += n;\n        double media = soma / notas.length;\n        for (int n : notas) {\n            if (n > media) System.out.println(n);\n        }",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                8,
+                9
+              ],
+              "explicacao_erro": "A média é 7: ficaram acima o 8 e o 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-listas-js",
+      "nome": "Listas e vetores",
+      "subtitulo": "vários valores numa variável só",
+      "ordem": 0.15,
+      "area": "prova",
+      "linguagem": "js",
+      "modulo": "listas",
+      "desafios": [
+        {
+          "id": "pv-listas-js-1",
+          "titulo": "Total do carrinho",
+          "nivel": "fácil",
+          "enunciado": "A lista `precos` tem os preços do carrinho. Mostre o total da compra e depois quantos itens tem o carrinho.",
+          "tipo": "escrever",
+          "codigo_inicial": "const precos = [12.5, 3, 7.5, 20];\n// mostre o total e quantos itens\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "let total = 0;\nfor (const p of precos) total += p;\nconsole.log(total);\nconsole.log(precos.length);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                43,
+                4
+              ],
+              "explicacao_erro": "O total é 43 e são 4 itens.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "pv-listas-js-2",
+          "titulo": "Maior e menor",
+          "nivel": "média",
+          "enunciado": "Escreva um programa que lê números até a pessoa digitar 0 (o zero não conta), guarda numa lista e mostra o maior e depois o menor.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os números até vir 0 com prompt()\n\n// mostre o maior e o menor com console.log()\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const lista = [];\nlet n = Number(prompt(\"Número:\"));\nwhile (n !== 0) {\n  lista.push(n);\n  n = Number(prompt(\"Número:\"));\n}\nlet maior = lista[0];\nlet menor = lista[0];\nfor (const v of lista) {\n  if (v > maior) maior = v;\n  if (v < menor) menor = v;\n}\nconsole.log(\"Maior:\", maior);\nconsole.log(\"Menor:\", menor);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9,
+                2
+              ],
+              "explicacao_erro": "Entre 5, 9, 2 e 7: maior 9 e menor 2.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "9",
+                "2",
+                "7",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -1,
+                -8
+              ],
+              "explicacao_erro": "Com negativos: maior -1 e menor -8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "-3",
+                "-8",
+                "-1",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4,
+                4
+              ],
+              "explicacao_erro": "Com um número só, ele é o maior e o menor.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-listas-js-3",
+          "titulo": "Ranking em ordem",
+          "nivel": "difícil",
+          "enunciado": "Escreva um programa que lê 5 notas, guarda numa lista e mostra as notas em ordem crescente (da menor para a maior). O jeito de ordenar é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia as 5 notas com prompt()\n\n// mostre as notas em ordem com console.log()\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const notas = [];\nfor (let i = 0; i < 5; i++) {\n  notas.push(Number(prompt(\"Nota:\")));\n}\nfor (let i = 0; i < notas.length; i++) {\n  for (let j = 0; j < notas.length - 1 - i; j++) {\n    if (notas[j] > notas[j + 1]) {\n      const aux = notas[j];\n      notas[j] = notas[j + 1];\n      notas[j + 1] = aux;\n    }\n  }\n}\nfor (const n of notas) console.log(n);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                3,
+                5,
+                7,
+                9
+              ],
+              "explicacao_erro": "Em ordem: 1, 3, 5, 7 e 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7",
+                "3",
+                "9",
+                "1",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                6,
+                8.5,
+                8.5,
+                9,
+                10
+              ],
+              "explicacao_erro": "Notas repetidas aparecem as duas vezes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "8.5",
+                "8.5",
+                "6",
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "Ao contrário vira 1, 2, 3, 4, 5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "4",
+                "3",
+                "2",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-listas-py",
+      "nome": "Listas e vetores",
+      "subtitulo": "vários valores numa variável só",
+      "ordem": 0.15,
+      "area": "prova",
+      "linguagem": "py",
+      "modulo": "listas",
+      "desafios": [
+        {
+          "id": "pv-listas-py-1",
+          "titulo": "Total do carrinho",
+          "nivel": "fácil",
+          "enunciado": "A lista `precos` tem os preços do carrinho. Mostre o total da compra e depois quantos itens tem o carrinho.",
+          "tipo": "escrever",
+          "codigo_inicial": "precos = [12.5, 3, 7.5, 20]\n# mostre o total e quantos itens\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "total = 0\nfor p in precos:\n    total += p\nprint(total)\nprint(len(precos))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                43,
+                4
+              ],
+              "explicacao_erro": "O total é 43 e são 4 itens.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "pv-listas-py-2",
+          "titulo": "Maior e menor",
+          "nivel": "média",
+          "enunciado": "Escreva um programa que lê números até a pessoa digitar 0 (o zero não conta), guarda numa lista e mostra o maior e depois o menor.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os números até vir 0 com input()\n\n# mostre o maior e o menor com print()\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "lista = []\nn = int(input(\"Número: \"))\nwhile n != 0:\n    lista.append(n)\n    n = int(input(\"Número: \"))\nmaior = lista[0]\nmenor = lista[0]\nfor v in lista:\n    if v > maior:\n        maior = v\n    if v < menor:\n        menor = v\nprint(\"Maior:\", maior)\nprint(\"Menor:\", menor)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9,
+                2
+              ],
+              "explicacao_erro": "Entre 5, 9, 2 e 7: maior 9 e menor 2.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "9",
+                "2",
+                "7",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -1,
+                -8
+              ],
+              "explicacao_erro": "Com negativos: maior -1 e menor -8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "-3",
+                "-8",
+                "-1",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4,
+                4
+              ],
+              "explicacao_erro": "Com um número só, ele é o maior e o menor.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-listas-py-3",
+          "titulo": "Ranking em ordem",
+          "nivel": "difícil",
+          "enunciado": "Escreva um programa que lê 5 notas, guarda numa lista e mostra as notas em ordem crescente (da menor para a maior). O jeito de ordenar é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia as 5 notas com input()\n\n# mostre as notas em ordem com print()\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "notas = []\nfor i in range(5):\n    notas.append(float(input(\"Nota: \")))\nfor i in range(len(notas)):\n    for j in range(len(notas) - 1 - i):\n        if notas[j] > notas[j + 1]:\n            notas[j], notas[j + 1] = notas[j + 1], notas[j]\nfor n in notas:\n    print(n)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                3,
+                5,
+                7,
+                9
+              ],
+              "explicacao_erro": "Em ordem: 1, 3, 5, 7 e 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7",
+                "3",
+                "9",
+                "1",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                6,
+                8.5,
+                8.5,
+                9,
+                10
+              ],
+              "explicacao_erro": "Notas repetidas aparecem as duas vezes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "8.5",
+                "8.5",
+                "6",
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "Ao contrário vira 1, 2, 3, 4, 5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "4",
+                "3",
+                "2",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-listas-java",
+      "nome": "Listas e vetores",
+      "subtitulo": "vários valores numa variável só",
+      "ordem": 0.15,
+      "area": "prova",
+      "linguagem": "java",
+      "modulo": "listas",
+      "desafios": [
+        {
+          "id": "pv-listas-java-1",
+          "titulo": "Total do carrinho",
+          "nivel": "fácil",
+          "enunciado": "A lista `precos` tem os preços do carrinho. Mostre o total da compra e depois quantos itens tem o carrinho.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        double[] precos = {12.5, 3, 7.5, 20};\n        // mostre o total e quantos itens\n    }\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 4,
+          "codigo_fantasma": "        double total = 0;\n        for (double p : precos) total += p;\n        System.out.println(total);\n        System.out.println(precos.length);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                43,
+                4
+              ],
+              "explicacao_erro": "O total é 43 e são 4 itens.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": []
+            }
+          ]
+        },
+        {
+          "id": "pv-listas-java-2",
+          "titulo": "Maior e menor",
+          "nivel": "média",
+          "enunciado": "Escreva um programa que lê números até a pessoa digitar 0 (o zero não conta), guarda numa lista e mostra o maior e depois o menor.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os números até vir 0 com o Scanner\n\n        // mostre o maior e o menor com System.out.println()\n    }\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        java.util.ArrayList<Integer> lista = new java.util.ArrayList<>();\n        int n = sc.nextInt();\n        while (n != 0) {\n            lista.add(n);\n            n = sc.nextInt();\n        }\n        int maior = lista.get(0);\n        int menor = lista.get(0);\n        for (int v : lista) {\n            if (v > maior) maior = v;\n            if (v < menor) menor = v;\n        }\n        System.out.println(\"Maior: \" + maior);\n        System.out.println(\"Menor: \" + menor);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9,
+                2
+              ],
+              "explicacao_erro": "Entre 5, 9, 2 e 7: maior 9 e menor 2.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "9",
+                "2",
+                "7",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -1,
+                -8
+              ],
+              "explicacao_erro": "Com negativos: maior -1 e menor -8.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "-3",
+                "-8",
+                "-1",
+                "0"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4,
+                4
+              ],
+              "explicacao_erro": "Com um número só, ele é o maior e o menor.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-listas-java-3",
+          "titulo": "Ranking em ordem",
+          "nivel": "difícil",
+          "enunciado": "Escreva um programa que lê 5 notas, guarda numa lista e mostra as notas em ordem crescente (da menor para a maior). O jeito de ordenar é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia as 5 notas com o Scanner\n\n        // mostre as notas em ordem com System.out.println()\n    }\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double[] notas = new double[5];\n        for (int i = 0; i < 5; i++) {\n            notas[i] = sc.nextDouble();\n        }\n        for (int i = 0; i < notas.length; i++) {\n            for (int j = 0; j < notas.length - 1 - i; j++) {\n                if (notas[j] > notas[j + 1]) {\n                    double aux = notas[j];\n                    notas[j] = notas[j + 1];\n                    notas[j + 1] = aux;\n                }\n            }\n        }\n        for (double n : notas) System.out.println(n);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                3,
+                5,
+                7,
+                9
+              ],
+              "explicacao_erro": "Em ordem: 1, 3, 5, 7 e 9.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "7",
+                "3",
+                "9",
+                "1",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                6,
+                8.5,
+                8.5,
+                9,
+                10
+              ],
+              "explicacao_erro": "Notas repetidas aparecem as duas vezes.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "8.5",
+                "8.5",
+                "6",
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "explicacao_erro": "Ao contrário vira 1, 2, 3, 4, 5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "4",
+                "3",
+                "2",
+                "1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
