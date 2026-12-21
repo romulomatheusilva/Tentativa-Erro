@@ -1132,3 +1132,13 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .prova-chip.ok { background: var(--verde); border-color: var(--verde); color: var(--branco); }
 .treino-acoes .botao-secundario, .fim-modulo .botao-secundario { border-color: var(--ameixa); }
 .prova-chips { gap: 5px; }
+
+/* Treino: todos os cards com a mesma altura em qualquer sessão, e cada parte sempre no mesmo lugar */
+.secao-treino .trilha.modulo { height: 292px; gap: 10px; }
+.secao-treino .trilha.modulo h4 { min-height: 2.2em; display: flex; align-items: flex-start; }
+.secao-treino .trilha.modulo .trilha-sub { margin-top: -6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.secao-treino .trilha.modulo .barra-legenda { display: block; margin-top: 4px; }
+.secao-treino .trilha.modulo .treino-acoes { margin-top: auto; flex-wrap: nowrap; }
+.secao-treino .trilha.modulo .treino-acoes .botao { flex: 1 1 0; min-width: 0; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+.secao-treino .trilha.modulo.em-breve { padding-top: 20px; }
+.secao-treino .trilha > .selo-concluida { left: auto; right: 16px; transform: rotate(3deg); }

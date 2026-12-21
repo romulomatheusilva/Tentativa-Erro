@@ -58,7 +58,7 @@ try {
       ? `<span class="botao botao-pequeno botao-desligado" aria-disabled="true">Prova em breve</span>`
       : estado.aprovada
         ? `<a class="botao botao-secundario botao-pequeno" href="${linkDesafio(prova.desafios[0].id)}" aria-label="Refazer a prova de ${nome}">✓ Prova aprovada</a>`
-        : `<a class="botao botao-secundario botao-pequeno botao-pronto" href="${linkDesafio(estado.proxima.id)}" aria-label="Estou pronto: ${estado.feitas ? "continuar" : "fazer"} a prova de ${nome}">${estado.feitas ? `Continuar a prova (${estado.feitas}/3)` : "Estou pronto"}</a>`;
+        : `<a class="botao botao-secundario botao-pequeno botao-pronto" href="${linkDesafio(estado.proxima.id)}" aria-label="Estou pronto: ${estado.feitas ? "continuar" : "fazer"} a prova de ${nome}">${estado.feitas ? `Prova: ${estado.feitas} de 3` : "Estou pronto"}</a>`;
     return `
         <article class="adesivo trilha modulo treino${completo ? " concluida" : ""}" aria-labelledby="treino-${treino.id}">
           ${completo ? '<span class="selo-concluida" aria-hidden="true">✓ 20 de 20</span>' : ""}
@@ -98,8 +98,7 @@ try {
           <div class="trilha-cabeca">${num(n)}
             <h4 id="treino-prova">Prova final</h4>
           </div>
-          <p class="trilha-sub">3 questões por módulo, sem dicas</p>
-          <p class="barra-legenda">Fácil, média e difícil, 3 envios por questão. Parou no meio? Continua de onde parou.</p>
+          <p class="trilha-sub">fácil, média e difícil, sem dicas</p>
           <div>
             <div class="barra" role="progressbar" aria-label="Provas aprovadas" aria-valuemin="0" aria-valuemax="${comProva.length}" aria-valuenow="${aprovadas}"><span style="width:${comProva.length ? Math.round((aprovadas / comProva.length) * 100) : 0}%"></span></div>
             <span class="barra-legenda">${aprovadas} de ${comProva.length} ${comProva.length === 1 ? "prova aprovada" : "provas aprovadas"}</span>
