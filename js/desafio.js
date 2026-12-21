@@ -13,6 +13,8 @@ import {
   carregarTrilhas,
   carregarTreino,
   moduloDoTreino,
+  modulosDoTreino,
+  trilhaCompleta,
   acharDesafio,
   estaLiberado,
   estaDominado,
@@ -46,6 +48,12 @@ function avisar(titulo, html) {
 }
 
 const id = new URLSearchParams(location.search).get("id") || "html-1";
+
+// Módulos que já têm treino: no fim de um módulo do zero, a vitória oferece o treino e a prova dele
+let modulosComTreino = [];
+modulosDoTreino()
+  .then((lista) => (modulosComTreino = lista))
+  .catch(() => {});
 
 let trilhas;
 try {
@@ -539,7 +547,17 @@ if (!achado) {
         partes.push(`<a class="botao botao-secundario" href="treino.html">Voltar ao treino</a>`);
       } else if (proximo) {
         const mesmaTrilha = trilha.desafios.some((d) => d.id === proximo.id);
-        const rotulo = mesmaTrilha ? "Próximo desafio" : "Começar a próxima trilha";
+        if (trilha.area === "zero" && !mesmaTrilha && trilhaCompleta(progresso, trilha) && modulosComTreino.includes(trilha.modulo)) {
+          const base = `${trilha.modulo}-${trilha.linguagem}`;
+          partes.push(`<div class="fim-modulo">
+            <p><strong>Você terminou o módulo ${escaparHtml(trilha.nome)}!</strong> Quer fixar antes de seguir? Tem 20 desafios de treino deste módulo e uma prova de 3 questões, sem dicas.</p>
+            <div class="treino-acoes">
+              <a class="botao botao-treino botao-pequeno" href="${linkDesafio(`tr-${base}-1`)}">Treinar este módulo</a>
+              <a class="botao botao-secundario botao-pequeno" href="${linkDesafio(`pv-${base}-1`)}">Ir direto pra prova</a>
+            </div>
+          </div>`);
+        }
+        const rotulo = mesmaTrilha ? "Próximo desafio" : trilha.area === "zero" ? "Próximo módulo" : "Começar a próxima trilha";
         partes.push(`<a class="botao botao-principal" href="${linkDesafio(proximo.id)}">${rotulo}</a>`);
       } else {
         partes.push(`<p><strong>Você concluiu todos os desafios.</strong> Novos desafios chegam nas próximas fases.</p>`);

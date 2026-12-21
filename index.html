@@ -34,7 +34,7 @@
   <a class="logo" href="./"><img src="img/logo.png" alt="" width="34" height="34">tentativa<span>&amp;</span>erro</a>
   <nav aria-label="Principal">
     <a href="#trilhas">Trilhas</a>
-    <a href="treino.html">Treino</a>
+    <a class="nav-treino" href="treino.html">Treino <span class="selo-novo">novo</span></a>
     <a class="so-desktop" href="#como">Como funciona</a>
     <div class="placar" id="placar" aria-label="Seu progresso"></div>
   </nav>
@@ -50,6 +50,7 @@
       <div class="hero-acoes entra" style="--i:3">
         <a class="botao botao-principal" id="comecar" href="desafio.html?id=html-1">Começar sem cadastro</a>
         <a class="botao botao-secundario" href="#trilhas">Ver as trilhas</a>
+        <a class="botao botao-treino" href="treino.html">Treinar e fazer prova</a>
       </div>
     </div>
 
@@ -91,6 +92,23 @@
           <li><a href="desafio.html?id=ji-1"><strong>Java</strong></a>: três níveis, iniciante, intermediário e avançado.</li>
         </ul>
         <noscript><p class="aviso-sem-js">Os desafios rodam o seu código aqui no navegador, então precisam do JavaScript ligado.</p></noscript>
+      </div>
+    </section>
+
+    <section class="faixa-treino" aria-labelledby="titulo-faixa-treino">
+      <div class="adesivo faixa-treino-caixa">
+        <div>
+          <span class="faixa-treino-etiqueta">Treino e prova</span>
+          <h2 id="titulo-faixa-treino">Aprendeu? Agora treine até pegar o jeito.</h2>
+          <p>Cada módulo do Comece do zero tem 20 desafios de treino, todos abertos, em JavaScript, Python e Java. Quando se sentir pronto, faça a prova: 3 questões, sem dicas.</p>
+          <a class="botao botao-principal" href="treino.html">Ir para o treino</a>
+        </div>
+        <ol class="faixa-treino-passos">
+          <li><b>1</b>Leia a aula e faça o módulo</li>
+          <li><b>2</b>Treine com 20 desafios</li>
+          <li><b>3</b>Aperte “Estou pronto”</li>
+          <li><b>4</b>Passe na prova e ganhe o selo <span aria-hidden="true">🏅</span></li>
+        </ol>
       </div>
     </section>
   </div>

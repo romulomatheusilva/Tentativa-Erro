@@ -1089,3 +1089,36 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .prova-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
 .prova-lista li { display: flex; justify-content: space-between; gap: 8px; }
 .prova-lista .ok { color: var(--verde, #1f7a4d); font-weight: 600; }
+
+/* Treino em destaque: botão no topo, botão na capa e faixa na página inicial */
+.topo nav a.nav-treino {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--ameixa); color: var(--branco);
+  padding: 8px 14px; border-radius: 999px; font-weight: 600;
+}
+.topo nav a.nav-treino:hover { text-decoration: none; background: #000; }
+.topo nav a.nav-treino[aria-current="page"] { text-decoration: none; box-shadow: 0 3px 0 var(--vermelho); }
+.selo-novo { padding: 2px 7px; border-radius: 999px; background: var(--vermelho); color: var(--branco); font: 700 11px/1.4 var(--fonte-texto); }
+.botao-treino { background: var(--ameixa); color: var(--branco); box-shadow: 0 5px 0 var(--vermelho); }
+.botao-treino:hover { background: #000; }
+.faixa-treino { max-width: 1200px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 64px) 64px; }
+.faixa-treino-caixa {
+  display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center;
+  padding: clamp(22px, 3vw, 32px) clamp(20px, 3vw, 36px);
+}
+.faixa-treino h2 { font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(28px, 3vw, 38px); line-height: 1.05; margin: 6px 0 10px; }
+.faixa-treino p { margin: 0 0 18px; font-size: 17px; }
+.faixa-treino-etiqueta { font: 700 12px var(--fonte-codigo); letter-spacing: 0.08em; text-transform: uppercase; color: var(--vermelho); }
+.faixa-treino-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.faixa-treino-passos li { display: flex; gap: 12px; align-items: center; font-weight: 500; }
+.faixa-treino-passos b { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--rosa-claro); font: 800 14px var(--fonte-codigo); }
+@media (max-width: 760px) {
+  .faixa-treino-caixa { grid-template-columns: 1fr; gap: 20px; }
+  .faixa-treino { padding-bottom: 40px; }
+  .topo nav a.nav-treino { padding: 6px 12px; }
+}
+
+/* Fim de módulo do Comece do zero: convite para o treino e a prova */
+.fim-modulo { margin: 4px 0 14px; padding: 16px 18px; border-radius: 16px; background: var(--rosa-claro); border: 2px dashed var(--ameixa); }
+.fim-modulo p { margin: 0 0 10px; }
+.fim-modulo .treino-acoes { margin: 0; }
