@@ -1,0 +1,3146 @@
+{
+  "modulo": "entrada",
+  "trilhas": [
+    {
+      "id": "treino-entrada-js",
+      "nome": "Conversando com o usuário",
+      "subtitulo": "entrada e saída",
+      "ordem": 0.05,
+      "area": "treino",
+      "linguagem": "js",
+      "modulo": "entrada",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-entrada-js-1",
+          "titulo": "Oi, tudo bem?",
+          "enunciado": "Complete a primeira linha para o programa perguntar o nome da pessoa. A segunda linha já cumprimenta.",
+          "tipo": "completar",
+          "codigo_inicial": "const nome = ___;\nconsole.log(\"Olá, \" + nome + \"!\");\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "O programa precisa ler o que a pessoa digita.",
+            "Cada linguagem tem um comando para perguntar e esperar a resposta.",
+            "Fica assim: const nome = prompt(\"Qual é o seu nome?\");"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "const nome = prompt(\"Qual é o seu nome?\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Olá, Bia",
+              "explicacao_erro": "O programa precisa mostrar Olá e o nome digitado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Olá, Caio",
+              "explicacao_erro": "Use o nome digitado, não um nome fixo.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Caio"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-2",
+          "titulo": "De onde você é?",
+          "enunciado": "Escreva um programa que pergunta a cidade da pessoa e mostra \"Você mora em\" e a cidade digitada.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a cidade com prompt()\n\n// mostre a frase com console.log()\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Primeiro guarde a resposta numa variável.",
+            "Depois mostre o texto fixo junto com a variável.",
+            "Fica assim: const cidade = prompt(\"Sua cidade:\"); console.log(\"Você mora em\", cidade);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const cidade = prompt(\"Sua cidade:\");\nconsole.log(\"Você mora em\", cidade);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "mora em Recife",
+              "explicacao_erro": "Para Recife, o programa precisa mostrar \"Você mora em Recife\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Recife"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "mora em Manaus",
+              "explicacao_erro": "Use a cidade digitada.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Manaus"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-3",
+          "titulo": "Aniversário que vem",
+          "enunciado": "O programa pergunta a idade e deveria mostrar a idade no ano que vem, mas não funciona direito. Conserte a primeira linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "const idade = prompt(\"Sua idade:\");\nconsole.log(\"Ano que vem você terá\", idade + 1);\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Tudo que a pessoa digita chega como texto. Para fazer conta, transforme em número.",
+            "Converta logo na leitura.",
+            "Fica assim: const idade = Number(prompt(\"Sua idade:\"));"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "const idade = Number(prompt(\"Sua idade:\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                16
+              ],
+              "explicacao_erro": "Quem tem 15 vai fazer 16.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                41
+              ],
+              "explicacao_erro": "Quem tem 40 vai fazer 41.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "40"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-4",
+          "titulo": "O dobro",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra o dobro dele.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia um número com prompt()\n\n// mostre o dobro com console.log()\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Tudo que a pessoa digita chega como texto. Para fazer conta, transforme em número.",
+            "Leia, converta e mostre o número vezes 2.",
+            "Fica assim: const n = Number(prompt(\"Número:\")); console.log(\"Dobro:\", n * 2);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"Número:\"));\nconsole.log(\"Dobro:\", n * 2);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "O dobro de 6 é 12.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "6"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                42
+              ],
+              "explicacao_erro": "O dobro de 21 é 42.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-5",
+          "titulo": "Soma de três",
+          "enunciado": "Escreva um programa que lê três números inteiros e mostra a soma deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os três números com prompt()\n\n// mostre a soma com console.log()\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Leia um número por vez, cada um na sua variável.",
+            "Converta os três antes de somar.",
+            "Fica assim: const a = Number(prompt(\"Primeiro:\")); const b = Number(prompt(\"Segundo:\")); const c = Number(prompt(\"Terceiro:\")); console.log(\"Soma:\", a + b + c);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const a = Number(prompt(\"Primeiro:\"));\nconst b = Number(prompt(\"Segundo:\"));\nconst c = Number(prompt(\"Terceiro:\"));\nconsole.log(\"Soma:\", a + b + c);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                6
+              ],
+              "explicacao_erro": "1 + 2 + 3 dá 6. Se apareceu 123, faltou converter para número.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                60
+              ],
+              "explicacao_erro": "10 + 20 + 30 dá 60.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "20",
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-6",
+          "titulo": "Quanto falta?",
+          "enunciado": "A meta do jogo é 100 pontos. Escreva um programa que lê quantos pontos a pessoa já tem e mostra quantos faltam para 100.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os pontos com prompt()\n\n// mostre quantos faltam com console.log()\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "O que falta é a meta menos o que já tem.",
+            "Faça 100 - pontos.",
+            "Fica assim: const pontos = Number(prompt(\"Seus pontos:\")); console.log(\"Faltam\", 100 - pontos);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const pontos = Number(prompt(\"Seus pontos:\"));\nconsole.log(\"Faltam\", 100 - pontos);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30
+              ],
+              "explicacao_erro": "Com 70 pontos faltam 30.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "70"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                95
+              ],
+              "explicacao_erro": "Com 5 pontos faltam 95.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-7",
+          "titulo": "Total da compra",
+          "enunciado": "Escreva um programa que lê o preço de um produto (pode ter centavos) e a quantidade comprada, e mostra o total.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o preço e a quantidade com prompt()\n\n// mostre o total com console.log()\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Preço com centavos é número decimal.",
+            "Python: float(); JavaScript: Number(); Java: sc.nextDouble().",
+            "Fica assim: const preco = Number(prompt(\"Preço:\")); const quantidade = Number(prompt(\"Quantidade:\")); console.log(\"Total:\", preco * quantidade);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const preco = Number(prompt(\"Preço:\"));\nconst quantidade = Number(prompt(\"Quantidade:\"));\nconsole.log(\"Total:\", preco * quantidade);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "4 de 2.50 dão 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "2.5",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2.5
+              ],
+              "explicacao_erro": "2 de 1.25 dão 2.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1.25",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-8",
+          "titulo": "Média de duas notas",
+          "enunciado": "Escreva um programa que lê duas notas e mostra a média delas.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia as duas notas com prompt()\n\n// mostre a média com console.log()\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Some as duas e divida por 2.",
+            "Use parênteses: (n1 + n2) / 2. Em Java, leia como double.",
+            "Fica assim: const n1 = Number(prompt(\"Nota 1:\")); const n2 = Number(prompt(\"Nota 2:\")); console.log(\"Média:\", (n1 + n2) / 2);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n1 = Number(prompt(\"Nota 1:\"));\nconst n2 = Number(prompt(\"Nota 2:\"));\nconsole.log(\"Média:\", (n1 + n2) / 2);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "A média de 6 e 9 é 7.5. Lembre dos parênteses na soma.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "6",
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5.5
+              ],
+              "explicacao_erro": "A média de 4 e 7 é 5.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-9",
+          "titulo": "Área do quarto",
+          "enunciado": "Escreva um programa que lê a largura e o comprimento de um quarto (números inteiros) e mostra a área.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a largura e o comprimento com prompt()\n\n// mostre a área com console.log()\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Área de retângulo é largura vezes comprimento.",
+            "Leia os dois, converta e multiplique.",
+            "Fica assim: const largura = Number(prompt(\"Largura:\")); const comprimento = Number(prompt(\"Comprimento:\")); console.log(\"Área:\", largura * comprimento);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const largura = Number(prompt(\"Largura:\"));\nconst comprimento = Number(prompt(\"Comprimento:\"));\nconsole.log(\"Área:\", largura * comprimento);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15
+              ],
+              "explicacao_erro": "3 por 5 dá 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                14
+              ],
+              "explicacao_erro": "7 por 2 dá 14.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-10",
+          "titulo": "Minutos para horas",
+          "enunciado": "Escreva um programa que lê uma quantidade de minutos e mostra quantas horas e quantos minutos isso dá. Por exemplo, 135 minutos são 2 horas e 15 minutos.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os minutos com prompt()\n\n// mostre as horas e os minutos que sobram com console.log()\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "As horas são a divisão inteira por 60, e os minutos que sobram são o resto.",
+            "Python: // e %. JavaScript: Math.floor(total / 60) e %. Java: / com int e %.",
+            "Fica assim: const total = Number(prompt(\"Minutos:\")); console.log(Math.floor(total / 60), \"horas e\", total % 60, \"minutos\");"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const total = Number(prompt(\"Minutos:\"));\nconsole.log(Math.floor(total / 60), \"horas e\", total % 60, \"minutos\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                15
+              ],
+              "explicacao_erro": "135 minutos são 2 horas e 15 minutos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "135"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                0
+              ],
+              "explicacao_erro": "60 minutos são 1 hora e 0 minutos.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "60"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-11",
+          "titulo": "Câmbio",
+          "enunciado": "Escreva um programa que lê um valor em reais e a cotação do dólar, e mostra quantos dólares dá para comprar.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o valor e a cotação com prompt()\n\n// mostre os dólares com console.log()\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Dólares são os reais divididos pela cotação.",
+            "Os dois valores podem ter centavos: leia como decimal.",
+            "Fica assim: const reais = Number(prompt(\"Reais:\")); const cotacao = Number(prompt(\"Cotação:\")); console.log(\"Dólares:\", reais / cotacao);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const reais = Number(prompt(\"Reais:\"));\nconst cotacao = Number(prompt(\"Cotação:\"));\nconsole.log(\"Dólares:\", reais / cotacao);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "100 reais com dólar a 5 dão 20 dólares.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "100",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12.5
+              ],
+              "explicacao_erro": "50 / 4 dá 12.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "50",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-12",
+          "titulo": "Troco ao contrário",
+          "enunciado": "O programa lê quanto a pessoa pagou e o valor da conta, mas o troco sai negativo. Conserte a conta.",
+          "tipo": "consertar",
+          "codigo_inicial": "const pago = Number(prompt(\"Pago:\"));\nconst conta = Number(prompt(\"Conta:\"));\nconsole.log(\"Troco:\", conta - pago);\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Troco é o que foi pago menos a conta.",
+            "A ordem da subtração importa.",
+            "Fica assim: console.log(\"Troco:\", pago - conta);"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "console.log(\"Troco:\", pago - conta);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                18
+              ],
+              "explicacao_erro": "Pagou 50 numa conta de 32: troco de 18.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "50",
+                "32"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                13
+              ],
+              "explicacao_erro": "Pagou 20 numa conta de 7: troco de 13.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "20",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-13",
+          "titulo": "Apresentação",
+          "enunciado": "Escreva um programa que lê o nome e a idade da pessoa e mostra uma frase com os dois, por exemplo \"Ana tem 20 anos\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o nome e a idade com prompt()\n\n// mostre a frase com console.log()\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Leia o nome como texto e a idade como número.",
+            "Monte a frase juntando as variáveis com o texto fixo.",
+            "Fica assim: const nome = prompt(\"Nome:\"); const idade = Number(prompt(\"Idade:\")); console.log(nome, \"tem\", idade, \"anos\");"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const nome = prompt(\"Nome:\");\nconst idade = Number(prompt(\"Idade:\"));\nconsole.log(nome, \"tem\", idade, \"anos\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana tem 20",
+              "explicacao_erro": "Para Ana e 20, mostre \"Ana tem 20 anos\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Ana",
+                "20"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Leo tem 8",
+              "explicacao_erro": "Use o nome e a idade digitados.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Leo",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-14",
+          "titulo": "Vizinhos do número",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra o antecessor e o sucessor dele (o número de antes e o de depois).",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número com prompt()\n\n// mostre o antecessor e o sucessor com console.log()\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Antecessor é o número menos 1; sucessor, mais 1.",
+            "Mostre primeiro o antecessor e depois o sucessor.",
+            "Fica assim: const n = Number(prompt(\"Número:\")); console.log(\"Antecessor:\", n - 1); console.log(\"Sucessor:\", n + 1);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"Número:\"));\nconsole.log(\"Antecessor:\", n - 1);\nconsole.log(\"Sucessor:\", n + 1);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9,
+                11
+              ],
+              "explicacao_erro": "Os vizinhos de 10 são 9 e 11, nessa ordem.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -1,
+                1
+              ],
+              "explicacao_erro": "Os vizinhos de 0 são -1 e 1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-15",
+          "titulo": "Termômetro",
+          "enunciado": "Escreva um programa que lê uma temperatura em Celsius e mostra em Fahrenheit. A fórmula é: Celsius vezes 9, dividido por 5, mais 32.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia a temperatura com prompt()\n\n// mostre a temperatura em Fahrenheit com console.log()\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Leia a temperatura e aplique a fórmula.",
+            "Fica c * 9 / 5 + 32.",
+            "Fica assim: const c = Number(prompt(\"Celsius:\")); console.log(\"Fahrenheit:\", c * 9 / 5 + 32);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const c = Number(prompt(\"Celsius:\"));\nconsole.log(\"Fahrenheit:\", c * 9 / 5 + 32);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                77
+              ],
+              "explicacao_erro": "25 °C são 77 °F.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "25"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                212
+              ],
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                32
+              ],
+              "explicacao_erro": "0 °C são 32 °F.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-16",
+          "titulo": "Dobro, triplo e quadrado",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra, nessa ordem, o dobro, o triplo e o quadrado dele (o número vezes ele mesmo).",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o número com prompt()\n\n// mostre o dobro, o triplo e o quadrado com console.log()\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Uma leitura e três contas.",
+            "Mostre na ordem: n * 2, n * 3 e n * n.",
+            "Fica assim: const n = Number(prompt(\"Número:\")); console.log(\"Dobro:\", n * 2); console.log(\"Triplo:\", n * 3); console.log(\"Quadrado:\", n * n);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const n = Number(prompt(\"Número:\"));\nconsole.log(\"Dobro:\", n * 2);\nconsole.log(\"Triplo:\", n * 3);\nconsole.log(\"Quadrado:\", n * n);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                8,
+                12,
+                16
+              ],
+              "explicacao_erro": "Para 4: dobro 8, triplo 12 e quadrado 16.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10,
+                15,
+                25
+              ],
+              "explicacao_erro": "Para 5: 10, 15 e 25.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-17",
+          "titulo": "Divisão com resto",
+          "enunciado": "Escreva um programa que lê dois números inteiros e mostra o resultado inteiro da divisão do primeiro pelo segundo e o resto. Por exemplo, 17 e 5 dão 3 e resto 2.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os dois números com prompt()\n\n// mostre o quociente e o resto com console.log()\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "O quociente é a divisão sem as casas decimais; o resto sai com %.",
+            "Python: // e %. JavaScript: Math.floor(a / b) e %. Java: / entre int e %.",
+            "Fica assim: const a = Number(prompt(\"Dividendo:\")); const b = Number(prompt(\"Divisor:\")); console.log(\"Quociente:\", Math.floor(a / b)); console.log(\"Resto:\", a % b);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const a = Number(prompt(\"Dividendo:\"));\nconst b = Number(prompt(\"Divisor:\"));\nconsole.log(\"Quociente:\", Math.floor(a / b));\nconsole.log(\"Resto:\", a % b);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                2
+              ],
+              "explicacao_erro": "17 dividido por 5 dá 3 e sobra 2.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "17",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                4
+              ],
+              "explicacao_erro": "22 dividido por 6 dá 3 e sobra 4.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "22",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-18",
+          "titulo": "A soma repetida",
+          "enunciado": "O programa lê dois números e deveria mostrar a soma deles, mas está somando o primeiro com ele mesmo. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "const a = Number(prompt(\"Primeiro:\"));\nconst b = Number(prompt(\"Segundo:\"));\nconsole.log(\"Soma:\", a + a);\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Olhe quais variáveis entram na conta.",
+            "Cada número lido está numa variável diferente.",
+            "Fica assim: console.log(\"Soma:\", a + b);"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "console.log(\"Soma:\", a + b);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "3 + 4 dá 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                11
+              ],
+              "explicacao_erro": "10 + 1 dá 11.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-19",
+          "titulo": "Gorjeta",
+          "enunciado": "Escreva um programa que lê o valor da conta do restaurante e mostra a gorjeta de 10% e o total com a gorjeta, nessa ordem.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o valor da conta com prompt()\n\n// mostre a gorjeta e o total com console.log()\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "10% é o valor vezes 10 dividido por 100.",
+            "Guarde a gorjeta numa variável e depois some com a conta.",
+            "Fica assim: const conta = Number(prompt(\"Conta:\")); const gorjeta = conta * 10 / 100; console.log(\"Gorjeta:\", gorjeta); console.log(\"Total:\", conta + gorjeta);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const conta = Number(prompt(\"Conta:\"));\nconst gorjeta = conta * 10 / 100;\nconsole.log(\"Gorjeta:\", gorjeta);\nconsole.log(\"Total:\", conta + gorjeta);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                8,
+                88
+              ],
+              "explicacao_erro": "Conta de 80: gorjeta 8 e total 88.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4.5,
+                49.5
+              ],
+              "explicacao_erro": "Conta de 45: gorjeta 4.5 e total 49.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "45"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-js-20",
+          "titulo": "Ficha de cadastro",
+          "enunciado": "Escreva um programa que lê o nome e a cidade da pessoa e mostra os dois, cada um na sua linha, como \"Nome: Bia\" e \"Cidade: Recife\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o nome e a cidade com prompt()\n\n// mostre a ficha com console.log()\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Leia os dois textos, um de cada vez.",
+            "Depois mostre duas linhas, cada uma com o rótulo e a variável.",
+            "Fica assim: const nome = prompt(\"Nome:\"); const cidade = prompt(\"Cidade:\"); console.log(\"Nome:\", nome); console.log(\"Cidade:\", cidade);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const nome = prompt(\"Nome:\");\nconst cidade = prompt(\"Cidade:\");\nconsole.log(\"Nome:\", nome);\nconsole.log(\"Cidade:\", cidade);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Nome: Bia",
+              "explicacao_erro": "Mostre \"Nome:\" e o nome digitado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia",
+                "Recife"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Cidade: Recife",
+              "explicacao_erro": "Mostre \"Cidade:\" e a cidade digitada.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia",
+                "Recife"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Cidade: Belém",
+              "explicacao_erro": "Use a cidade digitada.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Leo",
+                "Belém"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-entrada-py",
+      "nome": "Conversando com o usuário",
+      "subtitulo": "entrada e saída",
+      "ordem": 0.05,
+      "area": "treino",
+      "linguagem": "py",
+      "modulo": "entrada",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-entrada-py-1",
+          "titulo": "Oi, tudo bem?",
+          "enunciado": "Complete a primeira linha para o programa perguntar o nome da pessoa. A segunda linha já cumprimenta.",
+          "tipo": "completar",
+          "codigo_inicial": "nome = ___\nprint(f\"Olá, {nome}!\")\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "O programa precisa ler o que a pessoa digita.",
+            "Cada linguagem tem um comando para perguntar e esperar a resposta.",
+            "Fica assim: nome = input(\"Qual é o seu nome? \")"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "nome = input(\"Qual é o seu nome? \")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Olá, Bia",
+              "explicacao_erro": "O programa precisa mostrar Olá e o nome digitado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Olá, Caio",
+              "explicacao_erro": "Use o nome digitado, não um nome fixo.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Caio"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-2",
+          "titulo": "De onde você é?",
+          "enunciado": "Escreva um programa que pergunta a cidade da pessoa e mostra \"Você mora em\" e a cidade digitada.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a cidade com input()\n\n# mostre a frase com print()\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Primeiro guarde a resposta numa variável.",
+            "Depois mostre o texto fixo junto com a variável.",
+            "Fica assim: cidade = input(\"Sua cidade: \") print(\"Você mora em\", cidade)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "cidade = input(\"Sua cidade: \")\nprint(\"Você mora em\", cidade)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "mora em Recife",
+              "explicacao_erro": "Para Recife, o programa precisa mostrar \"Você mora em Recife\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Recife"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "mora em Manaus",
+              "explicacao_erro": "Use a cidade digitada.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Manaus"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-3",
+          "titulo": "Aniversário que vem",
+          "enunciado": "O programa pergunta a idade e deveria mostrar a idade no ano que vem, mas não funciona direito. Conserte a primeira linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "idade = input(\"Sua idade: \")\nprint(\"Ano que vem você terá\", idade + 1)\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Tudo que a pessoa digita chega como texto. Para fazer conta, transforme em número.",
+            "Converta logo na leitura.",
+            "Fica assim: idade = int(input(\"Sua idade: \"))"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "idade = int(input(\"Sua idade: \"))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                16
+              ],
+              "explicacao_erro": "Quem tem 15 vai fazer 16.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                41
+              ],
+              "explicacao_erro": "Quem tem 40 vai fazer 41.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "40"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-4",
+          "titulo": "O dobro",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra o dobro dele.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia um número com input()\n\n# mostre o dobro com print()\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Tudo que a pessoa digita chega como texto. Para fazer conta, transforme em número.",
+            "Leia, converta e mostre o número vezes 2.",
+            "Fica assim: n = int(input(\"Número: \")) print(\"Dobro:\", n * 2)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"Número: \"))\nprint(\"Dobro:\", n * 2)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "O dobro de 6 é 12.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "6"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                42
+              ],
+              "explicacao_erro": "O dobro de 21 é 42.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-5",
+          "titulo": "Soma de três",
+          "enunciado": "Escreva um programa que lê três números inteiros e mostra a soma deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os três números com input()\n\n# mostre a soma com print()\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Leia um número por vez, cada um na sua variável.",
+            "Converta os três antes de somar.",
+            "Fica assim: a = int(input(\"Primeiro: \")) b = int(input(\"Segundo: \")) c = int(input(\"Terceiro: \")) print(\"Soma:\", a + b + c)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "a = int(input(\"Primeiro: \"))\nb = int(input(\"Segundo: \"))\nc = int(input(\"Terceiro: \"))\nprint(\"Soma:\", a + b + c)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                6
+              ],
+              "explicacao_erro": "1 + 2 + 3 dá 6. Se apareceu 123, faltou converter para número.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                60
+              ],
+              "explicacao_erro": "10 + 20 + 30 dá 60.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "20",
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-6",
+          "titulo": "Quanto falta?",
+          "enunciado": "A meta do jogo é 100 pontos. Escreva um programa que lê quantos pontos a pessoa já tem e mostra quantos faltam para 100.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os pontos com input()\n\n# mostre quantos faltam com print()\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "O que falta é a meta menos o que já tem.",
+            "Faça 100 - pontos.",
+            "Fica assim: pontos = int(input(\"Seus pontos: \")) print(\"Faltam\", 100 - pontos)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "pontos = int(input(\"Seus pontos: \"))\nprint(\"Faltam\", 100 - pontos)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30
+              ],
+              "explicacao_erro": "Com 70 pontos faltam 30.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "70"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                95
+              ],
+              "explicacao_erro": "Com 5 pontos faltam 95.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-7",
+          "titulo": "Total da compra",
+          "enunciado": "Escreva um programa que lê o preço de um produto (pode ter centavos) e a quantidade comprada, e mostra o total.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o preço e a quantidade com input()\n\n# mostre o total com print()\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Preço com centavos é número decimal.",
+            "Python: float(); JavaScript: Number(); Java: sc.nextDouble().",
+            "Fica assim: preco = float(input(\"Preço: \")) quantidade = int(input(\"Quantidade: \")) print(\"Total:\", preco * quantidade)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "preco = float(input(\"Preço: \"))\nquantidade = int(input(\"Quantidade: \"))\nprint(\"Total:\", preco * quantidade)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "4 de 2.50 dão 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "2.5",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2.5
+              ],
+              "explicacao_erro": "2 de 1.25 dão 2.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1.25",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-8",
+          "titulo": "Média de duas notas",
+          "enunciado": "Escreva um programa que lê duas notas e mostra a média delas.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia as duas notas com input()\n\n# mostre a média com print()\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Some as duas e divida por 2.",
+            "Use parênteses: (n1 + n2) / 2. Em Java, leia como double.",
+            "Fica assim: n1 = float(input(\"Nota 1: \")) n2 = float(input(\"Nota 2: \")) print(\"Média:\", (n1 + n2) / 2)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n1 = float(input(\"Nota 1: \"))\nn2 = float(input(\"Nota 2: \"))\nprint(\"Média:\", (n1 + n2) / 2)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "A média de 6 e 9 é 7.5. Lembre dos parênteses na soma.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "6",
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5.5
+              ],
+              "explicacao_erro": "A média de 4 e 7 é 5.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-9",
+          "titulo": "Área do quarto",
+          "enunciado": "Escreva um programa que lê a largura e o comprimento de um quarto (números inteiros) e mostra a área.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a largura e o comprimento com input()\n\n# mostre a área com print()\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Área de retângulo é largura vezes comprimento.",
+            "Leia os dois, converta e multiplique.",
+            "Fica assim: largura = int(input(\"Largura: \")) comprimento = int(input(\"Comprimento: \")) print(\"Área:\", largura * comprimento)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "largura = int(input(\"Largura: \"))\ncomprimento = int(input(\"Comprimento: \"))\nprint(\"Área:\", largura * comprimento)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15
+              ],
+              "explicacao_erro": "3 por 5 dá 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                14
+              ],
+              "explicacao_erro": "7 por 2 dá 14.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-10",
+          "titulo": "Minutos para horas",
+          "enunciado": "Escreva um programa que lê uma quantidade de minutos e mostra quantas horas e quantos minutos isso dá. Por exemplo, 135 minutos são 2 horas e 15 minutos.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os minutos com input()\n\n# mostre as horas e os minutos que sobram com print()\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "As horas são a divisão inteira por 60, e os minutos que sobram são o resto.",
+            "Python: // e %. JavaScript: Math.floor(total / 60) e %. Java: / com int e %.",
+            "Fica assim: total = int(input(\"Minutos: \")) print(total // 60, \"horas e\", total % 60, \"minutos\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "total = int(input(\"Minutos: \"))\nprint(total // 60, \"horas e\", total % 60, \"minutos\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                15
+              ],
+              "explicacao_erro": "135 minutos são 2 horas e 15 minutos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "135"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                0
+              ],
+              "explicacao_erro": "60 minutos são 1 hora e 0 minutos.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "60"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-11",
+          "titulo": "Câmbio",
+          "enunciado": "Escreva um programa que lê um valor em reais e a cotação do dólar, e mostra quantos dólares dá para comprar.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o valor e a cotação com input()\n\n# mostre os dólares com print()\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Dólares são os reais divididos pela cotação.",
+            "Os dois valores podem ter centavos: leia como decimal.",
+            "Fica assim: reais = float(input(\"Reais: \")) cotacao = float(input(\"Cotação: \")) print(\"Dólares:\", reais / cotacao)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "reais = float(input(\"Reais: \"))\ncotacao = float(input(\"Cotação: \"))\nprint(\"Dólares:\", reais / cotacao)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "100 reais com dólar a 5 dão 20 dólares.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "100",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12.5
+              ],
+              "explicacao_erro": "50 / 4 dá 12.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "50",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-12",
+          "titulo": "Troco ao contrário",
+          "enunciado": "O programa lê quanto a pessoa pagou e o valor da conta, mas o troco sai negativo. Conserte a conta.",
+          "tipo": "consertar",
+          "codigo_inicial": "pago = int(input(\"Pago: \"))\nconta = int(input(\"Conta: \"))\nprint(\"Troco:\", conta - pago)\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Troco é o que foi pago menos a conta.",
+            "A ordem da subtração importa.",
+            "Fica assim: print(\"Troco:\", pago - conta)"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "print(\"Troco:\", pago - conta)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                18
+              ],
+              "explicacao_erro": "Pagou 50 numa conta de 32: troco de 18.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "50",
+                "32"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                13
+              ],
+              "explicacao_erro": "Pagou 20 numa conta de 7: troco de 13.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "20",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-13",
+          "titulo": "Apresentação",
+          "enunciado": "Escreva um programa que lê o nome e a idade da pessoa e mostra uma frase com os dois, por exemplo \"Ana tem 20 anos\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o nome e a idade com input()\n\n# mostre a frase com print()\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Leia o nome como texto e a idade como número.",
+            "Monte a frase juntando as variáveis com o texto fixo.",
+            "Fica assim: nome = input(\"Nome: \") idade = int(input(\"Idade: \")) print(nome, \"tem\", idade, \"anos\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "nome = input(\"Nome: \")\nidade = int(input(\"Idade: \"))\nprint(nome, \"tem\", idade, \"anos\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana tem 20",
+              "explicacao_erro": "Para Ana e 20, mostre \"Ana tem 20 anos\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Ana",
+                "20"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Leo tem 8",
+              "explicacao_erro": "Use o nome e a idade digitados.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Leo",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-14",
+          "titulo": "Vizinhos do número",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra o antecessor e o sucessor dele (o número de antes e o de depois).",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número com input()\n\n# mostre o antecessor e o sucessor com print()\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Antecessor é o número menos 1; sucessor, mais 1.",
+            "Mostre primeiro o antecessor e depois o sucessor.",
+            "Fica assim: n = int(input(\"Número: \")) print(\"Antecessor:\", n - 1) print(\"Sucessor:\", n + 1)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"Número: \"))\nprint(\"Antecessor:\", n - 1)\nprint(\"Sucessor:\", n + 1)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9,
+                11
+              ],
+              "explicacao_erro": "Os vizinhos de 10 são 9 e 11, nessa ordem.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -1,
+                1
+              ],
+              "explicacao_erro": "Os vizinhos de 0 são -1 e 1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-15",
+          "titulo": "Termômetro",
+          "enunciado": "Escreva um programa que lê uma temperatura em Celsius e mostra em Fahrenheit. A fórmula é: Celsius vezes 9, dividido por 5, mais 32.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia a temperatura com input()\n\n# mostre a temperatura em Fahrenheit com print()\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Leia a temperatura e aplique a fórmula.",
+            "Fica c * 9 / 5 + 32.",
+            "Fica assim: c = float(input(\"Celsius: \")) print(\"Fahrenheit:\", c * 9 / 5 + 32)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "c = float(input(\"Celsius: \"))\nprint(\"Fahrenheit:\", c * 9 / 5 + 32)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                77
+              ],
+              "explicacao_erro": "25 °C são 77 °F.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "25"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                212
+              ],
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                32
+              ],
+              "explicacao_erro": "0 °C são 32 °F.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-16",
+          "titulo": "Dobro, triplo e quadrado",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra, nessa ordem, o dobro, o triplo e o quadrado dele (o número vezes ele mesmo).",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o número com input()\n\n# mostre o dobro, o triplo e o quadrado com print()\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Uma leitura e três contas.",
+            "Mostre na ordem: n * 2, n * 3 e n * n.",
+            "Fica assim: n = int(input(\"Número: \")) print(\"Dobro:\", n * 2) print(\"Triplo:\", n * 3) print(\"Quadrado:\", n * n)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "n = int(input(\"Número: \"))\nprint(\"Dobro:\", n * 2)\nprint(\"Triplo:\", n * 3)\nprint(\"Quadrado:\", n * n)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                8,
+                12,
+                16
+              ],
+              "explicacao_erro": "Para 4: dobro 8, triplo 12 e quadrado 16.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10,
+                15,
+                25
+              ],
+              "explicacao_erro": "Para 5: 10, 15 e 25.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-17",
+          "titulo": "Divisão com resto",
+          "enunciado": "Escreva um programa que lê dois números inteiros e mostra o resultado inteiro da divisão do primeiro pelo segundo e o resto. Por exemplo, 17 e 5 dão 3 e resto 2.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os dois números com input()\n\n# mostre o quociente e o resto com print()\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "O quociente é a divisão sem as casas decimais; o resto sai com %.",
+            "Python: // e %. JavaScript: Math.floor(a / b) e %. Java: / entre int e %.",
+            "Fica assim: a = int(input(\"Dividendo: \")) b = int(input(\"Divisor: \")) print(\"Quociente:\", a // b) print(\"Resto:\", a % b)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "a = int(input(\"Dividendo: \"))\nb = int(input(\"Divisor: \"))\nprint(\"Quociente:\", a // b)\nprint(\"Resto:\", a % b)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                2
+              ],
+              "explicacao_erro": "17 dividido por 5 dá 3 e sobra 2.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "17",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                4
+              ],
+              "explicacao_erro": "22 dividido por 6 dá 3 e sobra 4.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "22",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-18",
+          "titulo": "A soma repetida",
+          "enunciado": "O programa lê dois números e deveria mostrar a soma deles, mas está somando o primeiro com ele mesmo. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "a = int(input(\"Primeiro: \"))\nb = int(input(\"Segundo: \"))\nprint(\"Soma:\", a + a)\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Olhe quais variáveis entram na conta.",
+            "Cada número lido está numa variável diferente.",
+            "Fica assim: print(\"Soma:\", a + b)"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "print(\"Soma:\", a + b)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "3 + 4 dá 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                11
+              ],
+              "explicacao_erro": "10 + 1 dá 11.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-19",
+          "titulo": "Gorjeta",
+          "enunciado": "Escreva um programa que lê o valor da conta do restaurante e mostra a gorjeta de 10% e o total com a gorjeta, nessa ordem.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o valor da conta com input()\n\n# mostre a gorjeta e o total com print()\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "10% é o valor vezes 10 dividido por 100.",
+            "Guarde a gorjeta numa variável e depois some com a conta.",
+            "Fica assim: conta = float(input(\"Conta: \")) gorjeta = conta * 10 / 100 print(\"Gorjeta:\", gorjeta) print(\"Total:\", conta + gorjeta)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "conta = float(input(\"Conta: \"))\ngorjeta = conta * 10 / 100\nprint(\"Gorjeta:\", gorjeta)\nprint(\"Total:\", conta + gorjeta)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                8,
+                88
+              ],
+              "explicacao_erro": "Conta de 80: gorjeta 8 e total 88.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4.5,
+                49.5
+              ],
+              "explicacao_erro": "Conta de 45: gorjeta 4.5 e total 49.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "45"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-py-20",
+          "titulo": "Ficha de cadastro",
+          "enunciado": "Escreva um programa que lê o nome e a cidade da pessoa e mostra os dois, cada um na sua linha, como \"Nome: Bia\" e \"Cidade: Recife\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o nome e a cidade com input()\n\n# mostre a ficha com print()\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Leia os dois textos, um de cada vez.",
+            "Depois mostre duas linhas, cada uma com o rótulo e a variável.",
+            "Fica assim: nome = input(\"Nome: \") cidade = input(\"Cidade: \") print(\"Nome:\", nome) print(\"Cidade:\", cidade)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "nome = input(\"Nome: \")\ncidade = input(\"Cidade: \")\nprint(\"Nome:\", nome)\nprint(\"Cidade:\", cidade)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Nome: Bia",
+              "explicacao_erro": "Mostre \"Nome:\" e o nome digitado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia",
+                "Recife"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Cidade: Recife",
+              "explicacao_erro": "Mostre \"Cidade:\" e a cidade digitada.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia",
+                "Recife"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Cidade: Belém",
+              "explicacao_erro": "Use a cidade digitada.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Leo",
+                "Belém"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-entrada-java",
+      "nome": "Conversando com o usuário",
+      "subtitulo": "entrada e saída",
+      "ordem": 0.05,
+      "area": "treino",
+      "linguagem": "java",
+      "modulo": "entrada",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-entrada-java-1",
+          "titulo": "Oi, tudo bem?",
+          "enunciado": "Complete a primeira linha para o programa perguntar o nome da pessoa. A segunda linha já cumprimenta.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Qual é o seu nome? \");\n        String nome = ___;\n        System.out.println(\"Olá, \" + nome + \"!\");\n    }\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "O programa precisa ler o que a pessoa digita.",
+            "Cada linguagem tem um comando para perguntar e esperar a resposta.",
+            "Fica assim: String nome = sc.nextLine();"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        String nome = sc.nextLine();",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Olá, Bia",
+              "explicacao_erro": "O programa precisa mostrar Olá e o nome digitado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Olá, Caio",
+              "explicacao_erro": "Use o nome digitado, não um nome fixo.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Caio"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-2",
+          "titulo": "De onde você é?",
+          "enunciado": "Escreva um programa que pergunta a cidade da pessoa e mostra \"Você mora em\" e a cidade digitada.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a cidade com o Scanner\n\n        // mostre a frase com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Primeiro guarde a resposta numa variável.",
+            "Depois mostre o texto fixo junto com a variável.",
+            "Fica assim: String cidade = sc.nextLine(); System.out.println(\"Você mora em \" + cidade);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        String cidade = sc.nextLine();\n        System.out.println(\"Você mora em \" + cidade);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "mora em Recife",
+              "explicacao_erro": "Para Recife, o programa precisa mostrar \"Você mora em Recife\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Recife"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "mora em Manaus",
+              "explicacao_erro": "Use a cidade digitada.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Manaus"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-3",
+          "titulo": "Aniversário que vem",
+          "enunciado": "O programa pergunta a idade e deveria mostrar a idade no ano que vem, mas não funciona direito. Conserte a primeira linha.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Sua idade: \");\n        int idade = sc.nextLine();\n        System.out.println(\"Ano que vem você terá \" + (idade + 1));\n    }\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Tudo que a pessoa digita chega como texto. Para fazer conta, transforme em número.",
+            "Converta logo na leitura.",
+            "Fica assim: int idade = sc.nextInt();"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int idade = sc.nextInt();",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                16
+              ],
+              "explicacao_erro": "Quem tem 15 vai fazer 16.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "15"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                41
+              ],
+              "explicacao_erro": "Quem tem 40 vai fazer 41.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "40"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-4",
+          "titulo": "O dobro",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra o dobro dele.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia um número com o Scanner\n\n        // mostre o dobro com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Tudo que a pessoa digita chega como texto. Para fazer conta, transforme em número.",
+            "Leia, converta e mostre o número vezes 2.",
+            "Fica assim: int n = sc.nextInt(); System.out.println(\"Dobro: \" + (n * 2));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        System.out.println(\"Dobro: \" + (n * 2));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12
+              ],
+              "explicacao_erro": "O dobro de 6 é 12.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "6"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                42
+              ],
+              "explicacao_erro": "O dobro de 21 é 42.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "21"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-5",
+          "titulo": "Soma de três",
+          "enunciado": "Escreva um programa que lê três números inteiros e mostra a soma deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os três números com o Scanner\n\n        // mostre a soma com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Leia um número por vez, cada um na sua variável.",
+            "Converta os três antes de somar.",
+            "Fica assim: int a = sc.nextInt(); int b = sc.nextInt(); int c = sc.nextInt(); System.out.println(\"Soma: \" + (a + b + c));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int a = sc.nextInt();\n        int b = sc.nextInt();\n        int c = sc.nextInt();\n        System.out.println(\"Soma: \" + (a + b + c));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                6
+              ],
+              "explicacao_erro": "1 + 2 + 3 dá 6. Se apareceu 123, faltou converter para número.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "1",
+                "2",
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                60
+              ],
+              "explicacao_erro": "10 + 20 + 30 dá 60.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "20",
+                "30"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-6",
+          "titulo": "Quanto falta?",
+          "enunciado": "A meta do jogo é 100 pontos. Escreva um programa que lê quantos pontos a pessoa já tem e mostra quantos faltam para 100.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os pontos com o Scanner\n\n        // mostre quantos faltam com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "O que falta é a meta menos o que já tem.",
+            "Faça 100 - pontos.",
+            "Fica assim: int pontos = sc.nextInt(); System.out.println(\"Faltam \" + (100 - pontos));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int pontos = sc.nextInt();\n        System.out.println(\"Faltam \" + (100 - pontos));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30
+              ],
+              "explicacao_erro": "Com 70 pontos faltam 30.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "70"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                95
+              ],
+              "explicacao_erro": "Com 5 pontos faltam 95.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-7",
+          "titulo": "Total da compra",
+          "enunciado": "Escreva um programa que lê o preço de um produto (pode ter centavos) e a quantidade comprada, e mostra o total.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o preço e a quantidade com o Scanner\n\n        // mostre o total com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Preço com centavos é número decimal.",
+            "Python: float(); JavaScript: Number(); Java: sc.nextDouble().",
+            "Fica assim: double preco = sc.nextDouble(); int quantidade = sc.nextInt(); System.out.println(\"Total: \" + (preco * quantidade));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double preco = sc.nextDouble();\n        int quantidade = sc.nextInt();\n        System.out.println(\"Total: \" + (preco * quantidade));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10
+              ],
+              "explicacao_erro": "4 de 2.50 dão 10.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "2.5",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2.5
+              ],
+              "explicacao_erro": "2 de 1.25 dão 2.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "1.25",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-8",
+          "titulo": "Média de duas notas",
+          "enunciado": "Escreva um programa que lê duas notas e mostra a média delas.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia as duas notas com o Scanner\n\n        // mostre a média com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "Some as duas e divida por 2.",
+            "Use parênteses: (n1 + n2) / 2. Em Java, leia como double.",
+            "Fica assim: double n1 = sc.nextDouble(); double n2 = sc.nextDouble(); System.out.println(\"Média: \" + (n1 + n2) / 2);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double n1 = sc.nextDouble();\n        double n2 = sc.nextDouble();\n        System.out.println(\"Média: \" + (n1 + n2) / 2);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "A média de 6 e 9 é 7.5. Lembre dos parênteses na soma.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "6",
+                "9"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5.5
+              ],
+              "explicacao_erro": "A média de 4 e 7 é 5.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-9",
+          "titulo": "Área do quarto",
+          "enunciado": "Escreva um programa que lê a largura e o comprimento de um quarto (números inteiros) e mostra a área.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a largura e o comprimento com o Scanner\n\n        // mostre a área com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Área de retângulo é largura vezes comprimento.",
+            "Leia os dois, converta e multiplique.",
+            "Fica assim: int largura = sc.nextInt(); int comprimento = sc.nextInt(); System.out.println(\"Área: \" + (largura * comprimento));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int largura = sc.nextInt();\n        int comprimento = sc.nextInt();\n        System.out.println(\"Área: \" + (largura * comprimento));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15
+              ],
+              "explicacao_erro": "3 por 5 dá 15.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                14
+              ],
+              "explicacao_erro": "7 por 2 dá 14.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "7",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-10",
+          "titulo": "Minutos para horas",
+          "enunciado": "Escreva um programa que lê uma quantidade de minutos e mostra quantas horas e quantos minutos isso dá. Por exemplo, 135 minutos são 2 horas e 15 minutos.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os minutos com o Scanner\n\n        // mostre as horas e os minutos que sobram com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "As horas são a divisão inteira por 60, e os minutos que sobram são o resto.",
+            "Python: // e %. JavaScript: Math.floor(total / 60) e %. Java: / com int e %.",
+            "Fica assim: int total = sc.nextInt(); System.out.println(total / 60 + \" horas e \" + total % 60 + \" minutos\");"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int total = sc.nextInt();\n        System.out.println(total / 60 + \" horas e \" + total % 60 + \" minutos\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2,
+                15
+              ],
+              "explicacao_erro": "135 minutos são 2 horas e 15 minutos.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "135"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                1,
+                0
+              ],
+              "explicacao_erro": "60 minutos são 1 hora e 0 minutos.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "60"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-11",
+          "titulo": "Câmbio",
+          "enunciado": "Escreva um programa que lê um valor em reais e a cotação do dólar, e mostra quantos dólares dá para comprar.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o valor e a cotação com o Scanner\n\n        // mostre os dólares com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "Dólares são os reais divididos pela cotação.",
+            "Os dois valores podem ter centavos: leia como decimal.",
+            "Fica assim: double reais = sc.nextDouble(); double cotacao = sc.nextDouble(); System.out.println(\"Dólares: \" + reais / cotacao);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double reais = sc.nextDouble();\n        double cotacao = sc.nextDouble();\n        System.out.println(\"Dólares: \" + reais / cotacao);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                20
+              ],
+              "explicacao_erro": "100 reais com dólar a 5 dão 20 dólares.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "100",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12.5
+              ],
+              "explicacao_erro": "50 / 4 dá 12.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "50",
+                "4"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-12",
+          "titulo": "Troco ao contrário",
+          "enunciado": "O programa lê quanto a pessoa pagou e o valor da conta, mas o troco sai negativo. Conserte a conta.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int pago = sc.nextInt();\n        int conta = sc.nextInt();\n        System.out.println(\"Troco: \" + (conta - pago));\n    }\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "Troco é o que foi pago menos a conta.",
+            "A ordem da subtração importa.",
+            "Fica assim: System.out.println(\"Troco: \" + (pago - conta));"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "        System.out.println(\"Troco: \" + (pago - conta));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                18
+              ],
+              "explicacao_erro": "Pagou 50 numa conta de 32: troco de 18.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "50",
+                "32"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                13
+              ],
+              "explicacao_erro": "Pagou 20 numa conta de 7: troco de 13.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "20",
+                "7"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-13",
+          "titulo": "Apresentação",
+          "enunciado": "Escreva um programa que lê o nome e a idade da pessoa e mostra uma frase com os dois, por exemplo \"Ana tem 20 anos\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o nome e a idade com o Scanner\n\n        // mostre a frase com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Leia o nome como texto e a idade como número.",
+            "Monte a frase juntando as variáveis com o texto fixo.",
+            "Fica assim: String nome = sc.nextLine(); int idade = sc.nextInt(); System.out.println(nome + \" tem \" + idade + \" anos\");"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        String nome = sc.nextLine();\n        int idade = sc.nextInt();\n        System.out.println(nome + \" tem \" + idade + \" anos\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana tem 20",
+              "explicacao_erro": "Para Ana e 20, mostre \"Ana tem 20 anos\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Ana",
+                "20"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Leo tem 8",
+              "explicacao_erro": "Use o nome e a idade digitados.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Leo",
+                "8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-14",
+          "titulo": "Vizinhos do número",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra o antecessor e o sucessor dele (o número de antes e o de depois).",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número com o Scanner\n\n        // mostre o antecessor e o sucessor com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "Antecessor é o número menos 1; sucessor, mais 1.",
+            "Mostre primeiro o antecessor e depois o sucessor.",
+            "Fica assim: int n = sc.nextInt(); System.out.println(\"Antecessor: \" + (n - 1)); System.out.println(\"Sucessor: \" + (n + 1));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        System.out.println(\"Antecessor: \" + (n - 1));\n        System.out.println(\"Sucessor: \" + (n + 1));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9,
+                11
+              ],
+              "explicacao_erro": "Os vizinhos de 10 são 9 e 11, nessa ordem.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                -1,
+                1
+              ],
+              "explicacao_erro": "Os vizinhos de 0 são -1 e 1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-15",
+          "titulo": "Termômetro",
+          "enunciado": "Escreva um programa que lê uma temperatura em Celsius e mostra em Fahrenheit. A fórmula é: Celsius vezes 9, dividido por 5, mais 32.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia a temperatura com o Scanner\n\n        // mostre a temperatura em Fahrenheit com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Leia a temperatura e aplique a fórmula.",
+            "Fica c * 9 / 5 + 32.",
+            "Fica assim: double c = sc.nextDouble(); System.out.println(\"Fahrenheit: \" + (c * 9 / 5 + 32));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double c = sc.nextDouble();\n        System.out.println(\"Fahrenheit: \" + (c * 9 / 5 + 32));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                77
+              ],
+              "explicacao_erro": "25 °C são 77 °F.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "25"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                212
+              ],
+              "explicacao_erro": "100 °C são 212 °F.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "100"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                32
+              ],
+              "explicacao_erro": "0 °C são 32 °F.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-16",
+          "titulo": "Dobro, triplo e quadrado",
+          "enunciado": "Escreva um programa que lê um número inteiro e mostra, nessa ordem, o dobro, o triplo e o quadrado dele (o número vezes ele mesmo).",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o número com o Scanner\n\n        // mostre o dobro, o triplo e o quadrado com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Uma leitura e três contas.",
+            "Mostre na ordem: n * 2, n * 3 e n * n.",
+            "Fica assim: int n = sc.nextInt(); System.out.println(\"Dobro: \" + (n * 2)); System.out.println(\"Triplo: \" + (n * 3)); System.out.println(\"Quadrado: \" + (n * n));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int n = sc.nextInt();\n        System.out.println(\"Dobro: \" + (n * 2));\n        System.out.println(\"Triplo: \" + (n * 3));\n        System.out.println(\"Quadrado: \" + (n * n));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                8,
+                12,
+                16
+              ],
+              "explicacao_erro": "Para 4: dobro 8, triplo 12 e quadrado 16.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10,
+                15,
+                25
+              ],
+              "explicacao_erro": "Para 5: 10, 15 e 25.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-17",
+          "titulo": "Divisão com resto",
+          "enunciado": "Escreva um programa que lê dois números inteiros e mostra o resultado inteiro da divisão do primeiro pelo segundo e o resto. Por exemplo, 17 e 5 dão 3 e resto 2.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os dois números com o Scanner\n\n        // mostre o quociente e o resto com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "O quociente é a divisão sem as casas decimais; o resto sai com %.",
+            "Python: // e %. JavaScript: Math.floor(a / b) e %. Java: / entre int e %.",
+            "Fica assim: int a = sc.nextInt(); int b = sc.nextInt(); System.out.println(\"Quociente: \" + (a / b)); System.out.println(\"Resto: \" + (a % b));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(\"Quociente: \" + (a / b));\n        System.out.println(\"Resto: \" + (a % b));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                2
+              ],
+              "explicacao_erro": "17 dividido por 5 dá 3 e sobra 2.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "17",
+                "5"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                3,
+                4
+              ],
+              "explicacao_erro": "22 dividido por 6 dá 3 e sobra 4.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "22",
+                "6"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-18",
+          "titulo": "A soma repetida",
+          "enunciado": "O programa lê dois números e deveria mostrar a soma deles, mas está somando o primeiro com ele mesmo. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(\"Soma: \" + (a + a));\n    }\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Olhe quais variáveis entram na conta.",
+            "Cada número lido está numa variável diferente.",
+            "Fica assim: System.out.println(\"Soma: \" + (a + b));"
+          ],
+          "linha_dica": 8,
+          "codigo_fantasma": "        System.out.println(\"Soma: \" + (a + b));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7
+              ],
+              "explicacao_erro": "3 + 4 dá 7.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "3",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                11
+              ],
+              "explicacao_erro": "10 + 1 dá 11.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-19",
+          "titulo": "Gorjeta",
+          "enunciado": "Escreva um programa que lê o valor da conta do restaurante e mostra a gorjeta de 10% e o total com a gorjeta, nessa ordem.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o valor da conta com o Scanner\n\n        // mostre a gorjeta e o total com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "10% é o valor vezes 10 dividido por 100.",
+            "Guarde a gorjeta numa variável e depois some com a conta.",
+            "Fica assim: double conta = sc.nextDouble(); double gorjeta = conta * 10 / 100; System.out.println(\"Gorjeta: \" + gorjeta); System.out.println(\"Total: \" + (conta + gorjeta));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double conta = sc.nextDouble();\n        double gorjeta = conta * 10 / 100;\n        System.out.println(\"Gorjeta: \" + gorjeta);\n        System.out.println(\"Total: \" + (conta + gorjeta));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                8,
+                88
+              ],
+              "explicacao_erro": "Conta de 80: gorjeta 8 e total 88.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "80"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4.5,
+                49.5
+              ],
+              "explicacao_erro": "Conta de 45: gorjeta 4.5 e total 49.5.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "45"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tr-entrada-java-20",
+          "titulo": "Ficha de cadastro",
+          "enunciado": "Escreva um programa que lê o nome e a cidade da pessoa e mostra os dois, cada um na sua linha, como \"Nome: Bia\" e \"Cidade: Recife\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o nome e a cidade com o Scanner\n\n        // mostre a ficha com System.out.println()\n    }\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Leia os dois textos, um de cada vez.",
+            "Depois mostre duas linhas, cada uma com o rótulo e a variável.",
+            "Fica assim: String nome = sc.nextLine(); String cidade = sc.nextLine(); System.out.println(\"Nome: \" + nome); System.out.println(\"Cidade: \" + cidade);"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        String nome = sc.nextLine();\n        String cidade = sc.nextLine();\n        System.out.println(\"Nome: \" + nome);\n        System.out.println(\"Cidade: \" + cidade);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Nome: Bia",
+              "explicacao_erro": "Mostre \"Nome:\" e o nome digitado.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia",
+                "Recife"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Cidade: Recife",
+              "explicacao_erro": "Mostre \"Cidade:\" e a cidade digitada.",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Bia",
+                "Recife"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Cidade: Belém",
+              "explicacao_erro": "Use a cidade digitada.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Leo",
+                "Belém"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-entrada-js",
+      "nome": "Conversando com o usuário",
+      "subtitulo": "entrada e saída",
+      "ordem": 0.05,
+      "area": "prova",
+      "linguagem": "js",
+      "modulo": "entrada",
+      "desafios": [
+        {
+          "id": "pv-entrada-js-1",
+          "titulo": "Cartão de visita",
+          "nivel": "fácil",
+          "enunciado": "Escreva um programa que lê o nome e a idade de uma pessoa e mostra uma frase com os dois, por exemplo \"Ana tem 20 anos\".",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o nome e a idade com prompt()\n\n// mostre a frase com console.log()\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const nome = prompt(\"Nome:\");\nconst idade = Number(prompt(\"Idade:\"));\nconsole.log(nome, \"tem\", idade, \"anos\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Rui tem 33",
+              "explicacao_erro": "Para Rui e 33, a frase é \"Rui tem 33 anos\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Rui",
+                "33"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Duda tem 12",
+              "explicacao_erro": "Use o nome e a idade digitados.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Duda",
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-entrada-js-2",
+          "titulo": "Compra com desconto",
+          "nivel": "média",
+          "enunciado": "Escreva um programa que lê o preço de um produto (pode ter centavos) e a quantidade, e mostra o total e depois o total com 5% de desconto.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia o preço e a quantidade com prompt()\n\n// mostre o total e o total com desconto com console.log()\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const preco = Number(prompt(\"Preço:\"));\nconst quantidade = Number(prompt(\"Quantidade:\"));\nconst total = preco * quantidade;\nconsole.log(\"Total:\", total);\nconsole.log(\"Com desconto:\", total - total * 5 / 100);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30,
+                28.5
+              ],
+              "explicacao_erro": "3 de 10 dão 30, e com 5% de desconto, 28.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9,
+                8.55
+              ],
+              "explicacao_erro": "2 de 4.5 dão 9, e com desconto, 8.55.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4.5",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-entrada-js-3",
+          "titulo": "Calculadora",
+          "nivel": "difícil",
+          "enunciado": "Escreva uma calculadora: o programa lê dois números e mostra, nessa ordem, a soma, a subtração (primeiro menos segundo), a multiplicação e a divisão (primeiro dividido pelo segundo). O jeito de mostrar é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os dois números com prompt()\n\n// mostre as quatro contas com console.log()\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const a = Number(prompt(\"Primeiro:\"));\nconst b = Number(prompt(\"Segundo:\"));\nconsole.log(\"Soma:\", a + b);\nconsole.log(\"Subtração:\", a - b);\nconsole.log(\"Multiplicação:\", a * b);\nconsole.log(\"Divisão:\", a / b);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10,
+                6,
+                16,
+                4
+              ],
+              "explicacao_erro": "Com 8 e 2: soma 10, subtração 6, multiplicação 16 e divisão 4.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "8",
+                "2"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                13,
+                5,
+                36,
+                2.25
+              ],
+              "explicacao_erro": "Com 9 e 4: 13, 5, 36 e 2.25. A divisão pode ter casas decimais.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "9",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                10,
+                -25,
+                -1
+              ],
+              "explicacao_erro": "Com 5 e -5: 0, 10, -25 e -1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "-5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-entrada-py",
+      "nome": "Conversando com o usuário",
+      "subtitulo": "entrada e saída",
+      "ordem": 0.05,
+      "area": "prova",
+      "linguagem": "py",
+      "modulo": "entrada",
+      "desafios": [
+        {
+          "id": "pv-entrada-py-1",
+          "titulo": "Cartão de visita",
+          "nivel": "fácil",
+          "enunciado": "Escreva um programa que lê o nome e a idade de uma pessoa e mostra uma frase com os dois, por exemplo \"Ana tem 20 anos\".",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o nome e a idade com input()\n\n# mostre a frase com print()\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "nome = input(\"Nome: \")\nidade = int(input(\"Idade: \"))\nprint(nome, \"tem\", idade, \"anos\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Rui tem 33",
+              "explicacao_erro": "Para Rui e 33, a frase é \"Rui tem 33 anos\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Rui",
+                "33"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Duda tem 12",
+              "explicacao_erro": "Use o nome e a idade digitados.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Duda",
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-entrada-py-2",
+          "titulo": "Compra com desconto",
+          "nivel": "média",
+          "enunciado": "Escreva um programa que lê o preço de um produto (pode ter centavos) e a quantidade, e mostra o total e depois o total com 5% de desconto.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia o preço e a quantidade com input()\n\n# mostre o total e o total com desconto com print()\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "preco = float(input(\"Preço: \"))\nquantidade = int(input(\"Quantidade: \"))\ntotal = preco * quantidade\nprint(\"Total:\", total)\nprint(\"Com desconto:\", total - total * 5 / 100)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30,
+                28.5
+              ],
+              "explicacao_erro": "3 de 10 dão 30, e com 5% de desconto, 28.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9,
+                8.55
+              ],
+              "explicacao_erro": "2 de 4.5 dão 9, e com desconto, 8.55.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4.5",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-entrada-py-3",
+          "titulo": "Calculadora",
+          "nivel": "difícil",
+          "enunciado": "Escreva uma calculadora: o programa lê dois números e mostra, nessa ordem, a soma, a subtração (primeiro menos segundo), a multiplicação e a divisão (primeiro dividido pelo segundo). O jeito de mostrar é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os dois números com input()\n\n# mostre as quatro contas com print()\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "a = float(input(\"Primeiro: \"))\nb = float(input(\"Segundo: \"))\nprint(\"Soma:\", a + b)\nprint(\"Subtração:\", a - b)\nprint(\"Multiplicação:\", a * b)\nprint(\"Divisão:\", a / b)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10,
+                6,
+                16,
+                4
+              ],
+              "explicacao_erro": "Com 8 e 2: soma 10, subtração 6, multiplicação 16 e divisão 4.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "8",
+                "2"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                13,
+                5,
+                36,
+                2.25
+              ],
+              "explicacao_erro": "Com 9 e 4: 13, 5, 36 e 2.25. A divisão pode ter casas decimais.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "9",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                10,
+                -25,
+                -1
+              ],
+              "explicacao_erro": "Com 5 e -5: 0, 10, -25 e -1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "-5"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-entrada-java",
+      "nome": "Conversando com o usuário",
+      "subtitulo": "entrada e saída",
+      "ordem": 0.05,
+      "area": "prova",
+      "linguagem": "java",
+      "modulo": "entrada",
+      "desafios": [
+        {
+          "id": "pv-entrada-java-1",
+          "titulo": "Cartão de visita",
+          "nivel": "fácil",
+          "enunciado": "Escreva um programa que lê o nome e a idade de uma pessoa e mostra uma frase com os dois, por exemplo \"Ana tem 20 anos\".",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o nome e a idade com o Scanner\n\n        // mostre a frase com System.out.println()\n    }\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        String nome = sc.nextLine();\n        int idade = sc.nextInt();\n        System.out.println(nome + \" tem \" + idade + \" anos\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Rui tem 33",
+              "explicacao_erro": "Para Rui e 33, a frase é \"Rui tem 33 anos\".",
+              "oculto": false,
+              "comparar": "contem",
+              "entradas": [
+                "Rui",
+                "33"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Duda tem 12",
+              "explicacao_erro": "Use o nome e a idade digitados.",
+              "oculto": true,
+              "comparar": "contem",
+              "entradas": [
+                "Duda",
+                "12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-entrada-java-2",
+          "titulo": "Compra com desconto",
+          "nivel": "média",
+          "enunciado": "Escreva um programa que lê o preço de um produto (pode ter centavos) e a quantidade, e mostra o total e depois o total com 5% de desconto.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o preço e a quantidade com o Scanner\n\n        // mostre o total e o total com desconto com System.out.println()\n    }\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double preco = sc.nextDouble();\n        int quantidade = sc.nextInt();\n        double total = preco * quantidade;\n        System.out.println(\"Total: \" + total);\n        System.out.println(\"Com desconto: \" + (total - total * 5 / 100));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30,
+                28.5
+              ],
+              "explicacao_erro": "3 de 10 dão 30, e com 5% de desconto, 28.5.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "10",
+                "3"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9,
+                8.55
+              ],
+              "explicacao_erro": "2 de 4.5 dão 9, e com desconto, 8.55.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "4.5",
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "pv-entrada-java-3",
+          "titulo": "Calculadora",
+          "nivel": "difícil",
+          "enunciado": "Escreva uma calculadora: o programa lê dois números e mostra, nessa ordem, a soma, a subtração (primeiro menos segundo), a multiplicação e a divisão (primeiro dividido pelo segundo). O jeito de mostrar é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os dois números com o Scanner\n\n        // mostre as quatro contas com System.out.println()\n    }\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 7,
+          "codigo_fantasma": "        double a = sc.nextDouble();\n        double b = sc.nextDouble();\n        System.out.println(\"Soma: \" + (a + b));\n        System.out.println(\"Subtração: \" + (a - b));\n        System.out.println(\"Multiplicação: \" + (a * b));\n        System.out.println(\"Divisão: \" + (a / b));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                10,
+                6,
+                16,
+                4
+              ],
+              "explicacao_erro": "Com 8 e 2: soma 10, subtração 6, multiplicação 16 e divisão 4.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "8",
+                "2"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                13,
+                5,
+                36,
+                2.25
+              ],
+              "explicacao_erro": "Com 9 e 4: 13, 5, 36 e 2.25. A divisão pode ter casas decimais.",
+              "oculto": false,
+              "comparar": "numeros",
+              "entradas": [
+                "9",
+                "4"
+              ]
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                0,
+                10,
+                -25,
+                -1
+              ],
+              "explicacao_erro": "Com 5 e -5: 0, 10, -25 e -1.",
+              "oculto": true,
+              "comparar": "numeros",
+              "entradas": [
+                "5",
+                "-5"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
