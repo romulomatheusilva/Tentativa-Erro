@@ -74,7 +74,7 @@ function ligarDesafio() {
   botao.dataset.animado = "1";
 
   // Botão Executar ganha um girador enquanto roda
-  new MutationObserver(() => botao.classList.toggle("executando", botao.disabled)).observe(botao, {
+  new MutationObserver(() => botao.classList.toggle("executando", botao.disabled && !botao.dataset.esgotado)).observe(botao, {
     attributes: true,
     attributeFilter: ["disabled"],
   });

@@ -28,6 +28,7 @@ import { mostrarApresentacao, jaViu } from "./apresentacao.js";
 import { executarJS, executarWeb, executarPython, prepararPython, acompanharPython, executarJava, prepararJava, acompanharJava } from "./executores.js";
 
 const FALHAS_PARA_PISCAR = 3;
+const ENVIOS_PROVA = 3;
 const NOMES_TIPO = { escrever: "Escrever", consertar: "Consertar", completar: "Completar" };
 const ARQUIVOS = { html: "index.html", css: "estilo.css", js: "script.js", py: "main.py", java: "Main.java" };
 const MODOS = { html: "htmlmixed", css: "css", js: "javascript", py: "python", java: "text/x-java" };
@@ -61,8 +62,15 @@ if (!achado) {
   avisar("Desafio não encontrado", `<p>Não existe um desafio com esse endereço.</p><p><a class="botao botao-principal" href="./#trilhas">Ver as trilhas</a></p>`);
 } else {
   const { trilha, desafio, indice } = achado;
-  const ehTreino = trilha.area === "treino";
-  document.getElementById("nome-trilha").textContent = ehTreino ? `Treino: ${trilha.nome}` : trilha.aula ? `Módulo ${trilha.nome}` : `Trilha ${trilha.nome}`;
+  const ehProva = trilha.area === "prova";
+  const ehTreino = trilha.area === "treino" || ehProva;
+  document.getElementById("nome-trilha").textContent = ehProva
+    ? `Prova: ${trilha.nome}`
+    : ehTreino
+      ? `Treino: ${trilha.nome}`
+      : trilha.aula
+        ? `Módulo ${trilha.nome}`
+        : `Trilha ${trilha.nome}`;
   if (trilha.area === "zero" || ehTreino) escolherLinguagemZero(trilha.linguagem);
   if (ehTreino) {
     const voltar = document.createElement("a");
@@ -118,7 +126,9 @@ if (!achado) {
     area.replaceChildren(document.getElementById("modelo-desafio").content.cloneNode(true));
     const $ = (sel) => area.querySelector(sel);
 
-    $("[data-tipo]").textContent = NOMES_TIPO[desafio.tipo] || desafio.tipo;
+    $("[data-tipo]").textContent = ehProva
+      ? `Questão ${desafio.ordem} de ${trilha.desafios.length} · ${desafio.nivel}`
+      : NOMES_TIPO[desafio.tipo] || desafio.tipo;
     const atualizarSeloXp = () => {
       $("[data-xp]").textContent = estaConcluido(progresso, desafio.id)
         ? "Concluído"
@@ -138,6 +148,12 @@ if (!achado) {
     const vitoria = $("[data-vitoria]");
     const botao = $("[data-executar]");
     const seloTentativas = $("[data-tentativas]");
+    // Prova: sem dicas e com 3 envios por questão. O contador vive só enquanto a página está aberta:
+    // quem gastar os 3 pode fechar, treinar e voltar para tentar de novo.
+    const ROTULO_BOTAO = ehProva ? "Enviar resposta" : "Executar";
+    let envios = 0;
+    let semEnvios = false;
+    botao.textContent = ROTULO_BOTAO;
 
     // ---------- Editor ----------
     const textarea = $("[data-editor]");
@@ -341,7 +357,7 @@ if (!achado) {
     }
 
     async function executar() {
-      if (rodando) return;
+      if (rodando || semEnvios) return;
       rodando = true;
       botao.disabled = true;
       botao.textContent = "Executando…";
@@ -366,12 +382,13 @@ if (!achado) {
         }
       } finally {
         rodando = false;
-        botao.disabled = false;
-        botao.textContent = "Executar";
+        botao.disabled = semEnvios;
+        botao.textContent = semEnvios ? "Sem envios" : ROTULO_BOTAO;
       }
 
       const passouTudo = !saida.erroGeral && saida.resultados.every((r) => r.passou);
       mostrarResultado(saida, passouTudo);
+      if (ehProva && !passouTudo) contarEnvio(saida);
 
       if (passouTudo) {
         const ganho = registrarConclusao(progresso, desafio);
@@ -389,7 +406,31 @@ if (!achado) {
       resultado.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }
 
+    function contarEnvio(saida) {
+      if (saida.erroGeral || saida.tempoEsgotado) {
+        resultado.insertAdjacentHTML("beforeend", `<p class="explicacao">Este não contou como envio: o código nem chegou a rodar.</p>`);
+        return;
+      }
+      envios++;
+      mostrarTentativas();
+      if (envios < ENVIOS_PROVA) return;
+      semEnvios = true;
+      botao.dataset.esgotado = "sim";
+      botao.disabled = true;
+      botao.textContent = "Sem envios";
+      resultado.insertAdjacentHTML(
+        "beforeend",
+        `<div class="sem-envios"><p><strong>Você usou os ${ENVIOS_PROVA} envios desta questão.</strong> Vale voltar pro treino e praticar mais um pouco. Quando quiser tentar de novo, é só fechar e abrir a prova outra vez: você continua desta questão.</p>
+          <a class="botao botao-principal botao-pequeno" href="treino.html">Voltar ao treino</a></div>`
+      );
+    }
+
     function mostrarTentativas() {
+      if (ehProva) {
+        seloTentativas.hidden = estaConcluido(progresso, desafio.id);
+        seloTentativas.textContent = `${ENVIOS_PROVA - envios} de ${ENVIOS_PROVA} envios restantes`;
+        return;
+      }
       const n = progresso.falhas[desafio.id] || 0;
       seloTentativas.hidden = n === 0 || estaConcluido(progresso, desafio.id);
       seloTentativas.textContent = `${n} ${n === 1 ? "tentativa" : "tentativas"} até agora`;
@@ -461,7 +502,7 @@ if (!achado) {
       }
       if (r.semElemento && caso.entrada_ou_verificacao.verificar !== "existe") {
         extras.push(`Ainda não existe nenhum ${caso.entrada_ou_verificacao.seletor}, então não deu pra conferir este teste. Resolva o de cima primeiro.`);
-      } else {
+      } else if (!ehProva) {
         extras.push(caso.explicacao_erro);
       }
       return `<li><span class="falhou">✗ ${nome} falhou</span>${detalhe}${extras.map((t) => `<p class="explicacao">${escaparHtml(t)}</p>`).join("")}</li>`;
@@ -473,13 +514,21 @@ if (!achado) {
       if (ganho.primeiraVez) {
         partes.push(`<span class="xp-ganho">+${ganho.xpGanho} XP</span>`);
         let texto = `Passou em todos os testes! Sequência de ${ganho.sequencia} ${ganho.sequencia === 1 ? "dia" : "dias"}.`;
-        if (!ganho.usouDica) texto += " E sem nenhuma dica!";
+        if (!ganho.usouDica && !ehProva) texto += " E sem nenhuma dica!";
         if (ganho.subiuNivel) texto += ` Você chegou ao nível ${ganho.nivel}!`;
         partes.push(`<p>${texto}</p>`);
       } else {
         partes.push(`<p>Passou de novo! O XP deste desafio já tinha sido contado.</p>`);
       }
-      if (trilha.area === "treino") {
+      if (ehProva) {
+        if (proximo) {
+          partes.push(`<p>Questão ${desafio.ordem} aprovada! Falta${trilha.desafios.length - desafio.ordem > 1 ? "m" : ""} ${trilha.desafios.length - desafio.ordem}.</p>`);
+          partes.push(`<a class="botao botao-principal" href="${linkDesafio(proximo.id)}">Ir para a questão ${proximo.ordem} (${escaparHtml(proximo.nivel)})</a>`);
+        } else {
+          partes.push(`<p class="selo-prova"><span aria-hidden="true">🏅</span> <strong>Prova de ${escaparHtml(trilha.nome)} aprovada!</strong> Você passou nas ${trilha.desafios.length} questões sem nenhuma dica.</p>`);
+        }
+        partes.push(`<a class="botao botao-secundario" href="treino.html">Voltar ao treino</a>`);
+      } else if (trilha.area === "treino") {
         const feitos = trilha.desafios.filter((d) => estaConcluido(progresso, d.id)).length;
         if (proximo) {
           partes.push(`<p>${feitos} de ${trilha.desafios.length} do treino feitos.</p>`);

@@ -28,6 +28,11 @@ try {
   const linguas = zero.linguagens.filter((l) => !l.em_breve);
   let lingua = linguas.some((l) => l.id === linguagemZero()) ? linguagemZero() : linguas[0].id;
 
+  const provaDe = (modulo) => trilhas.find((t) => t.area === "prova" && t.modulo === modulo && t.linguagem === lingua);
+  const estadoProva = (prova) => {
+    const feitas = prova.desafios.filter((d) => estaConcluido(progresso, d.id)).length;
+    return { feitas, aprovada: feitas === prova.desafios.length, proxima: prova.desafios.find((d) => !estaConcluido(progresso, d.id)) };
+  };
   const num = (n) => `<span class="modulo-num">Módulo ${String(n).padStart(2, "0")}</span>`;
 
   const cartaoTreino = (modulo, n) => {
@@ -47,6 +52,13 @@ try {
     const proximo = treino.desafios.find((d) => !estaConcluido(progresso, d.id)) || treino.desafios[0];
     const nome = escaparHtml(treino.nome);
     const verbo = completo ? "Treinar de novo" : feitos === 0 ? "Treinar" : "Continuar";
+    const prova = provaDe(modulo.modulo);
+    const estado = prova ? estadoProva(prova) : null;
+    const botaoProva = !prova
+      ? `<span class="botao botao-pequeno botao-desligado" aria-disabled="true">Prova em breve</span>`
+      : estado.aprovada
+        ? `<a class="botao botao-secundario botao-pequeno" href="${linkDesafio(prova.desafios[0].id)}" aria-label="Refazer a prova de ${nome}">✓ Prova aprovada</a>`
+        : `<a class="botao botao-secundario botao-pequeno botao-pronto" href="${linkDesafio(estado.proxima.id)}" aria-label="Estou pronto: ${estado.feitas ? "continuar" : "fazer"} a prova de ${nome}">${estado.feitas ? `Continuar a prova (${estado.feitas}/3)` : "Estou pronto"}</a>`;
     return `
         <article class="adesivo trilha modulo treino${completo ? " concluida" : ""}" aria-labelledby="treino-${treino.id}">
           ${completo ? '<span class="selo-concluida" aria-hidden="true">✓ 20 de 20</span>' : ""}
@@ -60,18 +72,38 @@ try {
           </div>
           <div class="treino-acoes">
             <a class="botao botao-principal botao-pequeno" href="${linkDesafio(proximo.id)}" aria-label="${verbo}: treino de ${nome}">${verbo}</a>
-            <span class="botao botao-pequeno botao-desligado" aria-disabled="true" title="A prova chega na próxima atualização">Estou pronto <span class="sr-only">(prova em breve)</span></span>
+            ${botaoProva}
           </div>
         </article>`;
   };
 
-  const cartaoProva = (n) => `
-        <article class="adesivo trilha modulo prova em-breve" aria-labelledby="treino-prova">
-          <span class="selo-em-breve" aria-hidden="true">Em breve</span>
-          ${num(n)}<h4 id="treino-prova">Prova final<span class="sr-only"> (em breve)</span></h4>
-          <p class="trilha-sub">3 questões, sem dicas</p>
-          <p class="barra-legenda">Uma fácil, uma média e uma difícil, de cada módulo. Você tem 3 envios por questão e, se parar no meio, continua de onde parou.</p>
+  // Card 9: a prova final reúne as provas dos módulos que já têm treino
+  const cartaoProva = (n, modulos) => {
+    const comProva = modulos.map((m) => ({ m, prova: provaDe(m.modulo) })).filter((x) => x.prova);
+    const aprovadas = comProva.filter((x) => estadoProva(x.prova).aprovada).length;
+    const proxima = comProva.find((x) => !estadoProva(x.prova).aprovada);
+    const itens = comProva
+      .map(({ m, prova }) => {
+        const e = estadoProva(prova);
+        const situacao = e.aprovada ? '<span class="ok">✓ aprovada</span>' : e.feitas ? `${e.feitas} de 3` : "a fazer";
+        return `<li><a href="${linkDesafio((e.aprovada ? prova.desafios[0] : e.proxima).id)}">${escaparHtml(m.nome)}</a><span>${situacao}</span></li>`;
+      })
+      .join("");
+    return `
+        <article class="adesivo trilha modulo prova${comProva.length && aprovadas === comProva.length ? " concluida" : ""}" aria-labelledby="treino-prova">
+          <div class="trilha-cabeca">${num(n)}
+            <h4 id="treino-prova">Prova final</h4>
+          </div>
+          <p class="trilha-sub">3 questões por módulo, sem dicas</p>
+          <p class="barra-legenda">Fácil, média e difícil, com 3 envios por questão. Parou no meio? Continua de onde parou.</p>
+          <div>
+            <div class="barra" role="progressbar" aria-label="Provas aprovadas" aria-valuemin="0" aria-valuemax="${comProva.length}" aria-valuenow="${aprovadas}"><span style="width:${comProva.length ? Math.round((aprovadas / comProva.length) * 100) : 0}%"></span></div>
+            <span class="barra-legenda">${aprovadas} de ${comProva.length} ${comProva.length === 1 ? "prova aprovada" : "provas aprovadas"}</span>
+          </div>
+          <ul class="prova-lista">${itens}</ul>
+          ${proxima ? `<div class="treino-acoes"><a class="botao botao-principal botao-pequeno" href="${linkDesafio(estadoProva(proxima.prova).proxima.id)}">Fazer a próxima prova</a></div>` : ""}
         </article>`;
+  };
 
   const desenhar = () => {
     // Os 8 primeiros módulos do zero (o 9º, Hackathon, dá lugar à prova)
@@ -79,7 +111,7 @@ try {
       .filter((t) => t.area === "zero" && t.linguagem === lingua)
       .sort((a, b) => a.ordem - b.ordem)
       .slice(0, 8);
-    const cards = [...modulos.map((m, i) => cartaoTreino(m, i + 1)), cartaoProva(9)];
+    const cards = [...modulos.map((m, i) => cartaoTreino(m, i + 1)), cartaoProva(9, modulos)];
     const abas = zero.sessoes
       .map(
         (nome, k) => `<button type="button" role="tab" class="aba-sessao" id="aba-treino-${k}" data-sessao="${k}"

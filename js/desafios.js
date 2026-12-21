@@ -39,7 +39,7 @@ export async function modulosDoTreino() {
  */
 export async function carregarTreino(modulo) {
   const trilhas = await carregarTrilhas();
-  if (trilhas.some((t) => t.area === "treino" && t.modulo === modulo)) return trilhas;
+  if (trilhas.some((t) => (t.area === "treino" || t.area === "prova") && t.modulo === modulo)) return trilhas;
   const resposta = await fetch(`data/treino/${encodeURIComponent(modulo)}.json`, { cache: "no-cache" });
   if (!resposta.ok) throw new Error(`Não consegui carregar o treino (${resposta.status}).`);
   const dados = await resposta.json();
@@ -49,9 +49,9 @@ export async function carregarTreino(modulo) {
   return cache;
 }
 
-/** Módulo de treino de um id de desafio ("tr-variaveis-py-3" → "variaveis"), ou null. */
+/** Módulo de treino ou de prova de um id ("tr-variaveis-py-3", "pv-variaveis-py-1" → "variaveis"), ou null. */
 export function moduloDoTreino(id) {
-  const m = /^tr-([a-z]+)-/.exec(id || "");
+  const m = /^(?:tr|pv)-([a-z]+)-/.exec(id || "");
   return m ? m[1] : null;
 }
 
@@ -114,12 +114,12 @@ export function escolherLinguagemZero(linguagem) {
 
 /** Próximo desafio ainda não concluído: primeiro na mesma trilha, depois nas seguintes. */
 export function proximoDesafio(progresso, todas, trilhaAtualId = null) {
-  // No treino o próximo é sempre do mesmo módulo e linguagem: o primeiro que ainda não passou
+  // No treino e na prova o próximo é sempre do mesmo módulo e linguagem: o primeiro que ainda não passou
   const atual = trilhaAtualId ? todas.find((t) => t.id === trilhaAtualId) : null;
-  if (atual?.area === "treino") return atual.desafios.find((x) => !estaConcluido(progresso, x.id)) ?? null;
+  if (atual?.area === "treino" || atual?.area === "prova") return atual.desafios.find((x) => !estaConcluido(progresso, x.id)) ?? null;
   // Dos módulos do zero, só entram os da linguagem escolhida
   const lingua = linguagemZero();
-  const trilhas = todas.filter((t) => t.area !== "treino" && (t.area !== "zero" || t.linguagem === lingua));
+  const trilhas = todas.filter((t) => t.area !== "treino" && t.area !== "prova" && (t.area !== "zero" || t.linguagem === lingua));
   const ordem = trilhaAtualId
     ? [
         ...trilhas.filter((t) => t.id === trilhaAtualId),

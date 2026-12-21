@@ -1642,6 +1642,388 @@
           ]
         }
       ]
+    },
+    {
+      "id": "prova-variaveis-js",
+      "nome": "Guardando valores",
+      "subtitulo": "variáveis e tipos",
+      "ordem": 0,
+      "area": "prova",
+      "linguagem": "js",
+      "modulo": "variaveis",
+      "desafios": [
+        {
+          "id": "pv-variaveis-js-1",
+          "titulo": "Ficha do produto",
+          "nivel": "fácil",
+          "enunciado": "Monte a ficha de um produto da loja com 4 variáveis: `produto` com o nome dele (um texto), `preco` valendo 12.5, `estoque` valendo 40 (número inteiro) e `ativo` valendo verdadeiro.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie as 4 variáveis aqui\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "const produto = \"Caderno\";\nconst preco = 12.5;\nconst estoque = 40;\nconst ativo = true;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "typeof produto === \"string\" && produto.trim() !== \"\"",
+              "esperado": true,
+              "explicacao_erro": "produto precisa ser um texto.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "preco",
+              "esperado": 12.5,
+              "explicacao_erro": "preco precisa valer 12.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "estoque",
+              "esperado": 40,
+              "explicacao_erro": "estoque precisa valer 40, sem aspas.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ativo",
+              "esperado": true,
+              "explicacao_erro": "ativo precisa ser true.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "pv-variaveis-js-2",
+          "titulo": "Compra com desconto",
+          "nivel": "média",
+          "enunciado": "Uma pessoa comprou 4 camisetas de 25 reais e ganhou 10% de desconto. No lugar do comentário, calcule `subtotal` (preço vezes quantidade), `desconto` (o valor em reais dos 10%) e `total` (subtotal menos desconto). Use as variáveis, não escreva os resultados direto.",
+          "tipo": "escrever",
+          "codigo_inicial": "const preco = 25;\nconst quantidade = 4;\nconst percentual = 10;\n// calcule subtotal, desconto e total aqui\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 4,
+          "codigo_fantasma": "const subtotal = preco * quantidade;\nconst desconto = subtotal * percentual / 100;\nconst total = subtotal - desconto;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "subtotal",
+              "esperado": 100,
+              "explicacao_erro": "subtotal é preco * quantidade.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "desconto",
+              "esperado": 10,
+              "explicacao_erro": "10% de 100 são 10 reais.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 90,
+              "explicacao_erro": "total é subtotal - desconto.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "pv-variaveis-js-3",
+          "titulo": "Relógio de segundos",
+          "nivel": "difícil",
+          "enunciado": "Um cronômetro marcou `total` segundos (7384). Calcule quantas `horas`, `minutos` e `segundos` isso dá (2 horas, 3 minutos e 4 segundos) e guarde em `frase` o texto \"2h 3min 4s\", montado com as variáveis. Faça as contas a partir de `total`: uma hora tem 3600 segundos.",
+          "tipo": "escrever",
+          "codigo_inicial": "const total = 7384;\n// calcule horas, minutos, segundos e frase aqui\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "const horas = Math.floor(total / 3600);\nconst minutos = Math.floor((total % 3600) / 60);\nconst segundos = total % 60;\nconst frase = `${horas}h ${minutos}min ${segundos}s`;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "horas",
+              "esperado": 2,
+              "explicacao_erro": "7384 segundos têm 2 horas inteiras. Arredonde para baixo com Math.floor.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "minutos",
+              "esperado": 3,
+              "explicacao_erro": "Depois das horas sobram 184 segundos: 3 minutos inteiros.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "segundos",
+              "esperado": 4,
+              "explicacao_erro": "Sobram 4 segundos (o resto da divisão por 60).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "frase",
+              "esperado": "2h 3min 4s",
+              "explicacao_erro": "frase precisa ser \"2h 3min 4s\".",
+              "oculto": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-variaveis-py",
+      "nome": "Guardando valores",
+      "subtitulo": "variáveis e tipos",
+      "ordem": 0,
+      "area": "prova",
+      "linguagem": "py",
+      "modulo": "variaveis",
+      "desafios": [
+        {
+          "id": "pv-variaveis-py-1",
+          "titulo": "Ficha do produto",
+          "nivel": "fácil",
+          "enunciado": "Monte a ficha de um produto da loja com 4 variáveis: `produto` com o nome dele (um texto), `preco` valendo 12.5, `estoque` valendo 40 (número inteiro) e `ativo` valendo verdadeiro.",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie as 4 variáveis aqui\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 1,
+          "codigo_fantasma": "produto = \"Caderno\"\npreco = 12.5\nestoque = 40\nativo = True",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "isinstance(produto, str) and produto.strip() != \"\"",
+              "esperado": true,
+              "explicacao_erro": "produto precisa ser um texto.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "preco",
+              "esperado": 12.5,
+              "explicacao_erro": "preco precisa valer 12.5.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "type(estoque).__name__ == \"int\" and estoque == 40",
+              "esperado": true,
+              "explicacao_erro": "estoque precisa ser o número inteiro 40.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "ativo is True",
+              "esperado": true,
+              "explicacao_erro": "ativo precisa ser True.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "pv-variaveis-py-2",
+          "titulo": "Compra com desconto",
+          "nivel": "média",
+          "enunciado": "Uma pessoa comprou 4 camisetas de 25 reais e ganhou 10% de desconto. No lugar do comentário, calcule `subtotal` (preço vezes quantidade), `desconto` (o valor em reais dos 10%) e `total` (subtotal menos desconto). Use as variáveis, não escreva os resultados direto.",
+          "tipo": "escrever",
+          "codigo_inicial": "preco = 25\nquantidade = 4\npercentual = 10\n# calcule subtotal, desconto e total aqui\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 4,
+          "codigo_fantasma": "subtotal = preco * quantidade\ndesconto = subtotal * percentual / 100\ntotal = subtotal - desconto",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "subtotal",
+              "esperado": 100,
+              "explicacao_erro": "subtotal é preco * quantidade.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "desconto",
+              "esperado": 10,
+              "explicacao_erro": "10% de 100 são 10 reais.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 90,
+              "explicacao_erro": "total é subtotal - desconto.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "pv-variaveis-py-3",
+          "titulo": "Relógio de segundos",
+          "nivel": "difícil",
+          "enunciado": "Um cronômetro marcou `total` segundos (7384). Calcule quantas `horas`, `minutos` e `segundos` isso dá (2 horas, 3 minutos e 4 segundos) e guarde em `frase` o texto \"2h 3min 4s\", montado com as variáveis. Faça as contas a partir de `total`: uma hora tem 3600 segundos.",
+          "tipo": "escrever",
+          "codigo_inicial": "total = 7384\n# calcule horas, minutos, segundos e frase aqui\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 2,
+          "codigo_fantasma": "horas = total // 3600\nminutos = total % 3600 // 60\nsegundos = total % 60\nfrase = f\"{horas}h {minutos}min {segundos}s\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "horas",
+              "esperado": 2,
+              "explicacao_erro": "7384 segundos têm 2 horas inteiras (use a divisão inteira //).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "minutos",
+              "esperado": 3,
+              "explicacao_erro": "Depois das horas sobram 184 segundos: 3 minutos inteiros.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "segundos",
+              "esperado": 4,
+              "explicacao_erro": "Sobram 4 segundos (o resto da divisão por 60).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "frase",
+              "esperado": "2h 3min 4s",
+              "explicacao_erro": "frase precisa ser \"2h 3min 4s\".",
+              "oculto": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prova-variaveis-java",
+      "nome": "Guardando valores",
+      "subtitulo": "variáveis e tipos",
+      "ordem": 0,
+      "area": "prova",
+      "linguagem": "java",
+      "modulo": "variaveis",
+      "desafios": [
+        {
+          "id": "pv-variaveis-java-1",
+          "titulo": "Ficha do produto",
+          "nivel": "fácil",
+          "enunciado": "Monte a ficha de um produto da loja com 4 variáveis: `produto` com o nome dele (um texto), `preco` valendo 12.5, `estoque` valendo 40 (número inteiro) e `ativo` valendo verdadeiro.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        // crie as 4 variáveis aqui\n        System.out.println(produto + \" \" + preco + \" \" + estoque + \" \" + ativo);\n    }\n}\n",
+          "xp": 15,
+          "ordem": 1,
+          "dicas": [],
+          "linha_dica": 3,
+          "codigo_fantasma": "        String produto = \"Caderno\";\n        double preco = 12.5;\n        int estoque = 40;\n        boolean ativo = true;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                12.5
+              ],
+              "explicacao_erro": "preco precisa valer 12.5.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\bString\\s+produto\\s*=",
+              "explicacao_erro": "produto precisa ser do tipo String.",
+              "oculto": false,
+              "descricao_fonte": "String produto ="
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\bdouble\\s+preco\\s*=\\s*12\\.5",
+              "explicacao_erro": "preco precisa ser double e valer 12.5.",
+              "oculto": false,
+              "descricao_fonte": "double preco = 12.5"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\bint\\s+estoque\\s*=\\s*40\\b",
+              "explicacao_erro": "estoque precisa ser int e valer 40.",
+              "oculto": false,
+              "descricao_fonte": "int estoque = 40"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\bboolean\\s+ativo\\s*=\\s*true\\b",
+              "explicacao_erro": "ativo precisa ser boolean e valer true.",
+              "oculto": false,
+              "descricao_fonte": "boolean ativo = true"
+            }
+          ]
+        },
+        {
+          "id": "pv-variaveis-java-2",
+          "titulo": "Compra com desconto",
+          "nivel": "média",
+          "enunciado": "Uma pessoa comprou 4 camisetas de 25 reais e ganhou 10% de desconto. No lugar do comentário, calcule `subtotal` (preço vezes quantidade), `desconto` (o valor em reais dos 10%) e `total` (subtotal menos desconto). Use as variáveis, não escreva os resultados direto.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        double preco = 25;\n        int quantidade = 4;\n        int percentual = 10;\n        // calcule subtotal, desconto e total aqui\n        System.out.println(subtotal + \" \" + desconto + \" \" + total);\n    }\n}\n",
+          "xp": 25,
+          "ordem": 2,
+          "dicas": [],
+          "linha_dica": 6,
+          "codigo_fantasma": "        double subtotal = preco * quantidade;\n        double desconto = subtotal * percentual / 100;\n        double total = subtotal - desconto;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                100,
+                10,
+                90
+              ],
+              "explicacao_erro": "Esperava subtotal 100, desconto 10 e total 90.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "preco\\s*\\*\\s*quantidade|quantidade\\s*\\*\\s*preco",
+              "explicacao_erro": "Calcule o subtotal com as variáveis.",
+              "oculto": false,
+              "descricao_fonte": "preco * quantidade"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "subtotal\\s*-\\s*desconto",
+              "explicacao_erro": "O total é subtotal - desconto.",
+              "oculto": false,
+              "descricao_fonte": "subtotal - desconto"
+            }
+          ]
+        },
+        {
+          "id": "pv-variaveis-java-3",
+          "titulo": "Relógio de segundos",
+          "nivel": "difícil",
+          "enunciado": "Um cronômetro marcou `total` segundos (7384). Calcule quantas `horas`, `minutos` e `segundos` isso dá (2 horas, 3 minutos e 4 segundos) e guarde em `frase` o texto \"2h 3min 4s\", montado com as variáveis. Faça as contas a partir de `total`: uma hora tem 3600 segundos.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int total = 7384;\n        // calcule horas, minutos, segundos e frase aqui\n        System.out.println(frase);\n    }\n}\n",
+          "xp": 40,
+          "ordem": 3,
+          "dicas": [],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int horas = total / 3600;\n        int minutos = total % 3600 / 60;\n        int segundos = total % 60;\n        String frase = horas + \"h \" + minutos + \"min \" + segundos + \"s\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "2h 3min 4s",
+              "explicacao_erro": "frase precisa ser \"2h 3min 4s\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "total\\s*/\\s*3600",
+              "explicacao_erro": "Calcule as horas a partir de total.",
+              "oculto": false,
+              "descricao_fonte": "total / 3600"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "%\\s*60",
+              "explicacao_erro": "Os segundos que sobram saem do resto da divisão por 60.",
+              "oculto": false,
+              "descricao_fonte": "% 60"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

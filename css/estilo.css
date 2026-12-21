@@ -131,6 +131,7 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .botao-principal:hover { background: var(--vermelho-escuro); }
 .botao-principal:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--ameixa); }
 .botao-principal[disabled] { opacity: 0.7; cursor: progress; }
+.botao-principal[data-esgotado] { opacity: 0.5; cursor: not-allowed; }
 .botao-secundario {
   background: var(--branco);
   color: var(--ameixa);
@@ -1082,3 +1083,9 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
 .secao-treino h1 { font-family: var(--fonte-titulo); font-weight: 800; font-size: clamp(34px, 4vw, 52px); line-height: 1; margin: 0 0 12px; }
 .secao-treino .secao-intro { max-width: 860px; margin-bottom: 8px; }
 .secao-treino .seletor-lingua { margin-top: 8px; }
+.sem-envios { margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--rosa-claro); color: var(--ameixa); }
+.sem-envios p { margin: 0 0 10px; }
+.selo-prova { font-size: 18px; }
+.prova-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.prova-lista li { display: flex; justify-content: space-between; gap: 8px; }
+.prova-lista .ok { color: var(--verde, #1f7a4d); font-weight: 600; }

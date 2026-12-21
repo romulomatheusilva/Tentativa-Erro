@@ -26,16 +26,21 @@ test("toda trilha pertence a uma área que existe", () => {
 test("treino: cada módulo tem 20 desafios em JS, Python e Java, ligados a um módulo do zero", () => {
   const zero = dados.trilhas.filter((t) => t.area === "zero");
   for (const t of treino) {
-    assert.equal(t.area, "treino", t.id);
-    assert.equal(t.desafios.length, 20, `${t.id}: ${t.desafios.length} desafios`);
+    assert.ok(t.area === "treino" || t.area === "prova", t.id);
+    const esperado = t.area === "prova" ? 3 : 20;
+    assert.equal(t.desafios.length, esperado, `${t.id}: ${t.desafios.length} desafios`);
     assert.ok(zero.some((z) => z.modulo === t.modulo && z.linguagem === t.linguagem), `${t.id}: sem módulo do zero`);
+  }
+  // Todo módulo com treino tem a prova nas 3 linguagens
+  for (const t of treino.filter((x) => x.area === "treino")) {
+    assert.ok(treino.some((p) => p.area === "prova" && p.modulo === t.modulo && p.linguagem === t.linguagem), `${t.id}: sem prova`);
   }
 });
 
-test("todo desafio tem enunciado, 3 dicas, código fantasma e ao menos um teste", () => {
-  for (const { desafio: d } of todos) {
+test("todo desafio tem enunciado, 3 dicas (a prova não tem), código fantasma e ao menos um teste", () => {
+  for (const { trilha, desafio: d } of todos) {
     assert.ok(d.titulo && d.enunciado, d.id);
-    assert.equal(d.dicas.length, 3, `${d.id}: precisa de 3 dicas`);
+    assert.equal(d.dicas.length, trilha.area === "prova" ? 0 : 3, `${d.id}: número de dicas`);
     assert.ok(d.codigo_fantasma, `${d.id}: sem código fantasma`);
     assert.ok(d.casos_teste.length > 0, `${d.id}: sem testes`);
     assert.ok(d.xp > 0, `${d.id}: sem XP`);
