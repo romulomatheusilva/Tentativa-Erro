@@ -379,9 +379,9 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   flex-direction: column;
   gap: 16px;
 }
-.trilha:nth-child(1) { transform: rotate(-1.5deg); }
-.trilha:nth-child(2) { transform: rotate(1deg); }
-.trilha:nth-child(3) { transform: rotate(-0.5deg); }
+.trilha:nth-child(3n+1) { transform: rotate(-1.5deg); }
+.trilha:nth-child(3n+2) { transform: rotate(1deg); }
+.trilha:nth-child(3n) { transform: rotate(-0.5deg); }
 .trilha h4 {
   margin: 0;
   font-family: var(--fonte-titulo);
@@ -389,6 +389,17 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   font-size: 30px;
 }
 .trilha p { margin: 0; }
+.trilha .trilha-sub {
+  margin-top: -10px;
+  font-family: var(--fonte-codigo, monospace);
+  font-size: 14px;
+  font-weight: 700;
+  opacity: 0.7;
+}
+/* Comece do zero: 9 módulos em 3 fileiras de 3 */
+@media (min-width: 761px) {
+  .trilhas-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 /* Áreas: Web, Python (em níveis) e Java em breve */
 .areas { display: flex; flex-direction: column; gap: 56px; }
 .area-cabeca { margin-bottom: 24px; max-width: 640px; }

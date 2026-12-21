@@ -62,6 +62,7 @@ try {
             <h4 id="trilha-${trilha.id}">${escaparHtml(nome)}${completa ? '<span class="sr-only"> (concluída)</span>' : ""}</h4>
             ${botaoTrilha}
           </div>
+          ${trilha.subtitulo ? `<p class="trilha-sub">${escaparHtml(trilha.subtitulo)}</p>` : ""}
           <p>${escaparHtml(trilha.descricao)}</p>
           <div>
             <div class="barra" role="progressbar" aria-label="Progresso em ${escaparHtml(trilha.nome)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${feitos}"><span style="width:${pct}%"></span></div>
@@ -71,10 +72,11 @@ try {
           <ul class="lista-desafios">${listaDaTrilha(progresso, trilha)}</ul>
         </article>`;
   };
-  const emBreve = (titulo, descricao, chave) => `
+  const emBreve = (titulo, descricao, chave, subtitulo = "") => `
         <article class="adesivo trilha em-breve" aria-labelledby="trilha-${chave}">
           <span class="selo-em-breve" aria-hidden="true">Em breve</span>
           <h4 id="trilha-${chave}">${escaparHtml(titulo)}<span class="sr-only"> (em breve)</span></h4>
+          ${subtitulo ? `<p class="trilha-sub">${escaparHtml(subtitulo)}</p>` : ""}
           <p>${escaparHtml(descricao)}</p>
           <p class="barra-legenda">Estamos preparando os desafios.</p>
         </article>`;
@@ -84,10 +86,17 @@ try {
     // "Comece do zero" deixa escolher a linguagem; as outras áreas mostram tudo
     const lingua = area.linguagens ? linguagemZero() : null;
     const daArea = trilhas.filter((t) => t.area === area.id && (!lingua || t.linguagem === lingua));
+    // Módulos prontos e módulos "em breve" entram juntos, na ordem do campo ordem
+    const itens = [
+      ...daArea.map((t) => ({ ordem: t.ordem, html: () => cartao(t) })),
+      ...(area.modulos_em_breve || []).map((m, i) => ({
+        ordem: m.ordem ?? Infinity,
+        html: () => emBreve(m.nome, m.descricao, `${area.id}-breve-${i}`, m.subtitulo),
+      })),
+    ].sort((a, b) => a.ordem - b.ordem);
     const cartoes = area.em_breve
       ? emBreve(`Primeiros passos em ${area.nome}`, area.descricao, area.id)
-      : daArea.map(cartao).join("") +
-        (area.modulos_em_breve || []).map((m, i) => emBreve(m.nome, m.descricao, `${area.id}-breve-${i}`)).join("");
+      : itens.map((item) => item.html()).join("");
     const completa = daArea.length > 0 && daArea.every((t) => trilhaCompleta(progresso, t));
     const seletor = area.linguagens
       ? `<div class="seletor-lingua" role="group" aria-label="Linguagem dos módulos">
@@ -108,7 +117,7 @@ try {
           ${area.em_breve ? "" : `<p>${escaparHtml(area.descricao)}</p>`}
           ${seletor}
         </div>
-        <div class="trilhas" data-carrossel="${escaparHtml(lingua ? NOMES_LINGUA[lingua] : area.nome)}">${cartoes}</div>
+        <div class="trilhas${area.id === "zero" ? " trilhas-3" : ""}" data-carrossel="${escaparHtml(lingua ? NOMES_LINGUA[lingua] : area.nome)}">${cartoes}</div>
       </div>`;
   };
   document.getElementById("lista-trilhas").innerHTML = areas().map(desenharArea).join("");

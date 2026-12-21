@@ -18,6 +18,38 @@
           "id": "java",
           "nome": "Java"
         }
+      ],
+      "modulos_em_breve": [
+        {
+          "nome": "Conversando com o usuário",
+          "subtitulo": "entrada e saída",
+          "descricao": "Perguntar coisas para quem usa o programa e mostrar a resposta.",
+          "ordem": 0.05
+        },
+        {
+          "nome": "Tomando decisões",
+          "subtitulo": "if, else e switch",
+          "descricao": "Fazer o programa escolher um caminho conforme a situação.",
+          "ordem": 0.07
+        },
+        {
+          "nome": "Listas e vetores",
+          "subtitulo": "vários valores numa variável só",
+          "descricao": "Guardar uma coleção de valores e passar por cada um deles.",
+          "ordem": 0.15
+        },
+        {
+          "nome": "Objetos e dicionários",
+          "subtitulo": "dados com nome e valor",
+          "descricao": "Juntar informações que andam juntas, como nome, idade e e-mail de uma pessoa.",
+          "ordem": 0.25
+        },
+        {
+          "nome": "Classes",
+          "subtitulo": "seus próprios tipos",
+          "descricao": "Criar seus próprios tipos, com construtor e métodos.",
+          "ordem": 0.27
+        }
       ]
     },
     {
@@ -42,7 +74,8 @@
   "trilhas": [
     {
       "id": "zero-variaveis-js",
-      "nome": "Variáveis",
+      "nome": "Guardando valores",
+      "subtitulo": "variáveis e tipos",
       "descricao": "Guardar textos e números com um nome e fazer contas com eles.",
       "ordem": 0,
       "area": "zero",
@@ -216,7 +249,8 @@
     },
     {
       "id": "zero-variaveis",
-      "nome": "Variáveis",
+      "nome": "Guardando valores",
+      "subtitulo": "variáveis e tipos",
       "descricao": "Guardar textos e números com um nome e fazer contas com eles.",
       "ordem": 0,
       "area": "zero",
@@ -390,7 +424,8 @@
     },
     {
       "id": "zero-lacos-js",
-      "nome": "Laços de repetição",
+      "nome": "Repetindo tarefas",
+      "subtitulo": "for e while",
       "descricao": "Repetir uma tarefa sem copiar o código: for e while.",
       "ordem": 0.1,
       "area": "zero",
@@ -586,7 +621,8 @@
     },
     {
       "id": "zero-lacos",
-      "nome": "Laços de repetição",
+      "nome": "Repetindo tarefas",
+      "subtitulo": "for e while",
       "descricao": "Repetir uma tarefa sem copiar o código: for e while.",
       "ordem": 0.1,
       "area": "zero",
@@ -783,6 +819,7 @@
     {
       "id": "zero-funcoes-js",
       "nome": "Funções",
+      "subtitulo": "blocos que você reaproveita",
       "descricao": "Dar nome a um pedaço de código e usar de novo, com return.",
       "ordem": 0.2,
       "area": "zero",
@@ -994,6 +1031,7 @@
     {
       "id": "zero-funcoes",
       "nome": "Funções",
+      "subtitulo": "blocos que você reaproveita",
       "descricao": "Dar nome a um pedaço de código e usar de novo, com return.",
       "ordem": 0.2,
       "area": "zero",
@@ -1204,7 +1242,8 @@
     },
     {
       "id": "zero-hackathon-js",
-      "nome": "Desafios estilo hackathon",
+      "nome": "Hackathon",
+      "subtitulo": "problemas reais juntando tudo",
       "descricao": "Problemas maiores, com uma história, juntando tudo o que você aprendeu.",
       "ordem": 0.30000000000000004,
       "area": "zero",
@@ -1436,7 +1475,8 @@
     },
     {
       "id": "zero-hackathon",
-      "nome": "Desafios estilo hackathon",
+      "nome": "Hackathon",
+      "subtitulo": "problemas reais juntando tudo",
       "descricao": "Problemas maiores, com uma história, juntando tudo o que você aprendeu.",
       "ordem": 0.30000000000000004,
       "area": "zero",
@@ -2871,7 +2911,8 @@
     },
     {
       "id": "zero-variaveis-java",
-      "nome": "Variáveis",
+      "nome": "Guardando valores",
+      "subtitulo": "variáveis e tipos",
       "descricao": "Guardar textos e números com um nome e fazer contas com eles.",
       "ordem": 0,
       "area": "zero",
@@ -3061,7 +3102,8 @@
     },
     {
       "id": "zero-lacos-java",
-      "nome": "Laços de repetição",
+      "nome": "Repetindo tarefas",
+      "subtitulo": "for e while",
       "descricao": "Repetir uma tarefa sem copiar o código: for e while.",
       "ordem": 0.1,
       "area": "zero",
@@ -3245,6 +3287,7 @@
     {
       "id": "zero-funcoes-java",
       "nome": "Métodos",
+      "subtitulo": "blocos que você reaproveita",
       "descricao": "Dar nome a um pedaço de código e usar de novo, com return.",
       "ordem": 0.2,
       "area": "zero",
@@ -3487,7 +3530,8 @@
     },
     {
       "id": "zero-hackathon-java",
-      "nome": "Desafios estilo hackathon",
+      "nome": "Hackathon",
+      "subtitulo": "problemas reais juntando tudo",
       "descricao": "Problemas maiores, com uma história, juntando tudo o que você aprendeu.",
       "ordem": 0.3,
       "area": "zero",
