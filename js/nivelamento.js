@@ -1,8 +1,9 @@
-// Teste de nivelamento: uma pergunta sobre o nível declarado e 2 perguntas por trilha (os 3 níveis de Python contam como trilhas).
-// Cada acerto numa trilha libera desafios dela (sem XP), para quem já sabe não começar do zero.
+// Teste de nivelamento: uma pergunta sobre o nível declarado e 12 perguntas em 3 blocos:
+// Web (5, com HTML, CSS e JS misturados), Python (4) e Java (3). Cada pergunta é de uma trilha,
+// e os acertos numa trilha liberam desafios dela (sem XP), para quem já sabe não começar do zero.
 
 import { carregar, mostrarPlacar, registrarNivelamento } from "./progresso.js";
-import { carregarTrilhas, proximoDesafio, linkDesafio, escaparHtml, trilhaRequerida } from "./desafios.js";
+import { carregarTrilhas, areas, proximoDesafio, linkDesafio, escaparHtml, trilhaRequerida } from "./desafios.js";
 
 const NIVEIS = [
   { id: "nunca", rotulo: "Nunca programei", detalhe: "Começo do primeiro desafio, sem pressa." },
@@ -10,7 +11,7 @@ const NIVEIS = [
   { id: "sites", rotulo: "Já faço sites", detalhe: "Escrevo HTML, CSS e um pouco de JavaScript." },
 ];
 
-const PERGUNTAS = [
+const TODAS_PERGUNTAS = [
   {
     trilha: "html",
     texto: "Qual tag cria o título principal de uma página?",
@@ -29,13 +30,6 @@ const PERGUNTAS = [
     ],
     certa: 1,
     explicacao: "O <header> é o cabeçalho visível (logo, menu, título). Não confunda com o <head>, que guarda informações da página e não aparece.",
-  },
-  {
-    trilha: "css",
-    texto: "Qual propriedade muda a cor do texto?",
-    opcoes: ["font-color", "text-color", "color", "background"],
-    certa: 2,
-    explicacao: "É só color. A background muda a cor do fundo.",
   },
   {
     trilha: "css",
@@ -79,13 +73,6 @@ const PERGUNTAS = [
   },
   {
     trilha: "py-inter",
-    texto: "O que `[1, 2, 3][-1]` devolve em Python?",
-    opcoes: ["1", "3", "Um erro", "[3]"],
-    certa: 1,
-    explicacao: "Índice negativo conta a partir do fim: -1 é o último item da lista.",
-  },
-  {
-    trilha: "py-inter",
     texto: "Quanto vale `10 // 3` em Python?",
     opcoes: ["3.33", "3", "1", "4"],
     certa: 1,
@@ -99,26 +86,68 @@ const PERGUNTAS = [
     explicacao: "O get procura a chave e, se ela não existir, devolve o valor padrão que você passou (0). Só o dicionário[\"b\"] daria KeyError.",
   },
   {
-    trilha: "py-avanc",
-    texto: "O que acontece com uma função recursiva que não tem caso base?",
+    trilha: "java-inic",
+    texto: "Em Java, quanto vale `7 / 2` se os dois números são `int`?",
+    opcoes: ["3.5", "3", "4", "Dá erro"],
+    certa: 1,
+    explicacao: "Inteiro dividido por inteiro dá inteiro: a parte quebrada é cortada. Para ter 3.5, um dos lados precisa ser double, como 7.0 / 2.",
+  },
+  {
+    trilha: "java-inter",
+    texto: "Por que comparar duas `String` com `==` pode dar errado em Java?",
     opcoes: [
-      "Ela devolve None",
-      "Chama a si mesma até dar RecursionError",
-      "Roda só uma vez",
-      "O Python ignora a chamada",
+      "Porque o == ignora as maiúsculas",
+      "Porque o == confere se é o mesmo objeto, não se o texto é igual",
+      "Porque String não pode ser comparada",
+      "Não dá errado, o == funciona sempre",
     ],
     certa: 1,
-    explicacao: "Sem um caso que pare, ela se chama para sempre, até o Python desistir com RecursionError.",
+    explicacao: "Dois textos iguais podem estar em objetos diferentes na memória. Para comparar o conteúdo, use .equals().",
+  },
+  {
+    trilha: "java-avanc",
+    texto: "O que `class Professor extends Funcionario` quer dizer?",
+    opcoes: [
+      "Professor copia o arquivo de Funcionario",
+      "Professor herda os atributos e métodos de Funcionario",
+      "Funcionario passa a ser um Professor",
+      "Professor só pode ter um objeto",
+    ],
+    certa: 1,
+    explicacao: "Com extends, Professor é um tipo de Funcionario: ganha tudo o que a classe mãe tem e pode acrescentar ou mudar o que quiser.",
   },
 ];
 
-/** Quantos desafios de uma trilha liberar para cada número de acertos (de 2 perguntas). */
-const LIBERAR_POR_ACERTOS = { 0: 0, 1: 2, 2: 4 };
+/** Quantos desafios de uma trilha liberar: proporcional aos acertos, e o último desafio fica sempre para fazer. */
+function quantosLiberar(acertos, total, tamanhoTrilha) {
+  if (!total) return 0;
+  return Math.round((acertos / total) * (tamanhoTrilha - 1));
+}
+
+/** Embaralha uma cópia da lista (Fisher-Yates). */
+function embaralhar(lista) {
+  const copia = lista.slice();
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
 
 const cartao = document.getElementById("cartao");
 const progresso = carregar();
 mostrarPlacar(document.getElementById("placar"), progresso);
 const trilhas = await carregarTrilhas();
+
+const areaDa = (idTrilha) => trilhas.find((t) => t.id === idTrilha)?.area;
+const nomeArea = (id) => areas().find((a) => a.id === id)?.nome ?? id;
+// Blocos na ordem Web, Python, Java. As perguntas de Web vêm misturadas (HTML, CSS e JS fora de ordem).
+const BLOCOS = ["web", "python", "java"];
+const PERGUNTAS = BLOCOS.flatMap((area) => {
+  const doBloco = TODAS_PERGUNTAS.filter((p) => areaDa(p.trilha) === area);
+  return area === "web" ? embaralhar(doBloco) : doBloco;
+});
+const resumoBlocos = BLOCOS.map((a) => `${PERGUNTAS.filter((p) => areaDa(p.trilha) === a).length} de ${nomeArea(a)}`);
 
 const estado = { nivel: null, passo: 0, respostas: [] };
 
@@ -131,7 +160,7 @@ function telaNivel() {
   cartao.innerHTML = `
     <p class="passo">Antes de começar</p>
     <h1>Qual é o seu nível em programação?</h1>
-    <p>São ${PERGUNTAS.length} perguntas rápidas, 2 de cada trilha, incluindo os três níveis de Python. Pelo resultado, liberamos os desafios que você já sabe e indicamos por onde começar. Leva uns 3 minutos.</p>
+    <p>São ${PERGUNTAS.length} perguntas rápidas: ${resumoBlocos.slice(0, -1).join(", ")} e ${resumoBlocos.at(-1)}. Pelo resultado, liberamos os desafios que você já sabe e indicamos por onde começar. Leva uns 3 minutos.</p>
     <form id="form-nivel">
       <fieldset>
         <legend class="sr-only">Seu nível</legend>
@@ -167,9 +196,8 @@ function telaNivel() {
 function telaPergunta() {
   const i = estado.passo;
   const p = PERGUNTAS[i];
-  const nomeTrilha = trilhas.find((t) => t.id === p.trilha)?.nome ?? p.trilha;
   cartao.innerHTML = `
-    <p class="passo">Pergunta ${i + 1} de ${PERGUNTAS.length} · ${escaparHtml(nomeTrilha)}</p>
+    <p class="passo">Pergunta ${i + 1} de ${PERGUNTAS.length} · ${escaparHtml(nomeArea(areaDa(p.trilha)))}</p>
     <form id="form-pergunta">
       <fieldset>
         <legend>${formatarPergunta(p.texto)}</legend>
@@ -238,14 +266,22 @@ function concluir() {
 
   const dominados = [];
   const liberados = {};
-  for (const t of trilhas) liberados[t.id] = LIBERAR_POR_ACERTOS[acertos[t.id]] ?? 0;
-  // Níveis de Python: acertou tudo de um nível, os níveis de baixo ficam liberados inteiros
+  const totalPerguntas = (id) => PERGUNTAS.filter((p) => p.trilha === id).length;
+  for (const t of trilhas) liberados[t.id] = quantosLiberar(acertos[t.id], totalPerguntas(t.id), t.desafios.length);
+  // Níveis (Python e Java): acertou tudo de um nível, os níveis de baixo em que a pessoa acertou alguma coisa
+  // ficam liberados inteiros. Um nível de baixo zerado continua zerado (acertar a de cima pode ter sido chute).
   for (const t of trilhas) {
-    if (acertos[t.id] !== 2) continue;
-    for (let antes = trilhaRequerida(t); antes; antes = trilhaRequerida(antes)) liberados[antes.id] = antes.desafios.length;
+    if (!totalPerguntas(t.id) || acertos[t.id] !== totalPerguntas(t.id)) continue;
+    for (let antes = trilhaRequerida(t); antes; antes = trilhaRequerida(antes)) {
+      if (acertos[antes.id] === 0) break;
+      liberados[antes.id] = antes.desafios.length;
+    }
   }
-  // Módulos do zero: quem acertou alguma pergunta da linguagem já passa direto por eles
-  for (const t of trilhas) if (t.area === "zero" && acertos[t.linguagem] >= 1) liberados[t.id] = t.desafios.length;
+  // Módulos do zero: quem acertou alguma pergunta do primeiro nível da linguagem já passa direto por eles
+  const primeiroNivel = (linguagem) => trilhas.find((x) => x.area !== "zero" && x.linguagem === linguagem && !x.requer);
+  for (const t of trilhas) {
+    if (t.area === "zero" && acertos[primeiroNivel(t.linguagem)?.id] >= 1) liberados[t.id] = t.desafios.length;
+  }
   for (const t of trilhas) t.desafios.slice(0, liberados[t.id]).forEach((d) => dominados.push(d.id));
 
   registrarNivelamento(progresso, { nivelDeclarado: estado.nivel, acertos, dominados });
@@ -258,7 +294,7 @@ function concluir() {
     .filter((t) => PERGUNTAS.some((p) => p.trilha === t.id))
     .map((t) => {
       const n = liberados[t.id];
-      const total = PERGUNTAS.filter((p) => p.trilha === t.id).length;
+      const total = totalPerguntas(t.id);
       const pct = Math.round((n / t.desafios.length) * 100);
       const legenda =
         n === 0
@@ -274,20 +310,22 @@ function concluir() {
     })
     .join("");
 
-  // Python: o primeiro nível que ainda não está liberado inteiro é por onde começar
-  const niveisPy = trilhas.filter((t) => t.area === "python");
-  const nivelPy = niveisPy.find((t) => liberados[t.id] < t.desafios.length);
-  const primeiroPy = nivelPy?.desafios.find((d) => !dominados.includes(d.id));
-  const dicaPython = nivelPy
-    ? `<p class="recomendacao">No Python, comece pelo nível <strong>${escaparHtml(nivelPy.rotulo || nivelPy.nome)}</strong>. ${
-        primeiroPy ? `<a href="${linkDesafio(primeiroPy.id)}">Ir para “${escaparHtml(primeiroPy.titulo)}”</a>` : ""
-      }</p>`
-    : "";
+  // Python e Java: o primeiro nível que ainda não está liberado inteiro é por onde começar
+  const dicaNiveis = ["python", "java"]
+    .map((area) => {
+      const nivel = trilhas.filter((t) => t.area === area).find((t) => liberados[t.id] < t.desafios.length);
+      if (!nivel) return "";
+      const primeiro = nivel.desafios.find((d) => !dominados.includes(d.id));
+      return `<p class="recomendacao">No ${escaparHtml(nomeArea(area))}, comece pelo nível <strong>${escaparHtml(nivel.rotulo || nivel.nome)}</strong>. ${
+        primeiro ? `<a href="${linkDesafio(primeiro.id)}">Ir para “${escaparHtml(primeiro.titulo)}”</a>` : ""
+      }</p>`;
+    })
+    .join("");
 
   cartao.innerHTML = `
     <p class="passo">Resultado</p>
     <h1>${fezTeste ? "Pronto, já sabemos por onde começar" : "Vamos do começo, um passo de cada vez"}</h1>
-    ${fezTeste ? `<p>Os desafios liberados não dão XP, mas ficam abertos pra você treinar.</p><div class="resultado-nivel">${linhas}</div>${dicaPython}` : "<p>Cada desafio é curto e, se errar, você vê o porquê explicado em português.</p>"}
+    ${fezTeste ? `<p>Os desafios liberados não dão XP, mas ficam abertos pra você treinar.</p><div class="resultado-nivel">${linhas}</div>${dicaNiveis}` : "<p>Cada desafio é curto e, se errar, você vê o porquê explicado em português.</p>"}
     <div class="acoes">
       ${proximo ? `<a class="botao botao-principal" href="${linkComeco(proximo)}">Começar por “${escaparHtml(proximo.titulo)}”</a>` : ""}
       <a class="botao botao-secundario" href="./#trilhas">Ver as trilhas</a>
