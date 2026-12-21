@@ -26,6 +26,35 @@ export async function carregarTrilhas() {
   return cache;
 }
 
+/** Lista dos módulos que já têm treino (data/treino/indice.json). */
+export async function modulosDoTreino() {
+  const resposta = await fetch("data/treino/indice.json", { cache: "no-cache" });
+  if (!resposta.ok) throw new Error(`Não consegui carregar o treino (${resposta.status}).`);
+  return (await resposta.json()).modulos;
+}
+
+/**
+ * Carrega os desafios de treino de um módulo (data/treino/<modulo>.json) e junta às trilhas.
+ * Fica fora do desafios.json para a página inicial não baixar centenas de desafios à toa.
+ */
+export async function carregarTreino(modulo) {
+  const trilhas = await carregarTrilhas();
+  if (trilhas.some((t) => t.area === "treino" && t.modulo === modulo)) return trilhas;
+  const resposta = await fetch(`data/treino/${encodeURIComponent(modulo)}.json`, { cache: "no-cache" });
+  if (!resposta.ok) throw new Error(`Não consegui carregar o treino (${resposta.status}).`);
+  const dados = await resposta.json();
+  for (const t of dados.trilhas) {
+    cache.push({ ...t, desafios: t.desafios.slice().sort((a, b) => a.ordem - b.ordem) });
+  }
+  return cache;
+}
+
+/** Módulo de treino de um id de desafio ("tr-variaveis-py-3" → "variaveis"), ou null. */
+export function moduloDoTreino(id) {
+  const m = /^tr-([a-z]+)-/.exec(id || "");
+  return m ? m[1] : null;
+}
+
 export function acharDesafio(trilhas, id) {
   for (const trilha of trilhas) {
     const indice = trilha.desafios.findIndex((d) => d.id === id);
@@ -43,6 +72,7 @@ export function estaDominado(progresso, id) {
  * concluído, ou quando o teste de nivelamento mostrou que o aluno já domina o anterior.
  */
 export function estaLiberado(progresso, trilha, indice) {
+  if (trilha.livre) return true; // treino: todos os desafios abertos, na ordem que a pessoa quiser
   if (estaDominado(progresso, trilha.desafios[indice].id)) return true;
   if (indice === 0) return trilhaAberta(progresso, trilha);
   const anterior = trilha.desafios[indice - 1].id;
@@ -84,9 +114,12 @@ export function escolherLinguagemZero(linguagem) {
 
 /** Próximo desafio ainda não concluído: primeiro na mesma trilha, depois nas seguintes. */
 export function proximoDesafio(progresso, todas, trilhaAtualId = null) {
+  // No treino o próximo é sempre do mesmo módulo e linguagem: o primeiro que ainda não passou
+  const atual = trilhaAtualId ? todas.find((t) => t.id === trilhaAtualId) : null;
+  if (atual?.area === "treino") return atual.desafios.find((x) => !estaConcluido(progresso, x.id)) ?? null;
   // Dos módulos do zero, só entram os da linguagem escolhida
   const lingua = linguagemZero();
-  const trilhas = todas.filter((t) => t.area !== "zero" || t.linguagem === lingua);
+  const trilhas = todas.filter((t) => t.area !== "treino" && (t.area !== "zero" || t.linguagem === lingua));
   const ordem = trilhaAtualId
     ? [
         ...trilhas.filter((t) => t.id === trilhaAtualId),

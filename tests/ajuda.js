@@ -32,6 +32,12 @@ export function lerDesafios() {
   return JSON.parse(readFileSync(RAIZ + "data/desafios.json", "utf8"));
 }
 
+/** Trilhas da aba de treino (data/treino/<modulo>.json, um arquivo por módulo). */
+export function lerTreino() {
+  const { modulos } = JSON.parse(readFileSync(RAIZ + "data/treino/indice.json", "utf8"));
+  return modulos.flatMap((m) => JSON.parse(readFileSync(RAIZ + `data/treino/${m}.json`, "utf8")).trilhas);
+}
+
 /** Roda js/worker-js.js num contexto isolado e devolve o que ele responderia para a página. */
 export function rodarWorkerJS(codigo, casos, limiteMs = 2000) {
   let resposta;

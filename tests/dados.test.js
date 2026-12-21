@@ -2,23 +2,34 @@
 // Para cada desafio de JavaScript, Python e Java: o código inicial NÃO passa e o código da 3ª dica passa.
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
-import { lerDesafios, rodarWorkerJS, aplicarFantasma } from "./ajuda.js";
+import { lerDesafios, lerTreino, rodarWorkerJS, aplicarFantasma } from "./ajuda.js";
 import { criarPython } from "./python.js";
 import { criarJava } from "./java.js";
 
 const dados = lerDesafios();
-const todos = dados.trilhas.flatMap((t) => t.desafios.map((d) => ({ trilha: t, desafio: d })));
+const treino = lerTreino();
+const todas = [...dados.trilhas, ...treino];
+const todos = todas.flatMap((t) => t.desafios.map((d) => ({ trilha: t, desafio: d })));
 const passou = (r) => !r.erroGeral && !r.tempoEsgotado && r.resultados.every((t) => t.passou);
 
 test("ids de trilhas e desafios são únicos", () => {
   const ids = (lista) => lista.filter((x, i) => lista.indexOf(x) !== i);
-  assert.deepEqual(ids(dados.trilhas.map((t) => t.id)), []);
+  assert.deepEqual(ids(todas.map((t) => t.id)), []);
   assert.deepEqual(ids(todos.map((x) => x.desafio.id)), []);
 });
 
 test("toda trilha pertence a uma área que existe", () => {
   const areas = new Set(dados.areas.map((a) => a.id));
   for (const t of dados.trilhas) assert.ok(areas.has(t.area), `${t.id}: área ${t.area}`);
+});
+
+test("treino: cada módulo tem 20 desafios em JS, Python e Java, ligados a um módulo do zero", () => {
+  const zero = dados.trilhas.filter((t) => t.area === "zero");
+  for (const t of treino) {
+    assert.equal(t.area, "treino", t.id);
+    assert.equal(t.desafios.length, 20, `${t.id}: ${t.desafios.length} desafios`);
+    assert.ok(zero.some((z) => z.modulo === t.modulo && z.linguagem === t.linguagem), `${t.id}: sem módulo do zero`);
+  }
 });
 
 test("todo desafio tem enunciado, 3 dicas, código fantasma e ao menos um teste", () => {

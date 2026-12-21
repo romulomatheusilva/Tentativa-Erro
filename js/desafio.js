@@ -11,6 +11,8 @@ import {
 } from "./progresso.js";
 import {
   carregarTrilhas,
+  carregarTreino,
+  moduloDoTreino,
   acharDesafio,
   estaLiberado,
   estaDominado,
@@ -42,23 +44,33 @@ function avisar(titulo, html) {
   area.innerHTML = `<div class="adesivo aviso-tela"><h1>${titulo}</h1>${html}</div>`;
 }
 
+const id = new URLSearchParams(location.search).get("id") || "html-1";
+
 let trilhas;
 try {
-  trilhas = await carregarTrilhas();
+  // Desafios do treino ficam num arquivo por módulo: só carrega quando o id é de treino
+  const moduloTreino = moduloDoTreino(id);
+  trilhas = moduloTreino ? await carregarTreino(moduloTreino) : await carregarTrilhas();
 } catch (erro) {
   avisar("Ops", `<p>${escaparHtml(erro.message)}</p>`);
   throw erro;
 }
-
-const id = new URLSearchParams(location.search).get("id") || "html-1";
 const achado = acharDesafio(trilhas, id);
 
 if (!achado) {
   avisar("Desafio não encontrado", `<p>Não existe um desafio com esse endereço.</p><p><a class="botao botao-principal" href="./#trilhas">Ver as trilhas</a></p>`);
 } else {
   const { trilha, desafio, indice } = achado;
-  document.getElementById("nome-trilha").textContent = trilha.aula ? `Módulo ${trilha.nome}` : `Trilha ${trilha.nome}`;
-  if (trilha.area === "zero") escolherLinguagemZero(trilha.linguagem);
+  const ehTreino = trilha.area === "treino";
+  document.getElementById("nome-trilha").textContent = ehTreino ? `Treino: ${trilha.nome}` : trilha.aula ? `Módulo ${trilha.nome}` : `Trilha ${trilha.nome}`;
+  if (trilha.area === "zero" || ehTreino) escolherLinguagemZero(trilha.linguagem);
+  if (ehTreino) {
+    const voltar = document.createElement("a");
+    voltar.className = "link-aula";
+    voltar.href = "treino.html";
+    voltar.textContent = "Voltar ao treino";
+    document.getElementById("nome-trilha").after(voltar);
+  }
   // Primeira vez no módulo: card de apresentação por cima da página
   if (trilha.apresentacao && !jaViu(trilha) && estaLiberado(progresso, trilha, indice)) {
     mostrarApresentacao(trilha, trilhas, {
@@ -467,7 +479,16 @@ if (!achado) {
       } else {
         partes.push(`<p>Passou de novo! O XP deste desafio já tinha sido contado.</p>`);
       }
-      if (proximo) {
+      if (trilha.area === "treino") {
+        const feitos = trilha.desafios.filter((d) => estaConcluido(progresso, d.id)).length;
+        if (proximo) {
+          partes.push(`<p>${feitos} de ${trilha.desafios.length} do treino feitos.</p>`);
+          partes.push(`<a class="botao botao-principal" href="${linkDesafio(proximo.id)}">Próximo desafio</a>`);
+        } else {
+          partes.push(`<p><strong>Você fez os ${trilha.desafios.length} desafios deste treino.</strong> Quando se sentir pronto, faça a prova do módulo.</p>`);
+        }
+        partes.push(`<a class="botao botao-secundario" href="treino.html">Voltar ao treino</a>`);
+      } else if (proximo) {
         const mesmaTrilha = trilha.desafios.some((d) => d.id === proximo.id);
         const rotulo = mesmaTrilha ? "Próximo desafio" : "Começar a próxima trilha";
         partes.push(`<a class="botao botao-principal" href="${linkDesafio(proximo.id)}">${rotulo}</a>`);

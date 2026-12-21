@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treino · tentativa&amp;erro</title>
+<meta name="description" content="Escolha um módulo e uma linguagem e treine com 20 desafios até pegar o jeito. Depois, faça a prova sem dicas.">
+<meta name="theme-color" content="#F7B8D2">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;700;800&amp;display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/animacoes.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="logo" href="./"><img src="img/logo.png" alt="" width="34" height="34">tentativa<span>&amp;</span>erro</a>
+  <nav aria-label="Principal">
+    <a href="./#trilhas">Trilhas</a>
+    <a href="treino.html" aria-current="page">Treino</a>
+    <div class="placar" id="placar" aria-label="Seu progresso"></div>
+  </nav>
+</header>
+
+<main id="conteudo" class="faixa-clara">
+  <section class="secao secao-treino" aria-labelledby="titulo-treino">
+    <h1 id="titulo-treino">Treino</h1>
+    <p class="secao-intro">Escolha o módulo que quer praticar. Cada um tem 20 desafios, todos abertos: faça na ordem que quiser, repita quantas vezes precisar. Quando sentir que pegou o jeito, aperte <strong>Estou pronto</strong> e faça a prova, sem dicas.</p>
+    <div class="areas" id="treino">
+      <p>Carregando os módulos…</p>
+      <noscript><p class="aviso-sem-js">Os desafios rodam o seu código aqui no navegador, então precisam do JavaScript ligado.</p></noscript>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <span>tentativa<b style="color:#D7263D">&amp;</b>erro · projeto de estudo</span>
+  <a href="https://github.com/romulomatheusilva">github.com/romulomatheusilva</a>
+</footer>
+
+<script type="module" src="js/treino.js"></script>
+<script type="module" src="js/animacoes.js"></script>
+</body>
+</html>

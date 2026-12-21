@@ -1,0 +1,1647 @@
+{
+  "modulo": "variaveis",
+  "trilhas": [
+    {
+      "id": "treino-variaveis-js",
+      "nome": "Guardando valores",
+      "subtitulo": "variáveis e tipos",
+      "ordem": 0,
+      "area": "treino",
+      "linguagem": "js",
+      "modulo": "variaveis",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-variaveis-js-1",
+          "titulo": "A cidade onde você mora",
+          "enunciado": "Crie uma variável chamada `cidade` guardando o nome de uma cidade (um texto).",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a variável cidade aqui\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Texto vai sempre entre aspas.",
+            "Primeiro o nome da variável, depois o sinal de igual e o valor.",
+            "Fica assim: let cidade = \"Recife\";"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "let cidade = \"Recife\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "typeof cidade === \"string\" && cidade.trim() !== \"\"",
+              "esperado": true,
+              "explicacao_erro": "cidade precisa guardar um texto entre aspas, por exemplo let cidade = \"Recife\";",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-2",
+          "titulo": "Maior de idade",
+          "enunciado": "Crie uma variável `idade` guardando o número 18 (número, sem aspas).",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a variável idade aqui\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Número não leva aspas: 18 é número, \"18\" é texto.",
+            "É só nome, igual e valor.",
+            "Fica assim: let idade = 18;"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "let idade = 18;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "idade",
+              "esperado": 18,
+              "explicacao_erro": "idade precisa valer 18, sem aspas (com aspas vira texto).",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-3",
+          "titulo": "Preço quebrado",
+          "enunciado": "Crie uma variável `preco` guardando 4.5 (quatro e cinquenta).",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a variável preco aqui\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Em programação a casa decimal usa ponto, não vírgula.",
+            "4,5 não funciona. Escreva 4.5.",
+            "Fica assim: let preco = 4.5;"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "let preco = 4.5;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "preco",
+              "esperado": 4.5,
+              "explicacao_erro": "preco precisa valer 4.5, com ponto.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-4",
+          "titulo": "A luz está acesa?",
+          "enunciado": "Crie uma variável `ligada` guardando o valor verdadeiro (um booleano, não um texto).",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a variável ligada aqui\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Booleano só tem dois valores: true e false.",
+            "No JavaScript é true, tudo minúsculo e sem aspas.",
+            "Fica assim: let ligada = true;"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "let ligada = true;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "ligada",
+              "esperado": true,
+              "explicacao_erro": "ligada precisa ser true (sem aspas).",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-5",
+          "titulo": "Somando as notas",
+          "enunciado": "Complete a linha de `soma` para ela guardar a soma das duas notas.",
+          "tipo": "completar",
+          "codigo_inicial": "const nota1 = 7;\nconst nota2 = 8;\nconst soma = ___;\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Use as variáveis que já existem, não os números.",
+            "Soma é o sinal de +.",
+            "Fica assim: const soma = nota1 + nota2;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "const soma = nota1 + nota2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "soma",
+              "esperado": 15,
+              "explicacao_erro": "7 + 8 dá 15. Some nota1 com nota2.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-6",
+          "titulo": "O troco",
+          "enunciado": "A pessoa pagou 50 reais numa conta de 32. Complete `troco` com a conta certa usando as variáveis.",
+          "tipo": "completar",
+          "codigo_inicial": "const pago = 50;\nconst conta = 32;\nconst troco = ___;\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Troco é o que sobra: o que foi pago menos o valor da conta.",
+            "Subtração é o sinal de -.",
+            "Fica assim: const troco = pago - conta;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "const troco = pago - conta;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "troco",
+              "esperado": 18,
+              "explicacao_erro": "50 - 32 dá 18. Faça pago - conta.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-7",
+          "titulo": "Rachando a pizza",
+          "enunciado": "A pizza custou 90 reais e vai ser dividida entre 3 amigos. Complete `cada` com quanto cada um paga.",
+          "tipo": "completar",
+          "codigo_inicial": "const total = 90;\nconst pessoas = 3;\nconst cada = ___;\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Dividir o total pelo número de pessoas.",
+            "Divisão é a barra /.",
+            "Fica assim: const cada = total / pessoas;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "const cada = total / pessoas;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "cada",
+              "esperado": 30,
+              "explicacao_erro": "90 dividido por 3 dá 30. Faça total / pessoas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-8",
+          "titulo": "Balas que sobram",
+          "enunciado": "São 17 balas para 5 crianças, cada uma ganha o mesmo tanto. Complete `sobram` com quantas balas ficam de fora.",
+          "tipo": "completar",
+          "codigo_inicial": "const balas = 17;\nconst criancas = 5;\nconst sobram = ___;\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "O que sobra de uma divisão é o resto.",
+            "O resto da divisão é o sinal de porcentagem %.",
+            "Fica assim: const sobram = balas % criancas;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "const sobram = balas % criancas;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "sobram",
+              "esperado": 2,
+              "explicacao_erro": "17 dividido por 5 dá 3 e sobram 2. Use o resto: balas % criancas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-9",
+          "titulo": "O dobro que não dobrou",
+          "enunciado": "`dobro` deveria guardar o dobro de `numero` (14), mas está dando 9. Conserte a conta.",
+          "tipo": "consertar",
+          "codigo_inicial": "const numero = 7;\nconst dobro = numero + 2;\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Dobro é multiplicar por 2, não somar 2.",
+            "Multiplicação é o asterisco *.",
+            "Fica assim: const dobro = numero * 2;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const dobro = numero * 2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "dobro",
+              "esperado": 14,
+              "explicacao_erro": "O dobro de 7 é 14. Troque o + por *.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-10",
+          "titulo": "A vida que não caiu",
+          "enunciado": "O jogador tinha 3 vidas e perdeu uma, mas `vidas` continua 3. Conserte a segunda linha para `vidas` terminar valendo 2.",
+          "tipo": "consertar",
+          "codigo_inicial": "let vidas = 3;\nvidas - 1;\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "Fazer a conta não muda a variável. É preciso guardar o resultado.",
+            "Guarde de volta: vidas recebe vidas menos 1.",
+            "Fica assim: vidas = vidas - 1;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "vidas = vidas - 1;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "vidas",
+              "esperado": 2,
+              "explicacao_erro": "A conta vidas - 1 precisa ser guardada em vidas: vidas = vidas - 1;",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-11",
+          "titulo": "Depósito no cofrinho",
+          "enunciado": "O `saldo` é 100 e entrou um depósito de 50. Complete a segunda linha usando o atalho `+=` para somar 50 ao saldo.",
+          "tipo": "completar",
+          "codigo_inicial": "let saldo = 100;\nsaldo ___ 50;\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "saldo += 50 é o mesmo que saldo = saldo + 50.",
+            "Troque a lacuna pelo operador +=.",
+            "Fica assim: saldo += 50;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "saldo += 50;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "saldo",
+              "esperado": 150,
+              "explicacao_erro": "100 + 50 dá 150. Use saldo += 50;",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-12",
+          "titulo": "Nome completo",
+          "enunciado": "Complete `completo` para guardar \"Ana Souza\" juntando `nome` e `sobrenome`, com um espaço no meio.",
+          "tipo": "completar",
+          "codigo_inicial": "const nome = \"Ana\";\nconst sobrenome = \"Souza\";\nconst completo = ___;\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "O + junta textos.",
+            "Não esqueça do espaço entre os dois: \" \".",
+            "Fica assim: const completo = nome + \" \" + sobrenome;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "const completo = nome + \" \" + sobrenome;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "completo",
+              "esperado": "Ana Souza",
+              "explicacao_erro": "completo precisa ser \"Ana Souza\": nome, um espaço e sobrenome.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-13",
+          "titulo": "Placar na tela",
+          "enunciado": "Complete `mensagem` para guardar \"Você fez 30 pontos\" usando a variável `pontos` (não escreva o 30 de novo).",
+          "tipo": "completar",
+          "codigo_inicial": "const pontos = 30;\nconst mensagem = ___;\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Junte o texto com o valor da variável.",
+            "Com crase fica fácil: `... ${pontos} ...`.",
+            "Fica assim: const mensagem = `Você fez ${pontos} pontos`;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const mensagem = `Você fez ${pontos} pontos`;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "mensagem",
+              "esperado": "Você fez 30 pontos",
+              "explicacao_erro": "mensagem precisa ser \"Você fez 30 pontos\".",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-14",
+          "titulo": "Texto não soma",
+          "enunciado": "A `quantidade` chegou como texto (\"3\") e a pessoa comprou mais 2. Conserte a conta para `total` valer 5.",
+          "tipo": "consertar",
+          "codigo_inicial": "const quantidade = \"3\";\nconst total = quantidade + 2;\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "\"3\" com aspas é texto, então o + junta em vez de somar.",
+            "Number(...) transforma um texto em número.",
+            "Fica assim: const total = Number(quantidade) + 2;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const total = Number(quantidade) + 2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 5,
+              "explicacao_erro": "Deu \"32\" porque o + juntou os textos. Use Number(quantidade) + 2.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-15",
+          "titulo": "Número vira texto",
+          "enunciado": "Complete `texto` para guardar a `idade` como texto (\"20\"), e não como número.",
+          "tipo": "completar",
+          "codigo_inicial": "const idade = 20;\nconst texto = ___;\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Toda linguagem tem um jeito de transformar número em texto.",
+            "No JavaScript é String(...).",
+            "Fica assim: const texto = String(idade);"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const texto = String(idade);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "typeof texto",
+              "esperado": "string",
+              "explicacao_erro": "texto precisa ser do tipo string. Use String(idade).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "texto",
+              "esperado": "20",
+              "explicacao_erro": "texto precisa ser \"20\".",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-16",
+          "titulo": "Troca de lugar",
+          "enunciado": "Troque os valores: no fim, `a` precisa valer 2 e `b` precisa valer 1. Escreva no lugar do comentário, sem digitar os números 1 e 2 de novo.",
+          "tipo": "escrever",
+          "codigo_inicial": "let a = 1;\nlet b = 2;\n// troque aqui\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Se fizer a = b direto, o valor antigo de a se perde.",
+            "Guarde o valor de a numa terceira variável antes de trocar.",
+            "Fica assim: const aux = a; depois a = b; depois b = aux; (uma em cada linha)"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "const aux = a;\na = b;\nb = aux;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "a",
+              "esperado": 2,
+              "explicacao_erro": "a precisa terminar com o valor de b (2).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "b",
+              "esperado": 1,
+              "explicacao_erro": "b precisa terminar com o valor antigo de a (1). Guarde ele antes numa variável aux.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-17",
+          "titulo": "A média errada",
+          "enunciado": "A média de 6 e 9 é 7.5, mas `media` está dando 10.5. Conserte a conta.",
+          "tipo": "consertar",
+          "codigo_inicial": "const nota1 = 6;\nconst nota2 = 9;\nconst media = nota1 + nota2 / 2;\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "A divisão acontece antes da soma, igual na matemática.",
+            "Use parênteses para somar primeiro.",
+            "Fica assim: const media = (nota1 + nota2) / 2;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "const media = (nota1 + nota2) / 2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "media",
+              "esperado": 7.5,
+              "explicacao_erro": "Sem parênteses fica 6 + 4.5. Faça (nota1 + nota2) / 2.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-18",
+          "titulo": "Calor em Fahrenheit",
+          "enunciado": "Complete `f` para converter a temperatura `c` de Celsius para Fahrenheit. A fórmula é: c vezes 9, dividido por 5, mais 32.",
+          "tipo": "completar",
+          "codigo_inicial": "const c = 25;\nconst f = ___;\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Escreva a fórmula na ordem: multiplicação, divisão e soma.",
+            "25 graus Celsius dão 77 Fahrenheit.",
+            "Fica assim: const f = c * 9 / 5 + 32;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const f = c * 9 / 5 + 32;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "f",
+              "esperado": 77,
+              "explicacao_erro": "25 * 9 / 5 + 32 dá 77. Confira a fórmula.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-19",
+          "titulo": "Quantas letras?",
+          "enunciado": "Complete `tamanho` para guardar quantas letras tem a `palavra` (sem contar na mão).",
+          "tipo": "completar",
+          "codigo_inicial": "const palavra = \"programar\";\nconst tamanho = ___;\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Texto sabe o próprio tamanho.",
+            "No JavaScript é .length, sem parênteses.",
+            "Fica assim: const tamanho = palavra.length;"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const tamanho = palavra.length;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "tamanho",
+              "esperado": 9,
+              "explicacao_erro": "programar tem 9 letras. Use palavra.length.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-js-20",
+          "titulo": "Segundos num dia",
+          "enunciado": "Crie a variável `segundosNoDia` com quantos segundos tem um dia. Deixe o computador fazer a conta: 24 horas, vezes 60 minutos, vezes 60 segundos.",
+          "tipo": "escrever",
+          "codigo_inicial": "// crie a variável segundosNoDia aqui\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Dá pra escrever a conta direto no valor da variável.",
+            "Multiplique 24 por 60 e por 60.",
+            "Fica assim: const segundosNoDia = 24 * 60 * 60;"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "const segundosNoDia = 24 * 60 * 60;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "segundosNoDia",
+              "esperado": 86400,
+              "explicacao_erro": "24 * 60 * 60 dá 86400.",
+              "oculto": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-variaveis-py",
+      "nome": "Guardando valores",
+      "subtitulo": "variáveis e tipos",
+      "ordem": 0,
+      "area": "treino",
+      "linguagem": "py",
+      "modulo": "variaveis",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-variaveis-py-1",
+          "titulo": "A cidade onde você mora",
+          "enunciado": "Crie uma variável chamada `cidade` guardando o nome de uma cidade (um texto).",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a variável cidade aqui\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Texto vai sempre entre aspas.",
+            "Primeiro o nome da variável, depois o sinal de igual e o valor.",
+            "Fica assim: cidade = \"Recife\""
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "cidade = \"Recife\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "isinstance(cidade, str) and cidade.strip() != \"\"",
+              "esperado": true,
+              "explicacao_erro": "cidade precisa guardar um texto entre aspas, por exemplo cidade = \"Recife\".",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-2",
+          "titulo": "Maior de idade",
+          "enunciado": "Crie uma variável `idade` guardando o número 18 (número, sem aspas).",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a variável idade aqui\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Número não leva aspas: 18 é número, \"18\" é texto.",
+            "É só nome, igual e valor.",
+            "Fica assim: idade = 18"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "idade = 18",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "idade",
+              "esperado": 18,
+              "explicacao_erro": "idade precisa valer 18.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "type(idade).__name__",
+              "esperado": "int",
+              "explicacao_erro": "idade precisa ser um número inteiro, sem aspas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-3",
+          "titulo": "Preço quebrado",
+          "enunciado": "Crie uma variável `preco` guardando 4.5 (quatro e cinquenta).",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a variável preco aqui\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Em programação a casa decimal usa ponto, não vírgula.",
+            "4,5 não funciona. Escreva 4.5.",
+            "Fica assim: preco = 4.5"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "preco = 4.5",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "preco",
+              "esperado": 4.5,
+              "explicacao_erro": "preco precisa valer 4.5, com ponto.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-4",
+          "titulo": "A luz está acesa?",
+          "enunciado": "Crie uma variável `ligada` guardando o valor verdadeiro (um booleano, não um texto).",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a variável ligada aqui\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Booleano só tem dois valores: True e False.",
+            "No Python é True, com T maiúsculo e sem aspas.",
+            "Fica assim: ligada = True"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "ligada = True",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "ligada",
+              "esperado": true,
+              "explicacao_erro": "ligada precisa ser True (com T maiúsculo, sem aspas).",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-5",
+          "titulo": "Somando as notas",
+          "enunciado": "Complete a linha de `soma` para ela guardar a soma das duas notas.",
+          "tipo": "completar",
+          "codigo_inicial": "nota1 = 7\nnota2 = 8\nsoma = ___\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Use as variáveis que já existem, não os números.",
+            "Soma é o sinal de +.",
+            "Fica assim: soma = nota1 + nota2"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "soma = nota1 + nota2",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "soma",
+              "esperado": 15,
+              "explicacao_erro": "7 + 8 dá 15. Some nota1 com nota2.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-6",
+          "titulo": "O troco",
+          "enunciado": "A pessoa pagou 50 reais numa conta de 32. Complete `troco` com a conta certa usando as variáveis.",
+          "tipo": "completar",
+          "codigo_inicial": "pago = 50\nconta = 32\ntroco = ___\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Troco é o que sobra: o que foi pago menos o valor da conta.",
+            "Subtração é o sinal de -.",
+            "Fica assim: troco = pago - conta"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "troco = pago - conta",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "troco",
+              "esperado": 18,
+              "explicacao_erro": "50 - 32 dá 18. Faça pago - conta.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-7",
+          "titulo": "Rachando a pizza",
+          "enunciado": "A pizza custou 90 reais e vai ser dividida entre 3 amigos. Complete `cada` com quanto cada um paga.",
+          "tipo": "completar",
+          "codigo_inicial": "total = 90\npessoas = 3\ncada = ___\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Dividir o total pelo número de pessoas.",
+            "Divisão é a barra /.",
+            "Fica assim: cada = total / pessoas"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "cada = total / pessoas",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "cada",
+              "esperado": 30,
+              "explicacao_erro": "90 dividido por 3 dá 30. Faça total / pessoas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-8",
+          "titulo": "Balas que sobram",
+          "enunciado": "São 17 balas para 5 crianças, cada uma ganha o mesmo tanto. Complete `sobram` com quantas balas ficam de fora.",
+          "tipo": "completar",
+          "codigo_inicial": "balas = 17\ncriancas = 5\nsobram = ___\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "O que sobra de uma divisão é o resto.",
+            "O resto da divisão é o sinal de porcentagem %.",
+            "Fica assim: sobram = balas % criancas"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "sobram = balas % criancas",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "sobram",
+              "esperado": 2,
+              "explicacao_erro": "17 dividido por 5 dá 3 e sobram 2. Use o resto: balas % criancas.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-9",
+          "titulo": "O dobro que não dobrou",
+          "enunciado": "`dobro` deveria guardar o dobro de `numero` (14), mas está dando 9. Conserte a conta.",
+          "tipo": "consertar",
+          "codigo_inicial": "numero = 7\ndobro = numero + 2\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Dobro é multiplicar por 2, não somar 2.",
+            "Multiplicação é o asterisco *.",
+            "Fica assim: dobro = numero * 2"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "dobro = numero * 2",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "dobro",
+              "esperado": 14,
+              "explicacao_erro": "O dobro de 7 é 14. Troque o + por *.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-10",
+          "titulo": "A vida que não caiu",
+          "enunciado": "O jogador tinha 3 vidas e perdeu uma, mas `vidas` continua 3. Conserte a segunda linha para `vidas` terminar valendo 2.",
+          "tipo": "consertar",
+          "codigo_inicial": "vidas = 3\nvidas - 1\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "Fazer a conta não muda a variável. É preciso guardar o resultado.",
+            "Guarde de volta: vidas recebe vidas menos 1.",
+            "Fica assim: vidas = vidas - 1"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "vidas = vidas - 1",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "vidas",
+              "esperado": 2,
+              "explicacao_erro": "A conta vidas - 1 precisa ser guardada em vidas: vidas = vidas - 1.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-11",
+          "titulo": "Depósito no cofrinho",
+          "enunciado": "O `saldo` é 100 e entrou um depósito de 50. Complete a segunda linha usando o atalho `+=` para somar 50 ao saldo.",
+          "tipo": "completar",
+          "codigo_inicial": "saldo = 100\nsaldo ___ 50\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "saldo += 50 é o mesmo que saldo = saldo + 50.",
+            "Troque a lacuna pelo operador +=.",
+            "Fica assim: saldo += 50"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "saldo += 50",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "saldo",
+              "esperado": 150,
+              "explicacao_erro": "100 + 50 dá 150. Use saldo += 50.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-12",
+          "titulo": "Nome completo",
+          "enunciado": "Complete `completo` para guardar \"Ana Souza\" juntando `nome` e `sobrenome`, com um espaço no meio.",
+          "tipo": "completar",
+          "codigo_inicial": "nome = \"Ana\"\nsobrenome = \"Souza\"\ncompleto = ___\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "O + junta textos.",
+            "Não esqueça do espaço entre os dois: \" \".",
+            "Fica assim: completo = nome + \" \" + sobrenome"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "completo = nome + \" \" + sobrenome",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "completo",
+              "esperado": "Ana Souza",
+              "explicacao_erro": "completo precisa ser \"Ana Souza\": nome, um espaço e sobrenome.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-13",
+          "titulo": "Placar na tela",
+          "enunciado": "Complete `mensagem` para guardar \"Você fez 30 pontos\" usando a variável `pontos` (não escreva o 30 de novo).",
+          "tipo": "completar",
+          "codigo_inicial": "pontos = 30\nmensagem = ___\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Junte o texto com o valor da variável.",
+            "Com f-string fica fácil: f\"... {pontos} ...\".",
+            "Fica assim: mensagem = f\"Você fez {pontos} pontos\""
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "mensagem = f\"Você fez {pontos} pontos\"",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "mensagem",
+              "esperado": "Você fez 30 pontos",
+              "explicacao_erro": "mensagem precisa ser \"Você fez 30 pontos\".",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-14",
+          "titulo": "Texto não soma",
+          "enunciado": "A `quantidade` chegou como texto (\"3\") e a pessoa comprou mais 2. Conserte a conta para `total` valer 5.",
+          "tipo": "consertar",
+          "codigo_inicial": "quantidade = \"3\"\ntotal = quantidade + 2\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "\"3\" com aspas é texto, não número.",
+            "int(...) transforma um texto em número inteiro.",
+            "Fica assim: total = int(quantidade) + 2"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "total = int(quantidade) + 2",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "total",
+              "esperado": 5,
+              "explicacao_erro": "Texto mais número não soma. Use int(quantidade) + 2.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-15",
+          "titulo": "Número vira texto",
+          "enunciado": "Complete `texto` para guardar a `idade` como texto (\"20\"), e não como número.",
+          "tipo": "completar",
+          "codigo_inicial": "idade = 20\ntexto = ___\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Toda linguagem tem um jeito de transformar número em texto.",
+            "No Python é str(...).",
+            "Fica assim: texto = str(idade)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "texto = str(idade)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "texto",
+              "esperado": "20",
+              "explicacao_erro": "texto precisa ser \"20\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "type(texto).__name__",
+              "esperado": "str",
+              "explicacao_erro": "texto precisa ser do tipo texto (str). Use str(idade).",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-16",
+          "titulo": "Troca de lugar",
+          "enunciado": "Troque os valores: no fim, `a` precisa valer 2 e `b` precisa valer 1. Escreva no lugar do comentário, sem digitar os números 1 e 2 de novo.",
+          "tipo": "escrever",
+          "codigo_inicial": "a = 1\nb = 2\n# troque aqui\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Se fizer a = b direto, o valor antigo de a se perde.",
+            "Guarde o valor de a numa terceira variável antes de trocar.",
+            "Fica assim: aux = a, depois a = b, depois b = aux (uma em cada linha)"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "aux = a\na = b\nb = aux",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "a",
+              "esperado": 2,
+              "explicacao_erro": "a precisa terminar com o valor de b (2).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "b",
+              "esperado": 1,
+              "explicacao_erro": "b precisa terminar com o valor antigo de a (1). Guarde ele antes numa variável aux.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-17",
+          "titulo": "A média errada",
+          "enunciado": "A média de 6 e 9 é 7.5, mas `media` está dando 10.5. Conserte a conta.",
+          "tipo": "consertar",
+          "codigo_inicial": "nota1 = 6\nnota2 = 9\nmedia = nota1 + nota2 / 2\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "A divisão acontece antes da soma, igual na matemática.",
+            "Use parênteses para somar primeiro.",
+            "Fica assim: media = (nota1 + nota2) / 2"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "media = (nota1 + nota2) / 2",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "media",
+              "esperado": 7.5,
+              "explicacao_erro": "Sem parênteses fica 6 + 4.5. Faça (nota1 + nota2) / 2.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-18",
+          "titulo": "Calor em Fahrenheit",
+          "enunciado": "Complete `f` para converter a temperatura `c` de Celsius para Fahrenheit. A fórmula é: c vezes 9, dividido por 5, mais 32.",
+          "tipo": "completar",
+          "codigo_inicial": "c = 25\nf = ___\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Escreva a fórmula na ordem: multiplicação, divisão e soma.",
+            "25 graus Celsius dão 77 Fahrenheit.",
+            "Fica assim: f = c * 9 / 5 + 32"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "f = c * 9 / 5 + 32",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "f",
+              "esperado": 77,
+              "explicacao_erro": "25 * 9 / 5 + 32 dá 77. Confira a fórmula.",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-19",
+          "titulo": "Quantas letras?",
+          "enunciado": "Complete `tamanho` para guardar quantas letras tem a `palavra` (sem contar na mão).",
+          "tipo": "completar",
+          "codigo_inicial": "palavra = \"programar\"\ntamanho = ___\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Texto sabe o próprio tamanho.",
+            "No Python é len(...).",
+            "Fica assim: tamanho = len(palavra)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "tamanho = len(palavra)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "tamanho",
+              "esperado": 9,
+              "explicacao_erro": "programar tem 9 letras. Use len(palavra).",
+              "oculto": false
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-py-20",
+          "titulo": "Segundos num dia",
+          "enunciado": "Crie a variável `segundos_no_dia` com quantos segundos tem um dia. Deixe o computador fazer a conta: 24 horas, vezes 60 minutos, vezes 60 segundos.",
+          "tipo": "escrever",
+          "codigo_inicial": "# crie a variável segundos_no_dia aqui\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Dá pra escrever a conta direto no valor da variável.",
+            "Multiplique 24 por 60 e por 60.",
+            "Fica assim: segundos_no_dia = 24 * 60 * 60"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "segundos_no_dia = 24 * 60 * 60",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "segundos_no_dia",
+              "esperado": 86400,
+              "explicacao_erro": "24 * 60 * 60 dá 86400.",
+              "oculto": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "treino-variaveis-java",
+      "nome": "Guardando valores",
+      "subtitulo": "variáveis e tipos",
+      "ordem": 0,
+      "area": "treino",
+      "linguagem": "java",
+      "modulo": "variaveis",
+      "livre": true,
+      "desafios": [
+        {
+          "id": "tr-variaveis-java-1",
+          "titulo": "A cidade onde você mora",
+          "enunciado": "Crie uma variável do tipo `String` chamada `cidade` guardando o nome de uma cidade. O programa já mostra ela na tela.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        // crie a variável cidade aqui\n        System.out.println(cidade);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 1,
+          "dicas": [
+            "Texto vai sempre entre aspas.",
+            "Primeiro o nome da variável, depois o sinal de igual e o valor.",
+            "Fica assim: String cidade = \"Recife\";"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        String cidade = \"Recife\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "",
+              "explicacao_erro": "cidade precisa guardar um texto entre aspas. Em Java o tipo de texto é String.",
+              "oculto": false,
+              "comparar": "preenchida"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-2",
+          "titulo": "Maior de idade",
+          "enunciado": "Crie uma variável do tipo `int` chamada `idade` guardando o número 18.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        // crie a variável idade aqui\n        System.out.println(idade);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 2,
+          "dicas": [
+            "Número não leva aspas: 18 é número, \"18\" é texto.",
+            "É só nome, igual e valor.",
+            "Fica assim: int idade = 18;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        int idade = 18;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                18
+              ],
+              "explicacao_erro": "idade precisa valer 18.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\bint\\s+idade\\s*=",
+              "explicacao_erro": "Número inteiro em Java usa o tipo int: int idade = 18;",
+              "oculto": false,
+              "descricao_fonte": "int idade ="
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-3",
+          "titulo": "Preço quebrado",
+          "enunciado": "Crie uma variável do tipo `double` chamada `preco` guardando 4.5 (quatro e cinquenta).",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        // crie a variável preco aqui\n        System.out.println(preco);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 3,
+          "dicas": [
+            "Em programação a casa decimal usa ponto, não vírgula.",
+            "4,5 não funciona. Escreva 4.5.",
+            "Fica assim: double preco = 4.5;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        double preco = 4.5;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                4.5
+              ],
+              "explicacao_erro": "preco precisa valer 4.5, com ponto.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\bdouble\\s+preco\\s*=",
+              "explicacao_erro": "Número com casas decimais em Java usa o tipo double.",
+              "oculto": false,
+              "descricao_fonte": "double preco ="
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-4",
+          "titulo": "A luz está acesa?",
+          "enunciado": "Crie uma variável do tipo `boolean` chamada `ligada` guardando o valor verdadeiro.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        // crie a variável ligada aqui\n        System.out.println(ligada);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 4,
+          "dicas": [
+            "Booleano só tem dois valores: true e false.",
+            "O tipo é boolean e o valor é true, sem aspas.",
+            "Fica assim: boolean ligada = true;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        boolean ligada = true;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "true",
+              "explicacao_erro": "ligada precisa ser true.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\bboolean\\s+ligada\\s*=",
+              "explicacao_erro": "O tipo de verdadeiro/falso em Java é boolean.",
+              "oculto": false,
+              "descricao_fonte": "boolean ligada ="
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-5",
+          "titulo": "Somando as notas",
+          "enunciado": "Complete a linha de `soma` para ela guardar a soma das duas notas.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int nota1 = 7;\n        int nota2 = 8;\n        int soma = ___;\n        System.out.println(soma);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 5,
+          "dicas": [
+            "Use as variáveis que já existem, não os números.",
+            "Soma é o sinal de +.",
+            "Fica assim: int soma = nota1 + nota2;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        int soma = nota1 + nota2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                15
+              ],
+              "explicacao_erro": "7 + 8 dá 15. Some nota1 com nota2.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "nota1\\s*\\+\\s*nota2|nota2\\s*\\+\\s*nota1",
+              "explicacao_erro": "Use as variáveis na conta, não escreva 15 direto.",
+              "oculto": false,
+              "descricao_fonte": "nota1 + nota2"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-6",
+          "titulo": "O troco",
+          "enunciado": "A pessoa pagou 50 reais numa conta de 32. Complete `troco` com a conta certa usando as variáveis.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int pago = 50;\n        int conta = 32;\n        int troco = ___;\n        System.out.println(troco);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 6,
+          "dicas": [
+            "Troco é o que sobra: o que foi pago menos o valor da conta.",
+            "Subtração é o sinal de -.",
+            "Fica assim: int troco = pago - conta;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        int troco = pago - conta;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                18
+              ],
+              "explicacao_erro": "50 - 32 dá 18. Faça pago - conta.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "pago\\s*-\\s*conta",
+              "explicacao_erro": "Use as variáveis na conta, não escreva 18 direto.",
+              "oculto": false,
+              "descricao_fonte": "pago - conta"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-7",
+          "titulo": "Rachando a pizza",
+          "enunciado": "A pizza custou 90 reais e vai ser dividida entre 3 amigos. Complete `cada` com quanto cada um paga.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int total = 90;\n        int pessoas = 3;\n        int cada = ___;\n        System.out.println(cada);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 7,
+          "dicas": [
+            "Dividir o total pelo número de pessoas.",
+            "Divisão é a barra /.",
+            "Fica assim: int cada = total / pessoas;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        int cada = total / pessoas;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                30
+              ],
+              "explicacao_erro": "90 dividido por 3 dá 30. Faça total / pessoas.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "total\\s*/\\s*pessoas",
+              "explicacao_erro": "Use as variáveis na conta, não escreva 30 direto.",
+              "oculto": false,
+              "descricao_fonte": "total / pessoas"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-8",
+          "titulo": "Balas que sobram",
+          "enunciado": "São 17 balas para 5 crianças, cada uma ganha o mesmo tanto. Complete `sobram` com quantas balas ficam de fora.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int balas = 17;\n        int criancas = 5;\n        int sobram = ___;\n        System.out.println(sobram);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 8,
+          "dicas": [
+            "O que sobra de uma divisão é o resto.",
+            "O resto da divisão é o sinal de porcentagem %.",
+            "Fica assim: int sobram = balas % criancas;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        int sobram = balas % criancas;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "17 dividido por 5 dá 3 e sobram 2. Use o resto: balas % criancas.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "balas\\s*%\\s*criancas",
+              "explicacao_erro": "Use o operador % com as variáveis.",
+              "oculto": false,
+              "descricao_fonte": "balas % criancas"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-9",
+          "titulo": "O dobro que não dobrou",
+          "enunciado": "`dobro` deveria guardar o dobro de `numero` (14), mas está dando 9. Conserte a conta.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int numero = 7;\n        int dobro = numero + 2;\n        System.out.println(dobro);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 9,
+          "dicas": [
+            "Dobro é multiplicar por 2, não somar 2.",
+            "Multiplicação é o asterisco *.",
+            "Fica assim: int dobro = numero * 2;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int dobro = numero * 2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                14
+              ],
+              "explicacao_erro": "O dobro de 7 é 14. Troque o + por *.",
+              "oculto": false,
+              "comparar": "numeros"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-10",
+          "titulo": "A vida que não caiu",
+          "enunciado": "O jogador tinha 3 vidas e perdeu uma, mas o programa mostra 3. Conserte a segunda linha para `vidas` passar a valer 2.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int vidas = 3;\n        int perdeu = vidas - 1;\n        System.out.println(vidas);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 10,
+          "dicas": [
+            "Fazer a conta não muda a variável. É preciso guardar o resultado.",
+            "Guarde de volta: vidas recebe vidas menos 1.",
+            "Fica assim: vidas = vidas - 1;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        vidas = vidas - 1;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "O programa mostra vidas, então é vidas que precisa mudar: vidas = vidas - 1;",
+              "oculto": false,
+              "comparar": "numeros"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-11",
+          "titulo": "Depósito no cofrinho",
+          "enunciado": "O `saldo` é 100 e entrou um depósito de 50. Complete a segunda linha usando o atalho `+=` para somar 50 ao saldo.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int saldo = 100;\n        saldo ___ 50;\n        System.out.println(saldo);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 11,
+          "dicas": [
+            "saldo += 50 é o mesmo que saldo = saldo + 50.",
+            "Troque a lacuna pelo operador +=.",
+            "Fica assim: saldo += 50;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        saldo += 50;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                150
+              ],
+              "explicacao_erro": "100 + 50 dá 150. Use saldo += 50;",
+              "oculto": false,
+              "comparar": "numeros"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-12",
+          "titulo": "Nome completo",
+          "enunciado": "Complete `completo` para guardar \"Ana Souza\" juntando `nome` e `sobrenome`, com um espaço no meio.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String nome = \"Ana\";\n        String sobrenome = \"Souza\";\n        String completo = ___;\n        System.out.println(completo);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 12,
+          "dicas": [
+            "O + junta textos.",
+            "Não esqueça do espaço entre os dois: \" \".",
+            "Fica assim: String completo = nome + \" \" + sobrenome;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        String completo = nome + \" \" + sobrenome;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Ana Souza",
+              "explicacao_erro": "completo precisa ser \"Ana Souza\": nome, um espaço e sobrenome.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "nome\\s*\\+",
+              "explicacao_erro": "Junte as variáveis com +, não escreva o nome de novo.",
+              "oculto": false,
+              "descricao_fonte": "nome + ..."
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-13",
+          "titulo": "Placar na tela",
+          "enunciado": "Complete `mensagem` para guardar \"Você fez 30 pontos\" usando a variável `pontos` (não escreva o 30 de novo).",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int pontos = 30;\n        String mensagem = ___;\n        System.out.println(mensagem);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 13,
+          "dicas": [
+            "Junte o texto com o valor da variável.",
+            "Dá pra juntar texto e número montando a frase em partes.",
+            "Fica assim: String mensagem = \"Você fez \" + pontos + \" pontos\";"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        String mensagem = \"Você fez \" + pontos + \" pontos\";",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "Você fez 30 pontos",
+              "explicacao_erro": "mensagem precisa ser \"Você fez 30 pontos\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\+\\s*pontos|pontos\\s*\\+",
+              "explicacao_erro": "Use a variável pontos na frase, não escreva 30 direto.",
+              "oculto": false,
+              "descricao_fonte": "+ pontos"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-14",
+          "titulo": "Texto não soma",
+          "enunciado": "A `quantidade` chegou como texto (\"3\") e a pessoa comprou mais 2. Conserte a conta para `total` valer 5.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String quantidade = \"3\";\n        int total = quantidade + 2;\n        System.out.println(total);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 14,
+          "dicas": [
+            "\"3\" com aspas é String, não número.",
+            "Integer.parseInt(...) transforma um texto em int.",
+            "Fica assim: int total = Integer.parseInt(quantidade) + 2;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int total = Integer.parseInt(quantidade) + 2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                5
+              ],
+              "explicacao_erro": "Texto mais número não vira int. Use Integer.parseInt(quantidade) + 2.",
+              "oculto": false,
+              "comparar": "numeros"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-15",
+          "titulo": "Número vira texto",
+          "enunciado": "Complete `texto` para guardar a `idade` como texto (\"20\"), e não como número.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int idade = 20;\n        String texto = ___;\n        System.out.println(texto);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 15,
+          "dicas": [
+            "Em Java dá pra transformar número em String.",
+            "String.valueOf(...) devolve o número como texto.",
+            "Fica assim: String texto = String.valueOf(idade);"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        String texto = String.valueOf(idade);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "20",
+              "explicacao_erro": "texto precisa ser \"20\".",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "valueOf\\s*\\(\\s*idade|Integer\\.toString\\s*\\(\\s*idade|\\\"\\\"\\s*\\+\\s*idade|idade\\s*\\+\\s*\\\"\\\"",
+              "explicacao_erro": "Transforme a variável idade em texto, não escreva \"20\" direto.",
+              "oculto": false,
+              "descricao_fonte": "String.valueOf(idade)"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-16",
+          "titulo": "Troca de lugar",
+          "enunciado": "Troque os valores: no fim, `a` precisa valer 2 e `b` precisa valer 1. Escreva no lugar do comentário, sem digitar os números 1 e 2 de novo.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int a = 1;\n        int b = 2;\n        // troque aqui\n        System.out.println(\"a = \" + a + \", b = \" + b);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 16,
+          "dicas": [
+            "Se fizer a = b direto, o valor antigo de a se perde.",
+            "Guarde o valor de a numa terceira variável antes de trocar.",
+            "Fica assim: int aux = a; depois a = b; depois b = aux; (uma em cada linha)"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        int aux = a;\n        a = b;\n        b = aux;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                2
+              ],
+              "explicacao_erro": "a precisa terminar valendo 2 e b valendo 1. Guarde o valor de a numa variável aux antes de trocar.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": "a 2 b 1",
+              "explicacao_erro": "a precisa terminar valendo 2 e b valendo 1.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-17",
+          "titulo": "A média errada",
+          "enunciado": "A média de 6 e 9 é 7.5, mas `media` está dando 10.5. Conserte a conta.",
+          "tipo": "consertar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        double nota1 = 6;\n        double nota2 = 9;\n        double media = nota1 + nota2 / 2;\n        System.out.println(media);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 17,
+          "dicas": [
+            "A divisão acontece antes da soma, igual na matemática.",
+            "Use parênteses para somar primeiro.",
+            "Fica assim: double media = (nota1 + nota2) / 2;"
+          ],
+          "linha_dica": 5,
+          "codigo_fantasma": "        double media = (nota1 + nota2) / 2;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                7.5
+              ],
+              "explicacao_erro": "Sem parênteses fica 6 + 4.5. Faça (nota1 + nota2) / 2.",
+              "oculto": false,
+              "comparar": "numeros"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-18",
+          "titulo": "Calor em Fahrenheit",
+          "enunciado": "Complete `f` para converter a temperatura `c` de Celsius para Fahrenheit. A fórmula é: c vezes 9, dividido por 5, mais 32.",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        int c = 25;\n        int f = ___;\n        System.out.println(f);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 18,
+          "dicas": [
+            "Escreva a fórmula na ordem: multiplicação, divisão e soma.",
+            "25 graus Celsius dão 77 Fahrenheit.",
+            "Fica assim: int f = c * 9 / 5 + 32;"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int f = c * 9 / 5 + 32;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                77
+              ],
+              "explicacao_erro": "25 * 9 / 5 + 32 dá 77. Confira a fórmula.",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "\\bc\\s*\\*\\s*9",
+              "explicacao_erro": "Use a variável c na fórmula, não escreva 77 direto.",
+              "oculto": false,
+              "descricao_fonte": "c * 9"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-19",
+          "titulo": "Quantas letras?",
+          "enunciado": "Complete `tamanho` para guardar quantas letras tem a `palavra` (sem contar na mão).",
+          "tipo": "completar",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        String palavra = \"programar\";\n        int tamanho = ___;\n        System.out.println(tamanho);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 19,
+          "dicas": [
+            "Texto sabe o próprio tamanho.",
+            "Em Java é .length(), com parênteses.",
+            "Fica assim: int tamanho = palavra.length();"
+          ],
+          "linha_dica": 4,
+          "codigo_fantasma": "        int tamanho = palavra.length();",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                9
+              ],
+              "explicacao_erro": "programar tem 9 letras. Use palavra.length().",
+              "oculto": false,
+              "comparar": "numeros"
+            },
+            {
+              "entrada_ou_verificacao": "@fonte",
+              "esperado": "palavra\\.length\\s*\\(\\s*\\)",
+              "explicacao_erro": "Peça o tamanho para a palavra com .length(), não escreva 9 direto.",
+              "oculto": false,
+              "descricao_fonte": "palavra.length()"
+            }
+          ]
+        },
+        {
+          "id": "tr-variaveis-java-20",
+          "titulo": "Segundos num dia",
+          "enunciado": "Crie a variável `int segundosNoDia` com quantos segundos tem um dia. Deixe o computador fazer a conta: 24 horas, vezes 60 minutos, vezes 60 segundos.",
+          "tipo": "escrever",
+          "codigo_inicial": "public class Main {\n    public static void main(String[] args) {\n        // crie a variável segundosNoDia aqui\n        System.out.println(segundosNoDia);\n    }\n}\n",
+          "xp": 5,
+          "ordem": 20,
+          "dicas": [
+            "Dá pra escrever a conta direto no valor da variável.",
+            "Multiplique 24 por 60 e por 60.",
+            "Fica assim: int segundosNoDia = 24 * 60 * 60;"
+          ],
+          "linha_dica": 3,
+          "codigo_fantasma": "        int segundosNoDia = 24 * 60 * 60;",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "esperado": [
+                86400
+              ],
+              "explicacao_erro": "24 * 60 * 60 dá 86400.",
+              "oculto": false,
+              "comparar": "numeros"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
