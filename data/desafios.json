@@ -1668,7 +1668,7 @@
     {
       "id": "zero-lacos-js",
       "nome": "Repetindo tarefas",
-      "subtitulo": "for e while",
+      "subtitulo": "for, while e do-while",
       "descricao": "Repetir uma tarefa sem copiar o código: for e while.",
       "ordem": 0.1,
       "area": "zero",
@@ -1700,6 +1700,12 @@
             "texto": "O `while` repete enquanto a condição for verdadeira. Cuidado: se nada mudar lá dentro, ele nunca para.",
             "codigo": "let contador = 0;\nwhile (contador < 3) {\n  console.log(contador);\n  contador++;\n}",
             "saida": "0\n1\n2"
+          },
+          {
+            "titulo": "Do-while: faz primeiro, pergunta depois",
+            "texto": "O `do { } while ()` roda o bloco uma vez antes de conferir a condição. É o jeito certo quando a pergunta precisa ser feita pelo menos uma vez, como pedir a senha até acertar.",
+            "codigo": "let senha;\ndo {\n  senha = prompt(\"Senha:\");\n} while (senha !== \"1234\");\nconsole.log(\"Entrou!\");",
+            "saida": "(digitou 1111, depois 1234)\nEntrou!"
           },
           {
             "titulo": "Agora é com você",
@@ -1858,14 +1864,14 @@
       ],
       "apresentacao": {
         "resumo": "Escreva uma vez, repita quantas vezes quiser. Olha a cara do que você vai aprender:",
-        "topicos": "for, while e somar dentro do laço",
+        "topicos": "for, while, do-while e somar dentro do laço",
         "codigo": "for (let i = 1; i <= 3; i++) {\n  console.log(\"volta\", i);\n}"
       }
     },
     {
       "id": "zero-lacos",
       "nome": "Repetindo tarefas",
-      "subtitulo": "for e while",
+      "subtitulo": "for, while e do-while",
       "descricao": "Repetir uma tarefa sem copiar o código: for e while.",
       "ordem": 0.1,
       "area": "zero",
@@ -1897,6 +1903,12 @@
             "texto": "O `while` repete enquanto a condição for verdadeira. Cuidado: se nada mudar lá dentro, ele nunca para.",
             "codigo": "contador = 0\nwhile contador < 3:\n    print(contador)\n    contador = contador + 1",
             "saida": "0\n1\n2"
+          },
+          {
+            "titulo": "Faz primeiro, pergunta depois",
+            "texto": "Outras linguagens têm o do-while, que roda o bloco uma vez antes de conferir a condição. O Python não tem, mas dá o mesmo resultado com `while True` e `break`: o `break` sai do laço na hora.",
+            "codigo": "while True:\n    senha = input(\"Senha: \")\n    if senha == \"1234\":\n        break\nprint(\"Entrou!\")",
+            "saida": "Senha: 1111\nSenha: 1234\nEntrou!"
           },
           {
             "titulo": "Agora é com você",
@@ -2055,7 +2067,7 @@
       ],
       "apresentacao": {
         "resumo": "Escreva uma vez, repita quantas vezes quiser. Olha a cara do que você vai aprender:",
-        "topicos": "for, while e somar dentro do laço",
+        "topicos": "for, while, break e somar dentro do laço",
         "codigo": "for i in range(1, 4):\n    print(\"volta\", i)"
       }
     },
@@ -4971,7 +4983,7 @@
     {
       "id": "zero-lacos-java",
       "nome": "Repetindo tarefas",
-      "subtitulo": "for e while",
+      "subtitulo": "for, while e do-while",
       "descricao": "Repetir uma tarefa sem copiar o código: for e while.",
       "ordem": 0.1,
       "area": "zero",
@@ -5005,6 +5017,12 @@
             "saida": "2 é par\n4 é par"
           },
           {
+            "titulo": "Do-while: faz primeiro, pergunta depois",
+            "texto": "O `do { } while ();` roda o bloco uma vez antes de conferir a condição. É o jeito certo quando a pergunta precisa ser feita pelo menos uma vez, como pedir a senha até acertar. Repare no `;` depois do `while`.",
+            "codigo": "String senha;\ndo {\n    System.out.print(\"Senha: \");\n    senha = sc.nextLine();\n} while (!senha.equals(\"1234\"));\nSystem.out.println(\"Entrou!\");",
+            "saida": "Senha: 1111\nSenha: 1234\nEntrou!"
+          },
+          {
             "titulo": "Agora é com você",
             "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
           }
@@ -5012,7 +5030,7 @@
       },
       "apresentacao": {
         "resumo": "Escreva uma vez, repita quantas vezes quiser. Olha a cara do que você vai aprender:",
-        "topicos": "for, while, somar dentro do laço e if",
+        "topicos": "for, while, do-while, somar dentro do laço e if",
         "codigo": "for (int i = 1; i <= 3; i++) {\n    System.out.println(\"volta \" + i);\n}"
       },
       "desafios": [
