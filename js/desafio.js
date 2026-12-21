@@ -370,6 +370,7 @@ if (!achado) {
       botao.disabled = true;
       botao.textContent = "Executando…";
       vitoria.hidden = true;
+      esconderSeguir();
 
       const codigo = lerCodigo();
       let saida;
@@ -516,6 +517,25 @@ if (!achado) {
       return `<li><span class="falhou">✗ ${nome} falhou</span>${detalhe}${extras.map((t) => `<p class="explicacao">${escaparHtml(t)}</p>`).join("")}</li>`;
     }
 
+    // Ao passar, o caminho para o próximo desafio aparece ao lado do Executar, sem precisar rolar a página
+    function mostrarSeguir() {
+      esconderSeguir();
+      const alvo = vitoria.querySelector(":scope > a.botao-principal") || vitoria.querySelector(":scope > a.botao");
+      if (!alvo) return;
+      const seguir = document.createElement("a");
+      seguir.className = "botao botao-principal botao-seguir";
+      seguir.href = alvo.getAttribute("href");
+      seguir.dataset.seguir = "";
+      seguir.textContent = `${alvo.textContent.trim()} →`;
+      botao.after(seguir);
+      botao.classList.replace("botao-principal", "botao-secundario");
+    }
+
+    function esconderSeguir() {
+      document.querySelector("[data-seguir]")?.remove();
+      botao.classList.replace("botao-secundario", "botao-principal");
+    }
+
     function comemorar(ganho) {
       const proximo = proximoDesafio(progresso, trilhas, trilha.id);
       const partes = [];
@@ -564,6 +584,7 @@ if (!achado) {
       }
       vitoria.innerHTML = partes.join("");
       vitoria.hidden = false;
+      mostrarSeguir();
       atualizarSeloXp();
       mostrarDicas(false);
       if (editor) limparNoEditor();
