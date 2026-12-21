@@ -82,18 +82,71 @@ try {
         </article>`;
 
   const NOMES_LINGUA = { js: "JavaScript", py: "Python", java: "Java" };
+  const POR_SESSAO = 3;
+  const sessaoEscolhida = {}; // área -> índice da aba aberta (enquanto a página estiver aberta)
+
+  // Comece do zero: card compacto, com o número do módulo, para as 3 sessões caberem numa tela
+  const cartaoModulo = (trilha, n) => {
+    const html = cartao(trilha);
+    return html
+      .replace('class="adesivo trilha', 'class="adesivo trilha modulo')
+      .replace('<div class="trilha-cabeca">', `<div class="trilha-cabeca"><span class="modulo-num">Módulo ${String(n).padStart(2, "0")}</span>`)
+      .replace(/<p>[^<]*<\/p>\s*<div>\s*<div class="barra"/, '<div>\n            <div class="barra"');
+  };
+  const emBreveModulo = (m, chave, n) =>
+    emBreve(m.nome, m.descricao, chave, m.subtitulo)
+      .replace('class="adesivo trilha em-breve"', 'class="adesivo trilha modulo em-breve"')
+      .replace(`<h4 id="trilha-${chave}">`, `<span class="modulo-num">Módulo ${String(n).padStart(2, "0")}</span><h4 id="trilha-${chave}">`);
+
+  /** Uma sessão está aberta quando todos os módulos prontos da sessão anterior foram concluídos. */
+  const sessaoAberta = (sessoes, k) =>
+    k === 0 || sessoes[k - 1].every((item) => !item.trilha || trilhaCompleta(progresso, item.trilha) || item.trilha.desafios.every((d) => estaDominado(progresso, d.id)));
+
+  const desenharSessoes = (area, itens, lingua) => {
+    const sessoes = area.sessoes.map((_, k) => itens.slice(k * POR_SESSAO, (k + 1) * POR_SESSAO));
+    // Abre na sessão do próximo módulo a fazer, a menos que a pessoa já tenha escolhido outra
+    const atual = sessoes.findIndex((s) => s.some((item) => item.trilha && !trilhaCompleta(progresso, item.trilha)));
+    const aberta = sessaoEscolhida[area.id] ?? Math.max(atual, 0);
+    const abas = area.sessoes
+      .map((nome, k) => {
+        const livre = sessaoAberta(sessoes, k);
+        return `<button type="button" role="tab" class="aba-sessao${livre ? "" : " trancada"}" id="aba-${area.id}-${k}" data-sessao="${k}"
+          aria-selected="${k === aberta}" aria-controls="painel-${area.id}-${k}" tabindex="${k === aberta ? 0 : -1}">
+          ${livre ? "" : '<span aria-hidden="true">🔒</span> '}Sessão ${k + 1} · ${escaparHtml(nome)}${livre ? "" : '<span class="sr-only"> (trancada)</span>'}</button>`;
+      })
+      .join("");
+    const paineis = sessoes
+      .map((s, k) => {
+        const aviso = sessaoAberta(sessoes, k)
+          ? ""
+          : `<p class="aviso-sessao">Termine os módulos da sessão ${k} para liberar esta sessão. Dá pra espiar o que vem por aí.</p>`;
+        return `<div role="tabpanel" class="painel-sessao" id="painel-${area.id}-${k}" aria-labelledby="aba-${area.id}-${k}"${k === aberta ? "" : " hidden"}>
+          ${aviso}
+          <div class="trilhas trilhas-3" data-carrossel="${escaparHtml(`${NOMES_LINGUA[lingua] || area.nome}, sessão ${k + 1}`)}" data-rotulo="os módulos da sessão ${k + 1}">${s.map((item) => item.html()).join("")}</div>
+        </div>`;
+      })
+      .join("");
+    return `<div class="abas-sessao" role="tablist" aria-label="Sessões">${abas}</div>${paineis}`;
+  };
   const desenharArea = (area) => {
     // "Comece do zero" deixa escolher a linguagem; as outras áreas mostram tudo
     const lingua = area.linguagens ? linguagemZero() : null;
     const daArea = trilhas.filter((t) => t.area === area.id && (!lingua || t.linguagem === lingua));
     // Módulos prontos e módulos "em breve" entram juntos, na ordem do campo ordem
     const itens = [
-      ...daArea.map((t) => ({ ordem: t.ordem, html: () => cartao(t) })),
+      ...daArea.map((t) => ({ ordem: t.ordem, trilha: t, html: () => cartao(t) })),
       ...(area.modulos_em_breve || []).map((m, i) => ({
         ordem: m.ordem ?? Infinity,
         html: () => emBreve(m.nome, m.descricao, `${area.id}-breve-${i}`, m.subtitulo),
+        modulo: m,
+        chave: `${area.id}-breve-${i}`,
       })),
     ].sort((a, b) => a.ordem - b.ordem);
+    if (area.sessoes) {
+      itens.forEach((item, i) => {
+        item.html = item.trilha ? () => cartaoModulo(item.trilha, i + 1) : () => emBreveModulo(item.modulo, item.chave, i + 1);
+      });
+    }
     const cartoes = area.em_breve
       ? emBreve(`Primeiros passos em ${area.nome}`, area.descricao, area.id)
       : itens.map((item) => item.html()).join("");
@@ -117,14 +170,41 @@ try {
           ${area.em_breve ? "" : `<p>${escaparHtml(area.descricao)}</p>`}
           ${seletor}
         </div>
-        <div class="trilhas${area.id === "zero" ? " trilhas-3" : ""}" data-carrossel="${escaparHtml(lingua ? NOMES_LINGUA[lingua] : area.nome)}">${cartoes}</div>
+        ${area.sessoes ? desenharSessoes(area, itens, lingua) : `<div class="trilhas" data-carrossel="${escaparHtml(lingua ? NOMES_LINGUA[lingua] : area.nome)}">${cartoes}</div>`}
       </div>`;
   };
   document.getElementById("lista-trilhas").innerHTML = areas().map(desenharArea).join("");
-  document.querySelectorAll("[data-carrossel]").forEach((lista) => marcarCarrossel(lista, `as trilhas de ${lista.dataset.carrossel}`));
+  document.querySelectorAll("[data-carrossel]").forEach((lista) => marcarCarrossel(lista, lista.dataset.rotulo || `as trilhas de ${lista.dataset.carrossel}`));
+
+  // Abas das sessões em "Comece do zero"
+  const abrirSessao = (aba) => {
+    const bloco = aba.closest("[data-area]");
+    sessaoEscolhida[bloco.dataset.area] = Number(aba.dataset.sessao);
+    bloco.querySelectorAll("[data-sessao]").forEach((a) => {
+      const ativa = a === aba;
+      a.setAttribute("aria-selected", String(ativa));
+      a.tabIndex = ativa ? 0 : -1;
+      const painel = document.getElementById(a.getAttribute("aria-controls"));
+      painel.hidden = !ativa;
+      if (ativa) painel.classList.add("aparece");
+    });
+  };
+  document.getElementById("lista-trilhas").addEventListener("keydown", (e) => {
+    const aba = e.target.closest("[data-sessao]");
+    if (!aba || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
+    const todas = [...aba.parentElement.querySelectorAll("[data-sessao]")];
+    const proxima = todas[(todas.indexOf(aba) + (e.key === "ArrowRight" ? 1 : todas.length - 1)) % todas.length];
+    abrirSessao(proxima);
+    proxima.focus();
+  });
 
   // Troca de linguagem em "Comece do zero"
   document.getElementById("lista-trilhas").addEventListener("click", (e) => {
+    const aba = e.target.closest("[data-sessao]");
+    if (aba) {
+      abrirSessao(aba);
+      return;
+    }
     const botao = e.target.closest("[data-lingua]");
     if (!botao) return;
     const bloco = botao.closest("[data-area]");
@@ -140,7 +220,7 @@ try {
     const blocoNovo = novo.firstElementChild;
     bloco.replaceWith(blocoNovo);
     blocoNovo.classList.add("aparece");
-    marcarCarrossel(blocoNovo.querySelector("[data-carrossel]"), `as trilhas de ${escolhida.nome}`);
+    blocoNovo.querySelectorAll("[data-carrossel]").forEach((lista) => marcarCarrossel(lista, lista.dataset.rotulo || `as trilhas de ${lista.dataset.carrossel}`));
     blocoNovo.querySelector(`[data-lingua="${escolhida.id}"]`).focus();
   });
 } catch (erro) {

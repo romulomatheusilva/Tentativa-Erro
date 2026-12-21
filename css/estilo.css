@@ -396,10 +396,49 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   font-weight: 700;
   opacity: 0.7;
 }
-/* Comece do zero: 9 módulos em 3 fileiras de 3 */
+/* Comece do zero: 9 módulos em 3 sessões (abas) de 3 */
 @media (min-width: 761px) {
   .trilhas-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* no computador o clique é de mouse: dá pra deixar a lista mais justa e o card caber na tela */
+  .trilha.modulo .lista-desafios a, .trilha.modulo .lista-desafios .bloqueado { min-height: 32px; }
 }
+.abas-sessao { display: flex; flex-wrap: wrap; gap: 10px; margin: -4px 0 24px; }
+.aba-sessao {
+  font: 600 15px var(--fonte-texto);
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--ameixa);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--ameixa);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.aba-sessao[aria-selected="true"] { background: var(--ameixa); color: var(--branco); box-shadow: 0 3px 0 var(--vermelho); }
+.aba-sessao.trancada { border-style: dashed; background: transparent; }
+.aba-sessao.trancada[aria-selected="true"] { background: var(--ameixa); }
+.aviso-sessao { margin: -8px 0 20px; font-size: 14px; font-weight: 600; }
+.trilha.modulo { gap: 12px; padding: 20px; }
+.trilha.modulo h4 { font-size: 24px; line-height: 1.1; }
+.trilha.modulo .trilha-cabeca { position: relative; padding-top: 18px; }
+.modulo-num {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: 800 12px var(--fonte-codigo);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.trilha.modulo.em-breve { padding-top: 38px; position: relative; }
+.trilha.modulo.em-breve .modulo-num { top: 20px; left: 20px; }
+/* Cards compactos: lista curta, e módulo trancado ou em breve mostra só o essencial */
+.trilha.modulo .lista-desafios { gap: 0; font-size: 15px; }
+.trilha.modulo .lista-desafios a, .trilha.modulo .lista-desafios .bloqueado { padding: 3px 8px; gap: 10px; }
+.trilha.modulo .lista-desafios .estado { width: 22px; height: 22px; font-size: 11px; }
+.trilha.modulo .barra-legenda { font-size: 13px; }
+.trilha.modulo .link-aula { font-size: 13px; margin-top: -6px; }
+.trilha.modulo.trancada .lista-desafios, .trilha.modulo.trancada .link-aula, .trilha.modulo.em-breve > p:not(.trilha-sub):not(.barra-legenda) { display: none; }
 /* Áreas: Web, Python (em níveis) e Java em breve */
 .areas { display: flex; flex-direction: column; gap: 56px; }
 .area-cabeca { margin-bottom: 24px; max-width: 640px; }
@@ -909,6 +948,8 @@ code, pre, kbd { font-family: var(--fonte-codigo); }
   .passos li { flex-basis: 72%; padding: 20px; }
   .trilha { padding: 20px; gap: 12px; }
   .trilha h4 { font-size: 26px; }
+  .abas-sessao { flex-wrap: nowrap; overflow-x: auto; margin: -4px -20px 8px; padding: 0 20px 6px; scrollbar-width: none; }
+  .abas-sessao::-webkit-scrollbar { display: none; }
   .areas { gap: 40px; }
   .area-titulo { font-size: 28px; }
   .lista-desafios a, .lista-desafios .bloqueado { padding: 6px 8px; }

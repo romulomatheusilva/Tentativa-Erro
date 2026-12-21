@@ -19,6 +19,11 @@
           "nome": "Java"
         }
       ],
+      "sessoes": [
+        "O básico",
+        "Repetir e organizar",
+        "Estruturar o código"
+      ],
       "modulos_em_breve": [
         {
           "nome": "Conversando com o usuário",
