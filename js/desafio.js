@@ -524,7 +524,11 @@ const ROTULO_SAIDA = { js: "console.log", py: "print", java: "System.out" };
 
 /** Modos de comparar que valem para qualquer linguagem, em palavras. */
 function esperadoPorModo(caso) {
-  if (caso.comparar === "numeros") return `os números ${caso.esperado.join(", ")} aparecendo nessa ordem (o texto em volta é livre)`;
+  if (caso.comparar === "numeros") {
+    return caso.esperado.length === 1
+      ? `o número ${caso.esperado[0]} na tela (o texto em volta é livre)`
+      : `os números ${caso.esperado.join(", ")}, nessa ordem (o texto em volta é livre)`;
+  }
   if (caso.comparar === "contem") return `um texto com “${caso.esperado}”`;
   if (caso.comparar === "preenchida") return "qualquer texto (só não pode ficar vazio)";
   return null;

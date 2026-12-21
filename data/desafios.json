@@ -26,12 +26,6 @@
       ],
       "modulos_em_breve": [
         {
-          "nome": "Conversando com o usuário",
-          "subtitulo": "entrada e saída",
-          "descricao": "Perguntar coisas para quem usa o programa e mostrar a resposta.",
-          "ordem": 0.05
-        },
-        {
           "nome": "Tomando decisões",
           "subtitulo": "if, else e switch",
           "descricao": "Fazer o programa escolher um caminho conforme a situação.",
@@ -253,6 +247,290 @@
       }
     },
     {
+      "id": "zero-entrada-js",
+      "nome": "Conversando com o usuário",
+      "subtitulo": "entrada e saída",
+      "descricao": "Perguntar coisas para quem usa o programa e mostrar a resposta.",
+      "ordem": 0.05,
+      "area": "zero",
+      "linguagem": "js",
+      "modulo": "entrada",
+      "requer": "zero-variaveis-js",
+      "aula": {
+        "titulo": "Entrada e saída: o programa conversa",
+        "partes": [
+          {
+            "texto": "Até aqui os valores estavam escritos no código. Com `prompt()` o programa faz uma pergunta e espera a pessoa digitar. No navegador ele abre uma janelinha; nos desafios, o site responde por você.",
+            "codigo": "const nome = prompt(\"Qual é o seu nome?\");\nconsole.log(\"Olá, \" + nome + \"!\");",
+            "saida": "Olá, Ana!"
+          },
+          {
+            "titulo": "Tudo que chega é texto",
+            "texto": "O `prompt()` sempre devolve texto. Se você somar texto com número, o JavaScript junta em vez de somar (\"15\" + 1 vira \"151\"). Para fazer conta, transforme com `Number()`.",
+            "codigo": "const idade = Number(prompt(\"Sua idade:\"));\nconsole.log(idade + 1);",
+            "saida": "16"
+          },
+          {
+            "titulo": "Mostrando o resultado",
+            "texto": "O `console.log()` aceita vários valores separados por vírgula, ou um texto com crases e as variáveis em `${}`.",
+            "codigo": "const preco = 2.5;\nconsole.log(\"Total:\", preco * 3);\nconsole.log(`Total: ${preco * 3}`);",
+            "saida": "Total: 7.5\nTotal: 7.5"
+          },
+          {
+            "titulo": "Como os testes conferem",
+            "texto": "Nos desafios, o site digita as respostas por você e confere o que aparece no console. O texto da pergunta e da resposta é livre: o que importa são os valores certos."
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Fazer o programa perguntar e responder: a pessoa digita, o programa usa o que ela digitou.",
+        "topicos": "prompt(), Number() e console.log()",
+        "codigo": "const nome = prompt(\"Seu nome?\");\nconsole.log(`Oi, ${nome}!`);"
+      },
+      "desafios": [
+        {
+          "id": "zej-1",
+          "titulo": "Oi, quem é você?",
+          "enunciado": "Complete a primeira linha para o programa perguntar o nome da pessoa com `prompt()`. A segunda linha já cumprimenta.",
+          "tipo": "completar",
+          "codigo_inicial": "const nome = ___;\nconsole.log(\"Olá, \" + nome + \"!\");\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "O prompt() mostra uma pergunta e devolve o que a pessoa digitou.",
+            "A pergunta vai entre aspas, dentro dos parênteses.",
+            "Fica assim: const nome = prompt(\"Qual é o seu nome?\");"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "const nome = prompt(\"Qual é o seu nome?\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Bia"
+              ],
+              "esperado": "Olá, Bia",
+              "comparar": "contem",
+              "explicacao_erro": "O programa precisa mostrar Olá e o nome que a pessoa digitou.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Caio"
+              ],
+              "esperado": "Olá, Caio",
+              "comparar": "contem",
+              "explicacao_erro": "Use o nome digitado, não um nome fixo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zej-2",
+          "titulo": "Daqui a 10 anos",
+          "enunciado": "O programa pergunta a idade e deveria mostrar quantos anos a pessoa vai ter daqui a 10 anos, mas quem tem 15 aparece com 1510. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "const idade = prompt(\"Sua idade:\");\nconsole.log(\"Daqui a 10 anos você terá\", idade + 10, \"anos\");\n",
+          "xp": 15,
+          "ordem": 2,
+          "dicas": [
+            "O prompt() devolve texto. Texto + número junta os dois: \"15\" + 10 vira \"1510\".",
+            "O Number() transforma um texto com número em número de verdade.",
+            "Troque a linha 1 por: const idade = Number(prompt(\"Sua idade:\"));"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "const idade = Number(prompt(\"Sua idade:\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "15"
+              ],
+              "esperado": [
+                25
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 15 anos vai ter 25, não 1510. Transforme a idade em número com Number().",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "30"
+              ],
+              "esperado": [
+                40
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 30 anos vai ter 40.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zej-3",
+          "titulo": "Somando dois números",
+          "enunciado": "Escreva um programa que pergunta dois números e mostra a soma deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "// leia os dois números com prompt()\n\n// mostre a soma com console.log()\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Use um prompt() para cada número, e Number() para virar número.",
+            "Guarde cada um numa variável, como a e b.",
+            "const a = Number(prompt(\"Primeiro:\")), const b = Number(prompt(\"Segundo:\")) e console.log(a + b)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const a = Number(prompt(\"Primeiro número:\"));\nconst b = Number(prompt(\"Segundo número:\"));\nconsole.log(\"Soma:\", a + b);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "3",
+                "4"
+              ],
+              "esperado": [
+                7
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "3 + 4 dá 7. Se apareceu 34, faltou transformar os textos em número.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "10",
+                "-2"
+              ],
+              "esperado": [
+                8
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "10 + (-2) dá 8.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "100",
+                "250"
+              ],
+              "esperado": [
+                350
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "100 + 250 dá 350.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zej-4",
+          "titulo": "Conta do restaurante",
+          "enunciado": "O programa já pergunta o total da conta. Complete a linha que pergunta quantas pessoas vão dividir, para mostrar quanto cada uma paga.",
+          "tipo": "completar",
+          "codigo_inicial": "const total = Number(prompt(\"Total da conta:\"));\nconst pessoas = ___;\nconsole.log(`Cada pessoa paga ${total / pessoas}`);\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Faça como na linha de cima: pergunte com prompt().",
+            "Transforme a resposta em número com Number().",
+            "Fica assim: const pessoas = Number(prompt(\"Quantas pessoas?\"));"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const pessoas = Number(prompt(\"Quantas pessoas?\"));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "90",
+                "3"
+              ],
+              "esperado": [
+                30
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "90 dividido por 3 dá 30.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "50",
+                "4"
+              ],
+              "esperado": [
+                12.5
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "50 dividido por 4 dá 12.5.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zej-5",
+          "titulo": "Ficha de cadastro",
+          "enunciado": "Pergunte o nome e a idade da pessoa e mostre uma frase com o nome dela e a idade que ela vai ter no ano que vem. O texto da frase é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "// pergunte o nome e a idade\n\n// mostre o nome e a idade do ano que vem\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Primeiro o nome (texto), depois a idade (número com Number()).",
+            "A idade do ano que vem é idade + 1.",
+            "const nome = prompt(\"Nome:\"), const idade = Number(prompt(\"Idade:\")) e console.log(`${nome}, ano que vem você terá ${idade + 1} anos`)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "const nome = prompt(\"Nome:\");\nconst idade = Number(prompt(\"Idade:\"));\nconsole.log(`${nome}, ano que vem você terá ${idade + 1} anos`);",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Ana",
+                "15"
+              ],
+              "esperado": "Ana",
+              "comparar": "contem",
+              "explicacao_erro": "A frase precisa ter o nome digitado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Ana",
+                "15"
+              ],
+              "esperado": [
+                16
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 15 anos vai ter 16 no ano que vem. Se apareceu 151, faltou o Number().",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Caio",
+                "20"
+              ],
+              "esperado": [
+                21
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 20 anos vai ter 21 no ano que vem.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "zero-variaveis",
       "nome": "Guardando valores",
       "subtitulo": "variáveis e tipos",
@@ -426,6 +704,290 @@
         "topicos": "criar variáveis, fazer contas e juntar textos",
         "codigo": "nome = \"Ana\"\nidade = 15\nprint(nome, idade + 1)"
       }
+    },
+    {
+      "id": "zero-entrada",
+      "nome": "Conversando com o usuário",
+      "subtitulo": "entrada e saída",
+      "descricao": "Perguntar coisas para quem usa o programa e mostrar a resposta.",
+      "ordem": 0.05,
+      "area": "zero",
+      "linguagem": "py",
+      "modulo": "entrada",
+      "requer": "zero-variaveis",
+      "aula": {
+        "titulo": "Entrada e saída: o programa conversa",
+        "partes": [
+          {
+            "texto": "Até aqui os valores estavam escritos no código. Com `input()` o programa faz uma pergunta e espera a pessoa digitar. O que ela digitar vira o valor da variável.",
+            "codigo": "nome = input(\"Qual é o seu nome? \")\nprint(f\"Olá, {nome}!\")",
+            "saida": "Qual é o seu nome? Ana\nOlá, Ana!"
+          },
+          {
+            "titulo": "Tudo que chega é texto",
+            "texto": "O `input()` sempre devolve texto, mesmo que a pessoa digite um número. Para fazer conta, transforme: `int()` para número inteiro e `float()` para número com vírgula.",
+            "codigo": "idade = int(input(\"Sua idade: \"))\nprint(idade + 1)",
+            "saida": "Sua idade: 15\n16"
+          },
+          {
+            "titulo": "Mostrando o resultado",
+            "texto": "O `print()` aceita vários valores separados por vírgula, ou uma f-string com as variáveis entre chaves.",
+            "codigo": "preco = 2.5\nprint(\"Total:\", preco * 3)\nprint(f\"Total: {preco * 3}\")",
+            "saida": "Total: 7.5\nTotal: 7.5"
+          },
+          {
+            "titulo": "Como os testes conferem",
+            "texto": "Nos desafios, o site digita as respostas por você e confere o que aparece na tela. O texto da pergunta e da resposta é livre: o que importa são os valores certos."
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Fazer o programa perguntar e responder: a pessoa digita, o programa usa o que ela digitou.",
+        "topicos": "input(), int(), float() e print()",
+        "codigo": "nome = input(\"Seu nome? \")\nprint(f\"Oi, {nome}!\")"
+      },
+      "desafios": [
+        {
+          "id": "ze-1",
+          "titulo": "Oi, quem é você?",
+          "enunciado": "Complete a primeira linha para o programa perguntar o nome da pessoa com `input()`. A segunda linha já cumprimenta.",
+          "tipo": "completar",
+          "codigo_inicial": "nome = ___\nprint(f\"Olá, {nome}!\")\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "O input() mostra uma pergunta e devolve o que a pessoa digitou.",
+            "A pergunta vai entre aspas, dentro dos parênteses.",
+            "Fica assim: nome = input(\"Qual é o seu nome? \")"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "nome = input(\"Qual é o seu nome? \")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Bia"
+              ],
+              "esperado": "Olá, Bia",
+              "comparar": "contem",
+              "explicacao_erro": "O programa precisa mostrar Olá e o nome que a pessoa digitou.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Caio"
+              ],
+              "esperado": "Olá, Caio",
+              "comparar": "contem",
+              "explicacao_erro": "Use o nome digitado, não um nome fixo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ze-2",
+          "titulo": "Daqui a 10 anos",
+          "enunciado": "O programa pergunta a idade e mostra quantos anos a pessoa vai ter daqui a 10 anos, mas dá erro. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "idade = input(\"Sua idade: \")\nprint(\"Daqui a 10 anos você terá\", idade + 10, \"anos\")\n",
+          "xp": 15,
+          "ordem": 2,
+          "dicas": [
+            "O input() devolve texto. Texto + número dá erro no Python.",
+            "O int() transforma um texto com número em número de verdade.",
+            "Troque a linha 1 por: idade = int(input(\"Sua idade: \"))"
+          ],
+          "linha_dica": 1,
+          "codigo_fantasma": "idade = int(input(\"Sua idade: \"))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "15"
+              ],
+              "esperado": [
+                25
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 15 anos vai ter 25. Transforme a idade em número com int().",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "30"
+              ],
+              "esperado": [
+                40
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 30 anos vai ter 40.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ze-3",
+          "titulo": "Somando dois números",
+          "enunciado": "Escreva um programa que pergunta dois números inteiros e mostra a soma deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "# leia os dois números com input()\n\n# mostre a soma com print()\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Use um input() para cada número, e int() para virar número.",
+            "Guarde cada um numa variável, como a e b.",
+            "a = int(input(\"Primeiro: \")), b = int(input(\"Segundo: \")) e print(a + b)"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "a = int(input(\"Primeiro número: \"))\nb = int(input(\"Segundo número: \"))\nprint(\"Soma:\", a + b)",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "3",
+                "4"
+              ],
+              "esperado": [
+                7
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "3 + 4 dá 7. Confira se você transformou os dois textos em número.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "10",
+                "-2"
+              ],
+              "esperado": [
+                8
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "10 + (-2) dá 8.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "100",
+                "250"
+              ],
+              "esperado": [
+                350
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "100 + 250 dá 350.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ze-4",
+          "titulo": "Conta do restaurante",
+          "enunciado": "O programa já pergunta o total da conta. Complete a linha que pergunta quantas pessoas vão dividir, para mostrar quanto cada uma paga.",
+          "tipo": "completar",
+          "codigo_inicial": "total = float(input(\"Total da conta: \"))\npessoas = ___\nprint(f\"Cada pessoa paga {total / pessoas}\")\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Faça como na linha de cima: pergunte com input().",
+            "Quantidade de pessoas é um número inteiro: use int().",
+            "Fica assim: pessoas = int(input(\"Quantas pessoas? \"))"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "pessoas = int(input(\"Quantas pessoas? \"))",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "90",
+                "3"
+              ],
+              "esperado": [
+                30
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "90 dividido por 3 dá 30.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "50",
+                "4"
+              ],
+              "esperado": [
+                12.5
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "50 dividido por 4 dá 12.5.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "ze-5",
+          "titulo": "Ficha de cadastro",
+          "enunciado": "Pergunte o nome e a idade da pessoa e mostre uma frase com o nome dela e a idade que ela vai ter no ano que vem. O texto da frase é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "# pergunte o nome e a idade\n\n# mostre o nome e a idade do ano que vem\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Primeiro o nome (texto), depois a idade (número com int()).",
+            "A idade do ano que vem é idade + 1.",
+            "nome = input(\"Nome: \"), idade = int(input(\"Idade: \")) e print(f\"{nome}, ano que vem você terá {idade + 1} anos\")"
+          ],
+          "linha_dica": 2,
+          "codigo_fantasma": "nome = input(\"Nome: \")\nidade = int(input(\"Idade: \"))\nprint(f\"{nome}, ano que vem você terá {idade + 1} anos\")",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Ana",
+                "15"
+              ],
+              "esperado": "Ana",
+              "comparar": "contem",
+              "explicacao_erro": "A frase precisa ter o nome digitado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Ana",
+                "15"
+              ],
+              "esperado": [
+                16
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 15 anos vai ter 16 no ano que vem.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Caio",
+                "20"
+              ],
+              "esperado": [
+                21
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 20 anos vai ter 21 no ano que vem.",
+              "oculto": true
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "zero-lacos-js",
@@ -3100,6 +3662,290 @@
               "esperado": 7.5,
               "explicacao_erro": "A média de 7 e 8 é 7.5. Divida por 2.0 para não perder o meio ponto.",
               "oculto": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zero-entrada-java",
+      "nome": "Conversando com o usuário",
+      "subtitulo": "entrada e saída",
+      "descricao": "Perguntar coisas para quem usa o programa e mostrar a resposta.",
+      "ordem": 0.05,
+      "area": "zero",
+      "linguagem": "java",
+      "modulo": "entrada",
+      "requer": "zero-variaveis-java",
+      "aula": {
+        "titulo": "Entrada e saída: o programa conversa",
+        "partes": [
+          {
+            "texto": "Até aqui os valores estavam escritos no código. Para o programa perguntar e ler o que a pessoa digita, o Java usa o `Scanner`. Ele precisa do `import` lá em cima e é criado uma vez no começo do `main`.",
+            "codigo": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Qual é o seu nome? \");\n        String nome = sc.nextLine();\n        System.out.println(\"Olá, \" + nome + \"!\");\n    }\n}",
+            "saida": "Qual é o seu nome? Ana\nOlá, Ana!"
+          },
+          {
+            "titulo": "Um método para cada tipo",
+            "texto": "`nextLine()` lê uma linha inteira de texto, `nextInt()` lê um número inteiro e `nextDouble()` lê um número com vírgula. Assim o valor já chega no tipo certo para fazer conta.",
+            "codigo": "System.out.print(\"Sua idade: \");\nint idade = sc.nextInt();\nSystem.out.println(idade + 1);",
+            "saida": "Sua idade: 15\n16"
+          },
+          {
+            "titulo": "print e println",
+            "texto": "`System.out.print` mostra sem pular linha (bom para a pergunta) e `System.out.println` mostra e pula. O `+` junta textos com números.",
+            "codigo": "double preco = 2.5;\nSystem.out.println(\"Total: \" + preco * 3);",
+            "saida": "Total: 7.5"
+          },
+          {
+            "titulo": "Como os testes conferem",
+            "texto": "Nos desafios, o site digita as respostas por você e confere o que aparece na tela. O texto da pergunta e da resposta é livre: o que importa são os valores certos."
+          },
+          {
+            "titulo": "Agora é com você",
+            "texto": "São 5 desafios. Se errar, o resultado explica o porquê, e a lâmpada dá dicas de graça."
+          }
+        ]
+      },
+      "apresentacao": {
+        "resumo": "Fazer o programa perguntar e responder: a pessoa digita, o programa usa o que ela digitou.",
+        "topicos": "Scanner, nextLine(), nextInt(), nextDouble() e println",
+        "codigo": "Scanner sc = new Scanner(System.in);\nString nome = sc.nextLine();\nSystem.out.println(\"Oi, \" + nome + \"!\");"
+      },
+      "desafios": [
+        {
+          "id": "zejv-1",
+          "titulo": "Oi, quem é você?",
+          "enunciado": "Complete a linha do `nome` para o programa ler o nome que a pessoa digitar, usando o `Scanner` que já está criado.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Qual é o seu nome? \");\n        String nome = ___;\n        System.out.println(\"Olá, \" + nome + \"!\");\n    }\n}\n",
+          "xp": 10,
+          "ordem": 1,
+          "dicas": [
+            "O Scanner sc já existe: é só pedir pra ele ler.",
+            "Para ler uma linha de texto, use sc.nextLine().",
+            "Fica assim: String nome = sc.nextLine();"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        String nome = sc.nextLine();",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Bia"
+              ],
+              "esperado": "Olá, Bia",
+              "comparar": "contem",
+              "explicacao_erro": "O programa precisa mostrar Olá e o nome que a pessoa digitou.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Caio"
+              ],
+              "esperado": "Olá, Caio",
+              "comparar": "contem",
+              "explicacao_erro": "Use o nome digitado, não um nome fixo.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zejv-2",
+          "titulo": "Daqui a 10 anos",
+          "enunciado": "O programa pergunta a idade e mostra quantos anos a pessoa vai ter daqui a 10 anos, mas não compila. Conserte.",
+          "tipo": "consertar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Sua idade: \");\n        int idade = sc.nextLine();\n        System.out.println(\"Daqui a 10 anos você terá \" + (idade + 10) + \" anos\");\n    }\n}\n",
+          "xp": 15,
+          "ordem": 2,
+          "dicas": [
+            "O nextLine() devolve uma String, e a variável idade é int.",
+            "Para ler um número inteiro, o Scanner tem outro método.",
+            "Troque por: int idade = sc.nextInt();"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int idade = sc.nextInt();",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "15"
+              ],
+              "esperado": [
+                25
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 15 anos vai ter 25. Leia a idade com sc.nextInt().",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "30"
+              ],
+              "esperado": [
+                40
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 30 anos vai ter 40.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zejv-3",
+          "titulo": "Somando dois números",
+          "enunciado": "Escreva um programa que lê dois números inteiros e mostra a soma deles.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia os dois números com o Scanner\n\n        // mostre a soma\n    }\n}\n",
+          "xp": 20,
+          "ordem": 3,
+          "dicas": [
+            "Use sc.nextInt() uma vez para cada número.",
+            "Guarde cada um numa variável int, como a e b.",
+            "int a = sc.nextInt(); int b = sc.nextInt(); System.out.println(\"Soma: \" + (a + b));"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        int a = sc.nextInt();\n        int b = sc.nextInt();\n        System.out.println(\"Soma: \" + (a + b));",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "3",
+                "4"
+              ],
+              "esperado": [
+                7
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "3 + 4 dá 7. Se apareceu 34, faltaram os parênteses em (a + b).",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "10",
+                "-2"
+              ],
+              "esperado": [
+                8
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "10 + (-2) dá 8.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "100",
+                "250"
+              ],
+              "esperado": [
+                350
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "100 + 250 dá 350.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zejv-4",
+          "titulo": "Conta do restaurante",
+          "enunciado": "O programa já lê o total da conta. Complete a linha que lê quantas pessoas vão dividir, para mostrar quanto cada uma paga.",
+          "tipo": "completar",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        System.out.print(\"Total da conta: \");\n        double total = sc.nextDouble();\n        System.out.print(\"Quantas pessoas? \");\n        int pessoas = ___;\n        System.out.println(\"Cada pessoa paga \" + total / pessoas);\n    }\n}\n",
+          "xp": 20,
+          "ordem": 4,
+          "dicas": [
+            "Faça parecido com a leitura do total.",
+            "Quantidade de pessoas é um número inteiro.",
+            "Fica assim: int pessoas = sc.nextInt();"
+          ],
+          "linha_dica": 9,
+          "codigo_fantasma": "        int pessoas = sc.nextInt();",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "90",
+                "3"
+              ],
+              "esperado": [
+                30
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "90 dividido por 3 dá 30.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "50",
+                "4"
+              ],
+              "esperado": [
+                12.5
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "50 dividido por 4 dá 12.5.",
+              "oculto": true
+            }
+          ]
+        },
+        {
+          "id": "zejv-5",
+          "titulo": "Ficha de cadastro",
+          "enunciado": "Leia o nome e a idade da pessoa e mostre uma frase com o nome dela e a idade que ela vai ter no ano que vem. O texto da frase é com você.",
+          "tipo": "escrever",
+          "codigo_inicial": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        // leia o nome e a idade\n\n        // mostre o nome e a idade do ano que vem\n    }\n}\n",
+          "xp": 25,
+          "ordem": 5,
+          "dicas": [
+            "Primeiro o nome com nextLine(), depois a idade com nextInt().",
+            "A idade do ano que vem é idade + 1.",
+            "String nome = sc.nextLine(); int idade = sc.nextInt(); System.out.println(nome + \", ano que vem você terá \" + (idade + 1) + \" anos\");"
+          ],
+          "linha_dica": 7,
+          "codigo_fantasma": "        String nome = sc.nextLine();\n        int idade = sc.nextInt();\n        System.out.println(nome + \", ano que vem você terá \" + (idade + 1) + \" anos\");",
+          "casos_teste": [
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Ana",
+                "15"
+              ],
+              "esperado": "Ana",
+              "comparar": "contem",
+              "explicacao_erro": "A frase precisa ter o nome digitado.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Ana",
+                "15"
+              ],
+              "esperado": [
+                16
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 15 anos vai ter 16 no ano que vem.",
+              "oculto": false
+            },
+            {
+              "entrada_ou_verificacao": "@saida",
+              "entradas": [
+                "Caio",
+                "20"
+              ],
+              "esperado": [
+                21
+              ],
+              "comparar": "numeros",
+              "explicacao_erro": "Quem tem 20 anos vai ter 21 no ano que vem.",
+              "oculto": true
             }
           ]
         }
